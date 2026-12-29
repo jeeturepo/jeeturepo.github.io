@@ -6556,6 +6556,10 @@
          [
           "in",
           "get_number"
+         ],
+         [
+          "typed",
+          "['six', '6']"
          ]
         ],
         "",
@@ -6567,6 +6571,10 @@
          [
           "in",
           "get_number"
+         ],
+         [
+          "typed",
+          "['6']"
          ],
          [
           "text",
@@ -6584,6 +6592,10 @@
           "get_number"
          ],
          [
+          "typed",
+          "['6']"
+         ],
+         [
           "text",
           "'six'"
          ]
@@ -6597,6 +6609,10 @@
          [
           "in",
           "get_number"
+         ],
+         [
+          "typed",
+          "['6']"
          ],
          [
           "text",
@@ -6614,6 +6630,10 @@
           "get_number"
          ],
          [
+          "typed",
+          "['6']"
+         ],
+         [
           "text",
           "'six'"
          ]
@@ -6627,6 +6647,10 @@
          [
           "in",
           "get_number"
+         ],
+         [
+          "typed",
+          "['6']"
          ],
          [
           "text",
@@ -6644,6 +6668,10 @@
           "get_number"
          ],
          [
+          "typed",
+          "['6']"
+         ],
+         [
           "text",
           "'six'"
          ]
@@ -6657,6 +6685,10 @@
          [
           "in",
           "get_number"
+         ],
+         [
+          "typed",
+          "[]"
          ],
          [
           "text",
@@ -6674,6 +6706,10 @@
           "get_number"
          ],
          [
+          "typed",
+          "[]"
+         ],
+         [
           "text",
           "'6'"
          ]
@@ -6687,6 +6723,10 @@
          [
           "in",
           "get_number"
+         ],
+         [
+          "typed",
+          "[]"
          ],
          [
           "text",
@@ -9615,6 +9655,10 @@
          [
           "in",
           "class Robot"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -9805,6 +9849,10 @@
          [
           "in",
           "class Dog"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -9816,6 +9864,10 @@
          [
           "in",
           "class Dog"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -9827,6 +9879,10 @@
          [
           "in",
           "class Dog"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -10000,6 +10056,10 @@
          [
           "in",
           "class Robot"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -10017,6 +10077,10 @@
          [
           "in",
           "class Digger"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -17247,6 +17311,10 @@
          [
           "in",
           "class Point"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -17258,6 +17326,10 @@
          [
           "in",
           "class Point"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -17269,6 +17341,10 @@
          [
           "in",
           "class Point"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -17540,6 +17616,10 @@
          [
           "in",
           "class Motor"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -17557,6 +17637,10 @@
          [
           "in",
           "class Robot"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -17568,6 +17652,10 @@
          [
           "in",
           "class Robot"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -17874,6 +17962,10 @@
          [
           "in",
           "class Club"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -17885,6 +17977,10 @@
          [
           "in",
           "class Club"
+         ],
+         [
+          "__name__",
+          "'__main__'"
          ]
         ],
         "",
@@ -18011,6 +18107,9674 @@
         "Back on this line, now that the function has finished."
        ]
       ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "solve",
+  "title": "Problem solving",
+  "blurb": "Harder puzzles, and the tricks that crack them. These are the ideas behind coding competitions. The first lesson of each topic says what to do before it.",
+  "topics": [
+   {
+    "id": "speed",
+    "title": "How fast is it?",
+    "glyph": "n * n",
+    "blurb": "Make slow programs fast",
+    "steps": [
+     {
+      "kind": "predict",
+      "title": "Twice as much",
+      "id": "speed-1",
+      "text": "",
+      "code": "def jobs(n):\n    count = 0\n    for a in range(n):\n        for b in range(n):\n            count += 1\n    return count\n\nprint(jobs(20) // jobs(10))\n",
+      "options": [
+       "2",
+       "4",
+       "10",
+       "20"
+      ],
+      "why": "20 × 20 is 400 and 10 × 10 is 100. Twice as many things makes four times as much work.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "First repeat",
+      "id": "speed-2",
+      "text": "A robot scans tags as they go past. Write `first_repeat(tags)`: the first tag that it has **already seen**, or `None` if there's no repeat.\n\nThis version is right, but slow: `tags[:i]` copies the list, and `in` walks through it. I'll try 20,000 tags, and I want the answer in under a second.",
+      "code": "def first_repeat(tags):\n    for i in range(len(tags)):\n        if tags[i] in tags[:i]:\n            return tags[i]\n    return None\n\nprint(first_repeat([4, 7, 1, 7, 4]))\n",
+      "check": "f = fn(\"first_repeat\")\nfor a, w in [([4,7,1,7,4],7),([1,2,3],None),([],None),([\"a\",\"a\"],\"a\"),([5,3,3,5],3)]:\n    need(call(f, a) == w, f\"first_repeat({a}) should be {w}, not {call(f, a)}.\")\ngot = fast(f, list(range(20000)) + [19999])\nneed(got == 19999, f\"With 20,001 tags I expected 19999 and got {got}.\")",
+      "solution": "def first_repeat(tags):\n    seen = set()\n    for tag in tags:\n        if tag in seen:\n            return tag\n        seen.add(tag)\n    return None\n\nprint(first_repeat([4, 7, 1, 7, 4]))",
+      "hints": [
+       "Keep a set called `seen`. For each tag: is it in the set? If not, add it."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Many questions",
+      "id": "speed-3",
+      "text": "Write `answer(trips, questions)`. Each question is a pair `(a, b)`, and its answer is the sum of `trips[a:b]`. Return a list with all the answers.\n\nI'll ask 20,000 questions about 20,000 trips.",
+      "code": "def answer(trips, questions):\n    result = []\n    for a, b in questions:\n        result.append(sum(trips[a:b]))\n    return result\n\nprint(answer([5, 2, 4, 3], [(1, 3), (0, 4)]))\n",
+      "check": "f = fn(\"answer\")\nfor a, w in [(([5,2,4,3],[(1,3),(0,4)]),[6,14]),(([1],[(0,0),(0,1)]),[0,1]),(([],[]),[]),(([-2,7,1],[(0,2)]),[5])]:\n    need(list(call(f, *a)) == w, f\"answer{a} should be {w}, not {call(f, *a)}.\")\ntrips = [i % 9 + 1 for i in range(20000)]\nask = [(i % 100, 20000 - i % 70) for i in range(20000)]\ngot = fast(f, trips, ask)\nneed(list(got[:50]) == [sum(trips[a:b]) for a, b in ask[:50]], \"It's fast, but some answers are wrong on a long list.\")",
+      "solution": "def answer(trips, questions):\n    totals = [0]\n    for t in trips:\n        totals.append(totals[-1] + t)\n    return [totals[b] - totals[a] for a, b in questions]\n\nprint(answer([5, 2, 4, 3], [(1, 3), (0, 4)]))",
+      "hints": [
+       "Make the `totals` list once, **before** the loop over the questions.",
+       "Then each answer is `totals[b] - totals[a]`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: the perfect pair",
+      "id": "speed-4",
+      "text": "Write `pair(nums, target)`. Find two numbers that add up to `target` and return their positions as `(i, j)`, smaller position first. If there's no such pair, return `None`. You can't use the same position twice.\n\n`pair([8, 3, 11, 6], 9)` is `(1, 3)`, because 3 + 6 is 9. When I test it there's never more than one right pair.\n\nTrying every pair is n × n work. I'll use 10,000 numbers.",
+      "code": "def pair(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return (i, j)\n    return None\n\nprint(pair([8, 3, 11, 6], 9))\n",
+      "check": "f = fn(\"pair\")\nfor a, w in [(([8,3,11,6],9),(1,3)),(([4,1,9],8),None),(([4,4],8),(0,1)),(([],5),None),(([-3,10,5],2),(0,2)),(([5,2],10),None)]:\n    got = call(f, *a)\n    need((None if got is None else tuple(got)) == w, f\"pair{a} should be {w}, not {got}.\")\ngot = fast(f, list(range(0, 20000, 2)), 39994)\nneed(got is not None and tuple(got) == (9998, 9999), f\"In a list of 10,000 numbers I expected (9998, 9999) and got {got}.\")",
+      "solution": "def pair(nums, target):\n    where = {}\n    for j, n in enumerate(nums):\n        if target - n in where:\n            return (where[target - n], j)\n        where[n] = j\n    return None\n\nprint(pair([8, 3, 11, 6], 9))",
+      "hints": [
+       "When you look at a number, you already know which partner it needs: `target - number`.",
+       "Keep a dictionary of the numbers you've passed: number to position. Is the partner in there?"
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     "L3",
+     3,
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Count the work",
+      "text": "Two programs can give the same answer, and one can be a thousand times slower. You don't need a stopwatch to see it. Count how many times the inside of the loop runs.\n\nOne loop over n things does n jobs. A loop **inside** a loop does n jobs, n times: that's n times n. With 10 things it's 100 jobs. With 10,000 things it's a hundred million, and you'll be waiting.\n\n**Do these topics first:** Functions, Dictionaries, and Sets and tuples.",
+      "walk": "n = 3\njobs = 0\nfor a in range(n):\n    for b in range(n):\n        jobs += 1\nprint(n, jobs)",
+      "short": "One loop: n jobs. A loop in a loop: n × n jobs. That's fine for 100 things and terrible for 100,000.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "0"
+         ]
+        ],
+        "",
+        "We'll count every time the inside runs."
+       ],
+       [
+        3,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "0"
+         ],
+         [
+          "a",
+          "0"
+         ]
+        ],
+        "",
+        "The outer loop goes round 3 times."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "0"
+         ],
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "1"
+         ],
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "1"
+         ],
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "1"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "2"
+         ],
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "1"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "2"
+         ],
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "3"
+         ],
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "3"
+         ],
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        3,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "3"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "The outer loop goes round 3 times."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "3"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "0"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "4"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "0"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "4"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "5"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "5"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "6"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "6"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        3,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "6"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "The outer loop goes round 3 times."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "6"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "0"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "7"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "0"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "7"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "1"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "8"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "1"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "8"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "The inner loop starts again each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "9"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "One more job done."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "9"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        3,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "9"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        6,
+        [
+         [
+          "n",
+          "3"
+         ],
+         [
+          "jobs",
+          "9"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "3 9\n",
+        "3 things, 9 jobs. Make n ten times bigger and there's a hundred times more work."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "The hidden loop",
+      "text": "`x in my_list` looks like one job. It isn't. Python has to walk along the list until it finds x, so it's a loop in disguise.\n\nA **set** or a **dictionary** works like a cloakroom with numbered hooks. Python works out the hook from the thing itself and goes straight there. It takes about the same time with ten coats or ten million.",
+      "walk": "coats = [\"red\", \"blue\", \"tan\", \"grey\"]\nlooks = 0\nfor coat in coats:\n    looks += 1\n    if coat == \"grey\":\n        break\nprint(\"list:\", looks)\nhooks = set(coats)\nprint(\"grey\" in hooks)",
+      "short": "`in` on a list is a hidden loop. `in` on a set or a dictionary is instant.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "0"
+         ]
+        ],
+        "",
+        "Count the looks that `in` has to make on a list."
+       ],
+       [
+        3,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "0"
+         ],
+         [
+          "coat",
+          "'red'"
+         ]
+        ],
+        "",
+        "The next coat."
+       ],
+       [
+        4,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "1"
+         ],
+         [
+          "coat",
+          "'red'"
+         ]
+        ],
+        "",
+        "That's one more look."
+       ],
+       [
+        5,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "1"
+         ],
+         [
+          "coat",
+          "'red'"
+         ]
+        ],
+        "",
+        "Is it this one?"
+       ],
+       [
+        3,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "1"
+         ],
+         [
+          "coat",
+          "'blue'"
+         ]
+        ],
+        "",
+        "The next coat."
+       ],
+       [
+        4,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "2"
+         ],
+         [
+          "coat",
+          "'blue'"
+         ]
+        ],
+        "",
+        "That's one more look."
+       ],
+       [
+        5,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "2"
+         ],
+         [
+          "coat",
+          "'blue'"
+         ]
+        ],
+        "",
+        "Is it this one?"
+       ],
+       [
+        3,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "2"
+         ],
+         [
+          "coat",
+          "'tan'"
+         ]
+        ],
+        "",
+        "The next coat."
+       ],
+       [
+        4,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "3"
+         ],
+         [
+          "coat",
+          "'tan'"
+         ]
+        ],
+        "",
+        "That's one more look."
+       ],
+       [
+        5,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "3"
+         ],
+         [
+          "coat",
+          "'tan'"
+         ]
+        ],
+        "",
+        "Is it this one?"
+       ],
+       [
+        3,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "3"
+         ],
+         [
+          "coat",
+          "'grey'"
+         ]
+        ],
+        "",
+        "The next coat."
+       ],
+       [
+        4,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "4"
+         ],
+         [
+          "coat",
+          "'grey'"
+         ]
+        ],
+        "",
+        "That's one more look."
+       ],
+       [
+        5,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "4"
+         ],
+         [
+          "coat",
+          "'grey'"
+         ]
+        ],
+        "",
+        "Is it this one?"
+       ],
+       [
+        6,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "4"
+         ],
+         [
+          "coat",
+          "'grey'"
+         ]
+        ],
+        "",
+        "Found it."
+       ],
+       [
+        7,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "4"
+         ],
+         [
+          "coat",
+          "'grey'"
+         ]
+        ],
+        "list: 4\n",
+        "Four looks for four coats. A million coats could take a million."
+       ],
+       [
+        8,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "4"
+         ],
+         [
+          "coat",
+          "'grey'"
+         ],
+         [
+          "hooks",
+          "{'blue', 'grey', 'red', 'tan'}"
+         ]
+        ],
+        "",
+        "Hang them on hooks."
+       ],
+       [
+        9,
+        [
+         [
+          "coats",
+          "['red', 'blue', 'tan', 'grey']"
+         ],
+         [
+          "looks",
+          "4"
+         ],
+         [
+          "coat",
+          "'grey'"
+         ],
+         [
+          "hooks",
+          "{'blue', 'grey', 'red', 'tan'}"
+         ]
+        ],
+        "True\n",
+        "Straight to the right hook. One look."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Do the adding once",
+      "text": "A car's trip counter shows the total distance so far. How far was it from the third stop to the seventh? You don't add up all the bits between. You take one total away from the other.\n\nSo make a list of running totals first. After that, any stretch takes **one** subtraction, however long it is.",
+      "walk": "trips = [5, 2, 4, 3]\ntotals = [0]\nfor t in trips:\n    totals.append(totals[-1] + t)\nprint(totals)\nprint(totals[3] - totals[1])",
+      "short": "`totals[b] - totals[a]` is the sum of the items from a up to, but not including, b.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ]
+        ],
+        "",
+        "How far the car went on each trip."
+       ],
+       [
+        2,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0]"
+         ]
+        ],
+        "",
+        "Before the first trip the counter shows 0."
+       ],
+       [
+        3,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0]"
+         ],
+         [
+          "t",
+          "5"
+         ]
+        ],
+        "",
+        "The next trip."
+       ],
+       [
+        4,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5]"
+         ],
+         [
+          "t",
+          "5"
+         ]
+        ],
+        "",
+        "The last total plus this trip."
+       ],
+       [
+        3,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5]"
+         ],
+         [
+          "t",
+          "2"
+         ]
+        ],
+        "",
+        "The next trip."
+       ],
+       [
+        4,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5, 7]"
+         ],
+         [
+          "t",
+          "2"
+         ]
+        ],
+        "",
+        "The last total plus this trip."
+       ],
+       [
+        3,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5, 7]"
+         ],
+         [
+          "t",
+          "4"
+         ]
+        ],
+        "",
+        "The next trip."
+       ],
+       [
+        4,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5, 7, 11]"
+         ],
+         [
+          "t",
+          "4"
+         ]
+        ],
+        "",
+        "The last total plus this trip."
+       ],
+       [
+        3,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5, 7, 11]"
+         ],
+         [
+          "t",
+          "3"
+         ]
+        ],
+        "",
+        "The next trip."
+       ],
+       [
+        4,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5, 7, 11, 14]"
+         ],
+         [
+          "t",
+          "3"
+         ]
+        ],
+        "",
+        "The last total plus this trip."
+       ],
+       [
+        3,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5, 7, 11, 14]"
+         ],
+         [
+          "t",
+          "3"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        5,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5, 7, 11, 14]"
+         ],
+         [
+          "t",
+          "3"
+         ]
+        ],
+        "[0, 5, 7, 11, 14]\n",
+        "One more total than there are trips, because of the 0."
+       ],
+       [
+        6,
+        [
+         [
+          "trips",
+          "[5, 2, 4, 3]"
+         ],
+         [
+          "totals",
+          "[0, 5, 7, 11, 14]"
+         ],
+         [
+          "t",
+          "3"
+         ]
+        ],
+        "6\n",
+        "Trips 1 and 2 (counting from 0) are 2 + 4. No loop needed."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "window",
+    "title": "Two fingers",
+    "glyph": "left, right",
+    "blurb": "Solve list puzzles in one pass",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Fewest trips",
+      "id": "window-1",
+      "text": "A robot carries boxes across a room. It can take **one or two** boxes at a time, and together they can't weigh more than `limit`. Write `trips(weights, limit)`: the smallest number of trips.\n\nEvery box weighs `limit` or less. `trips([5, 1, 4, 2], 6)` is 2: take 5 with 1, and 4 with 2.",
+      "code": "def trips(weights, limit):\n    return len(weights)\n\nprint(trips([5, 1, 4, 2], 6))\n",
+      "check": "f = fn(\"trips\")\nfor a, w in [(([5,1,4,2],6),2),(([3,3,3],5),3),(([],4),0),(([2],2),1),(([1,1,1],9),2),(([3,2,2,1],3),3),(([5,5,1,1],6),2)]:\n    need(call(f, *a) == w, f\"trips{a} should be {w}, not {call(f, *a)}.\")\nmine = [3, 1, 2]\nf(mine, 4)\nneed(mine == [3, 1, 2], \"The list you were given got changed. Use sorted() to make a new one.\")\ngot = fast(f, [i % 500 + 1 for i in range(20000)], 500)\nneed(got == 10020, f\"With 20,000 boxes the answer is 10020. I got {got}.\")",
+      "solution": "def trips(weights, limit):\n    boxes = sorted(weights)\n    left, right = 0, len(boxes) - 1\n    count = 0\n    while left <= right:\n        if boxes[left] + boxes[right] <= limit:\n            left += 1\n        right -= 1\n        count += 1\n    return count\n\nprint(trips([5, 1, 4, 2], 6))",
+      "hints": [
+       "Think about the heaviest box. If anything can go with it, the lightest box can.",
+       "Sort, then put a finger at each end. The heaviest goes on every trip. The lightest comes along if it fits.",
+       "The loop is `while left <= right:`, because one box can be left on its own."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "The best stretch",
+      "id": "window-2",
+      "text": "A solar robot can charge for `k` minutes in a row. `light` is a list with the light in each minute. Write `best(light, k)`: the biggest sum of `k` readings in a row.\n\nI'll use 50,000 readings and `k` of 5,000, so adding up each window again is too slow.",
+      "code": "def best(light, k):\n    most = 0\n    for start in range(len(light) - k + 1):\n        most = max(most, sum(light[start:start + k]))\n    return most\n\nprint(best([4, 1, 5, 9, 2], 3))\n",
+      "check": "f = fn(\"best\")\nfor a, w in [(([4,1,5,9,2],3),16),(([4,1,5,9,2],5),21),(([7],1),7),(([9,9,1,1],2),18),(([1,1,9,9],2),18),(([-5,-2,-9],1),-2)]:\n    need(call(f, *a) == w, f\"best{a} should be {w}, not {call(f, *a)}.\")\nlight = [i * 37 % 101 for i in range(50000)]\nrun_sum = sum(light[:5000]); want = run_sum\nfor i in range(5000, 50000):\n    run_sum += light[i] - light[i - 5000]; want = max(want, run_sum)\nneed(fast(f, light, 5000) == want, \"It's fast, but the answer is wrong on a long list.\")",
+      "solution": "def best(light, k):\n    total = sum(light[:k])\n    most = total\n    for i in range(k, len(light)):\n        total += light[i] - light[i - k]\n        most = max(most, total)\n    return most\n\nprint(best([4, 1, 5, 9, 2], 3))",
+      "hints": [
+       "Start with `total = sum(light[:k])` and `most = total`. That works for minus numbers too.",
+       "Then loop `i` from `k` to the end: add `light[i]`, take away `light[i - k]`, and compare."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: no repeats",
+      "id": "window-3",
+      "text": "Write `longest(text)`: the length of the longest piece of `text`, all in a row, where **no letter appears twice**.\n\n`longest(\"robotics\")` is 6, because of `botics`. I'll also try a text with 40,000 letters.",
+      "code": "def longest(text):\n    return len(text)\n\nprint(longest(\"robotics\"))\n",
+      "check": "f = fn(\"longest\")\nfor a, w in [(\"robotics\",6),(\"\",0),(\"aaaa\",1),(\"abcabcbb\",3),(\"abba\",2),(\"dvdf\",3),(\"xyz\",3),(\"a b c\",3)]:\n    need(call(f, a) == w, f'longest(\"{a}\") should be {w}, not {call(f, a)}.')\nabc = \"\".join(chr(200 + i) for i in range(4000))\ngot = fast(f, abc * 10)\nneed(got == 4000, f\"In a long text with 4000 different letters, I expected 4000 and got {got}.\")",
+      "solution": "def longest(text):\n    inside = set()\n    back = 0\n    most = 0\n    for front, letter in enumerate(text):\n        while letter in inside:\n            inside.remove(text[back])\n            back += 1\n        inside.add(letter)\n        most = max(most, front - back + 1)\n    return most\n\nprint(longest(\"robotics\"))",
+      "hints": [
+       "Use the caterpillar. Keep a set of the letters inside the window.",
+       "While the new letter is already in the set, take the back letter out with `.remove()` and move the back up. Then add the new letter."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     "L3",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Squeeze from both ends",
+      "text": "You want two numbers from a **sorted** list that add up to 10. Put one finger on the smallest and one on the biggest.\n\n- Sum too big? The big one is no use with anything, so move the right finger down.\n- Sum too small? The small one is no use with anything, so move the left finger up.\n\nEvery step throws one number away for good, so you're done in one pass.\n\n**Do these topics first:** Functions, and Sets and tuples.",
+      "walk": "nums = [1, 4, 6, 9, 12]\nleft, right = 0, 4\nwhile left < right:\n    total = nums[left] + nums[right]\n    if total == 10:\n        break\n    if total > 10:\n        right -= 1\n    else:\n        left += 1\nprint(nums[left], nums[right])",
+      "short": "Sort first. Then move one finger at a time, and each move rules out one number for good.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "4"
+         ]
+        ],
+        "",
+        "One finger at each end."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "4"
+         ]
+        ],
+        "",
+        "Go on until the fingers meet."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "4"
+         ],
+         [
+          "total",
+          "13"
+         ]
+        ],
+        "",
+        "Add the two numbers they point at."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "4"
+         ],
+         [
+          "total",
+          "13"
+         ]
+        ],
+        "",
+        "Is that it?"
+       ],
+       [
+        7,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "4"
+         ],
+         [
+          "total",
+          "13"
+         ]
+        ],
+        "",
+        "Too big?"
+       ],
+       [
+        8,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "total",
+          "13"
+         ]
+        ],
+        "",
+        "Then 12 can't be in any pair. Move the right finger down."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "total",
+          "13"
+         ]
+        ],
+        "",
+        "Go on until the fingers meet."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "total",
+          "10"
+         ]
+        ],
+        "",
+        "Add the two numbers they point at."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "total",
+          "10"
+         ]
+        ],
+        "",
+        "Is that it?"
+       ],
+       [
+        6,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "total",
+          "10"
+         ]
+        ],
+        "",
+        "Yes, stop."
+       ],
+       [
+        11,
+        [
+         [
+          "nums",
+          "[1, 4, 6, 9, 12]"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "total",
+          "10"
+         ]
+        ],
+        "1 9\n",
+        ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A window that slides",
+      "text": "Look out of a train window. As the train moves, one new tree comes into view on one side and one old tree goes out on the other. You don't look at every tree again.\n\nTo add up every 3 numbers in a row, do the same. Start with the first 3. Then each step **adds the new one** and **takes away the old one**.",
+      "walk": "nums = [4, 1, 5, 9, 2]\ntotal = sum(nums[:3])\nprint(total)\nfor i in range(3, 5):\n    total += nums[i]\n    total -= nums[i - 3]\n    print(total)",
+      "short": "Slide by one: add `nums[i]`, take away `nums[i - k]`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "10"
+         ]
+        ],
+        "",
+        "The first window: 4 + 1 + 5."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "10"
+         ]
+        ],
+        "10\n",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "10"
+         ],
+         [
+          "i",
+          "3"
+         ]
+        ],
+        "",
+        "i is the position of the number coming in."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "19"
+         ],
+         [
+          "i",
+          "3"
+         ]
+        ],
+        "",
+        "The new number comes into the window."
+       ],
+       [
+        6,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "15"
+         ],
+         [
+          "i",
+          "3"
+         ]
+        ],
+        "",
+        "The one that's 3 places back drops out."
+       ],
+       [
+        7,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "15"
+         ],
+         [
+          "i",
+          "3"
+         ]
+        ],
+        "15\n",
+        "The sum of the window that ends here."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "15"
+         ],
+         [
+          "i",
+          "4"
+         ]
+        ],
+        "",
+        "i is the position of the number coming in."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "17"
+         ],
+         [
+          "i",
+          "4"
+         ]
+        ],
+        "",
+        "The new number comes into the window."
+       ],
+       [
+        6,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "16"
+         ],
+         [
+          "i",
+          "4"
+         ]
+        ],
+        "",
+        "The one that's 3 places back drops out."
+       ],
+       [
+        7,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "16"
+         ],
+         [
+          "i",
+          "4"
+         ]
+        ],
+        "16\n",
+        "The sum of the window that ends here."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[4, 1, 5, 9, 2]"
+         ],
+         [
+          "total",
+          "16"
+         ],
+         [
+          "i",
+          "4"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A window that stretches",
+      "text": "Some windows change size. Think of a caterpillar: the front crawls forward one step at a time. When something is wrong inside, the back catches up until it's right again.\n\nHere the rule is that the window's sum may not go over 6. How long can the window get?",
+      "walk": "nums = [3, 1, 2, 4]\nback = total = longest = 0\nfor front in range(4):\n    total += nums[front]\n    while total > 6:\n        total -= nums[back]\n        back += 1\n    longest = max(longest, front - back + 1)\nprint(longest)",
+      "short": "Move the front with `for`. Move the back with `while` until the rule holds. Then measure.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "0"
+         ],
+         [
+          "longest",
+          "0"
+         ]
+        ],
+        "",
+        "`a = b = 0` sets several names at once."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "0"
+         ],
+         [
+          "longest",
+          "0"
+         ],
+         [
+          "front",
+          "0"
+         ]
+        ],
+        "",
+        "The front moves on."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "3"
+         ],
+         [
+          "longest",
+          "0"
+         ],
+         [
+          "front",
+          "0"
+         ]
+        ],
+        "",
+        "The new number comes in."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "3"
+         ],
+         [
+          "longest",
+          "0"
+         ],
+         [
+          "front",
+          "0"
+         ]
+        ],
+        "",
+        "Not true any more, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "3"
+         ],
+         [
+          "longest",
+          "1"
+         ],
+         [
+          "front",
+          "0"
+         ]
+        ],
+        "",
+        "From back to front there are front - back + 1 numbers."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "3"
+         ],
+         [
+          "longest",
+          "1"
+         ],
+         [
+          "front",
+          "1"
+         ]
+        ],
+        "",
+        "The front moves on."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "longest",
+          "1"
+         ],
+         [
+          "front",
+          "1"
+         ]
+        ],
+        "",
+        "The new number comes in."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "longest",
+          "1"
+         ],
+         [
+          "front",
+          "1"
+         ]
+        ],
+        "",
+        "Not true any more, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "longest",
+          "2"
+         ],
+         [
+          "front",
+          "1"
+         ]
+        ],
+        "",
+        "From back to front there are front - back + 1 numbers."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "longest",
+          "2"
+         ],
+         [
+          "front",
+          "2"
+         ]
+        ],
+        "",
+        "The front moves on."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "2"
+         ],
+         [
+          "front",
+          "2"
+         ]
+        ],
+        "",
+        "The new number comes in."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "2"
+         ],
+         [
+          "front",
+          "2"
+         ]
+        ],
+        "",
+        "Not true any more, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "2"
+         ]
+        ],
+        "",
+        "From back to front there are front - back + 1 numbers."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "The front moves on."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "10"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "The new number comes in."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "10"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "Is the rule broken?"
+       ],
+       [
+        6,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "0"
+         ],
+         [
+          "total",
+          "7"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "Yes, so drop the number at the back."
+       ],
+       [
+        7,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "1"
+         ],
+         [
+          "total",
+          "7"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "And move the back up."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "1"
+         ],
+         [
+          "total",
+          "7"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "Is the rule broken?"
+       ],
+       [
+        6,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "1"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "Yes, so drop the number at the back."
+       ],
+       [
+        7,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "2"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "And move the back up."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "2"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "Not true any more, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "2"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "From back to front there are front - back + 1 numbers."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "2"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        9,
+        [
+         [
+          "nums",
+          "[3, 1, 2, 4]"
+         ],
+         [
+          "back",
+          "2"
+         ],
+         [
+          "total",
+          "6"
+         ],
+         [
+          "longest",
+          "3"
+         ],
+         [
+          "front",
+          "3"
+         ]
+        ],
+        "3\n",
+        "3, 1, 2 was the longest."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "stacks",
+    "title": "Stacks",
+    "glyph": "stack.pop()",
+    "blurb": "Last in, first out",
+    "steps": [
+     {
+      "kind": "predict",
+      "title": "On and off",
+      "id": "stacks-1",
+      "text": "",
+      "code": "s = []\nfor n in [1, 2, 3]:\n    s.append(n)\ns.pop()\ns.append(4)\nprint(s.pop(), s.pop())\n",
+      "options": [
+       "4 3",
+       "4 2",
+       "1 2",
+       "3 4"
+      ],
+      "why": "3 came off first. Then 4 went on top of 2, so 4 and 2 come off next.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "Undo",
+      "id": "stacks-2",
+      "text": "A text editor gets a list of commands. `\"undo\"` takes back the last word that is still there. Anything else is a word being typed. If there's nothing to undo, nothing happens.\n\nWrite `edit(commands)`. It returns the words that are left, joined with spaces.",
+      "code": "def edit(commands):\n    return \" \".join(commands)\n\nprint(edit([\"the\", \"red\", \"undo\", \"blue\", \"robot\"]))\n",
+      "check": "f = fn(\"edit\")\nfor a, w in [([\"the\",\"red\",\"undo\",\"blue\",\"robot\"],\"the blue robot\"),([\"undo\",\"hi\"],\"hi\"),([],\"\"),([\"a\",\"b\",\"undo\",\"undo\"],\"\"),([\"a\",\"b\",\"c\",\"undo\",\"undo\",\"d\"],\"a d\")]:\n    need(call(f, a) == w, f\"edit({a}) should be {w!r}, not {call(f, a)!r}.\")",
+      "solution": "def edit(commands):\n    words = []\n    for c in commands:\n        if c != \"undo\":\n            words.append(c)\n        elif words:\n            words.pop()\n    return \" \".join(words)\n\nprint(edit([\"the\", \"red\", \"undo\", \"blue\", \"robot\"]))",
+      "hints": [
+       "Each word goes on a stack. `undo` pops, but only if the stack isn't empty."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Bracket checker",
+      "id": "stacks-3",
+      "text": "Write `balanced(code)`. It returns `True` if all the round, square and curly brackets match up, and `False` if not. Everything that isn't a bracket is ignored.",
+      "code": "def balanced(code):\n    return code.count(\"(\") == code.count(\")\")\n\nprint(balanced(\"print(nums[0])\"))\nprint(balanced(\"([)]\"))\n",
+      "check": "f = fn(\"balanced\")\nfor a, w in [(\"print(nums[0])\",True),(\"([)]\",False),(\"\",True),(\"((\",False),(\"))\",False),(\")(\",False),(\"{[()]}\",True),(\"a}\",False),(\"{[}\",False),(\"[]{}()\",True)]:\n    got = call(f, a)\n    need(got is not None and bool(got) == w, f'balanced(\"{a}\") should be {w}, not {got}.')",
+      "solution": "def balanced(code):\n    partner = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    waiting = []\n    for c in code:\n        if c in partner:\n            waiting.append(partner[c])\n        elif c in \")]}\":\n            if not waiting or waiting.pop() != c:\n                return False\n    return not waiting\n\nprint(balanced(\"print(nums[0])\"))\nprint(balanced(\"([)]\"))",
+      "hints": [
+       "Three things can go wrong: the wrong bracket closes, a bracket closes when nothing is open, or something is still open at the end.",
+       "Finish with `return not waiting`. An empty list counts as False, so `not waiting` is True."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: a calculator",
+      "id": "stacks-4",
+      "text": "Write `calc(text)`. It works out sums like `\"3 4 + 2 *\"` with `+`, `-`, `*` and `/`. The numbers can be decimals, or less than zero.\n\nIf the sum makes no sense, because a sign has too few numbers or numbers are left over, return `None`.",
+      "code": "def calc(text):\n    stack = []\n    for part in text.split():\n        pass\n    return stack\n\nprint(calc(\"3 4 + 2 *\"))\nprint(calc(\"10 4 - 3 /\"))\n",
+      "check": "f = fn(\"calc\")\nfor a, w in [(\"3 4 + 2 *\",14),(\"10 4 - 3 /\",2),(\"5\",5),(\"1.5 2 *\",3),(\"-4 6 +\",2),(\"2 3 4 * +\",14),(\"8 2 - 1 -\",5),(\"100 -5 /\",-20)]:\n    got = call(f, a)\n    need(isinstance(got, (int, float)) and abs(got - w) < 1e-9, f'calc(\"{a}\") should be {w}, not {got!r}.')\nfor a in [\"3 +\", \"+\", \"1 2\", \"\"]:\n    need(call(f, a) is None, f'calc(\"{a}\") makes no sense, so it should be None. I got {call(f, a)}.')",
+      "solution": "def calc(text):\n    stack = []\n    for part in text.split():\n        if part in \"+-*/\":\n            if len(stack) < 2:\n                return None\n            b = stack.pop()\n            a = stack.pop()\n            if part == \"+\":\n                stack.append(a + b)\n            elif part == \"-\":\n                stack.append(a - b)\n            elif part == \"*\":\n                stack.append(a * b)\n            else:\n                stack.append(a / b)\n        else:\n            stack.append(float(part))\n    if len(stack) != 1:\n        return None\n    return stack[0]\n\nprint(calc(\"3 4 + 2 *\"))\nprint(calc(\"10 4 - 3 /\"))",
+      "hints": [
+       "Put the four signs in a text: `if part in \"+-*/\":`. Anything else becomes a `float`.",
+       "Before you pop two, check that there are at least two: `if len(stack) < 2: return None`.",
+       "At the end there must be exactly one number on the stack."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     "L2",
+     3,
+     "L3",
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "A pile of plates",
+      "text": "Put plates in a pile. The one you take is always the one you put on **last**. That's a stack, and a normal list can be one.\n\n- `stack.append(x)` puts x on top.\n- `stack.pop()` takes the top one off and gives it to you.\n- `stack[-1]` peeks at the top and leaves it there.\n\nThe Back button in a web browser is a stack of pages.\n\n**Do these topics first:** Functions and Dictionaries.",
+      "walk": "pages = []\npages.append(\"home\")\npages.append(\"games\")\npages.append(\"chess\")\nleft = pages.pop()\nprint(\"left\", left)\nprint(\"now on\", pages[-1])",
+      "short": "`append` to put on, `pop()` to take off, `[-1]` to peek. An empty list counts as False, so `if stack:` asks \"is anything there?\"",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "pages",
+          "[]"
+         ]
+        ],
+        "",
+        "Nothing visited yet."
+       ],
+       [
+        2,
+        [
+         [
+          "pages",
+          "['home']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "pages",
+          "['home', 'games']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "pages",
+          "['home', 'games', 'chess']"
+         ]
+        ],
+        "",
+        "chess is on top."
+       ],
+       [
+        5,
+        [
+         [
+          "pages",
+          "['home', 'games']"
+         ],
+         [
+          "left",
+          "'chess'"
+         ]
+        ],
+        "",
+        "Press Back. The top page comes off."
+       ],
+       [
+        6,
+        [
+         [
+          "pages",
+          "['home', 'games']"
+         ],
+         [
+          "left",
+          "'chess'"
+         ]
+        ],
+        "left chess\n",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "pages",
+          "['home', 'games']"
+         ],
+         [
+          "left",
+          "'chess'"
+         ]
+        ],
+        "now on games\n",
+        "Peek at the top. It stays on the pile."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "What am I waiting for?",
+      "text": "Python checks your brackets every time you press Run. Counting them isn't enough: `( [ ) ]` has the right number of each and is still wrong. The bracket opened **last** must be closed **first**. That's a stack.\n\nTrick: when a bracket opens, push the closing one you're now **waiting for**.",
+      "walk": "partner = {\"(\": \")\", \"[\": \"]\"}\nwaiting = []\nok = True\nfor c in \"(a[1])\":\n    if c in partner:\n        waiting.append(partner[c])\n    elif c in \")]\":\n        if not waiting or waiting.pop() != c:\n            ok = False\nprint(ok, waiting)",
+      "short": "Push what you're waiting for. A closing bracket must match the top. At the end the stack must be empty.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ]
+        ],
+        "",
+        "Each opening bracket and the one that closes it."
+       ],
+       [
+        2,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[]"
+         ],
+         [
+          "ok",
+          "True"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[]"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'('"
+         ]
+        ],
+        "",
+        "The next character."
+       ],
+       [
+        5,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[]"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'('"
+         ]
+        ],
+        "",
+        "Does it open something?"
+       ],
+       [
+        6,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'('"
+         ]
+        ],
+        "",
+        "Then we're waiting for its partner."
+       ],
+       [
+        4,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'a'"
+         ]
+        ],
+        "",
+        "The next character."
+       ],
+       [
+        5,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'a'"
+         ]
+        ],
+        "",
+        "Does it open something?"
+       ],
+       [
+        7,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'a'"
+         ]
+        ],
+        "",
+        "Does it close something?"
+       ],
+       [
+        4,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'['"
+         ]
+        ],
+        "",
+        "The next character."
+       ],
+       [
+        5,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'['"
+         ]
+        ],
+        "",
+        "Does it open something?"
+       ],
+       [
+        6,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')', ']']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'['"
+         ]
+        ],
+        "",
+        "Then we're waiting for its partner."
+       ],
+       [
+        4,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')', ']']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'1'"
+         ]
+        ],
+        "",
+        "The next character."
+       ],
+       [
+        5,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')', ']']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'1'"
+         ]
+        ],
+        "",
+        "Does it open something?"
+       ],
+       [
+        7,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')', ']']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "'1'"
+         ]
+        ],
+        "",
+        "Does it close something?"
+       ],
+       [
+        4,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')', ']']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "']'"
+         ]
+        ],
+        "",
+        "The next character."
+       ],
+       [
+        5,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')', ']']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "']'"
+         ]
+        ],
+        "",
+        "Does it open something?"
+       ],
+       [
+        7,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')', ']']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "']'"
+         ]
+        ],
+        "",
+        "Does it close something?"
+       ],
+       [
+        8,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "']'"
+         ]
+        ],
+        "",
+        "Is it the one on top? `pop()` takes it off as we check."
+       ],
+       [
+        4,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "')'"
+         ]
+        ],
+        "",
+        "The next character."
+       ],
+       [
+        5,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "')'"
+         ]
+        ],
+        "",
+        "Does it open something?"
+       ],
+       [
+        7,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[')']"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "')'"
+         ]
+        ],
+        "",
+        "Does it close something?"
+       ],
+       [
+        8,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[]"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "')'"
+         ]
+        ],
+        "",
+        "Is it the one on top? `pop()` takes it off as we check."
+       ],
+       [
+        4,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[]"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "')'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        10,
+        [
+         [
+          "partner",
+          "{'(': ')', '[': ']'}"
+         ],
+         [
+          "waiting",
+          "[]"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "c",
+          "')'"
+         ]
+        ],
+        "True []\n",
+        "All matched, and nothing left to wait for."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Maths without brackets",
+      "text": "Some calculators, and the inside of many programming languages, write the sign **after** the numbers. `3 4 +` means 3 + 4. And `3 4 + 2 *` means \"3 and 4, add them, then times 2\". No brackets needed, ever.\n\nA stack makes it easy. A number goes on the pile. A sign takes the top two off and puts the answer back.",
+      "walk": "stack = []\nfor part in \"3 4 + 2 *\".split():\n    if part == \"+\":\n        b = stack.pop()\n        a = stack.pop()\n        stack.append(a + b)\n    elif part == \"*\":\n        b = stack.pop()\n        a = stack.pop()\n        stack.append(a * b)\n    else:\n        stack.append(int(part))\nprint(stack.pop())",
+      "short": "Numbers go on. A sign takes off `b`, then `a`, and pushes the answer. The order matters for minus and divide.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "stack",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "stack",
+          "[]"
+         ],
+         [
+          "part",
+          "'3'"
+         ]
+        ],
+        "",
+        "The next piece, a number or a sign."
+       ],
+       [
+        3,
+        [
+         [
+          "stack",
+          "[]"
+         ],
+         [
+          "part",
+          "'3'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "stack",
+          "[]"
+         ],
+         [
+          "part",
+          "'3'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        12,
+        [
+         [
+          "stack",
+          "[3]"
+         ],
+         [
+          "part",
+          "'3'"
+         ]
+        ],
+        "",
+        "A number just goes on the pile."
+       ],
+       [
+        2,
+        [
+         [
+          "stack",
+          "[3]"
+         ],
+         [
+          "part",
+          "'4'"
+         ]
+        ],
+        "",
+        "The next piece, a number or a sign."
+       ],
+       [
+        3,
+        [
+         [
+          "stack",
+          "[3]"
+         ],
+         [
+          "part",
+          "'4'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "stack",
+          "[3]"
+         ],
+         [
+          "part",
+          "'4'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        12,
+        [
+         [
+          "stack",
+          "[3, 4]"
+         ],
+         [
+          "part",
+          "'4'"
+         ]
+        ],
+        "",
+        "A number just goes on the pile."
+       ],
+       [
+        2,
+        [
+         [
+          "stack",
+          "[3, 4]"
+         ],
+         [
+          "part",
+          "'+'"
+         ]
+        ],
+        "",
+        "The next piece, a number or a sign."
+       ],
+       [
+        3,
+        [
+         [
+          "stack",
+          "[3, 4]"
+         ],
+         [
+          "part",
+          "'+'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "stack",
+          "[3]"
+         ],
+         [
+          "part",
+          "'+'"
+         ],
+         [
+          "b",
+          "4"
+         ]
+        ],
+        "",
+        "The top one comes off first, so it's the **second** number."
+       ],
+       [
+        5,
+        [
+         [
+          "stack",
+          "[]"
+         ],
+         [
+          "part",
+          "'+'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        "Then the first number."
+       ],
+       [
+        6,
+        [
+         [
+          "stack",
+          "[7]"
+         ],
+         [
+          "part",
+          "'+'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        "Put the answer back on the pile."
+       ],
+       [
+        2,
+        [
+         [
+          "stack",
+          "[7]"
+         ],
+         [
+          "part",
+          "'2'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        "The next piece, a number or a sign."
+       ],
+       [
+        3,
+        [
+         [
+          "stack",
+          "[7]"
+         ],
+         [
+          "part",
+          "'2'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "stack",
+          "[7]"
+         ],
+         [
+          "part",
+          "'2'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        12,
+        [
+         [
+          "stack",
+          "[7, 2]"
+         ],
+         [
+          "part",
+          "'2'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        "A number just goes on the pile."
+       ],
+       [
+        2,
+        [
+         [
+          "stack",
+          "[7, 2]"
+         ],
+         [
+          "part",
+          "'*'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        "The next piece, a number or a sign."
+       ],
+       [
+        3,
+        [
+         [
+          "stack",
+          "[7, 2]"
+         ],
+         [
+          "part",
+          "'*'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "stack",
+          "[7, 2]"
+         ],
+         [
+          "part",
+          "'*'"
+         ],
+         [
+          "b",
+          "4"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        8,
+        [
+         [
+          "stack",
+          "[7]"
+         ],
+         [
+          "part",
+          "'*'"
+         ],
+         [
+          "b",
+          "2"
+         ],
+         [
+          "a",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        9,
+        [
+         [
+          "stack",
+          "[]"
+         ],
+         [
+          "part",
+          "'*'"
+         ],
+         [
+          "b",
+          "2"
+         ],
+         [
+          "a",
+          "7"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        10,
+        [
+         [
+          "stack",
+          "[14]"
+         ],
+         [
+          "part",
+          "'*'"
+         ],
+         [
+          "b",
+          "2"
+         ],
+         [
+          "a",
+          "7"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "stack",
+          "[14]"
+         ],
+         [
+          "part",
+          "'*'"
+         ],
+         [
+          "b",
+          "2"
+         ],
+         [
+          "a",
+          "7"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        13,
+        [
+         [
+          "stack",
+          "[]"
+         ],
+         [
+          "part",
+          "'*'"
+         ],
+         [
+          "b",
+          "2"
+         ],
+         [
+          "a",
+          "7"
+         ]
+        ],
+        "14\n",
+        "One number is left: the answer."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "memo",
+    "title": "Never solve it twice",
+    "glyph": "memo[n]",
+    "blurb": "From forever to instant, with a dictionary",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Longer legs",
+      "id": "memo-1",
+      "text": "A robot climbs 1, 2 **or 3** stairs at a time. Write `ways(n)`: in how many ways can it climb n stairs?\n\n`ways(3)` is 4: 1+1+1, 1+2, 2+1 and 3. I'll ask for 100 stairs. Without a memo, that would take longer than the universe is old.",
+      "code": "def ways(n):\n    if n == 0:\n        return 1\n    if n < 0:\n        return 0\n    return ways(n - 1) + ways(n - 2) + ways(n - 3)\n\nprint(ways(3))\n",
+      "check": "f = fn(\"ways\")\nfor n, w in [(0,1),(1,1),(2,2),(3,4),(4,7),(10,274)]:\n    need(call(f, n) == w, f\"ways({n}) should be {w}, not {call(f, n)}.\")\ngot = fast(f, 100)\nneed(got == 180396380815100901214157639, f\"ways(100) isn't right. I got {got}.\")",
+      "solution": "memo = {}\n\ndef ways(n):\n    if n == 0:\n        return 1\n    if n < 0:\n        return 0\n    if n not in memo:\n        memo[n] = ways(n - 1) + ways(n - 2) + ways(n - 3)\n    return memo[n]\n\nprint(ways(3))",
+      "hints": [
+       "Make `memo = {}` above the function. Look there before you do the last line.",
+       "`if n not in memo: memo[n] = ...` and then `return memo[n]`."
+      ]
+     },
+     {
+      "kind": "predict",
+      "title": "Greedy gets it wrong",
+      "id": "memo-2",
+      "text": "A shopkeeper always gives the biggest coin that fits. The coins are 4, 3 and 1. How many coins do they use for 6?",
+      "code": "left = 6\nused = 0\nfor coin in [4, 3, 1]:\n    while left >= coin:\n        left -= coin\n        used += 1\nprint(used)\n",
+      "options": [
+       "2",
+       "3",
+       "4",
+       "6"
+      ],
+      "why": "They give 4, 1, 1. But 3 + 3 needs only two coins. Grabbing the biggest first isn't always best, so we check them all.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "Fewest coins",
+      "id": "memo-3",
+      "text": "Write `fewest(coins, total)`: the smallest number of coins that make exactly `total`. If it can't be done, return -1. I'll try totals up to 5,000, so build up from 0.\n\nFor totals you can't make, `float(\"inf\")` is handy. It's a number bigger than every other number, and adding 1 to it changes nothing.",
+      "code": "def fewest(coins, total):\n    best = [0]\n    return best[-1]\n\nprint(fewest([1, 3, 4], 6))\nprint(fewest([5, 10], 3))\n",
+      "check": "f = fn(\"fewest\")\nfor a, w in [(([1,3,4],6),2),(([5,10],3),-1),(([2],0),0),(([1,5,10,25],63),6),(([4,6],14),3),(([7],14),2),(([6,4],2),-1),(([1,7,10],14),2)]:\n    need(call(f, *a) == w, f\"fewest{a} should be {w}, not {call(f, *a)}.\")\ngot = fast(f, [1, 5, 12, 25], 5000)\nneed(got == 200, f\"fewest([1, 5, 12, 25], 5000) should be 200, not {got}.\")",
+      "solution": "def fewest(coins, total):\n    never = float(\"inf\")\n    best = [0]\n    for t in range(1, total + 1):\n        options = [never]\n        for c in coins:\n            if c <= t:\n                options.append(best[t - c] + 1)\n        best.append(min(options))\n    if best[total] == never:\n        return -1\n    return best[total]\n\nprint(fewest([1, 3, 4], 6))\nprint(fewest([5, 10], 3))",
+      "hints": [
+       "Follow the walkthrough. `min()` of an empty list is an error, so start `options` with `float(\"inf\")` in it.",
+       "At the end: if `best[total]` is still `float(\"inf\")`, return -1."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: most bolts",
+      "id": "memo-4",
+      "text": "Write `most(grid)`: the most bolts a robot can collect from the top left to the bottom right, moving only right and down. The grid is a list of rows of numbers.\n\nI'll try a grid of 60 by 60. It has more routes than there are grains of sand on Earth.",
+      "code": "def most(grid):\n    return sum(grid[0])\n\nprint(most([\n    [1, 5, 0],\n    [2, 1, 4],\n    [9, 0, 1],\n]))\n",
+      "check": "f = fn(\"most\")\nfor g, w in [([[1,5,0],[2,1,4],[9,0,1]],13),([[7]],7),([[1,2,3]],6),([[1],[2],[3]],6),([[0,9],[1,0]],9),([[1,1,1],[9,9,1],[1,9,9]],37)]:\n    need(call(f, g) == w, f\"most({g}) should be {w}, not {call(f, g)}.\")\nbig = [[(x * 7 + y * 11) % 10 for x in range(60)] for y in range(60)]\nb = {}\nfor y in range(60):\n    for x in range(60):\n        b[x, y] = big[y][x] + max(b.get((x - 1, y), 0), b.get((x, y - 1), 0))\nneed(fast(f, big) == b[59, 59], \"The answer for the 60 by 60 grid isn't right.\")",
+      "solution": "def most(grid):\n    best = {}\n    for y in range(len(grid)):\n        for x in range(len(grid[0])):\n            above = best.get((x, y - 1), 0)\n            left = best.get((x - 1, y), 0)\n            best[(x, y)] = max(above, left) + grid[y][x]\n    return best[(len(grid[0]) - 1, len(grid) - 1)]\n\nprint(most([\n    [1, 5, 0],\n    [2, 1, 4],\n    [9, 0, 1],\n]))",
+      "hints": [
+       "Two loops, `y` on the outside and `x` on the inside. Fill in `best[(x, y)]`.",
+       "At the edge there's no \"above\" or no \"left\". `best.get((x, y - 1), 0)` gives 0 when it isn't there."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     "L2",
+     1,
+     "L3",
+     2,
+     3,
+     "L4",
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "The same question again",
+      "text": "In Recursion you counted the ways up some stairs: `ways(n - 1) + ways(n - 2)`. It works, but for 40 stairs it takes minutes. Why?\n\nWatch which questions it asks. Even for 4 stairs it works out `ways(2)` **twice**. For 40 stairs it asks some questions millions of times, and forgets the answer each time.\n\n**Do these topics first:** Recursion and Dictionaries.",
+      "walk": "asked = []\n\ndef ways(n):\n    asked.append(n)\n    if n <= 1:\n        return 1\n    return ways(n - 1) + ways(n - 2)\n\nprint(ways(3), asked)",
+      "short": "Recursion that branches in two often asks the same thing again and again.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "asked",
+          "[]"
+         ]
+        ],
+        "",
+        "We'll write down every question."
+       ],
+       [
+        3,
+        [
+         [
+          "asked",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        9,
+        [
+         [
+          "asked",
+          "[]"
+         ]
+        ],
+        "",
+        "Ask for 3 stairs."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3]"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Another question goes on the list."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3]"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3]"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2]"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Another question goes on the list."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2]"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2]"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1]"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Another question goes on the list."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1]"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1]"
+         ],
+         [
+          "n",
+          "1"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1]"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0]"
+         ],
+         [
+          "n",
+          "0"
+         ]
+        ],
+        "",
+        "Another question goes on the list."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0]"
+         ],
+         [
+          "n",
+          "0"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0]"
+         ],
+         [
+          "n",
+          "0"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0]"
+         ],
+         [
+          "n",
+          "2"
+         ],
+         [
+          "gives back",
+          "2"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0]"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0, 1]"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Another question goes on the list."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0, 1]"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0, 1]"
+         ],
+         [
+          "n",
+          "1"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "asked",
+          "[3, 2, 1, 0, 1]"
+         ],
+         [
+          "n",
+          "3"
+         ],
+         [
+          "gives back",
+          "3"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        9,
+        [
+         [
+          "asked",
+          "[3, 2, 1, 0, 1]"
+         ]
+        ],
+        "3 [3, 2, 1, 0, 1]\n",
+        "Five questions for only 3 stairs, and 1 was asked twice. It gets much worse as n grows."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Write the answer down",
+      "text": "So keep a notebook. Before you work something out, look in the notebook. When you've worked it out, write it in. It's a dictionary from the question to its answer, often called `memo`.\n\nThis one change turns minutes into a blink.",
+      "walk": "memo = {}\n\ndef ways(n):\n    if n <= 1:\n        return 1\n    if n not in memo:\n        memo[n] = ways(n - 1) + ways(n - 2)\n    return memo[n]\n\nprint(ways(4))",
+      "short": "Look in `memo` first. If it's not there, work it out **and store it**. Then return it.\n\nA notebook is only right for one set of rules. If the answers also depend on something else, like which coins there are, start an empty notebook inside the function.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "memo",
+          "{}"
+         ]
+        ],
+        "",
+        "An empty notebook. It's outside the function, so every call shares it."
+       ],
+       [
+        3,
+        [
+         [
+          "memo",
+          "{}"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        10,
+        [
+         [
+          "memo",
+          "{}"
+         ]
+        ],
+        "",
+        "Ask for 4 stairs. The notebook is still empty."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        "Not in the notebook yet?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        "Work it out and write it down."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Not in the notebook yet?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Work it out and write it down."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Not in the notebook yet?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Work it out and write it down."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "1"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "0"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{}"
+         ],
+         [
+          "n",
+          "0"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2}"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2}"
+         ],
+         [
+          "n",
+          "2"
+         ],
+         [
+          "gives back",
+          "2"
+         ]
+        ],
+        "",
+        "Read the answer from the notebook."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2}"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2}"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2}"
+         ],
+         [
+          "n",
+          "1"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2, 3: 3}"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2, 3: 3}"
+         ],
+         [
+          "n",
+          "3"
+         ],
+         [
+          "gives back",
+          "3"
+         ]
+        ],
+        "",
+        "Read the answer from the notebook."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2, 3: 3}"
+         ],
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2, 3: 3}"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Is it the easy case?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2, 3: 3}"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Not in the notebook yet?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2, 3: 3}"
+         ],
+         [
+          "n",
+          "2"
+         ],
+         [
+          "gives back",
+          "2"
+         ]
+        ],
+        "",
+        "Read the answer from the notebook."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2, 3: 3, 4: 5}"
+         ],
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "memo",
+          "{2: 2, 3: 3, 4: 5}"
+         ],
+         [
+          "n",
+          "4"
+         ],
+         [
+          "gives back",
+          "5"
+         ]
+        ],
+        "",
+        "Read the answer from the notebook."
+       ],
+       [
+        10,
+        [
+         [
+          "memo",
+          "{2: 2, 3: 3, 4: 5}"
+         ]
+        ],
+        "5\n",
+        "ways(2) was worked out once. The second time it came from the notebook."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Start small and build up",
+      "text": "You can also fill in the notebook from the bottom. No recursion at all: answer the smallest question first, then use it for the next one. This is called **dynamic programming**. It has another advantage: recursion that goes thousands of calls deep is stopped with a `RecursionError`, and a loop isn't.\n\nWhich coins make 6, using as few as possible? The coins are 1, 3 and 4. To make 6, the last coin was a 1, a 3 or a 4. So look at the answers for 5, 3 and 2, take the best, and add one coin.",
+      "walk": "coins = [1, 3]\nbest = [0]\nfor total in range(1, 5):\n    options = [best[total - c] + 1 for c in coins if c <= total]\n    best.append(min(options))\nprint(best)",
+      "short": "`best[total] = 1 + the smallest best[total - coin]`. Work from 0 upwards.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ]
+        ],
+        "",
+        "Two kinds of coin, to keep it short."
+       ],
+       [
+        2,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0]"
+         ]
+        ],
+        "",
+        "To make 0, you need 0 coins. That's the start."
+       ],
+       [
+        3,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0]"
+         ],
+         [
+          "total",
+          "1"
+         ]
+        ],
+        "",
+        "The next total to work out."
+       ],
+       [
+        4,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0]"
+         ],
+         [
+          "total",
+          "1"
+         ],
+         [
+          "options",
+          "[1]"
+         ]
+        ],
+        "",
+        "For each coin that isn't too big: the coins for what's left, plus this one."
+       ],
+       [
+        5,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1]"
+         ],
+         [
+          "total",
+          "1"
+         ],
+         [
+          "options",
+          "[1]"
+         ]
+        ],
+        "",
+        "Keep the smallest. Now the next totals can use it."
+       ],
+       [
+        3,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1]"
+         ],
+         [
+          "total",
+          "2"
+         ],
+         [
+          "options",
+          "[1]"
+         ]
+        ],
+        "",
+        "The next total to work out."
+       ],
+       [
+        4,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1]"
+         ],
+         [
+          "total",
+          "2"
+         ],
+         [
+          "options",
+          "[2]"
+         ]
+        ],
+        "",
+        "For each coin that isn't too big: the coins for what's left, plus this one."
+       ],
+       [
+        5,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2]"
+         ],
+         [
+          "total",
+          "2"
+         ],
+         [
+          "options",
+          "[2]"
+         ]
+        ],
+        "",
+        "Keep the smallest. Now the next totals can use it."
+       ],
+       [
+        3,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2]"
+         ],
+         [
+          "total",
+          "3"
+         ],
+         [
+          "options",
+          "[2]"
+         ]
+        ],
+        "",
+        "The next total to work out."
+       ],
+       [
+        4,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2]"
+         ],
+         [
+          "total",
+          "3"
+         ],
+         [
+          "options",
+          "[3, 1]"
+         ]
+        ],
+        "",
+        "For each coin that isn't too big: the coins for what's left, plus this one."
+       ],
+       [
+        5,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2, 1]"
+         ],
+         [
+          "total",
+          "3"
+         ],
+         [
+          "options",
+          "[3, 1]"
+         ]
+        ],
+        "",
+        "Keep the smallest. Now the next totals can use it."
+       ],
+       [
+        3,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2, 1]"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "options",
+          "[3, 1]"
+         ]
+        ],
+        "",
+        "The next total to work out."
+       ],
+       [
+        4,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2, 1]"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "options",
+          "[2, 2]"
+         ]
+        ],
+        "",
+        "For each coin that isn't too big: the coins for what's left, plus this one."
+       ],
+       [
+        5,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2, 1, 2]"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "options",
+          "[2, 2]"
+         ]
+        ],
+        "",
+        "Keep the smallest. Now the next totals can use it."
+       ],
+       [
+        3,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2, 1, 2]"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "options",
+          "[2, 2]"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        6,
+        [
+         [
+          "coins",
+          "[1, 3]"
+         ],
+         [
+          "best",
+          "[0, 1, 2, 1, 2]"
+         ],
+         [
+          "total",
+          "4"
+         ],
+         [
+          "options",
+          "[2, 2]"
+         ]
+        ],
+        "[0, 1, 2, 1, 2]\n",
+        "4 needs two coins: 3 and 1."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "The same idea on a grid",
+      "text": "A robot starts in the top left corner and moves only right or down. Each square holds some bolts. What's the most it can collect?\n\nThere are far too many routes to try. But look at one square: the robot came from **above** or from the **left**. If you know the best for both, take the bigger and add this square's bolts. So go through the grid from the top left, and every answer is ready when you need it.",
+      "walk": "grid = [[1, 5], [2, 1]]\nbest = {(0, 0): 1}\nbest[(1, 0)] = best[(0, 0)] + grid[0][1]\nbest[(0, 1)] = best[(0, 0)] + grid[1][0]\nabove = best[(1, 0)]\nleft = best[(0, 1)]\nbest[(1, 1)] = max(above, left) + grid[1][1]\nprint(best[(1, 1)])",
+      "short": "`best here = max(best above, best left) + what's here`",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "grid",
+          "[[1, 5], [2, 1]]"
+         ]
+        ],
+        "",
+        "Two rows. Remember: `grid[y][x]`."
+       ],
+       [
+        2,
+        [
+         [
+          "grid",
+          "[[1, 5], [2, 1]]"
+         ],
+         [
+          "best",
+          "{(0, 0): 1}"
+         ]
+        ],
+        "",
+        "The best for the start is what's lying there. The keys are `(x, y)`."
+       ],
+       [
+        3,
+        [
+         [
+          "grid",
+          "[[1, 5], [2, 1]]"
+         ],
+         [
+          "best",
+          "{(0, 0): 1, (1, 0): 6}"
+         ]
+        ],
+        "",
+        "The top row can only be reached from the left."
+       ],
+       [
+        4,
+        [
+         [
+          "grid",
+          "[[1, 5], [2, 1]]"
+         ],
+         [
+          "best",
+          "{(0, 0): 1, (1, 0): 6, (0, 1): 3}"
+         ]
+        ],
+        "",
+        "The left column can only be reached from above."
+       ],
+       [
+        5,
+        [
+         [
+          "grid",
+          "[[1, 5], [2, 1]]"
+         ],
+         [
+          "best",
+          "{(0, 0): 1, (1, 0): 6, (0, 1): 3}"
+         ],
+         [
+          "above",
+          "6"
+         ]
+        ],
+        "",
+        "Two ways into the last square."
+       ],
+       [
+        6,
+        [
+         [
+          "grid",
+          "[[1, 5], [2, 1]]"
+         ],
+         [
+          "best",
+          "{(0, 0): 1, (1, 0): 6, (0, 1): 3}"
+         ],
+         [
+          "above",
+          "6"
+         ],
+         [
+          "left",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "grid",
+          "[[1, 5], [2, 1]]"
+         ],
+         [
+          "best",
+          "{(0, 0): 1, (1, 0): 6, (0, 1): 3, (1, 1): 7}"
+         ],
+         [
+          "above",
+          "6"
+         ],
+         [
+          "left",
+          "3"
+         ]
+        ],
+        "",
+        "Take the better one, and add this square."
+       ],
+       [
+        8,
+        [
+         [
+          "grid",
+          "[[1, 5], [2, 1]]"
+         ],
+         [
+          "best",
+          "{(0, 0): 1, (1, 0): 6, (0, 1): 3, (1, 1): 7}"
+         ],
+         [
+          "above",
+          "6"
+         ],
+         [
+          "left",
+          "3"
+         ]
+        ],
+        "7\n",
+        ""
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "undo",
+    "title": "Try, then undo",
+    "glyph": "picks.pop()",
+    "blurb": "Search every possibility without getting lost",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Every order",
+      "id": "undo-1",
+      "text": "Three robots are waiting in a line. How many different lines are there? Write `orders(items)`: a list with every possible order. Each order is a list.\n\n`orders([1, 2])` is `[[1, 2], [2, 1]]`. It doesn't matter which order comes first in your list. All the items are different.\n\nWhen you save an order, save a **copy**: `found.append(line.copy())`. The original goes on changing.",
+      "code": "def orders(items):\n    found = []\n    line = []\n\n    def build():\n        pass\n\n    build()\n    return found\n\nprint(orders([\"Ash\", \"Bit\", \"Cog\"]))\n",
+      "check": "f = fn(\"orders\")\nimport itertools\nfor a in ([1,2],[1,2,3],[\"x\"],[1,2,3,4]):\n    got = call(f, a)\n    need(isinstance(got, list), \"orders should return a list.\")\n    want = [list(p) for p in itertools.permutations(a)]\n    g = [list(p) for p in got]\n    need(all(len(p) == len(a) for p in g), f\"Each order of {a} should have {len(a)} items. I got {got[:3]}.\")\n    need(len(g) == len(want), f\"{a} has {len(want)} orders, and I got {len(g)}.\")\n    need(sorted(g) == sorted(want), f\"For {a}, some orders are missing and some come twice.\")\nneed(\"itertools\" not in code, \"It works. Now do it yourself, without itertools.\")",
+      "solution": "def orders(items):\n    found = []\n    line = []\n\n    def build():\n        if len(line) == len(items):\n            found.append(line.copy())\n            return\n        for item in items:\n            if item not in line:\n                line.append(item)\n                build()\n                line.pop()\n\n    build()\n    return found\n\nprint(orders([\"Ash\", \"Bit\", \"Cog\"]))",
+      "hints": [
+       "The line is finished when `len(line) == len(items)`. Save a copy and return.",
+       "Otherwise, for each item that isn't in the line yet: append it, call `build()`, pop it."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Pack it exactly",
+      "id": "undo-2",
+      "text": "Write `pack(weights, target)`. Pick some of the weights so that they add up to **exactly** `target`, and return them as a list. You can use each weight **once**. If it can't be done, return `None`.\n\n`pack([7, 5, 4, 2], 11)` can be `[7, 4]` or `[5, 4, 2]`. Any right answer is fine. All the weights are bigger than 0.",
+      "code": "def pack(weights, target):\n    picks = []\n\n    def fill(i, left):\n        # weights before position i are already decided\n        return False\n\n    if fill(0, target):\n        return picks\n    return None\n\nprint(pack([7, 5, 4, 2], 11))\n",
+      "check": "f = fn(\"pack\")\nfrom collections import Counter\nfor w, t, ok in [([7,5,4,2],11,1),([3,3,3],6,1),([5,5],15,0),([1,2,3],7,0),([8],8,1),([9,8,7,6],13,1),([4,6],5,0),([2,4,6,8,10],30,1)]:\n    got = call(f, w, t)\n    if not ok:\n        need(got is None, f\"pack({w}, {t}) can't be done, so it should be None. I got {got}.\")\n    else:\n        need(got is not None, f\"pack({w}, {t}) can be done, and I got None.\")\n        need(sum(got) == t, f\"pack({w}, {t}) gave {got}, and that adds up to {sum(got)}.\")\n        need(not Counter(got) - Counter(w), f\"pack({w}, {t}) gave {got}, but you can use each weight only once.\")",
+      "solution": "def pack(weights, target):\n    picks = []\n\n    def fill(i, left):\n        if left == 0:\n            return True\n        if i == len(weights) or left < 0:\n            return False\n        picks.append(weights[i])\n        if fill(i + 1, left - weights[i]):\n            return True\n        picks.pop()\n        return fill(i + 1, left)\n\n    if fill(0, target):\n        return picks\n    return None\n\nprint(pack([7, 5, 4, 2], 11))",
+      "hints": [
+       "Two easy cases: `left == 0` is solved. `i == len(weights)` or `left < 0` is a dead end. Check for solved first.",
+       "Two choices for `weights[i]`. Take it: append, and call `fill(i + 1, left - weights[i])`. If that fails, pop it.",
+       "Or leave it: `return fill(i + 1, left)`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: queens",
+      "id": "undo-3",
+      "text": "Write `queens(n)`. Put n queens on an n by n board so that no queen can attack another. Return the list of columns, one for each row. If there's no way, return `None`.\n\n`queens(4)` can be `[1, 3, 0, 2]`. I'll go up to a board of 12. Already for a board of 8 there are over 16 million ways to put one queen in each row, so check each queen **before** you go on.",
+      "code": "def queens(n):\n    cols = []\n\n    def safe(col):\n        return True\n\n    def place():\n        return False\n\n    if place():\n        return cols\n    return None\n\nprint(queens(4))\nprint(queens(8))\n",
+      "check": "f = fn(\"queens\")\nfor n in (1, 4, 5, 6, 8):\n    got = fast(f, n, seconds=3)\n    need(got is not None, f\"queens({n}) has an answer, and I got None.\")\n    need(len(got) == n and all(isinstance(c, int) and 0 <= c < n for c in got), f\"queens({n}) should be a list of {n} columns from 0 to {n - 1}. I got {got}.\")\n    for a in range(n):\n        for b in range(a):\n            need(got[a] != got[b] and abs(got[a] - got[b]) != a - b, f\"queens({n}) gave {got}, but the queens in rows {b} and {a} can attack each other.\")\nfast(f, 12)\nneed(call(f, 3) is None, \"On a 3 by 3 board it can't be done, so queens(3) should be None.\")",
+      "solution": "def queens(n):\n    cols = []\n\n    def safe(col):\n        row = len(cols)\n        for r, c in enumerate(cols):\n            if c == col or abs(c - col) == row - r:\n                return False\n        return True\n\n    def place():\n        if len(cols) == n:\n            return True\n        for col in range(n):\n            if safe(col):\n                cols.append(col)\n                if place():\n                    return True\n                cols.pop()\n        return False\n\n    if place():\n        return cols\n    return None\n\nprint(queens(4))\nprint(queens(8))",
+      "hints": [
+       "In both functions, `len(cols)` is the row you're about to fill.",
+       "`place()`: if `len(cols) == n`, it's solved. Otherwise try each column: if it's safe, append, call `place()`, return True if that worked, and pop if not."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     "L3",
+     2,
+     "L4",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "In a maze with a piece of string",
+      "text": "How do you search a maze properly? At each fork you pick a way and go on. Dead end? Go back to the last fork and take the other way. You **choose**, you **explore**, you **undo**.\n\nRecursion does this for you, because each call remembers its own fork. This is called **backtracking**. Here we find every meal on a menu: one dish from each course.\n\n**Do these topics first:** Recursion, and Decorators, for functions inside functions.",
+      "walk": "menu = [[\"pie\", \"soup\"], [\"cake\"]]\nplate = []\n\ndef order(course):\n    if course == 2:\n        print(plate)\n    else:\n        for dish in menu[course]:\n            plate.append(dish)\n            order(course + 1)\n            plate.pop()\n\norder(0)",
+      "short": "For each choice: **do it**, call yourself, **undo it**.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ]
+        ],
+        "",
+        "The first course has two dishes and the second has one."
+       ],
+       [
+        2,
+        [
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "plate",
+          "[]"
+         ]
+        ],
+        "",
+        "The plate is outside the function, so every call shares it."
+       ],
+       [
+        4,
+        [
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "plate",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        13,
+        [
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "plate",
+          "[]"
+         ]
+        ],
+        "",
+        "Start with course 0."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "[]"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ]
+        ],
+        "",
+        "Have we chosen from both courses?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "[]"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'pie'"
+         ]
+        ],
+        "",
+        "Try the next dish of this course."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'pie'"
+         ]
+        ],
+        "",
+        "Choose."
+       ],
+       [
+        10,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'pie'"
+         ]
+        ],
+        "",
+        "Explore: go on to the next course."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ]
+        ],
+        "",
+        "Have we chosen from both courses?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Try the next dish of this course."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie', 'cake']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Choose."
+       ],
+       [
+        10,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie', 'cake']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Explore: go on to the next course."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie', 'cake']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "2"
+         ]
+        ],
+        "",
+        "Have we chosen from both courses?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie', 'cake']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "2"
+         ]
+        ],
+        "['pie', 'cake']\n",
+        "A whole meal. Show it."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Undo. The plate is as it was before we chose."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['pie']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "[]"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'pie'"
+         ]
+        ],
+        "",
+        "Undo. The plate is as it was before we chose."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "[]"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'soup'"
+         ]
+        ],
+        "",
+        "Try the next dish of this course."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'soup'"
+         ]
+        ],
+        "",
+        "Choose."
+       ],
+       [
+        10,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'soup'"
+         ]
+        ],
+        "",
+        "Explore: go on to the next course."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ]
+        ],
+        "",
+        "Have we chosen from both courses?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Try the next dish of this course."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup', 'cake']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Choose."
+       ],
+       [
+        10,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup', 'cake']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Explore: go on to the next course."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup', 'cake']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "2"
+         ]
+        ],
+        "",
+        "Have we chosen from both courses?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup', 'cake']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "2"
+         ]
+        ],
+        "['soup', 'cake']\n",
+        "A whole meal. Show it."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Undo. The plate is as it was before we chose."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "['soup']"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "1"
+         ],
+         [
+          "dish",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "[]"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'soup'"
+         ]
+        ],
+        "",
+        "Undo. The plate is as it was before we chose."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "order"
+         ],
+         [
+          "plate",
+          "[]"
+         ],
+         [
+          "menu",
+          "[['pie', 'soup'], ['cake']]"
+         ],
+         [
+          "course",
+          "0"
+         ],
+         [
+          "dish",
+          "'soup'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Stop at the first answer",
+      "text": "Often you want just **one** answer. Then let the function say whether it worked: return `True` when it's solved, and `False` when it's a dead end.\n\nIf the call inside comes back with `True`, return `True` straight away and don't undo anything. The answer is still in the list.",
+      "walk": "picks = []\n\ndef fill(space, sizes):\n    if space == 0:\n        return True\n    for s in sizes:\n        if s <= space:\n            picks.append(s)\n            if fill(space - s, sizes):\n                return True\n            picks.pop()\n    return False\n\nprint(fill(3, [2, 3]), picks)",
+      "short": "`if explore(): return True`, then undo. After the loop, `return False`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "picks",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "picks",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        14,
+        [
+         [
+          "picks",
+          "[]"
+         ]
+        ],
+        "",
+        "Fill 3, with twos and threes."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ]
+        ],
+        "",
+        "Exactly full?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "2"
+         ]
+        ],
+        "",
+        "Try the next size."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "2"
+         ]
+        ],
+        "",
+        "Does it fit?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "2"
+         ]
+        ],
+        "",
+        "Choose it."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "2"
+         ]
+        ],
+        "",
+        "Can the rest be filled?"
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "1"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ]
+        ],
+        "",
+        "Exactly full?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "1"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "2"
+         ]
+        ],
+        "",
+        "Try the next size."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "1"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "2"
+         ]
+        ],
+        "",
+        "Does it fit?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "1"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ]
+        ],
+        "",
+        "Try the next size."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "1"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ]
+        ],
+        "",
+        "Does it fit?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "1"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        12,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[2]"
+         ],
+         [
+          "space",
+          "1"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ],
+         [
+          "gives back",
+          "False"
+         ]
+        ],
+        "",
+        "Nothing worked from here."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "2"
+         ]
+        ],
+        "",
+        "That was a dead end, so undo the choice."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ]
+        ],
+        "",
+        "Try the next size."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ]
+        ],
+        "",
+        "Does it fit?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[3]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ]
+        ],
+        "",
+        "Choose it."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[3]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ]
+        ],
+        "",
+        "Can the rest be filled?"
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[3]"
+         ],
+         [
+          "space",
+          "0"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ]
+        ],
+        "",
+        "Exactly full?"
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[3]"
+         ],
+         [
+          "space",
+          "0"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "gives back",
+          "True"
+         ]
+        ],
+        "",
+        "Yes! Tell whoever called us."
+       ],
+       [
+        10,
+        [
+         [
+          "in",
+          "fill"
+         ],
+         [
+          "picks",
+          "[3]"
+         ],
+         [
+          "space",
+          "3"
+         ],
+         [
+          "sizes",
+          "[2, 3]"
+         ],
+         [
+          "s",
+          "3"
+         ],
+         [
+          "gives back",
+          "True"
+         ]
+        ],
+        "",
+        "It worked, so pass the good news up. No undo."
+       ],
+       [
+        14,
+        [
+         [
+          "picks",
+          "[3]"
+         ]
+        ],
+        "True [3]\n",
+        "2 was a dead end, because 1 was left over. A single 3 fits."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Take it or leave it",
+      "text": "In the last lesson a size could be used again and again. What if there's only **one** of each thing?\n\nThen go through the things one by one, and ask a yes or no question about each: take it, or leave it? `i` says which thing you're looking at. Both answers go on to `i + 1`, so nothing is ever used twice.",
+      "walk": "items = [\"map\", \"rope\"]\nbag = []\n\ndef choose(i):\n    if i == len(items):\n        print(bag)\n    else:\n        bag.append(items[i])\n        choose(i + 1)\n        bag.pop()\n        choose(i + 1)\n\nchoose(0)",
+      "short": "Take it: append, go on to `i + 1`, pop. Leave it: go on to `i + 1`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "items",
+          "['map', 'rope']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        13,
+        [
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ]
+        ],
+        "",
+        "Start with item 0."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "Have we decided about everything?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map']"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "**Take** it."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map']"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "Then decide about the rest."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map']"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Have we decided about everything?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map', 'rope']"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "**Take** it."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map', 'rope']"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Then decide about the rest."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map', 'rope']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "",
+        "Have we decided about everything?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map', 'rope']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "['map', 'rope']\n",
+        "One way to pack the bag."
+       ],
+       [
+        10,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map']"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Undo."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map']"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Now **leave** it, and decide about the rest again."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "",
+        "Have we decided about everything?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['map']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "['map']\n",
+        "One way to pack the bag."
+       ],
+       [
+        10,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "Undo."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "Now **leave** it, and decide about the rest again."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Have we decided about everything?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['rope']"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "**Take** it."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['rope']"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Then decide about the rest."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['rope']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "",
+        "Have we decided about everything?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "['rope']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "['rope']\n",
+        "One way to pack the bag."
+       ],
+       [
+        10,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Undo."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Now **leave** it, and decide about the rest again."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "",
+        "Have we decided about everything?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "choose"
+         ],
+         [
+          "items",
+          "['map', 'rope']"
+         ],
+         [
+          "bag",
+          "[]"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "[]\n",
+        "One way to pack the bag."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Queens that can't see each other",
+      "text": "A famous puzzle: put 8 queens on a chessboard so that none can attack another. A queen moves along rows, columns and diagonals.\n\nThere can only be one queen in each row, so a list is enough: `cols[row]` is the column of the queen in that row. Two queens clash when they have the same column, or when they're on a diagonal: then they're **as far apart sideways as they are down**.",
+      "walk": "cols = [0]\nrow = 1\nfor col in range(3):\n    ok = True\n    for r, c in enumerate(cols):\n        if c == col or abs(c - col) == row - r:\n            ok = False\n    print(col, ok)",
+      "short": "Clash: `c == col`, or `abs(c - col) == row - r`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "cols",
+          "[0]"
+         ]
+        ],
+        "",
+        "One queen so far, in row 0 and column 0."
+       ],
+       [
+        2,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ]
+        ],
+        "",
+        "Now we look at row 1."
+       ],
+       [
+        3,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "0"
+         ]
+        ],
+        "",
+        "Try the next column."
+       ],
+       [
+        4,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "0"
+         ],
+         [
+          "ok",
+          "True"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "0"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Go through the queens above."
+       ],
+       [
+        6,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "0"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Same column, or on a diagonal? `abs()` drops the minus sign."
+       ],
+       [
+        7,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "0"
+         ],
+         [
+          "ok",
+          "False"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "This queen can attack it."
+       ],
+       [
+        5,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "0"
+         ],
+         [
+          "ok",
+          "False"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "0"
+         ],
+         [
+          "ok",
+          "False"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "0 False\n",
+        "Same column as the first queen."
+       ],
+       [
+        3,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "1"
+         ],
+         [
+          "ok",
+          "False"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Try the next column."
+       ],
+       [
+        4,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "1"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "1"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Go through the queens above."
+       ],
+       [
+        6,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "1"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Same column, or on a diagonal? `abs()` drops the minus sign."
+       ],
+       [
+        7,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "1"
+         ],
+         [
+          "ok",
+          "False"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "This queen can attack it."
+       ],
+       [
+        5,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "1"
+         ],
+         [
+          "ok",
+          "False"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "1"
+         ],
+         [
+          "ok",
+          "False"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "1 False\n",
+        "On a diagonal: 1 across and 1 down."
+       ],
+       [
+        3,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "2"
+         ],
+         [
+          "ok",
+          "False"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Try the next column."
+       ],
+       [
+        4,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "2"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "2"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Go through the queens above."
+       ],
+       [
+        6,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "2"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Same column, or on a diagonal? `abs()` drops the minus sign."
+       ],
+       [
+        5,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "2"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "2"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "2 True\n",
+        "2 across but only 1 down, so it's safe."
+       ],
+       [
+        3,
+        [
+         [
+          "cols",
+          "[0]"
+         ],
+         [
+          "row",
+          "1"
+         ],
+         [
+          "col",
+          "2"
+         ],
+         [
+          "ok",
+          "True"
+         ],
+         [
+          "r",
+          "0"
+         ],
+         [
+          "c",
+          "0"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "costs",
+    "title": "Cheapest route",
+    "glyph": "heappop(queue)",
+    "blurb": "How maps find the fastest way",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Robot jobs",
+      "id": "costs-1",
+      "text": "A robot gets lines of text. `\"add 3 wash\"` gives it a job with priority 3, where 1 is the most urgent. `\"next\"` tells it to do the most urgent job.\n\nWrite `done(lines)`: the list of job names in the order they get done. `\"next\"` with no jobs waiting does nothing. No two waiting jobs have the same priority.",
+      "code": "from heapq import heappush, heappop\n\ndef done(lines):\n    return []\n\nprint(done([\"add 3 wash\", \"add 1 charge\", \"next\", \"next\"]))\n",
+      "check": "f = fn(\"done\")\nfor a, w in [([\"add 3 wash\",\"add 1 charge\",\"next\",\"next\"],[\"charge\",\"wash\"]),([\"next\"],[]),([],[]),([\"add 2 a\",\"next\",\"add 1 b\",\"add 3 c\",\"next\"],[\"a\",\"b\"]),([\"add 10 x\",\"add 9 y\",\"next\"],[\"y\"])]:\n    need(call(f, a) == w, f\"done({a}) should be {w}, not {call(f, a)}.\")",
+      "solution": "from heapq import heappush, heappop\n\ndef done(lines):\n    queue = []\n    finished = []\n    for line in lines:\n        parts = line.split()\n        if parts[0] == \"add\":\n            heappush(queue, (int(parts[1]), parts[2]))\n        elif queue:\n            number, name = heappop(queue)\n            finished.append(name)\n    return finished\n\nprint(done([\"add 3 wash\", \"add 1 charge\", \"next\", \"next\"]))",
+      "hints": [
+       "`line.split()` gives the parts. The priority is text, so turn it into a number. As text, `\"10\"` comes before `\"9\"`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "The cheapest road",
+      "id": "costs-2",
+      "text": "Write `cheapest(roads, start, goal)`: the lowest total cost, or -1 if you can't get there. `roads` is a dictionary like the one in the lesson.",
+      "code": "from heapq import heappush, heappop\n\nroads = {\n    \"home\": {\"shop\": 4, \"park\": 1},\n    \"park\": {\"shop\": 2, \"lake\": 7},\n    \"shop\": {\"lake\": 3},\n    \"lake\": {},\n}\n\ndef cheapest(roads, start, goal):\n    return -1\n\nprint(cheapest(roads, \"home\", \"lake\"))\n",
+      "check": "f = fn(\"cheapest\")\nR = {\"home\":{\"shop\":4,\"park\":1},\"park\":{\"shop\":2,\"lake\":7},\"shop\":{\"lake\":3},\"lake\":{}}\nfor a, w in [((R,\"home\",\"lake\"),6),((R,\"home\",\"home\"),0),((R,\"lake\",\"home\"),-1),((R,\"park\",\"shop\"),2),(({\"a\":{\"b\":1},\"b\":{\"a\":1},\"c\":{}},\"a\",\"c\"),-1),(({\"a\":{\"b\":10,\"c\":1},\"c\":{\"d\":1},\"d\":{\"b\":1},\"b\":{}},\"a\",\"b\"),3),(({\"a\":{\"b\":1,\"c\":2},\"b\":{\"d\":9},\"c\":{\"d\":1},\"d\":{}},\"a\",\"d\"),3),(({\"a\":{\"b\":1,\"c\":5},\"b\":{},\"c\":{}},\"a\",\"c\"),5)]:\n    need(call(f, *a) == w, f\"cheapest(roads, {a[1]!r}, {a[2]!r}) with roads = {a[0]} should be {w}, not {call(f, *a)}.\")",
+      "solution": "from heapq import heappush, heappop\n\nroads = {\n    \"home\": {\"shop\": 4, \"park\": 1},\n    \"park\": {\"shop\": 2, \"lake\": 7},\n    \"shop\": {\"lake\": 3},\n    \"lake\": {},\n}\n\ndef cheapest(roads, start, goal):\n    queue = [(0, start)]\n    cost = {}\n    while queue:\n        c, place = heappop(queue)\n        if place in cost:\n            continue\n        cost[place] = c\n        for to, extra in roads[place].items():\n            heappush(queue, (c + extra, to))\n    return cost.get(goal, -1)\n\nprint(cheapest(roads, \"home\", \"lake\"))",
+      "hints": [
+       "Write the loop from the lesson. When the loop is over, `cost.get(goal, -1)` is the answer."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: around the mud",
+      "id": "costs-3",
+      "text": "The red squares are **mud**. Driving onto mud costs 5, and onto a clean square costs 1. Find the cheapest path to the flag and drive it.\n\nIn `grid`, mud is `r`. Write `find_path(start, goal)`, which returns the list of squares, with the start and the goal in it. Sometimes a bit of mud is worth it. I'll also try another `grid`, so work everything out inside your functions.",
+      "world": "###########\n#>.r......#\n#.#r#####.#\n#.#r....#.#\n#.#.###.#.#\n#...#...rG#\n###########",
+      "code": "import robot\nfrom heapq import heappush, heappop\n\ngrid = [\n    \"###########\",\n    \"#..r......#\",\n    \"#.#r#####.#\",\n    \"#.#r....#.#\",\n    \"#.#.###.#.#\",\n    \"#...#...r.#\",\n    \"###########\",\n]\nstart, goal = (1, 1), (9, 5)\n\ndef neighbours(x, y):\n    moves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n    return [(x + dx, y + dy) for dx, dy in moves if grid[y + dy][x + dx] != \"#\"]\n\ndef find_path(start, goal):\n    return [start]\n\npath = find_path(start, goal)\nfor a, b in zip(path, path[1:]):\n    robot.face(b[0] - a[0], b[1] - a[1])\n    robot.forward(1)\n",
+      "check": "def price(path, g):\n    return sum(5 if g[y][x] == \"r\" else 1 for x, y in path[1:])\nG = ns[\"grid\"]\nf = fn(\"find_path\")\ngot = [tuple(p) for p in call(f, (1, 1), (9, 5))]\nneed(got and got[0] == (1, 1) and got[-1] == (9, 5), f\"The path should start at (1, 1) and end at (9, 5). I got {got}.\")\nneed(price(got, G) == 16, f\"Your path costs {price(got, G)}. There's one that costs 16.\")\nneed(world.at_goal, \"The path is right. Now drive it to the flag.\")\nr = run_src(parts(\"neighbours\", \"find_path\"), tail=\"grid = ['######', '#.rr.#', '#.##.#', '#....#', '######']\\nresult = find_path((1, 1), (4, 1))\")\nneed(r.error is None, f\"On another map, find_path crashed. {r.error and r.error['raw']}\")\nneed(len(r.ns[\"result\"]) == 8, f\"On another map, going round costs 7 and going through the mud costs 11. You chose {r.ns['result']}.\")",
+      "solution": "import robot\nfrom heapq import heappush, heappop\n\ngrid = [\n    \"###########\",\n    \"#..r......#\",\n    \"#.#r#####.#\",\n    \"#.#r....#.#\",\n    \"#.#.###.#.#\",\n    \"#...#...r.#\",\n    \"###########\",\n]\nstart, goal = (1, 1), (9, 5)\n\ndef neighbours(x, y):\n    moves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n    return [(x + dx, y + dy) for dx, dy in moves if grid[y + dy][x + dx] != \"#\"]\n\ndef find_path(start, goal):\n    queue = [(0, [start])]\n    seen = set()\n    while queue:\n        c, path = heappop(queue)\n        here = path[-1]\n        if here == goal:\n            return path\n        if here in seen:\n            continue\n        seen.add(here)\n        for x, y in neighbours(*here):\n            extra = 5 if grid[y][x] == \"r\" else 1\n            heappush(queue, (c + extra, path + [(x, y)]))\n\npath = find_path(start, goal)\nfor a, b in zip(path, path[1:]):\n    robot.face(b[0] - a[0], b[1] - a[1])\n    robot.forward(1)",
+      "hints": [
+       "The queue starts as `[(0, [start])]`. The place you're at is `path[-1]`.",
+       "Keep a set of the places that have come out already. If it's the goal, return its path.",
+       "For each neighbour `(x, y)`: the cost goes up by 5 if `grid[y][x] == \"r\"`, or by 1 if not."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     "L3",
+     "L4",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "A queue where the smallest goes first",
+      "text": "In a hospital, the next patient isn't the one who came first. It's the most urgent one. That's a **priority queue**, and Python has one in the `heapq` module.\n\n- `heappush(queue, x)` puts x in.\n- `heappop(queue)` takes out the **smallest**.\n\nPut in pairs, like `(2, \"Bit\")`. Pairs are compared by their first part, so the number decides.\n\n**Do these topics first:** Route finding.",
+      "walk": "from heapq import heappush, heappop\nqueue = []\nheappush(queue, (5, \"wash\"))\nheappush(queue, (1, \"fire\"))\nheappush(queue, (3, \"charge\"))\nn, job = heappop(queue)\nprint(job)\nn, job = heappop(queue)\nprint(job)",
+      "short": "`heappush(queue, (number, thing))` in, `heappop(queue)` takes the smallest out. It's fast, even with a million things.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "queue",
+          "[]"
+         ]
+        ],
+        "",
+        "It's a normal list, but only use heappush and heappop on it."
+       ],
+       [
+        3,
+        [
+         [
+          "queue",
+          "[(5, 'wash')]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "queue",
+          "[(1, 'fire'), (5, 'wash')]"
+         ]
+        ],
+        "",
+        "It went in second, but it has the smallest number."
+       ],
+       [
+        5,
+        [
+         [
+          "queue",
+          "[(1, 'fire'), (5, 'wash'), (3, 'charge')]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        6,
+        [
+         [
+          "queue",
+          "[(3, 'charge'), (5, 'wash')]"
+         ],
+         [
+          "n",
+          "1"
+         ],
+         [
+          "job",
+          "'fire'"
+         ]
+        ],
+        "",
+        "The smallest comes out."
+       ],
+       [
+        7,
+        [
+         [
+          "queue",
+          "[(3, 'charge'), (5, 'wash')]"
+         ],
+         [
+          "n",
+          "1"
+         ],
+         [
+          "job",
+          "'fire'"
+         ]
+        ],
+        "fire\n",
+        ""
+       ],
+       [
+        8,
+        [
+         [
+          "queue",
+          "[(5, 'wash')]"
+         ],
+         [
+          "n",
+          "3"
+         ],
+         [
+          "job",
+          "'charge'"
+         ]
+        ],
+        "",
+        "And the next smallest."
+       ],
+       [
+        9,
+        [
+         [
+          "queue",
+          "[(5, 'wash')]"
+         ],
+         [
+          "n",
+          "3"
+         ],
+         [
+          "job",
+          "'charge'"
+         ]
+        ],
+        "charge\n",
+        ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Water that runs at different speeds",
+      "text": "In Route finding, every step cost the same. Real roads don't work like that: a long way round on a motorway can beat a short way through mud.\n\nThe trick, found by Edsger Dijkstra in 1956, is to always go on from the place that is **cheapest to reach so far**. When a place comes out of the queue for the first time, you've found the cheapest way to it, because everything still waiting costs at least as much.",
+      "walk": "from heapq import heappush, heappop\nroads = {\"A\": {\"B\": 9, \"C\": 2}, \"C\": {\"B\": 3}, \"B\": {}}\nqueue, cost = [(0, \"A\")], {}\nwhile queue:\n    c, place = heappop(queue)\n    if place in cost:\n        continue\n    cost[place] = c\n    for to, extra in roads[place].items():\n        heappush(queue, (c + extra, to))\nprint(cost)",
+      "short": "Pop the cheapest. Seen it already? Skip it. If not, its price is final, and you push its neighbours.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ]
+        ],
+        "",
+        "From A, B costs 9 straight, or 2 + 3 by way of C."
+       ],
+       [
+        3,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(0, 'A')]"
+         ],
+         [
+          "cost",
+          "{}"
+         ]
+        ],
+        "",
+        "It costs 0 to be at the start. The final prices will go in cost."
+       ],
+       [
+        4,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(0, 'A')]"
+         ],
+         [
+          "cost",
+          "{}"
+         ]
+        ],
+        "",
+        "Anywhere left to go on from?"
+       ],
+       [
+        5,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ]
+        ],
+        "",
+        "The cheapest place in the queue."
+       ],
+       [
+        6,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ]
+        ],
+        "",
+        "Do we know a cheaper way already?"
+       ],
+       [
+        8,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ]
+        ],
+        "",
+        "First time out, so this price is final."
+       ],
+       [
+        9,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "9"
+         ]
+        ],
+        "",
+        "Look at each road from here."
+       ],
+       [
+        10,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "9"
+         ]
+        ],
+        "",
+        "What it costs to get there by this way."
+       ],
+       [
+        9,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "Look at each road from here."
+       ],
+       [
+        10,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(2, 'C'), (9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "What it costs to get there by this way."
+       ],
+       [
+        9,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(2, 'C'), (9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        4,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(2, 'C'), (9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "place",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "Anywhere left to go on from?"
+       ],
+       [
+        5,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "place",
+          "'C'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "The cheapest place in the queue."
+       ],
+       [
+        6,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0}"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "place",
+          "'C'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "Do we know a cheaper way already?"
+       ],
+       [
+        8,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2}"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "place",
+          "'C'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "First time out, so this price is final."
+       ],
+       [
+        9,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2}"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "place",
+          "'C'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "Look at each road from here."
+       ],
+       [
+        10,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(5, 'B'), (9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2}"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "place",
+          "'C'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "What it costs to get there by this way."
+       ],
+       [
+        9,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(5, 'B'), (9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2}"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "place",
+          "'C'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        4,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(5, 'B'), (9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2}"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "place",
+          "'C'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "Anywhere left to go on from?"
+       ],
+       [
+        5,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2}"
+         ],
+         [
+          "c",
+          "5"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "The cheapest place in the queue."
+       ],
+       [
+        6,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2}"
+         ],
+         [
+          "c",
+          "5"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "Do we know a cheaper way already?"
+       ],
+       [
+        8,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2, 'B': 5}"
+         ],
+         [
+          "c",
+          "5"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "First time out, so this price is final."
+       ],
+       [
+        9,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2, 'B': 5}"
+         ],
+         [
+          "c",
+          "5"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        4,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[(9, 'B')]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2, 'B': 5}"
+         ],
+         [
+          "c",
+          "5"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "Anywhere left to go on from?"
+       ],
+       [
+        5,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2, 'B': 5}"
+         ],
+         [
+          "c",
+          "9"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "The cheapest place in the queue."
+       ],
+       [
+        6,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2, 'B': 5}"
+         ],
+         [
+          "c",
+          "9"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "Do we know a cheaper way already?"
+       ],
+       [
+        7,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2, 'B': 5}"
+         ],
+         [
+          "c",
+          "9"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "`continue` jumps to the next time round the loop."
+       ],
+       [
+        4,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2, 'B': 5}"
+         ],
+         [
+          "c",
+          "9"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "",
+        "Not true any more, so this loop ends."
+       ],
+       [
+        11,
+        [
+         [
+          "roads",
+          "{'A': {'B': 9, 'C': 2}, 'C': {'B': 3}, 'B': {}}"
+         ],
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "cost",
+          "{'A': 0, 'C': 2, 'B': 5}"
+         ],
+         [
+          "c",
+          "9"
+         ],
+         [
+          "place",
+          "'B'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "3"
+         ]
+        ],
+        "{'A': 0, 'C': 2, 'B': 5}\n",
+        "B costs 5, not 9."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Take the route with you",
+      "text": "Now you know what it costs, but not which way to go. You could store where you came from, like in Route finding. Here's another way: put the **whole path** in the queue, next to its cost.\n\n`path + [to]` makes a new, longer list. The old one stays as it was, so different routes don't get mixed up.",
+      "walk": "from heapq import heappush, heappop\nqueue = [(0, [\"A\"])]\nc, path = heappop(queue)\nhere = path[-1]\nfor to, extra in {\"B\": 9, \"C\": 2}.items():\n    heappush(queue, (c + extra, path + [to]))\nc, path = heappop(queue)\nprint(c, path)",
+      "short": "Push `(cost, path + [to])`. When the goal comes out, its path is the answer.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "queue",
+          "[(0, ['A'])]"
+         ]
+        ],
+        "",
+        "The start: it costs 0, and the path is just A."
+       ],
+       [
+        3,
+        [
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "path",
+          "['A']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "path",
+          "['A']"
+         ],
+         [
+          "here",
+          "'A'"
+         ]
+        ],
+        "",
+        "The last place on the path is where we are."
+       ],
+       [
+        5,
+        [
+         [
+          "queue",
+          "[]"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "path",
+          "['A']"
+         ],
+         [
+          "here",
+          "'A'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "9"
+         ]
+        ],
+        "",
+        "Each road from here."
+       ],
+       [
+        6,
+        [
+         [
+          "queue",
+          "[(9, ['A', 'B'])]"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "path",
+          "['A']"
+         ],
+         [
+          "here",
+          "'A'"
+         ],
+         [
+          "to",
+          "'B'"
+         ],
+         [
+          "extra",
+          "9"
+         ]
+        ],
+        "",
+        "The new price, with the longer path."
+       ],
+       [
+        5,
+        [
+         [
+          "queue",
+          "[(9, ['A', 'B'])]"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "path",
+          "['A']"
+         ],
+         [
+          "here",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "Each road from here."
+       ],
+       [
+        6,
+        [
+         [
+          "queue",
+          "[(2, ['A', 'C']), (9, ['A', 'B'])]"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "path",
+          "['A']"
+         ],
+         [
+          "here",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "The new price, with the longer path."
+       ],
+       [
+        5,
+        [
+         [
+          "queue",
+          "[(2, ['A', 'C']), (9, ['A', 'B'])]"
+         ],
+         [
+          "c",
+          "0"
+         ],
+         [
+          "path",
+          "['A']"
+         ],
+         [
+          "here",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        7,
+        [
+         [
+          "queue",
+          "[(9, ['A', 'B'])]"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "path",
+          "['A', 'C']"
+         ],
+         [
+          "here",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "",
+        "The cheapest route so far comes out."
+       ],
+       [
+        8,
+        [
+         [
+          "queue",
+          "[(9, ['A', 'B'])]"
+         ],
+         [
+          "c",
+          "2"
+         ],
+         [
+          "path",
+          "['A', 'C']"
+         ],
+         [
+          "here",
+          "'A'"
+         ],
+         [
+          "to",
+          "'C'"
+         ],
+         [
+          "extra",
+          "2"
+         ]
+        ],
+        "2 ['A', 'C']\n",
+        "Its cost, and how it got there."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "An if in one line",
+      "text": "Sometimes you only want to choose between two values. Python has a short way to write that, and it reads almost like English: this value, **if** something is true, **else** that value.",
+      "walk": "for floor in [\"mud\", \"clean\"]:\n    price = 5 if floor == \"mud\" else 1\n    print(floor, price)",
+      "short": "`x = a if test else b` does the same as an `if` and `else` that each set x.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "floor",
+          "'mud'"
+         ]
+        ],
+        "",
+        "The next square."
+       ],
+       [
+        2,
+        [
+         [
+          "floor",
+          "'mud'"
+         ],
+         [
+          "price",
+          "5"
+         ]
+        ],
+        "",
+        "5 if it's mud, or else 1."
+       ],
+       [
+        3,
+        [
+         [
+          "floor",
+          "'mud'"
+         ],
+         [
+          "price",
+          "5"
+         ]
+        ],
+        "mud 5\n",
+        ""
+       ],
+       [
+        1,
+        [
+         [
+          "floor",
+          "'clean'"
+         ],
+         [
+          "price",
+          "5"
+         ]
+        ],
+        "",
+        "The next square."
+       ],
+       [
+        2,
+        [
+         [
+          "floor",
+          "'clean'"
+         ],
+         [
+          "price",
+          "1"
+         ]
+        ],
+        "",
+        "5 if it's mud, or else 1."
+       ],
+       [
+        3,
+        [
+         [
+          "floor",
+          "'clean'"
+         ],
+         [
+          "price",
+          "1"
+         ]
+        ],
+        "clean 1\n",
+        ""
+       ],
+       [
+        1,
+        [
+         [
+          "floor",
+          "'clean'"
+         ],
+         [
+          "price",
+          "1"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "contest",
+    "title": "Contest puzzles",
+    "glyph": "3, 2, 1, go",
+    "blurb": "Seven puzzles with no lesson. Which trick fits?",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "1. Squash",
+      "id": "contest-1",
+      "text": "Pictures with a lot of the same colour can be squashed: `\"aaabcc\"` becomes `\"a3b1c2\"`. Write `squash(text)`.",
+      "code": "def squash(text):\n    return text\n\nprint(squash(\"aaabcc\"))\n",
+      "check": "f = fn(\"squash\")\nfor a, w in [(\"aaabcc\",\"a3b1c2\"),(\"\",\"\"),(\"z\",\"z1\"),(\"aabaa\",\"a2b1a2\"),(\"a\"*12,\"a12\"),(\"abc\",\"a1b1c1\")]:\n    need(call(f, a) == w, f'squash(\"{a}\") should be \"{w}\", not \"{call(f, a)}\".')",
+      "solution": "def squash(text):\n    result = \"\"\n    count = 0\n    for i, letter in enumerate(text):\n        count += 1\n        if i == len(text) - 1 or text[i + 1] != letter:\n            result += letter + str(count)\n            count = 0\n    return result\n\nprint(squash(\"aaabcc\"))",
+      "hints": [
+       "Remember the letter you're counting and how many you've had. When a different letter comes, write down the old one and start again at 1.",
+       "Don't forget the last group, after the loop. And the empty text."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "2. Word families",
+      "id": "contest-2",
+      "text": "`team`, `meat` and `tame` use the same letters. Write `families(words)`: a list of groups, where all the words in a group are made of the same letters. A word with no partner is a group on its own.\n\nThe order of the groups, and the order inside them, doesn't matter. I'll give you 20,000 words.",
+      "code": "def families(words):\n    return [words]\n\nprint(families([\"team\", \"dog\", \"meat\", \"god\", \"tame\", \"sun\"]))\n",
+      "check": "f = fn(\"families\")\ndef tidy(g): return sorted(sorted(x) for x in g)\nfor a, w in [([\"team\",\"dog\",\"meat\",\"god\",\"tame\",\"sun\"],[[\"team\",\"meat\",\"tame\"],[\"dog\",\"god\"],[\"sun\"]]),([],[]),([\"a\"],[[\"a\"]]),([\"aab\",\"abb\"],[[\"aab\"],[\"abb\"]])]:\n    got = call(f, a)\n    need(got is not None and tidy(got) == tidy(w), f\"families({a}) should have these groups: {w}. I got {got}.\")\nwords = [chr(97 + i % 26) + chr(97 + i // 26 % 26) + chr(97 + i // 676 % 26) + \"xy\"[i % 2] for i in range(20000)]\ngot = fast(f, words, seconds=2)\nneed(sum(len(g) for g in got) == 20000, \"With 20,000 words, some words got lost.\")",
+      "solution": "def families(words):\n    groups = {}\n    for word in words:\n        key = \"\".join(sorted(word))\n        if key not in groups:\n            groups[key] = []\n        groups[key].append(word)\n    return list(groups.values())\n\nprint(families([\"team\", \"dog\", \"meat\", \"god\", \"tame\", \"sun\"]))",
+      "hints": [
+       "What do `team` and `meat` have in common that `dog` doesn't? What do you get if you put their letters in order?",
+       "`\"\".join(sorted(word))` can be a dictionary key. Each key holds a list of words."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "3. Busy times",
+      "id": "contest-3",
+      "text": "A robot arm is booked for some times: `[(1, 3), (2, 5), (7, 8)]`. Bookings that overlap or touch can be written as one. Write `merge(times)`. It returns the shortest list of times, in order.\n\nHere that's `[(1, 5), (7, 8)]`. The bookings can come in any order.",
+      "code": "def merge(times):\n    return times\n\nprint(merge([(1, 3), (2, 5), (7, 8)]))\n",
+      "check": "f = fn(\"merge\")\nfor a, w in [([(1,3),(2,5),(7,8)],[(1,5),(7,8)]),([(7,8),(1,3)],[(1,3),(7,8)]),([],[]),([(1,9),(2,3)],[(1,9)]),([(1,2),(2,3)],[(1,3)]),([(5,6),(1,4),(3,5)],[(1,6)]),([(1,2),(3,4)],[(1,2),(3,4)])]:\n    got = call(f, a)\n    need(got is not None and [tuple(t) for t in got] == w, f\"merge({a}) should be {w}, not {got}.\")",
+      "solution": "def merge(times):\n    result = []\n    for start, end in sorted(times):\n        if result and start <= result[-1][1]:\n            old_start, old_end = result[-1]\n            result[-1] = (old_start, max(old_end, end))\n        else:\n            result.append((start, end))\n    return result\n\nprint(merge([(1, 3), (2, 5), (7, 8)]))",
+      "hints": [
+       "Sort them first. Then each booking either joins the last one in your result, or starts a new one.",
+       "When it joins, the new end is the **bigger** of the two ends. One booking can sit completely inside another."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "4. Spiral",
+      "id": "contest-4",
+      "text": "A robot lawnmower starts in the top left corner, drives right, and goes round and round towards the middle. Write `spiral(grid)`: the list of numbers in the order it passes them.\n\nPython can check two borders at once: `0 <= x < 5` is True when x is 0, 1, 2, 3 or 4.",
+      "code": "def spiral(grid):\n    return grid[0]\n\nprint(spiral([\n    [1, 2, 3],\n    [8, 9, 4],\n    [7, 6, 5],\n]))\n",
+      "check": "f = fn(\"spiral\")\nfor g, w in [([[1,2,3],[8,9,4],[7,6,5]],list(range(1,10))),([[1]],[1]),([[1,2,3]],[1,2,3]),([[1],[2],[3]],[1,2,3]),([[1,2],[4,3]],[1,2,3,4]),([[1,2,3,4],[10,11,12,5],[9,8,7,6]],list(range(1,13))),([[1,2],[8,3],[7,4],[6,5]],list(range(1,9)))]:\n    got = call(f, g)\n    need(got is not None and list(got) == w, f\"spiral({g}) should be {w}, not {got}.\")",
+      "solution": "def spiral(grid):\n    height, width = len(grid), len(grid[0])\n    x, y, dx, dy = 0, 0, 1, 0\n    seen = set()\n    path = []\n    while len(path) < height * width:\n        path.append(grid[y][x])\n        seen.add((x, y))\n        nx, ny = x + dx, y + dy\n        if not (0 <= nx < width and 0 <= ny < height) or (nx, ny) in seen:\n            dx, dy = -dy, dx\n        x += dx\n        y += dy\n    return path\n\nprint(spiral([\n    [1, 2, 3],\n    [8, 9, 4],\n    [7, 6, 5],\n]))",
+      "hints": [
+       "One way: drive like a robot. Keep `x, y` and `dx, dy`, and a set of visited squares. When the next square is outside or visited, turn right: `dx, dy = -dy, dx`.",
+       "Another way: take off the top row, then turn what's left a quarter turn, and repeat."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "5. Islands",
+      "id": "contest-5",
+      "text": "On this map `#` is land and `.` is sea. Land squares that touch, side by side or one above the other, belong to the same island. Write `islands(rows)`: how many islands are there?",
+      "code": "sea = [\n    \"##..#\",\n    \"#...#\",\n    \"..#..\",\n    \"#...#\",\n]\n\ndef islands(rows):\n    return 0\n\nprint(islands(sea))\n",
+      "check": "f = fn(\"islands\")\nfor g, w in [([\"##..#\",\"#...#\",\"..#..\",\"#...#\"],5),([\"...\"],0),([\"#\"],1),([\"#.#\",\"###\"],1),([\"#.\",\".\" \"#\"],2),([\"#####\",\"#...#\",\"#.#.#\",\"#...#\",\"#####\"],2)]:\n    need(call(f, g) == w, f\"islands({g}) should be {w}, not {call(f, g)}.\")\ngot = fast(f, [\"#\" * 40] * 40, seconds=2)\nneed(got == 1, f\"A map that's all land, 40 by 40, is 1 island. I got {got}.\")",
+      "solution": "sea = [\n    \"##..#\",\n    \"#...#\",\n    \"..#..\",\n    \"#...#\",\n]\n\ndef islands(rows):\n    land = {(x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == \"#\"}\n    count = 0\n    while land:\n        count += 1\n        todo = [land.pop()]\n        while todo:\n            x, y = todo.pop()\n            for place in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]:\n                if place in land:\n                    land.remove(place)\n                    todo.append(place)\n    return count\n\nprint(islands(sea))",
+      "hints": [
+       "Go through the squares. When you find land that you haven't seen, that's a new island. Then visit **all** of it, so you don't count it again.",
+       "Visiting all of it is the spreading water from Route finding, with a queue or a stack. Recursion goes too deep on a big island."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "6. After the rain",
+      "id": "contest-6",
+      "text": "`[3, 0, 2, 0, 4]` is a row of towers seen from the side, each 1 wide. It rains, and water stays between them. Write `water(towers)`: how much?\n\nHere it's 7: next to the first tower there's room for 3, on top of the 2 there's room for 1, and then 3 more. I'll try 50,000 towers.",
+      "code": "def water(towers):\n    return 0\n\nprint(water([3, 0, 2, 0, 4]))\n",
+      "check": "f = fn(\"water\")\nfor a, w in [([3,0,2,0,4],7),([],0),([5],0),([1,2,3],0),([3,2,1],0),([4,1,1,2],2),([0,1,0,2,1,0,1,3,2,1,2,1],6),([2,2],0)]:\n    need(call(f, a) == w, f\"water({a}) should be {w}, not {call(f, a)}.\")\ngot = fast(f, [50000] + [i % 7 for i in range(50000)] + [50000])\nneed(got == 50000 * 50000 - sum(i % 7 for i in range(50000)), \"It's fast, but the answer for 50,002 towers is wrong.\")",
+      "solution": "def water(towers):\n    left = []\n    highest = 0\n    for t in towers:\n        highest = max(highest, t)\n        left.append(highest)\n    total = 0\n    highest = 0\n    for i in range(len(towers) - 1, -1, -1):\n        highest = max(highest, towers[i])\n        total += min(left[i], highest) - towers[i]\n    return total\n\nprint(water([3, 0, 2, 0, 4]))",
+      "hints": [
+       "Look at **one** place. How high does the water stand there? It depends on the highest tower to its left and the highest to its right.",
+       "The water level is the smaller of those two. Work out both lists first, in two passes: one from the left and one from the right."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: word ladder",
+      "id": "contest-7",
+      "text": "Change **one letter at a time** to get from one word to another. Every step must be a word from the list: `cold`, `cord`, `card`, `ward`, `warm`.\n\nWrite `ladder(start, goal, words)`: the smallest number of changes, or -1 if there's no way. All the words have the same length. The goal is always in the list.",
+      "code": "def ladder(start, goal, words):\n    return -1\n\nprint(ladder(\"cold\", \"warm\", [\"cord\", \"card\", \"ward\", \"warm\", \"word\", \"worm\"]))\n",
+      "check": "f = fn(\"ladder\")\nfor a, w in [((\"cold\",\"warm\",[\"cord\",\"card\",\"ward\",\"warm\",\"word\",\"worm\"]),4),((\"cat\",\"dog\",[\"cot\",\"cog\",\"dog\"]),3),((\"cat\",\"dog\",[\"dog\",\"cot\"]),-1),((\"a\",\"b\",[\"b\"]),1),((\"cat\",\"cat\",[\"cat\"]),0),((\"hit\",\"cog\",[\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]),4)]:\n    need(call(f, *a) == w, f\"ladder{a} should be {w}, not {call(f, *a)}.\")\nwords = [a + b + c for a in \"abcdefgh\" for b in \"abcdefgh\" for c in \"abcdefgh\"]\ngot = fast(f, \"aaa\", \"hhh\", words, seconds=3)\nneed(got == 3, f\"With 512 words, ladder('aaa', 'hhh', words) should be 3, not {got}.\")",
+      "solution": "def close(a, b):\n    different = 0\n    for x, y in zip(a, b):\n        if x != y:\n            different += 1\n    return different == 1\n\ndef ladder(start, goal, words):\n    far = {start: 0}\n    queue = [start]\n    while queue:\n        here = queue.pop(0)\n        if here == goal:\n            return far[here]\n        for word in words:\n            if word not in far and close(here, word):\n                far[word] = far[here] + 1\n                queue.append(word)\n    return -1\n\nprint(ladder(\"cold\", \"warm\", [\"cord\", \"card\", \"ward\", \"warm\", \"word\", \"worm\"]))",
+      "hints": [
+       "It's a map in disguise. Words are places, and two words are joined when they differ in one letter. What finds the shortest way?",
+       "Write a small function first that tells you if two words differ in exactly one letter. `zip` gives you the letters side by side.",
+       "Then it's breadth-first search: a queue, and a dictionary with how far each word is."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "How to attack a puzzle",
+      "text": "From here on, nobody tells you which trick to use. That's the real skill, and it takes practice. This is what good solvers do:\n\n- **Do a small one by hand.** Use a pencil. How did **you** find the answer?\n- **Write the slow, simple way first.** It's often good enough, and it shows you what's going on.\n- **Then ask what's being done twice.** A set, a dictionary, running totals or a memo can remember it.\n- **Try the nasty cases:** nothing at all, only one thing, all the same.\n\nBeing stuck for a while is normal. Take a break, or do a different one and come back.\n\n**Do these topics first:** the other ones in this area, and Route finding.",
+      "short": "Small example by hand, simple way first, then remove the work that's done twice, then the nasty cases."
      }
     ]
    }
@@ -22601,6 +32365,2839 @@
         [],
         "None\n",
         "Back on this line, now that the function has finished."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lang",
+    "title": "Invent a language",
+    "glyph": "repeat 4 [ ]",
+    "blurb": "Build your own programming language, and drive a robot with it",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Piece 1: words",
+      "id": "lang-1",
+      "text": "Write `split_words(text)`, which returns the list of words in a program.\n\nPeople forget spaces: `[forward 2 left]` must give `[`, `forward`, `2`, `left`, `]`. They also write programs on several lines, and in big letters. Make everything small letters.",
+      "code": "def split_words(text):\n    return []\n\nprint(split_words(\"Repeat 4 [forward 2 left]\"))\n",
+      "check": "f = fn(\"split_words\")\nfor a, w in [(\"Repeat 4 [forward 2 left]\",[\"repeat\",\"4\",\"[\",\"forward\",\"2\",\"left\",\"]\"]),(\"\",[]),(\"left\\nright\\n\\nLEFT\",[\"left\",\"right\",\"left\"]),(\"[[]]\",[\"[\",\"[\",\"]\",\"]\"]),(\"set n 3\",[\"set\",\"n\",\"3\"])]:\n    need(call(f, a) == w, f\"split_words({a!r}) should be {w}, not {call(f, a)}.\")",
+      "solution": "def split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\nprint(split_words(\"Repeat 4 [forward 2 left]\"))",
+      "hints": [
+       "`text.replace(\"[\", \" [ \")` puts spaces round every opening bracket. Extra spaces don't matter to `.split()`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Piece 2: build the meaning",
+      "id": "lang-2",
+      "text": "Write `build(words)`. It takes words off the front of the list and returns a list of commands:\n\n- `forward 2` becomes `[\"forward\", 2]`, with a real number\n- `left` and `right` become `[\"left\"]` and `[\"right\"]`\n- `repeat 4 [ ... ]` becomes `[\"repeat\", 4, [...]]`\n\nIt stops at a `]` or when the words run out.",
+      "carry": true,
+      "check": "b, sp = fn(\"build\"), fn(\"split_words\")\ndef plain(x): return [plain(y) for y in x] if isinstance(x, (list, tuple)) else x\nfor t, w in [(\"forward 2 left\",[[\"forward\",2],[\"left\"]]),(\"\",[]),(\"repeat 4 [forward 2 left]\",[[\"repeat\",4,[[\"forward\",2],[\"left\"]]]]),(\"repeat 2 [ repeat 3 [ right ] forward 1 ] left\",[[\"repeat\",2,[[\"repeat\",3,[[\"right\"]]],[\"forward\",1]]],[\"left\"]]),(\"repeat 5 []\",[[\"repeat\",5,[]]])]:\n    got = call(b, call(sp, t))\n    need(got is not None and plain(got) == w, f\"For {t!r}, build should give {w}. I got {got}.\")",
+      "solution": "def split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", int(words.pop(0))])\n        elif word == \"repeat\":\n            times = int(words.pop(0))\n            words.pop(0)\n            inside = build(words)\n            words.pop(0)\n            commands.append([\"repeat\", times, inside])\n        else:\n            commands.append([word])\n    return commands\n\nprint(build(split_words(\"repeat 4 [forward 2 left]\")))",
+      "hints": [
+       "Loop `while words and words[0] != \"]\":`. Take one word, then decide what else belongs to it.",
+       "For repeat: take the number, take the `[`, call `build(words)` for the inside, take the `]`."
+      ],
+      "code": "def split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\nprint(split_words(\"Repeat 4 [forward 2 left]\"))\n"
+     },
+     {
+      "kind": "code",
+      "title": "Piece 3: make it move",
+      "id": "lang-3",
+      "text": "Write `run(commands)`, which drives the robot. Then the program at the bottom should bring it to the flag.\n\nYour language works from here on. Change `program` and try your own, but put it back to reach the flag.",
+      "world": "##########\n#...G....#\n#.######.#\n#.#....#.#\n#.#.##.#.#\n#...##...#\n#>.......#\n##########",
+      "code": "import robot\n\ndef split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", int(words.pop(0))])\n        elif word == \"repeat\":\n            times = int(words.pop(0))\n            words.pop(0)\n            inside = build(words)\n            words.pop(0)\n            commands.append([\"repeat\", times, inside])\n        else:\n            commands.append([word])\n    return commands\n\ndef run(commands):\n    pass\n\nprogram = \"\"\"\nforward 7 left\nrepeat 5 [ forward 1 ]\nleft forward 4\n\"\"\"\nrun(build(split_words(program)))\n",
+      "check": "need(world.moves > 0, \"The robot hasn't moved yet.\")\nneed(world.at_goal, \"The robot isn't at the flag.\")\nr = run_src(parts(\"run\", \"build\", \"split_words\"), world=\"########\\n#......#\\n#......#\\n#>.....#\\n########\", tail=\"run([['repeat', 2, [['forward', 1], ['repeat', 2, [['left'], ['right']]], ['forward', 1]]], ['left'], ['forward', 2], ['right'], ['right']])\")\nneed(r.error is None, f\"It crashed with a repeat inside a repeat. {r.error and r.error['raw']}\")\nneed((r.world.x, r.world.y, r.world.facing) == (5, 1, \"south\"), \"With a repeat inside a repeat, the robot ended up in the wrong place or facing the wrong way.\")",
+      "solution": "import robot\n\ndef split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", int(words.pop(0))])\n        elif word == \"repeat\":\n            times = int(words.pop(0))\n            words.pop(0)\n            inside = build(words)\n            words.pop(0)\n            commands.append([\"repeat\", times, inside])\n        else:\n            commands.append([word])\n    return commands\n\ndef run(commands):\n    for c in commands:\n        if c[0] == \"forward\":\n            robot.forward(c[1])\n        elif c[0] == \"left\":\n            robot.left()\n        elif c[0] == \"right\":\n            robot.right()\n        elif c[0] == \"repeat\":\n            for n in range(c[1]):\n                run(c[2])\n\nprogram = \"\"\"\nforward 7 left\nrepeat 5 [ forward 1 ]\nleft forward 4\n\"\"\"\nrun(build(split_words(program)))",
+      "hints": [
+       "`c[0]` is the kind of command. For `repeat`, `c[1]` is how many times and `c[2]` is the list to run."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Piece 4: variables",
+      "id": "lang-4",
+      "text": "Add two commands to your language:\n\n- `set n 3` puts 3 in the box n\n- `add n 1` adds 1 to what's in n\n\nAnd `forward`, `repeat`, `set` and `add` should take a number **or** a name. The value has to be looked up when the command **runs**, not when it's built. So `build` now keeps the words, like `[\"forward\", \"n\"]` and `[\"set\", \"n\", \"3\"]`.\n\nFirst put this program in place of the old one, because the old one doesn't fit this map. It drives a growing spiral:\n\n`set n 1`\n`repeat 6 [ forward n left add n 1 ]`",
+      "world": "###########\n#.........#\n#.........#\n#.........#\n#.........#\n#...>.....#\n#.........#\n#.........#\n#.........#\n#.........#\n###########",
+      "carry": true,
+      "check": "F = \"###########\\n\" + \"#.........#\\n\" * 4 + \"#...>.....#\\n\" + \"#.........#\\n\" * 4 + \"###########\"\nP = parts(\"run\", \"build\", \"split_words\")\ndef go(text):\n    r = run_src(P, world=F, tail=f\"run(build(split_words({text!r})))\")\n    need(r.error is None, f\"I ran this program in your language and it crashed: {text}. {r.error and (r.error['raw'] or r.error['help'])}\")\n    return r.world.x, r.world.y\nfor t, w in [(\"forward 2\",(6,5)),(\"set n 3 forward n\",(7,5)),(\"set n 1 repeat 2 [ forward n add n 1 ]\",(7,5)),(\"set a 2 set b a add b a forward b\",(8,5)),(\"set k 2 repeat k [ forward 1 ] left forward k\",(6,3))]:\n    got = go(t)\n    need(got == w, f\"After this program the robot should be at {w}, and it's at {got}: {t}\")\nneed(world.moves > 0, \"Your program works. Now write a program in your language that uses set and add, and run it.\")",
+      "solution": "import robot\n\ndef split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", words.pop(0)])\n        elif word in (\"set\", \"add\"):\n            commands.append([word, words.pop(0), words.pop(0)])\n        elif word == \"repeat\":\n            times = words.pop(0)\n            words.pop(0)\n            inside = build(words)\n            words.pop(0)\n            commands.append([\"repeat\", times, inside])\n        else:\n            commands.append([word])\n    return commands\n\nboxes = {}\n\ndef value(word):\n    if word.isdigit():\n        return int(word)\n    return boxes[word]\n\ndef run(commands):\n    for c in commands:\n        if c[0] == \"forward\":\n            robot.forward(value(c[1]))\n        elif c[0] == \"left\":\n            robot.left()\n        elif c[0] == \"right\":\n            robot.right()\n        elif c[0] == \"set\":\n            boxes[c[1]] = value(c[2])\n        elif c[0] == \"add\":\n            boxes[c[1]] += value(c[2])\n        elif c[0] == \"repeat\":\n            for n in range(value(c[1])):\n                run(c[2])\n\nprogram = \"\"\"\nset n 1\nrepeat 6 [ forward n left add n 1 ]\n\"\"\"\nrun(build(split_words(program)))",
+      "hints": [
+       "`build`: `forward` takes one more word. `set` and `add` take two. Don't use `int()` here any more, also not for repeat.",
+       "`run`: `boxes[c[1]] = value(c[2])` for set. For add, add it to what's there.",
+       "Make `boxes = {}` at the top of the file, next to `value`."
+      ],
+      "code": "import robot\n\ndef split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", int(words.pop(0))])\n        elif word == \"repeat\":\n            times = int(words.pop(0))\n            words.pop(0)\n            inside = build(words)\n            words.pop(0)\n            commands.append([\"repeat\", times, inside])\n        else:\n            commands.append([word])\n    return commands\n\ndef run(commands):\n    for c in commands:\n        if c[0] == \"forward\":\n            robot.forward(c[1])\n        elif c[0] == \"left\":\n            robot.left()\n        elif c[0] == \"right\":\n            robot.right()\n        elif c[0] == \"repeat\":\n            for n in range(c[1]):\n                run(c[2])\n\nprogram = \"\"\"\nforward 7 left\nrepeat 5 [ forward 1 ]\nleft forward 4\n\"\"\"\nrun(build(split_words(program)))\n"
+     },
+     {
+      "kind": "code",
+      "title": "Piece 5: new words",
+      "id": "lang-5",
+      "text": "Add `to name [ ... ]`. It teaches the robot a new word, and doing it moves nothing. After that, the name on its own runs the commands. A new word can use other new words.",
+      "world": "###########\n#.........#\n#.........#\n#.........#\n#.........#\n#...>.....#\n#.........#\n#.........#\n#.........#\n#.........#\n###########",
+      "carry": true,
+      "check": "F = \"###########\\n\" + \"#.........#\\n\" * 4 + \"#...>.....#\\n\" + \"#.........#\\n\" * 4 + \"###########\"\nP = parts(\"run\", \"build\", \"split_words\")\ndef go(text):\n    r = run_src(P, world=F, tail=f\"run(build(split_words({text!r})))\")\n    need(r.error is None, f\"I ran this program in your language and it crashed: {text}. {r.error and (r.error['raw'] or r.error['help'])}\")\n    return r.world.x, r.world.y\nfor t, w in [(\"to hop [ forward 2 ]\",(4,5)),(\"to hop [ forward 2 ] hop\",(6,5)),(\"to hop [ forward 1 ] to jump [ hop hop ] jump left jump\",(6,3)),(\"to go [ forward n ] set n 3 go\",(7,5)),(\"to hop [ forward 1 ] repeat 3 [ hop ]\",(7,5)),(\"to step [ forward 1 add n 1 ] set n 1 step forward n\",(7,5))]:\n    got = go(t)\n    need(got == w, f\"After this program the robot should be at {w}, and it's at {got}: {t}\")",
+      "solution": "import robot\n\ndef split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", words.pop(0)])\n        elif word in (\"set\", \"add\"):\n            commands.append([word, words.pop(0), words.pop(0)])\n        elif word in (\"repeat\", \"to\"):\n            what = words.pop(0)\n            words.pop(0)\n            inside = build(words)\n            words.pop(0)\n            commands.append([word, what, inside])\n        else:\n            commands.append([word])\n    return commands\n\nboxes = {}\nknown = {}\n\ndef value(word):\n    if word.isdigit():\n        return int(word)\n    return boxes[word]\n\ndef run(commands):\n    for c in commands:\n        if c[0] == \"forward\":\n            robot.forward(value(c[1]))\n        elif c[0] == \"left\":\n            robot.left()\n        elif c[0] == \"right\":\n            robot.right()\n        elif c[0] == \"set\":\n            boxes[c[1]] = value(c[2])\n        elif c[0] == \"add\":\n            boxes[c[1]] += value(c[2])\n        elif c[0] == \"repeat\":\n            for n in range(value(c[1])):\n                run(c[2])\n        elif c[0] == \"to\":\n            known[c[1]] = c[2]\n        elif c[0] in known:\n            run(known[c[0]])\n\nprogram = \"\"\"\nto square [ repeat 4 [ forward 2 left ] ]\nsquare left square\n\"\"\"\nrun(build(split_words(program)))",
+      "hints": [
+       "In `build`, `to` is a lot like `repeat`: take the name, take the `[`, build the inside, take the `]`.",
+       "In `run`: `to` stores the list in a dictionary. At the end, `elif c[0] in known:` runs it."
+      ],
+      "code": "import robot\n\ndef split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", words.pop(0)])\n        elif word in (\"set\", \"add\"):\n            commands.append([word, words.pop(0), words.pop(0)])\n        elif word == \"repeat\":\n            times = words.pop(0)\n            words.pop(0)\n            inside = build(words)\n            words.pop(0)\n            commands.append([\"repeat\", times, inside])\n        else:\n            commands.append([word])\n    return commands\n\nboxes = {}\n\ndef value(word):\n    if word.isdigit():\n        return int(word)\n    return boxes[word]\n\ndef run(commands):\n    for c in commands:\n        if c[0] == \"forward\":\n            robot.forward(value(c[1]))\n        elif c[0] == \"left\":\n            robot.left()\n        elif c[0] == \"right\":\n            robot.right()\n        elif c[0] == \"set\":\n            boxes[c[1]] = value(c[2])\n        elif c[0] == \"add\":\n            boxes[c[1]] += value(c[2])\n        elif c[0] == \"repeat\":\n            for n in range(value(c[1])):\n                run(c[2])\n\nprogram = \"\"\"\nset n 1\nrepeat 6 [ forward n left add n 1 ]\n\"\"\"\nrun(build(split_words(program)))\n"
+     },
+     {
+      "kind": "code",
+      "title": "Piece 6: be kind",
+      "id": "lang-6",
+      "text": "Write `start(text)`. It splits, builds and runs a program. When the program has a mistake, it doesn't crash. It prints one line that starts with `Sorry:` and has the **word** in it that's wrong.\n\nHandle these: a command nobody knows (`forwrd 3`), a name that has no value (`forward n`), and a `[` that's never closed (`repeat 2 [ left`). For the last one, put `]` in your message.",
+      "world": "###########\n#.........#\n#.........#\n#.........#\n#.........#\n#...>.....#\n#.........#\n#.........#\n#.........#\n#.........#\n###########",
+      "carry": true,
+      "check": "F = \"###########\\n\" + \"#.........#\\n\" * 4 + \"#...>.....#\\n\" + \"#.........#\\n\" * 4 + \"###########\"\nfn(\"start\")\nP = parts(\"run\", \"build\", \"split_words\", \"start\")\ndef go(text):\n    r = run_src(P, world=F, tail=f\"start({text!r})\")\n    need(r.error is None, f\"start({text!r}) crashed. {r.error and (r.error['raw'] or r.error['help'])}\")\n    return r\nr = go(\"set n 2 to hop [ forward n ] repeat 2 [ hop ]\")\nneed((r.world.x, r.world.y) == (8, 5) and \"sorry\" not in r.out.lower(), \"A program with no mistakes should still work, and not say Sorry.\")\nfor t, word in [(\"forwrd 3\",\"forwrd\"),(\"forward n\",\"n\"),(\"repeat 2 [ left\",\"]\"),(\"add zed 1\",\"zed\"),(\"left jmp\",\"jmp\")]:\n    r = go(t)\n    good = [l for l in r.lines if l.lower().startswith(\"sorry\")]\n    need(len(good) == 1, f\"start({t!r}) should print one line that starts with Sorry: and I got {r.lines or 'nothing'}.\")\n    need(re.search(r\"(?<![a-z])\" + re.escape(word) + r\"(?![a-z])\", good[0][5:]), f\"For {t!r}, the message should have {word} in it. I got: {good[0]}\")",
+      "solution": "import robot\n\ndef split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", words.pop(0)])\n        elif word in (\"set\", \"add\"):\n            commands.append([word, words.pop(0), words.pop(0)])\n        elif word in (\"repeat\", \"to\"):\n            what = words.pop(0)\n            words.pop(0)\n            inside = build(words)\n            if not words:\n                raise ValueError(f\"the {word} has a [ but no ]\")\n            words.pop(0)\n            commands.append([word, what, inside])\n        else:\n            commands.append([word])\n    return commands\n\nboxes = {}\nknown = {}\n\ndef value(word):\n    if word.isdigit():\n        return int(word)\n    if word not in boxes:\n        raise ValueError(f\"I don't know what {word} is\")\n    return boxes[word]\n\ndef run(commands):\n    for c in commands:\n        if c[0] == \"forward\":\n            robot.forward(value(c[1]))\n        elif c[0] == \"left\":\n            robot.left()\n        elif c[0] == \"right\":\n            robot.right()\n        elif c[0] == \"set\":\n            boxes[c[1]] = value(c[2])\n        elif c[0] == \"add\":\n            boxes[c[1]] = value(c[1]) + value(c[2])\n        elif c[0] == \"repeat\":\n            for n in range(value(c[1])):\n                run(c[2])\n        elif c[0] == \"to\":\n            known[c[1]] = c[2]\n        elif c[0] in known:\n            run(known[c[0]])\n        else:\n            raise ValueError(f\"I don't know the word {c[0]}\")\n\ndef start(text):\n    try:\n        run(build(split_words(text)))\n    except ValueError as problem:\n        print(\"Sorry:\", problem)\n\nstart(\"to square [ repeat 4 [ forward 2 left ] ] square\")\nstart(\"left jmp\")",
+      "hints": [
+       "In `value`: if the word isn't in `boxes`, raise. `add` needs the same check. In `run`: put an `else:` at the end that raises.",
+       "In `build`: when the inside is finished and there are no words left, the `]` is missing.",
+       "`start` has a `try:` with the three jobs in it, and `except ValueError as problem:`."
+      ],
+      "code": "import robot\n\ndef split_words(text):\n    text = text.lower()\n    text = text.replace(\"[\", \" [ \").replace(\"]\", \" ] \")\n    return text.split()\n\ndef build(words):\n    commands = []\n    while words and words[0] != \"]\":\n        word = words.pop(0)\n        if word == \"forward\":\n            commands.append([\"forward\", words.pop(0)])\n        elif word in (\"set\", \"add\"):\n            commands.append([word, words.pop(0), words.pop(0)])\n        elif word in (\"repeat\", \"to\"):\n            what = words.pop(0)\n            words.pop(0)\n            inside = build(words)\n            words.pop(0)\n            commands.append([word, what, inside])\n        else:\n            commands.append([word])\n    return commands\n\nboxes = {}\nknown = {}\n\ndef value(word):\n    if word.isdigit():\n        return int(word)\n    return boxes[word]\n\ndef run(commands):\n    for c in commands:\n        if c[0] == \"forward\":\n            robot.forward(value(c[1]))\n        elif c[0] == \"left\":\n            robot.left()\n        elif c[0] == \"right\":\n            robot.right()\n        elif c[0] == \"set\":\n            boxes[c[1]] = value(c[2])\n        elif c[0] == \"add\":\n            boxes[c[1]] += value(c[2])\n        elif c[0] == \"repeat\":\n            for n in range(value(c[1])):\n                run(c[2])\n        elif c[0] == \"to\":\n            known[c[1]] = c[2]\n        elif c[0] in known:\n            run(known[c[0]])\n\nprogram = \"\"\"\nto square [ repeat 4 [ forward 2 left ] ]\nsquare left square\n\"\"\"\nrun(build(split_words(program)))\n"
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     "L3",
+     3,
+     "L4",
+     4,
+     "L5",
+     5,
+     "L6",
+     6
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "How a language works",
+      "text": "Python is a program too. Somebody wrote it. In this project you write a small language of your own, with loops, variables and new words, and your robot will obey it:\n\n`repeat 4 [ forward 2 left ]`\n\nEvery language does three jobs, one after the other:\n\n- **Split** the text into words. Programmers call them tokens.\n- **Build** the meaning: what belongs inside what?\n- **Run** it.\n\nYou'll build them in that order, in six pieces. This is a long project, with fewer hints than the others. Take a few days if you like.\n\n**Do these topics first:** Recursion, Dictionaries, Drive, and Class design, for `raise`.",
+      "walk": "text = \"forward 3 left\"\nwords = text.split()\ni = 0\nwhile i < len(words):\n    if words[i] == \"forward\":\n        print(\"drive\", int(words[i + 1]))\n        i += 2\n    else:\n        print(\"turn\")\n        i += 1",
+      "short": "Split, build, run. `i` is your finger on the word you're reading.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ]
+        ],
+        "",
+        "Job 1: split."
+       ],
+       [
+        3,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "We can't use a `for` loop, because some commands are longer than others."
+       ],
+       [
+        4,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "What kind of command is it?"
+       ],
+       [
+        6,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "drive 3\n",
+        "The next word is its number."
+       ],
+       [
+        7,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "",
+        "Jump over **two** words."
+       ],
+       [
+        4,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "",
+        "What kind of command is it?"
+       ],
+       [
+        9,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "turn\n",
+        ""
+       ],
+       [
+        10,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "3"
+         ]
+        ],
+        "",
+        "`left` is only one word."
+       ],
+       [
+        4,
+        [
+         [
+          "text",
+          "'forward 3 left'"
+         ],
+         [
+          "words",
+          "['forward', '3', 'left']"
+         ],
+         [
+          "i",
+          "3"
+         ]
+        ],
+        "",
+        "Not true any more, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Lists inside lists, from brackets",
+      "text": "Now the meaning. We want a list of commands, and each command is a small list too:\n\n`[\"forward\", 2]` or `[\"left\"]` or `[\"repeat\", 4, [ ... more commands ... ]]`\n\nWhat's inside a repeat is a program itself, so recursion fits perfectly. One question is left: when the inner call is finished, how does the outer one know where to go on? Use **one** list of words that everybody shares, and take words off the front with `pop(0)`. What's gone is done.",
+      "walk": "words = [\"a\", \"[\", \"b\", \"]\", \"c\"]\n\ndef build():\n    parts = []\n    while words and words[0] != \"]\":\n        w = words.pop(0)\n        if w == \"[\":\n            parts.append(build())\n            words.pop(0)\n        else:\n            parts.append(w)\n    return parts\n\nprint(build())",
+      "short": "A shared list, `pop(0)` to read, and a new call for each opening bracket.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "words",
+          "['a', '[', 'b', ']', 'c']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "words",
+          "['a', '[', 'b', ']', 'c']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        14,
+        [
+         [
+          "words",
+          "['a', '[', 'b', ']', 'c']"
+         ]
+        ],
+        "",
+        "Start with all the words."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['a', '[', 'b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "[]"
+         ]
+        ],
+        "",
+        "Each call builds its own list."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['a', '[', 'b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "[]"
+         ]
+        ],
+        "",
+        "Go on until there are no more words, or a bracket closes."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['[', 'b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "[]"
+         ],
+         [
+          "w",
+          "'a'"
+         ]
+        ],
+        "",
+        "Take the next word off the front."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['[', 'b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "[]"
+         ],
+         [
+          "w",
+          "'a'"
+         ]
+        ],
+        "",
+        "Does something open here?"
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['[', 'b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "['a']"
+         ],
+         [
+          "w",
+          "'a'"
+         ]
+        ],
+        "",
+        "Just a word."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['[', 'b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "['a']"
+         ],
+         [
+          "w",
+          "'a'"
+         ]
+        ],
+        "",
+        "Go on until there are no more words, or a bracket closes."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "['a']"
+         ],
+         [
+          "w",
+          "'['"
+         ]
+        ],
+        "",
+        "Take the next word off the front."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "['a']"
+         ],
+         [
+          "w",
+          "'['"
+         ]
+        ],
+        "",
+        "Does something open here?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "['a']"
+         ],
+         [
+          "w",
+          "'['"
+         ]
+        ],
+        "",
+        "Let another call build what's inside."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "[]"
+         ]
+        ],
+        "",
+        "Each call builds its own list."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['b', ']', 'c']"
+         ],
+         [
+          "parts",
+          "[]"
+         ]
+        ],
+        "",
+        "Go on until there are no more words, or a bracket closes."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[']', 'c']"
+         ],
+         [
+          "parts",
+          "[]"
+         ],
+         [
+          "w",
+          "'b'"
+         ]
+        ],
+        "",
+        "Take the next word off the front."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[']', 'c']"
+         ],
+         [
+          "parts",
+          "[]"
+         ],
+         [
+          "w",
+          "'b'"
+         ]
+        ],
+        "",
+        "Does something open here?"
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[']', 'c']"
+         ],
+         [
+          "parts",
+          "['b']"
+         ],
+         [
+          "w",
+          "'b'"
+         ]
+        ],
+        "",
+        "Just a word."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[']', 'c']"
+         ],
+         [
+          "parts",
+          "['b']"
+         ],
+         [
+          "w",
+          "'b'"
+         ]
+        ],
+        "",
+        "Not true any more, so this loop ends."
+       ],
+       [
+        12,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[']', 'c']"
+         ],
+         [
+          "parts",
+          "['b']"
+         ],
+         [
+          "w",
+          "'b'"
+         ],
+         [
+          "gives back",
+          "['b']"
+         ]
+        ],
+        "",
+        "Hand the list back to whoever asked."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[']', 'c']"
+         ],
+         [
+          "parts",
+          "['a', ['b']]"
+         ],
+         [
+          "w",
+          "'['"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['c']"
+         ],
+         [
+          "parts",
+          "['a', ['b']]"
+         ],
+         [
+          "w",
+          "'['"
+         ]
+        ],
+        "",
+        "Take off the closing bracket."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "['c']"
+         ],
+         [
+          "parts",
+          "['a', ['b']]"
+         ],
+         [
+          "w",
+          "'['"
+         ]
+        ],
+        "",
+        "Go on until there are no more words, or a bracket closes."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[]"
+         ],
+         [
+          "parts",
+          "['a', ['b']]"
+         ],
+         [
+          "w",
+          "'c'"
+         ]
+        ],
+        "",
+        "Take the next word off the front."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[]"
+         ],
+         [
+          "parts",
+          "['a', ['b']]"
+         ],
+         [
+          "w",
+          "'c'"
+         ]
+        ],
+        "",
+        "Does something open here?"
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[]"
+         ],
+         [
+          "parts",
+          "['a', ['b'], 'c']"
+         ],
+         [
+          "w",
+          "'c'"
+         ]
+        ],
+        "",
+        "Just a word."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[]"
+         ],
+         [
+          "parts",
+          "['a', ['b'], 'c']"
+         ],
+         [
+          "w",
+          "'c'"
+         ]
+        ],
+        "",
+        "Not true any more, so this loop ends."
+       ],
+       [
+        12,
+        [
+         [
+          "in",
+          "build"
+         ],
+         [
+          "words",
+          "[]"
+         ],
+         [
+          "parts",
+          "['a', ['b'], 'c']"
+         ],
+         [
+          "w",
+          "'c'"
+         ],
+         [
+          "gives back",
+          "['a', ['b'], 'c']"
+         ]
+        ],
+        "",
+        "Hand the list back to whoever asked."
+       ],
+       [
+        14,
+        [
+         [
+          "words",
+          "[]"
+         ]
+        ],
+        "['a', ['b'], 'c']\n",
+        "Back on this line, now that the function has finished."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Run what's inside",
+      "text": "You have a list of commands, and some hold more commands. To run a list, go through it. When you meet a repeat, run **its** list, as many times as it says. You know this shape already: it's the boxes inside boxes from Recursion.",
+      "walk": "def run(commands):\n    for c in commands:\n        if c[0] == \"twice\":\n            for n in range(2):\n                run(c[1])\n        else:\n            print(c[0], end=\" \")\n\nrun([[\"go\"], [\"twice\", [[\"hop\"]]]])",
+      "short": "Simple command: do it. A command with a list inside: call `run` with that list.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        9,
+        [],
+        "",
+        "The whole program goes in."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['go']"
+         ]
+        ],
+        "",
+        "The next command."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['go']"
+         ]
+        ],
+        "",
+        "The first item says what kind it is."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['go']"
+         ]
+        ],
+        "go ",
+        "A simple command: just do it."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['twice', [['hop']]]"
+         ]
+        ],
+        "",
+        "The next command."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['twice', [['hop']]]"
+         ]
+        ],
+        "",
+        "The first item says what kind it is."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['twice', [['hop']]]"
+         ],
+         [
+          "n",
+          "0"
+         ]
+        ],
+        "",
+        "Go round twice."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['twice', [['hop']]]"
+         ],
+         [
+          "n",
+          "0"
+         ]
+        ],
+        "",
+        "Run the list that's inside."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['hop']]"
+         ],
+         [
+          "c",
+          "['hop']"
+         ]
+        ],
+        "",
+        "The next command."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['hop']]"
+         ],
+         [
+          "c",
+          "['hop']"
+         ]
+        ],
+        "",
+        "The first item says what kind it is."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['hop']]"
+         ],
+         [
+          "c",
+          "['hop']"
+         ]
+        ],
+        "hop ",
+        "A simple command: just do it."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['hop']]"
+         ],
+         [
+          "c",
+          "['hop']"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['twice', [['hop']]]"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Go round twice."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['twice', [['hop']]]"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Run the list that's inside."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['hop']]"
+         ],
+         [
+          "c",
+          "['hop']"
+         ]
+        ],
+        "",
+        "The next command."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['hop']]"
+         ],
+         [
+          "c",
+          "['hop']"
+         ]
+        ],
+        "",
+        "The first item says what kind it is."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['hop']]"
+         ],
+         [
+          "c",
+          "['hop']"
+         ]
+        ],
+        "hop ",
+        "A simple command: just do it."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['hop']]"
+         ],
+         [
+          "c",
+          "['hop']"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['twice', [['hop']]]"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "run"
+         ],
+         [
+          "commands",
+          "[['go'], ['twice', [['hop']]]]"
+         ],
+         [
+          "c",
+          "['twice', [['hop']]]"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Boxes for your language",
+      "text": "A variable is a name with a value, and a dictionary holds exactly that. So **your** language's variables live in one of **Python's** dictionaries.\n\nNow a number in a program can be a real number like `3`, or a name like `n`. Write one small function that takes a word and gives its value. Then nothing else has to care which it is.\n\n`word.isdigit()` is True when a text has only digits.",
+      "walk": "boxes = {\"n\": 5}\n\ndef value(word):\n    if word.isdigit():\n        return int(word)\n    return boxes[word]\n\nprint(value(\"3\") + value(\"n\"))\nboxes[\"n\"] = value(\"n\") + 1\nprint(boxes)",
+      "short": "Variables are a dictionary. `value(word)` hides whether it's a number or a name.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "boxes",
+          "{'n': 5}"
+         ]
+        ],
+        "",
+        "The language has one variable so far, n."
+       ],
+       [
+        3,
+        [
+         [
+          "boxes",
+          "{'n': 5}"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        8,
+        [
+         [
+          "boxes",
+          "{'n': 5}"
+         ]
+        ],
+        "",
+        "One number and one name."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "value"
+         ],
+         [
+          "boxes",
+          "{'n': 5}"
+         ],
+         [
+          "word",
+          "'3'"
+         ]
+        ],
+        "",
+        "Is it a number?"
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "value"
+         ],
+         [
+          "boxes",
+          "{'n': 5}"
+         ],
+         [
+          "word",
+          "'3'"
+         ],
+         [
+          "gives back",
+          "3"
+         ]
+        ],
+        "",
+        "Yes, so turn it into one."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "value"
+         ],
+         [
+          "boxes",
+          "{'n': 5}"
+         ],
+         [
+          "word",
+          "'n'"
+         ]
+        ],
+        "",
+        "Is it a number?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "value"
+         ],
+         [
+          "boxes",
+          "{'n': 5}"
+         ],
+         [
+          "word",
+          "'n'"
+         ],
+         [
+          "gives back",
+          "5"
+         ]
+        ],
+        "",
+        "No, so it's a name. Look it up."
+       ],
+       [
+        8,
+        [
+         [
+          "boxes",
+          "{'n': 5}"
+         ]
+        ],
+        "8\n",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        9,
+        [
+         [
+          "boxes",
+          "{'n': 5}"
+         ]
+        ],
+        "",
+        "Changing a variable means changing the dictionary."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "value"
+         ],
+         [
+          "boxes",
+          "{'n': 5}"
+         ],
+         [
+          "word",
+          "'n'"
+         ]
+        ],
+        "",
+        "Is it a number?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "value"
+         ],
+         [
+          "boxes",
+          "{'n': 5}"
+         ],
+         [
+          "word",
+          "'n'"
+         ],
+         [
+          "gives back",
+          "5"
+         ]
+        ],
+        "",
+        "No, so it's a name. Look it up."
+       ],
+       [
+        9,
+        [
+         [
+          "boxes",
+          "{'n': 6}"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        10,
+        [
+         [
+          "boxes",
+          "{'n': 6}"
+         ]
+        ],
+        "{'n': 6}\n",
+        ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A language that can grow",
+      "text": "The best thing about Python is `def`: you can teach it new words. Yours can do that too, and it's less work than you'd think.\n\n`to square [ repeat 4 [ forward 2 left ] ]` means \"from now on, this is what square means\". Put the list of commands in a dictionary under its name. When a command comes that you don't know, look there.",
+      "walk": "known = {}\nknown[\"square\"] = [\"go\", \"turn\", \"go\", \"turn\"]\nfor word in [\"go\", \"square\"]:\n    if word in known:\n        for step in known[word]:\n            print(step, end=\" \")\n    else:\n        print(word, end=\" \")",
+      "short": "A new word is a name with a list of commands. To use it, run its list.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "known",
+          "{}"
+         ]
+        ],
+        "",
+        "No new words yet."
+       ],
+       [
+        2,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ]
+        ],
+        "",
+        "Learn a word: keep its list of commands."
+       ],
+       [
+        3,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'go'"
+         ]
+        ],
+        "",
+        "The next command."
+       ],
+       [
+        4,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'go'"
+         ]
+        ],
+        "",
+        "Is it one of the new words?"
+       ],
+       [
+        8,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'go'"
+         ]
+        ],
+        "go ",
+        "No, so it's a normal one."
+       ],
+       [
+        3,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ]
+        ],
+        "",
+        "The next command."
+       ],
+       [
+        4,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ]
+        ],
+        "",
+        "Is it one of the new words?"
+       ],
+       [
+        5,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'go'"
+         ]
+        ],
+        "",
+        "Then run its list."
+       ],
+       [
+        6,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'go'"
+         ]
+        ],
+        "go ",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'turn'"
+         ]
+        ],
+        "",
+        "Then run its list."
+       ],
+       [
+        6,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'turn'"
+         ]
+        ],
+        "turn ",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'go'"
+         ]
+        ],
+        "",
+        "Then run its list."
+       ],
+       [
+        6,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'go'"
+         ]
+        ],
+        "go ",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'turn'"
+         ]
+        ],
+        "",
+        "Then run its list."
+       ],
+       [
+        6,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'turn'"
+         ]
+        ],
+        "turn ",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'turn'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        3,
+        [
+         [
+          "known",
+          "{'square': ['go', 'turn', 'go', 'turn']}"
+         ],
+         [
+          "word",
+          "'square'"
+         ],
+         [
+          "step",
+          "'turn'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Kind error messages",
+      "text": "Try a program with a mistake, like `forwrd 3`. Right now your language says nothing, or it stops with a Python error that makes no sense to someone who only knows **your** language.\n\nGood languages are kind. They say what's wrong in their own words. You know `raise` from Class design. Raise an error of your own, and catch it in one place, where the program starts.",
+      "walk": "def speed(word):\n    if not word.isdigit():\n        raise ValueError(f\"{word} isn't a number\")\n    return int(word)\n\nfor word in [\"7\", \"fast\"]:\n    try:\n        print(speed(word))\n    except ValueError as problem:\n        print(\"Sorry:\", problem)",
+      "short": "`raise ValueError(\"what's wrong\")` where you notice it. `except ValueError as problem:` where you can tell the person.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        6,
+        [
+         [
+          "word",
+          "'7'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "word",
+          "'7'"
+         ]
+        ],
+        "",
+        "From here on, errors land in `except`."
+       ],
+       [
+        8,
+        [
+         [
+          "word",
+          "'7'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "speed"
+         ],
+         [
+          "word",
+          "'7'"
+         ]
+        ],
+        "",
+        "Is something wrong with it?"
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "speed"
+         ],
+         [
+          "word",
+          "'7'"
+         ],
+         [
+          "gives back",
+          "7"
+         ]
+        ],
+        "",
+        "All fine."
+       ],
+       [
+        8,
+        [
+         [
+          "word",
+          "'7'"
+         ]
+        ],
+        "7\n",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        6,
+        [
+         [
+          "word",
+          "'fast'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "word",
+          "'fast'"
+         ]
+        ],
+        "",
+        "From here on, errors land in `except`."
+       ],
+       [
+        8,
+        [
+         [
+          "word",
+          "'fast'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "speed"
+         ],
+         [
+          "word",
+          "'fast'"
+         ]
+        ],
+        "",
+        "Is something wrong with it?"
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "speed"
+         ],
+         [
+          "word",
+          "'fast'"
+         ]
+        ],
+        "",
+        "Yes. Stop, with a message that a person can understand."
+       ],
+       [
+        9,
+        [
+         [
+          "word",
+          "'fast'"
+         ],
+         [
+          "problem",
+          "ValueError(\"fast isn't a number\")"
+         ]
+        ],
+        "",
+        "`as problem` catches the error itself, with its message."
+       ],
+       [
+        10,
+        [
+         [
+          "word",
+          "'fast'"
+         ]
+        ],
+        "Sorry: fast isn't a number\n",
+        "Say it nicely. The program goes on."
+       ],
+       [
+        6,
+        [
+         [
+          "word",
+          "'fast'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "oxo",
+    "title": "Unbeatable",
+    "glyph": "O X O",
+    "blurb": "A noughts and crosses player that never loses",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Piece 1: the board",
+      "id": "oxo-1",
+      "text": "Write three functions:\n\n- `show(board)` prints the board as three lines\n- `free(board)` returns the list of empty squares, as numbers from 0 to 8\n- `place(board, i, mark)` returns the new board",
+      "code": "def show(board):\n    print(board)\n\ndef free(board):\n    return []\n\ndef place(board, i, mark):\n    return board\n\nboard = place(\".\" * 9, 4, \"X\")\nshow(board)\nprint(free(board))\n",
+      "check": "s = shown(fn(\"show\"), \"XO..X...O\")\nrows = [re.sub(r\"[^XO.]\", \"\", l) for l in s.split(\"\\n\")]\nrows = [l for l in rows if l]\nneed(rows == [\"XO.\", \".X.\", \"..O\"], \"show('XO..X...O') should print three lines: XO. then .X. then ..O. You can decorate them, but don't use other X, O or dot marks.\")\nf = fn(\"free\")\nfor b, w in [(\".\"*9,list(range(9))),(\"XO..X...O\",[2,3,5,6,7]),(\"XOXOXOOXO\",[])]:\n    need(list(call(f, b)) == w, f\"free('{b}') should be {w}, not {call(f, b)}.\")\nf = fn(\"place\")\nfor a, w in [((\".\"*9,0,\"X\"),\"X........\"),((\"X........\",8,\"O\"),\"X.......O\"),((\"XO..X...O\",3,\"O\"),\"XO.OX...O\")]:\n    need(call(f, *a) == w, f\"place{a} should be '{w}', not {call(f, *a)!r}.\")",
+      "solution": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nboard = place(\".\" * 9, 4, \"X\")\nshow(board)\nprint(free(board))",
+      "hints": [
+       "`free`: go through `range(9)` and keep the numbers where `board[i] == \".\"`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Piece 2: who won?",
+      "id": "oxo-2",
+      "text": "Write `winner(board)`. It returns `\"X\"`, `\"O\"` or `None`.\n\nThere are 8 lines that win: three rows, three columns, two diagonals. The first one is `(0, 1, 2)`. Draw the board with its numbers on paper and write down the other seven.",
+      "carry": true,
+      "check": "f = fn(\"winner\")\nL = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]\nfor l in L:\n    for m in \"XO\":\n        b = \"\".join(m if i in l else \".\" for i in range(9))\n        need(call(f, b) == m, f\"winner('{b}') should be {m}, not {call(f, b)}. Which line is missing?\")\nfor b in (\".\"*9, \"XOXXOOOXX\", \"XX.......\", \"XX.X..OO.\", \"..XX.....\"):\n    need(call(f, b) is None, f\"Nobody has won on '{b}', so winner should be None. I got {call(f, b)}.\")",
+      "solution": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nlines = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\n\ndef winner(board):\n    for a, b, c in lines:\n        if board[a] == board[b] == board[c] and board[a] != \".\":\n            return board[a]\n    return None\n\nprint(winner(\"XXXOO....\"))",
+      "hints": [
+       "Put the 8 lines in a list. For each line `a, b, c`: are the three squares the same, and not empty?",
+       "Python can compare three things at once: `board[a] == board[b] == board[c]`."
+      ],
+      "code": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nboard = place(\".\" * 9, 4, \"X\")\nshow(board)\nprint(free(board))\n"
+     },
+     {
+      "kind": "code",
+      "title": "Piece 3: how good is this board?",
+      "id": "oxo-3",
+      "text": "Write `score(board, me)`, where `me` is `\"X\"` or `\"O\"` and it's their turn. It returns 1, 0 or -1, if both players play as well as they can.\n\nThe easy cases: if the other player has just won, it's -1. If the board is full, it's 0.\n\nFrom an empty board there are half a million ways to go. Use a **memo** with `(board, me)` as the key, and only about 5,000 boards are left.",
+      "carry": true,
+      "check": "f = fn(\"score\")\nfor b, m, w in [(\"XX.OO....\",\"X\",1),(\"XX.OO....\",\"O\",1),(\"XOXXOOOXX\",\"X\",0),(\"OOO.X.X.X\",\"X\",-1),(\"X...O...X\",\"O\",0),(\"X.X.O....\",\"O\",0),(\"X.X.O...X\",\"O\",-1),(\"XX.X.OO..\",\"O\",1)]:\n    got = call(f, b, m)\n    need(got == w, f\"score('{b}', '{m}') should be {w}, not {got}.\")\ngot = fast(f, \".\" * 9, \"X\")\nneed(got == 0, f\"If both play well from the empty board, it's a draw. So score should be 0, not {got}.\")",
+      "solution": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nlines = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\n\ndef winner(board):\n    for a, b, c in lines:\n        if board[a] == board[b] == board[c] and board[a] != \".\":\n            return board[a]\n    return None\n\nmemo = {}\n\ndef score(board, me):\n    other = \"O\" if me == \"X\" else \"X\"\n    if winner(board) == other:\n        return -1\n    if not free(board):\n        return 0\n    if (board, me) not in memo:\n        memo[(board, me)] = max([-score(place(board, i, me), other) for i in free(board)])\n    return memo[(board, me)]\n\nprint(score(\"XX.OO....\", \"X\"))\nprint(score(\".\" * 9, \"X\"))",
+      "hints": [
+       "The other player: `other = \"O\" if me == \"X\" else \"X\"`.",
+       "Easy cases first. Then `max` of `-score(place(board, i, me), other)` for every free square i.",
+       "Store the answer in the memo just before you return it, and look there first."
+      ],
+      "code": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nlines = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\n\ndef winner(board):\n    for a, b, c in lines:\n        if board[a] == board[b] == board[c] and board[a] != \".\":\n            return board[a]\n    return None\n\nprint(winner(\"XXXOO....\"))\n"
+     },
+     {
+      "kind": "code",
+      "title": "Piece 4: the best move",
+      "id": "oxo-4",
+      "text": "Write `best_move(board, me)`. It returns the number of the square to play, the one with the best score.\n\nI'll test it by playing **every possible game** against it, going first and going second. It isn't allowed to lose a single one.",
+      "carry": true,
+      "check": "f = fn(\"best_move\")\nfor b, m, w in [(\"OX.XO.X..\",\"O\",8),(\"X.X.O....\",\"O\",1),(\"X...O.X..\",\"O\",3)]:\n    got = call(f, b, m)\n    need(got == w, f\"best_move('{b}', '{m}') should be {w}, not {got}.\")\nW = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]\ndef won(b): return next((b[x] for x, y, z in W if b[x] == b[y] == b[z] != \".\"), None)\nseen = {}\ndef play(b, me, turn):\n    if (b, me, turn) in seen: return\n    seen[b, me, turn] = 1\n    other = \"XO\"[me == \"X\"]\n    need(won(b) != other, f\"I played against it and won, with this board: {b[:3]} / {b[3:6]} / {b[6:]}.\")\n    if won(b) or \".\" not in b: return\n    if turn == me:\n        i = f(b, me)\n        need(isinstance(i, int) and 0 <= i < 9 and b[i] == \".\", f\"best_move('{b}', '{me}') gave {i}, and that isn't a free square.\")\n        play(b[:i] + me + b[i+1:], me, other)\n    else:\n        for i in range(9):\n            if b[i] == \".\": play(b[:i] + other + b[i+1:], me, me)\nplay(\".\" * 9, \"X\", \"X\")\nplay(\".\" * 9, \"O\", \"X\")",
+      "solution": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nlines = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\n\ndef winner(board):\n    for a, b, c in lines:\n        if board[a] == board[b] == board[c] and board[a] != \".\":\n            return board[a]\n    return None\n\nmemo = {}\n\ndef score(board, me):\n    other = \"O\" if me == \"X\" else \"X\"\n    if winner(board) == other:\n        return -1\n    if not free(board):\n        return 0\n    if (board, me) not in memo:\n        memo[(board, me)] = max([-score(place(board, i, me), other) for i in free(board)])\n    return memo[(board, me)]\n\ndef best_move(board, me):\n    other = \"O\" if me == \"X\" else \"X\"\n    best, best_score = None, -2\n    for i in free(board):\n        s = -score(place(board, i, me), other)\n        if s > best_score:\n            best, best_score = i, s\n    return best\n\nprint(best_move(\"XX.OO....\", \"O\"))",
+      "hints": [
+       "Go through the free squares. The score of a move is `-score(place(board, i, me), other)`. Keep the square with the highest."
+      ],
+      "code": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nlines = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\n\ndef winner(board):\n    for a, b, c in lines:\n        if board[a] == board[b] == board[c] and board[a] != \".\":\n            return board[a]\n    return None\n\nmemo = {}\n\ndef score(board, me):\n    other = \"O\" if me == \"X\" else \"X\"\n    if winner(board) == other:\n        return -1\n    if not free(board):\n        return 0\n    if (board, me) not in memo:\n        memo[(board, me)] = max([-score(place(board, i, me), other) for i in free(board)])\n    return memo[(board, me)]\n\nprint(score(\"XX.OO....\", \"X\"))\nprint(score(\".\" * 9, \"X\"))\n"
+     },
+     {
+      "kind": "code",
+      "title": "Piece 5: play it",
+      "id": "oxo-5",
+      "text": "Now make it a game. You are X and go first. Show the board, ask for a square, and let the computer answer with `best_move`. If you type something that isn't a free square, ask again. `text.isdigit()` is True when a text has only digits, so it tells you if `int(text)` is safe.\n\nAt the end, show the board and print a line with `win`, `lose` or `draw` in it, as you see it: you win, you lose, or it's a draw. Then challenge your family.",
+      "carry": true,
+      "answers": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "check": "W = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]\ndef won(b): return next((b[x] for x, y, z in W if b[x] == b[y] == b[z] != \".\"), None)\ndef game(moves, told):\n    r = run(*moves)\n    need(r.error is None, f\"I typed {told}, and it crashed. {r.error and (r.error['raw'] or r.error['help'])}\")\n    at = [i for i, l in enumerate(r.lines) if re.fullmatch(r\"[XO.|\\s+\\-\\[\\]',\\d]+\", l) and len(re.sub(r\"[^XO.]\", \"\", l)) == 3]\n    need(len(at) >= 6, \"Show the board before each of my turns, and at the end.\")\n    b = \"\".join(re.sub(r\"[^XO.]\", \"\", r.lines[i]) for i in at[-3:])\n    need(won(b) or \".\" not in b, f\"The last board you showed is {b[:3]} / {b[3:6]} / {b[6:]}, and that game isn't over. Show the board at the end too.\")\n    end = \" \".join(r.lines[at[-1] + 1:]).lower()\n    need(won(b) != \"X\", \"I won! The computer should always play the square that best_move gives.\")\n    real = {\"X\": \"win\", \"O\": \"lose\", None: \"draw\"}[won(b)]\n    said = {w for w, p in ((\"win\", r\"\\bwin\\b\"), (\"lose\", r\"\\b(lose|lost)\\b\"), (\"draw\", r\"\\bdraw\\b\")) if re.search(p, end)}\n    need(said == {real}, f\"The last board was {b[:3]} / {b[3:6]} / {b[6:]}. For me that's a {real}, so say {real} after the board. You said: {end or 'nothing'}\")\nbest = fn(\"best_move\")\ngame(\"hello 99 0 0 1 2 3 4 5 6 7 8\".split(), \"hello, 99, and then every number from 0 to 8\")\ngame(\"4 0 1 2 3 5 6 7 8\".split(), \"4, and then the other numbers\")\nb, mine = \".\" * 9, []\nwhile not won(b) and \".\" in b:\n    me = \"XO\"[b.count(\".\") % 2 == 0]\n    i = best(b, me); b = b[:i] + me + b[i+1:]\n    if me == \"X\": mine.append(str(i))\ngame(mine + list(\"012345678\"), \"the best moves I could find, so that it ends in a draw\")",
+      "solution": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nlines = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\n\ndef winner(board):\n    for a, b, c in lines:\n        if board[a] == board[b] == board[c] and board[a] != \".\":\n            return board[a]\n    return None\n\nmemo = {}\n\ndef score(board, me):\n    other = \"O\" if me == \"X\" else \"X\"\n    if winner(board) == other:\n        return -1\n    if not free(board):\n        return 0\n    if (board, me) not in memo:\n        memo[(board, me)] = max([-score(place(board, i, me), other) for i in free(board)])\n    return memo[(board, me)]\n\ndef best_move(board, me):\n    other = \"O\" if me == \"X\" else \"X\"\n    best, best_score = None, -2\n    for i in free(board):\n        s = -score(place(board, i, me), other)\n        if s > best_score:\n            best, best_score = i, s\n    return best\n\nboard = \".\" * 9\nwhile winner(board) is None and free(board):\n    show(board)\n    text = input(\"Your square, 0 to 8: \")\n    while not (text.isdigit() and int(text) in free(board)):\n        text = input(\"That one isn't free. Try again: \")\n    board = place(board, int(text), \"X\")\n    if winner(board) is None and free(board):\n        board = place(board, best_move(board, \"O\"), \"O\")\n\nshow(board)\nif winner(board) == \"X\":\n    print(\"You win!\")\nelif winner(board) == \"O\":\n    print(\"You lose!\")\nelse:\n    print(\"It's a draw.\")",
+      "hints": [
+       "Loop `while winner(board) is None and free(board):`. In it: your turn, then the computer's turn, if the game isn't over yet.",
+       "For your turn: ask until the answer is right. `text.isdigit() and int(text) in free(board)` checks both things."
+      ],
+      "code": "def show(board):\n    for row in range(3):\n        print(board[row * 3:row * 3 + 3])\n\ndef free(board):\n    return [i for i in range(9) if board[i] == \".\"]\n\ndef place(board, i, mark):\n    return board[:i] + mark + board[i + 1:]\n\nlines = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\n\ndef winner(board):\n    for a, b, c in lines:\n        if board[a] == board[b] == board[c] and board[a] != \".\":\n            return board[a]\n    return None\n\nmemo = {}\n\ndef score(board, me):\n    other = \"O\" if me == \"X\" else \"X\"\n    if winner(board) == other:\n        return -1\n    if not free(board):\n        return 0\n    if (board, me) not in memo:\n        memo[(board, me)] = max([-score(place(board, i, me), other) for i in free(board)])\n    return memo[(board, me)]\n\ndef best_move(board, me):\n    other = \"O\" if me == \"X\" else \"X\"\n    best, best_score = None, -2\n    for i in free(board):\n        s = -score(place(board, i, me), other)\n        if s > best_score:\n            best, best_score = i, s\n    return best\n\nprint(best_move(\"XX.OO....\", \"O\"))\n"
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     "L2",
+     3,
+     4,
+     5
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "A board in nine letters",
+      "text": "In this project you build a computer player that **can't be beaten**. It doesn't know any tricks. It looks at every way the game could go, right to the end, and picks the best.\n\nFirst, the board. One piece of text with 9 characters is enough: the first three are the top row. A dot is an empty square. Text can be a dictionary key, and that will be useful later.\n\nText can't be changed, so to make a move, build a **new** one: what's before the square, the new mark, and what's after it.\n\n**Do these topics first:** Recursion, Never solve it twice.",
+      "walk": "board = \"X...O....\"\ni = 2\nnew = board[:i] + \"X\" + board[i + 1:]\nprint(new[0:3])\nprint(new[3:6])\nprint(new[6:9])",
+      "short": "`board[:i] + mark + board[i + 1:]` is the board after the move. The old board is still there.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "board",
+          "'X...O....'"
+         ]
+        ],
+        "",
+        "X in the top left corner, O in the middle."
+       ],
+       [
+        2,
+        [
+         [
+          "board",
+          "'X...O....'"
+         ],
+         [
+          "i",
+          "2"
+         ]
+        ],
+        "",
+        "X wants the top right square. The squares are numbered 0 to 8."
+       ],
+       [
+        3,
+        [
+         [
+          "board",
+          "'X...O....'"
+         ],
+         [
+          "i",
+          "2"
+         ],
+         [
+          "new",
+          "'X.X.O....'"
+         ]
+        ],
+        "",
+        "Everything before square 2, then X, then everything after it."
+       ],
+       [
+        4,
+        [
+         [
+          "board",
+          "'X...O....'"
+         ],
+         [
+          "i",
+          "2"
+         ],
+         [
+          "new",
+          "'X.X.O....'"
+         ]
+        ],
+        "X.X\n",
+        "The top row."
+       ],
+       [
+        5,
+        [
+         [
+          "board",
+          "'X...O....'"
+         ],
+         [
+          "i",
+          "2"
+         ],
+         [
+          "new",
+          "'X.X.O....'"
+         ]
+        ],
+        ".O.\n",
+        "The middle row."
+       ],
+       [
+        6,
+        [
+         [
+          "board",
+          "'X...O....'"
+         ],
+         [
+          "i",
+          "2"
+         ],
+         [
+          "new",
+          "'X.X.O....'"
+         ]
+        ],
+        "...\n",
+        "The bottom row."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Think like both players",
+      "text": "How good is a board for the player whose turn it is? Give it a number: **1** if they can win, **0** if it will be a draw, **-1** if they'll lose.\n\nTry each move. After it, it's the **other** player's turn, so ask the same question for them. What's good for them is bad for you, so put a **minus** in front. Then take the best of all your moves. This is called minimax, and early chess computers used it.\n\nYou'll need to know who the other player is. An `if` in one line does it: `other = \"O\" if me == \"X\" else \"X\"`.\n\nTo see it work, here's a tiny game. There are some stones. You take 1 or 2. Whoever takes the last one wins.",
+      "walk": "def score(stones):\n    if stones == 0:\n        return -1\n    results = []\n    for take in [1, 2]:\n        if take <= stones:\n            results.append(-score(stones - take))\n    return max(results)\n\nprint(score(2))",
+      "short": "`score = the biggest of -score(board after my move)`. Game over is the easy case.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        10,
+        [],
+        "",
+        "Two stones, and it's my turn."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left? Then the other player took the last one."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[]"
+         ]
+        ],
+        "",
+        "We'll collect how each move ends."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[]"
+         ],
+         [
+          "take",
+          "1"
+         ]
+        ],
+        "",
+        "Try the next move."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[]"
+         ],
+         [
+          "take",
+          "1"
+         ]
+        ],
+        "",
+        "Are there enough stones?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[]"
+         ],
+         [
+          "take",
+          "1"
+         ]
+        ],
+        "",
+        "How good is it for the **other** player? Turn the sign round."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ]
+        ],
+        "",
+        "Nothing left? Then the other player took the last one."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[]"
+         ]
+        ],
+        "",
+        "We'll collect how each move ends."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[]"
+         ],
+         [
+          "take",
+          "1"
+         ]
+        ],
+        "",
+        "Try the next move."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[]"
+         ],
+         [
+          "take",
+          "1"
+         ]
+        ],
+        "",
+        "Are there enough stones?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[]"
+         ],
+         [
+          "take",
+          "1"
+         ]
+        ],
+        "",
+        "How good is it for the **other** player? Turn the sign round."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "0"
+         ]
+        ],
+        "",
+        "Nothing left? Then the other player took the last one."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "0"
+         ],
+         [
+          "gives back",
+          "-1"
+         ]
+        ],
+        "",
+        "So the player whose turn it is has lost."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[1]"
+         ],
+         [
+          "take",
+          "1"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[1]"
+         ],
+         [
+          "take",
+          "2"
+         ]
+        ],
+        "",
+        "Try the next move."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[1]"
+         ],
+         [
+          "take",
+          "2"
+         ]
+        ],
+        "",
+        "Are there enough stones?"
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[1]"
+         ],
+         [
+          "take",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "1"
+         ],
+         [
+          "results",
+          "[1]"
+         ],
+         [
+          "take",
+          "2"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        "We play our best move."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[-1]"
+         ],
+         [
+          "take",
+          "1"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[-1]"
+         ],
+         [
+          "take",
+          "2"
+         ]
+        ],
+        "",
+        "Try the next move."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[-1]"
+         ],
+         [
+          "take",
+          "2"
+         ]
+        ],
+        "",
+        "Are there enough stones?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[-1]"
+         ],
+         [
+          "take",
+          "2"
+         ]
+        ],
+        "",
+        "How good is it for the **other** player? Turn the sign round."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "0"
+         ]
+        ],
+        "",
+        "Nothing left? Then the other player took the last one."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "0"
+         ],
+         [
+          "gives back",
+          "-1"
+         ]
+        ],
+        "",
+        "So the player whose turn it is has lost."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[-1, 1]"
+         ],
+         [
+          "take",
+          "2"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[-1, 1]"
+         ],
+         [
+          "take",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "score"
+         ],
+         [
+          "stones",
+          "2"
+         ],
+         [
+          "results",
+          "[-1, 1]"
+         ],
+         [
+          "take",
+          "2"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        "We play our best move."
+       ],
+       [
+        10,
+        [],
+        "1\n",
+        "I can win: take both."
        ]
       ]
      }

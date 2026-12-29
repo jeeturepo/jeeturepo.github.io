@@ -537,6 +537,27 @@ def execute(src, r):
             shutil.rmtree(folder, ignore_errors=True)
 
 
+builtins._kit_tick = [].clear
+
+
+def stoppable(src):
+    """Pyodide looks at the clock when a loop goes round or a built-in is called, but not when one Python
+    function calls another. So every function starts with a call that does nothing."""
+    tree = ast.parse(src, FILE)
+    for d in [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda))]:
+        tick = ast.parse("(_kit_tick(), 0)[1]").body[0]
+        for n in ast.walk(tick):
+            if hasattr(n, "lineno"):
+                n.lineno = n.end_lineno = d.lineno
+        if isinstance(d, ast.Lambda):
+            tick.value.value.elts[1] = d.body
+            d.body = tick.value
+        else:
+            tick.value = tick.value.value.elts[0]
+            d.body.insert(0 if ast.get_docstring(d, clean=False) is None else 1, tick)
+    return tree
+
+
 def execute_here(src, r):
     global NOW
     before = NOW
@@ -547,7 +568,7 @@ def execute_here(src, r):
     keep = {k: getattr(random, k) for k in ("randint", "choice", "shuffle", "random")}
     r.ns = {"__name__": "__main__", "__builtins__": builtins}
     try:
-        code = compile(src + ("\n" + r.tail if r.tail else ""), FILE, "exec")
+        code = compile(stoppable(src + ("\n" + r.tail if r.tail else "")), FILE, "exec")
         js.kit_limit(MAX_SECONDS)
         exec(code, r.ns)
     except NeedInput:
@@ -723,9 +744,21 @@ def check_step(src, r, check, world):
             raise CheckFail(f"I tried {', '.join(f'{k} = {v!r}' for k, v in values.items())} and it crashed. {x.error['raw'] or x.error['help']}")
         return x
 
+    harmless = {"abs", "dict", "enumerate", "float", "int", "len", "list", "max", "min", "range", "set", "sorted", "str", "sum", "tuple", "zip"}
+
     def parts_only():
-        keep = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom, ast.FunctionDef, ast.ClassDef))
-                or isinstance(n, ast.Assign) and not any(isinstance(c, ast.Call) for c in ast.walk(n))]
+        keep, made, gone = [], set(), set()  # gone: names that only lines left out have made
+        for n in tree.body:
+            names = [c for c in ast.walk(n) if isinstance(c, ast.Name)]
+            stored = {c.id for c in names if isinstance(c.ctx, ast.Store)}
+            if isinstance(n, (ast.Import, ast.ImportFrom, ast.FunctionDef, ast.ClassDef)):
+                keep.append(n)
+            elif (isinstance(n, ast.Assign) and not {c.id for c in names} & gone
+                    and all(getattr(c.func, "id", None) in harmless for c in ast.walk(n) if isinstance(c, ast.Call))):
+                keep.append(n)
+                made |= stored
+            else:
+                gone |= stored - made
         return "\n".join(ast.unparse(n) for n in keep)
 
     def run_world(m, extra=None):
@@ -736,13 +769,17 @@ def check_step(src, r, check, world):
             raise CheckFail(f"I can't find {name}. Check the name is exactly right.")
         return r.ns[name]
 
-    def guarded(f, a):
+    def guarded(f, a, seconds=None):
         global NOW
+        a = copy.deepcopy(a)
         before, NOW = NOW, Run(world=world)
         try:
-            js.kit_limit(MAX_SECONDS)
-            v = f(*copy.deepcopy(a))
+            js.kit_limit(seconds or MAX_SECONDS)
+            began = time.monotonic()
+            v = f(*a)
             js.kit_limit(0)
+            if seconds and time.monotonic() - began > seconds:
+                raise KeyboardInterrupt
             return v, NOW.out
         except NeedInput:
             raise CheckFail("Your function asked for input. It should use what's in the brackets instead.")
@@ -750,6 +787,8 @@ def check_step(src, r, check, world):
             raise
         except KeyboardInterrupt:
             js.kit_limit(0)
+            if seconds:
+                raise CheckFail("The answers are right for small ones, but on a big one it's too slow. Which work is done again and again?")
             raise CheckFail(f"{getattr(f, '__name__', 'It')}({', '.join(map(repr, a))}) never finished. Is there a loop that never ends?")
         except Exception as e:
             x = explain(e, src)
@@ -758,6 +797,14 @@ def check_step(src, r, check, world):
         finally:
             js.kit_limit(0)
             NOW = before
+
+    def fast(f, *a, seconds=1):
+        """Calls a function with a big input. Too slow is a fail."""
+        try:
+            return guarded(f, a, seconds)[0]
+        except CheckFail as e:
+            text = str(e)  # don't show thousands of numbers
+            raise CheckFail(text if len(text) < 300 else "On a big one it crashed. " + text.rsplit(") crashed. ", 1)[-1])
 
     def parts(*names):
         """The learner's imports, functions and classes, without the lines that use them."""
@@ -789,7 +836,7 @@ def check_step(src, r, check, world):
         raise CheckFail(f"I can't find a function called {name}.")
 
     env = dict(
-        need=need, parts=parts, take=take, run=run, run_src=run_src, run_world=run_world, fn=fn, def_src=def_src,
+        need=need, re=re, fast=fast, parts=parts, take=take, run=run, run_src=run_src, run_world=run_world, fn=fn, def_src=def_src,
         call=lambda f, *a: guarded(f, a)[0], shown=lambda f, *a: guarded(f, a)[1],
         has=lambda *k: any(type(n).__name__ in k for n in ast.walk(tree)),
         calls=lambda *k: any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) in k or getattr(n.func, "attr", None) in k)
