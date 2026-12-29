@@ -1,6 +1,6 @@
 # Runs a learner's program inside Pyodide and checks it. Talks to the page through
 # two functions the worker provides: kit_emit(text) and kit_need(prompt).
-import ast, builtins, copy, io, json, math, random, re, sys, time, traceback, types
+import ast, builtins, copy, io, json, math, os, random, re, shutil, sys, tempfile, time, traceback, types
 
 import js
 
@@ -36,7 +36,7 @@ class Run:
         self.world = World(world) if world else None
         self.pens = 0
         self.segs, self.starts, self.first, self.end = 0, set(), None, (0.0, 0.0)
-        self.error, self.ns = None, {}
+        self.error, self.ns, self.files = None, {}, {}
 
     # output
     def write(self, s):
@@ -228,6 +228,15 @@ def make_robot():
             w.moves += 1
             NOW.event("go", x, y)
 
+    def face(dx, dy):
+        """Turn to face right (1, 0), down (0, 1), left (-1, 0) or up (0, -1)."""
+        w = bot()
+        if (dx, dy) not in DIRS:
+            raise ValueError(f"robot.face needs (1, 0), (0, 1), (-1, 0) or (0, -1), not ({dx}, {dy})")
+        turn = (DIRS.index((dx, dy)) - w.d) % 4
+        for _ in range(1 if turn == 3 else turn):
+            left() if turn == 3 else right()
+
     def left():
         """Turn left on the spot."""
         w = bot()
@@ -272,7 +281,7 @@ def make_robot():
         bot()
         NOW.event("say", " ".join(map(str, words))[:60])
 
-    for f in (forward, back, left, right, distance, colour, at_goal, on_bolt, pick_up, say):
+    for f in (forward, back, face, left, right, distance, colour, at_goal, on_bolt, pick_up, say):
         setattr(m, f.__name__, f)
     m.color, m.turn_left, m.turn_right, m.pickup = colour, left, right, pick_up
     return m
@@ -488,7 +497,50 @@ def make_turtle():
 
 # ---------------------------------------------------------------- running
 
+HOME = os.path.join(tempfile.gettempdir(), "my-files")  # the learner's files, kept between runs
+before_run = {}  # what was there when the program first started
+
+
+def read_files(folder):
+    found = {}
+    for name in os.listdir(folder):
+        path = os.path.join(folder, name)
+        if os.path.isfile(path) and os.path.getsize(path) < 1_000_000:
+            with open(path, "rb") as f:
+                found[name] = f.read()
+    return found
+
+
+def live_folder(first):
+    """A program that asks for input is run again from the top, so its files must go back too."""
+    global before_run
+    os.makedirs(HOME, exist_ok=True)
+    if first:
+        before_run = read_files(HOME)
+    else:
+        shutil.rmtree(HOME, ignore_errors=True)
+        os.makedirs(HOME)
+        for name, data in before_run.items():
+            with open(os.path.join(HOME, name), "wb") as f:
+                f.write(data)
+    return HOME
+
+
 def execute(src, r):
+    """Runs a program in its own folder: the learner's, or an empty one for a check."""
+    folder = live_folder(not r.inputs) if r.live else tempfile.mkdtemp()
+    came_from = os.getcwd()
+    os.chdir(folder)
+    try:
+        return execute_here(src, r)
+    finally:
+        r.files = {k: v.decode("utf-8", "replace") for k, v in read_files(folder).items()}
+        os.chdir(came_from)
+        if not r.live:
+            shutil.rmtree(folder, ignore_errors=True)
+
+
+def execute_here(src, r):
     global NOW
     before = NOW
     NOW = r
@@ -584,6 +636,10 @@ def explain(e, src):
             h = f"Python doesn't know the name {n}. Did you mean {s}?"
         else:
             h = f"Python doesn't know the name {n}. If it's text, it needs quotes. If it's a variable, make it first."
+    elif isinstance(e, FileNotFoundError):
+        h = f"There's no file called {os.path.basename(str(e.filename))}. Check the name, or make the file first."
+    elif isinstance(e, StopIteration):
+        h = "next() asked for another value, but the generator has finished."
     elif isinstance(e, ZeroDivisionError):
         h = "You can't divide by zero. Check for 0 before you divide."
     elif isinstance(e, IndexError):
@@ -704,6 +760,29 @@ def check_step(src, r, check, world):
             js.kit_limit(0)
             NOW = before
 
+    def parts(*names):
+        """The learner's imports, functions and classes, without the lines that use them."""
+        for name in names:
+            fn(name)
+        return parts_only()
+
+    def take(values, most):
+        """The first few values of a generator, however long it is."""
+        got = []
+        try:
+            js.kit_limit(MAX_SECONDS)
+            for v in values:
+                got.append(v)
+                if len(got) >= most:
+                    break
+        except KeyboardInterrupt:
+            raise CheckFail("Your generator never gave its next value. Is there a loop with no yield?")
+        except Exception as e:
+            raise CheckFail(f"Your generator crashed. {explain(e, src)['raw']}")
+        finally:
+            js.kit_limit(0)
+        return got
+
     def def_src(name):
         for n in ast.walk(tree):
             if isinstance(n, ast.FunctionDef) and n.name == name:
@@ -711,7 +790,7 @@ def check_step(src, r, check, world):
         raise CheckFail(f"I can't find a function called {name}.")
 
     env = dict(
-        need=need, run=run, run_src=run_src, run_world=run_world, fn=fn, def_src=def_src,
+        need=need, parts=parts, take=take, run=run, run_src=run_src, run_world=run_world, fn=fn, def_src=def_src,
         call=lambda f, *a: guarded(f, a)[0], shown=lambda f, *a: guarded(f, a)[1],
         has=lambda *k: any(type(n).__name__ in k for n in ast.walk(tree)),
         calls=lambda *k: any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) in k or getattr(n.func, "attr", None) in k)

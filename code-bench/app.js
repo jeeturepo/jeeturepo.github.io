@@ -108,6 +108,8 @@ async function route() {
   try { areas = await lessons(pack.id); }
   catch { app.innerHTML = `<section class="card"><h1>Can't open the lessons</h1><p>Connect to the internet once, then try again.</p><button class="big" onclick="location.reload()">Try again</button></section>`; return; }
   if (me().lang !== pack.id) { me().lang = pack.id; save(); }
+  // iPads give back a big engine's memory only when the page reloads, so do that when switching to or from one
+  if (Object.keys(engines).some(x => x !== pack.id && (pack.optional || packOf(x).optional))) { flushSave(); return location.reload(); }
   if (missing(pack)) Object.keys(engines).forEach(x => { engines[x].close(); delete engines[x]; });
   else engine(pack.id).onstate = () => {}; // start warming up early
   if (b === 'play') playground(pack);
@@ -168,7 +170,8 @@ function learn(pack, topics, topicId, n = 0) {
       const row = rows[at - 1], lines = d.querySelectorAll('.walk .code div'), printed = rows.slice(0, at).map(r => r[2]).join('');
       lines.forEach((l, i) => l.classList.toggle('now', !!row && i + 1 === row[0]));
       if (row) { const l = lines[row[0] - 1], p = $('.walk .code', d); if (p.scrollHeight > p.clientHeight) p.scrollTop = l.offsetTop - p.clientHeight / 2; }
-      const old = Object.fromEntries((rows[at - 2]?.[1] || [])), place = row?.[1].find(b => b[0] === 'in')?.[1];
+      const inside = r => r?.[1].find(b => b[0] === 'in')?.[1], place = inside(row);
+      const old = Object.fromEntries(rows.slice(0, Math.max(0, at - 1)).findLast(r => inside(r) === place)?.[1] || []);
       $('.boxes', d).innerHTML = `<p class="say">${row ? inline(row[3] || (row[2] ? 'It prints.' : 'This line runs.')) : 'Press Next line and watch what each line does.'}</p>
         ${place ? `<p class="place">Inside ${esc(place)}()</p>` : ''}<div class="vars">${(row?.[1] || []).filter(b => b[0] !== 'in').map(([k, v]) => `<div class="${old[k] !== v ? 'fresh' : ''}${k === 'gives back' ? ' ret' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
         ${rows.some(r => r[2]) ? `<div class="printed"><b>Printed so far</b><pre>${esc(printed)}</pre></div>` : ''}`;
@@ -206,7 +209,7 @@ function home(pack, areas) {
       <canvas id="demo" aria-hidden="true"></canvas></div></header>
     ${ipad && !standalone && off.s !== 'na' ? `<aside class="tip"><b>Put it on your Home Screen to use it offline.</b> Tap Share, then Add to Home Screen. Open it from the new icon once while you're online, and wait for "Works offline".</aside>` : ''}
     ${needsOf(pack).length && off.s !== 'na' ? `<aside class="tip getbox" data-id="${pack.id}">${getBox(pack)}</aside>` : ''}
-    ${areas.map((a, n) => `<section class="area c${n % 5}"><h2>${esc(a.title)}</h2><p>${esc(a.blurb)}</p><div class="tiles">${a.topics.map(t => {
+    ${areas.map((a, n) => `<section class="area c${n % 6}"><h2>${esc(a.title)}</h2><p>${esc(a.blurb)}</p><div class="tiles">${a.topics.map(t => {
       const k = t.steps.filter(s => p.done[s.id]).length, d = finished(p, t);
       return `<button class="tile${d ? ' done' : ''}" data-go="#/${pack.id}/${t.id}/${Math.max(0, d ? 0 : t.steps.findIndex(s => !p.done[s.id])) + 1}"><code>${esc(t.glyph)}</code><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span>
         <em>${d ? (p.known[t.id] && !k ? 'Known already' : 'Done') : k ? `${k} of ${t.steps.length} done` : `${t.steps.length} pieces`}</em></button>`; }).join('')}</div></section>`).join('')}`;
