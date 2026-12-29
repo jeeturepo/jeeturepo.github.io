@@ -15607,11 +15607,26 @@
          ],
          [
           "self",
-          "Robot()"
+          "Motor()"
          ]
         ],
         "",
         "This robot has a motor on its left."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "__init__"
+         ],
+         [
+          "self",
+          "Robot()"
+         ]
+        ],
+        "",
+        "It learns how to set up a motor."
        ],
        [
         3,
@@ -15626,7 +15641,7 @@
          ]
         ],
         "",
-        "A new motor stands still."
+        "Back on this line, now that the function has finished."
        ],
        [
         7,

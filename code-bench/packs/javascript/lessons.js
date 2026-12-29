@@ -50,6 +50,20 @@
      2,
      3
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "console.log(\"Go\", \"robot\");\nconsole.log(\"2\" + \"2\");\n",
+     "options": [
+      "Go robot 22",
+      "Go robot 4",
+      "Gorobot 22",
+      "Error"
+     ],
+     "why": "`console.log()` puts a space between things, like Python's `print()`. Adding two pieces of text joins them.",
+     "answer": 0
+    },
     "learn": [
      {
       "kind": "learn",
@@ -78,21 +92,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "console.log(\"Go\", \"robot\");\nconsole.log(\"2\" + \"2\");\n",
-     "options": [
-      "Go robot 22",
-      "Go robot 4",
-      "Gorobot 22",
-      "Error"
-     ],
-     "why": "`console.log()` puts a space between things, like Python's `print()`. Adding two pieces of text joins them.",
-     "answer": 0
-    }
+    ]
    },
    {
     "id": "vars",
@@ -104,7 +104,7 @@
       "kind": "code",
       "title": "let and const",
       "id": "vars-1",
-      "text": "In Python you just write `speed = 50`. In JavaScript you say `let` or `const` the first time.\n\n- `let` makes a variable that can change\n- `const` makes one that always keeps its value\n\nRun it. Then try to change `name` on a new line, and read what JavaScript says.",
+      "text": "In Python you just write `speed = 50`. In JavaScript you say `let` or `const` the first time.\n\n- `let` makes a variable that can change\n- `const` makes one that always keeps its value\n\n`speed += 5` is short for `speed = speed + 5`, and `speed -= 5` takes 5 away, just like in Python.\n\nRun it. Then try to change `name` on a new line, and read what JavaScript says.",
       "code": "const name = \"Bolt\";\nlet speed = 50;\n\nspeed = 80;\nconsole.log(name, \"drives at\", speed);\n"
      },
      {
@@ -126,7 +126,7 @@
       "kind": "code",
       "title": "Fix the swap",
       "id": "vars-3",
-      "text": "This should swap the two motor speeds, but both end up the same. Fix it.",
+      "text": "A box holds one value at a time. When you put a new value in, the old one is gone. If you still need it, copy it into another box first: `const spare = left;`\n\nThis should swap the two motor speeds, but both end up the same. Fix it.",
       "code": "let left = 30;\nlet right = 70;\n\nleft = right;\nright = left;\n\nconsole.log(left, right);\n",
       "check": "const r = withValues({left: \"30\", right: \"70\"}), v = peek(r);\nneed(v(\"left\") === 70 && v(\"right\") === 30, `I started with left 30 and right 70, and wanted them swapped. After your program they were ${v(\"left\")} and ${v(\"right\")}.`);\nconst w = peek(withValues({left: \"1\", right: \"2\"}));\nneed(w(\"left\") === 2 && w(\"right\") === 1, \"It works for 30 and 70, but not for other numbers. Swap the variables without typing the numbers again.\");",
       "solution": "let left = 30;\nlet right = 70;\n\nconst spare = left;\nleft = right;\nright = spare;\n\nconsole.log(left, right);",
@@ -156,6 +156,20 @@
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "const wheels = 4;\nlet speed = 10;\nspeed = speed + wheels;\nconsole.log(speed);\n",
+     "options": [
+      "10",
+      "14",
+      "4",
+      "Error"
+     ],
+     "why": "`speed` was made with `let`, so it can change. `wheels` is `const`. Reading it is fine, changing it is not.",
+     "answer": 1
+    },
     "learn": [
      {
       "kind": "learn",
@@ -237,21 +251,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "const wheels = 4;\nlet speed = 10;\nspeed = speed + wheels;\nconsole.log(speed);\n",
-     "options": [
-      "10",
-      "14",
-      "4",
-      "Error"
-     ],
-     "why": "`speed` was made with `let`, so it can change. `wheels` is `const`. Reading it is fine, changing it is not.",
-     "answer": 1
-    }
+    ]
    },
    {
     "id": "text",
@@ -285,12 +285,12 @@
       "kind": "code",
       "title": "Tidy decimals",
       "id": "text-3",
-      "text": "Sensors give messy numbers. `value.toFixed(1)` gives text with one digit after the dot.\n\nMake it print `Distance: 23.46 cm`, with two digits.",
+      "text": "Sensors give messy numbers. `value.toFixed(1)` rounds to one digit after the dot and gives text. If `value` is 3.14159, you get 3.1.\n\nA gap can hold more than a name. JavaScript works out whatever is in it, so this is fine: `${value.toFixed(1)}`.\n\nMake it print `Distance: 23.46 cm`, with two digits.",
       "code": "const reading = 23.456789;\nconsole.log(`Distance: ${reading} cm`);\n",
       "check": "need(same(lines, [\"Distance: 23.46 cm\"]), `I want: Distance: 23.46 cm. You printed: ${out.trim()}`);\nneed(same(withValues({reading: \"7.891\"}).lines, [\"Distance: 7.89 cm\"]), \"Leave the reading as it is and tidy it when you print, so that it works for any reading.\");",
       "solution": "const reading = 23.456789;\nconsole.log(`Distance: ${reading.toFixed(2)} cm`);",
       "hints": [
-       "You can call things inside the braces: `${reading.toFixed(1)}`. Now change how many digits."
+       "The number in the brackets of `toFixed` says how many digits you get."
       ]
      },
      {
@@ -313,6 +313,20 @@
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "const n = 3;\nconsole.log(`${n} bots, ${n * 2} wheels`);\n",
+     "options": [
+      "${n} bots, ${n * 2} wheels",
+      "3 bots, 6 wheels",
+      "n bots, 6 wheels",
+      "Error"
+     ],
+     "why": "Between backticks, anything inside `${ }` is worked out and dropped into the text.",
+     "answer": 1
+    },
     "learn": [
      {
       "kind": "learn",
@@ -425,21 +439,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "const n = 3;\nconsole.log(`${n} bots, ${n * 2} wheels`);\n",
-     "options": [
-      "${n} bots, ${n * 2} wheels",
-      "3 bots, 6 wheels",
-      "n bots, 6 wheels",
-      "Error"
-     ],
-     "why": "Between backticks, anything inside `${ }` is worked out and dropped into the text.",
-     "answer": 1
-    }
+    ]
    },
    {
     "id": "numbers",
@@ -451,22 +451,22 @@
       "kind": "code",
       "title": "Every maths sign",
       "id": "numbers-1",
-      "text": "Most signs are the same as Python. One is missing: there's no `//` for whole division, because `//` starts a note. Use `Math.floor(7 / 2)`.\n\nBefore you run it, guess each answer.",
+      "text": "Most signs are the same as Python. One is missing: there's no `//` for whole division, because `//` starts a note. Use `Math.floor(7 / 2)`.\n\n`**` means \"to the power of\", so `7 ** 2` is 7 times 7. Before you run it, work out each answer.",
       "code": "console.log(\"add  \", 7 + 2);\nconsole.log(\"times\", 7 * 2);\nconsole.log(\"divide\", 7 / 2);\nconsole.log(\"whole\", Math.floor(7 / 2));\nconsole.log(\"left \", 7 % 2);\nconsole.log(\"power\", 7 ** 2);\n"
      },
      {
       "kind": "predict",
       "title": "Text plus number",
       "id": "numbers-2",
-      "text": "",
-      "code": "console.log(\"5\" + 1);\nconsole.log(\"5\" - 1);\n",
+      "text": "With text, `+` sticks things together. `-` can't do that, so JavaScript turns the text into a number first.",
+      "code": "console.log(\"8\" + 2);\nconsole.log(\"8\" - 2);\n",
       "options": [
-       "6 4",
-       "51 51",
-       "51 4",
+       "10 6",
+       "82 82",
+       "82 6",
        "Error"
       ],
-      "why": "Python would stop with an error. JavaScript guesses instead. `+` joins text, but `-` only works on numbers, so it turns `\"5\"` into 5. Strange results often come from this.",
+      "why": "Python would stop with an error. JavaScript guesses instead. `+` joins text, but `-` only works on numbers, so it turns `\"8\"` into 8. Strange results often come from this.",
       "answer": 2
      },
      {
@@ -497,12 +497,26 @@
     ],
     "flow": [
      "L1",
-     "L2",
      1,
+     "L2",
      2,
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "console.log(7 / 2, Math.floor(7 / 2), 7 % 2);\n",
+     "options": [
+      "3 3 1",
+      "3.5 3 1",
+      "3.5 4 1",
+      "3.5 3 0"
+     ],
+     "why": "`/` can give decimals. `Math.floor()` rounds down. `%` is what's left over.",
+     "answer": 1
+    },
     "learn": [
      {
       "kind": "learn",
@@ -639,7 +653,7 @@
       "kind": "learn",
       "title": "Text that looks like a number",
       "text": "`\"5\"` and `5` look alike, but the first one is text. With text, `+` means \"stick together\". With numbers, it means \"add\".\n\n`Number()` turns text into a real number.",
-      "walk": "const typed = \"5\";\nconst wrong = typed + 1;\nconst right = Number(typed) + 1;\nconsole.log(wrong, right);",
+      "walk": "const typed = \"5\";\nconst wrong = typed + 1;\nconst right = Number(typed) + 1;\nconst less = typed - 1;\nconsole.log(wrong, right, less);",
       "short": "If adding gives you something like 51 instead of 6, one of them is text. Use `Number()`.",
       "trace": [
        [
@@ -701,28 +715,41 @@
          [
           "right",
           "6"
+         ],
+         [
+          "less",
+          "4"
          ]
         ],
-        "51 6\n",
+        "",
+        "Text can't be taken away, so for - JavaScript quietly turns \"5\" into 5 by itself. Only + sticks things together."
+       ],
+       [
+        5,
+        [
+         [
+          "typed",
+          "\"5\""
+         ],
+         [
+          "wrong",
+          "\"51\""
+         ],
+         [
+          "right",
+          "6"
+         ],
+         [
+          "less",
+          "4"
+         ]
+        ],
+        "51 6 4\n",
         ""
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "console.log(7 / 2, Math.floor(7 / 2), 7 % 2);\n",
-     "options": [
-      "3 3 1",
-      "3.5 3 1",
-      "3.5 4 1",
-      "3.5 3 0"
-     ],
-     "why": "`/` can give decimals. `Math.floor()` rounds down. `%` is what's left over.",
-     "answer": 1
-    }
+    ]
    },
    {
     "id": "input",
@@ -753,13 +780,13 @@
       "kind": "code",
       "title": "Final challenge: trip planner",
       "id": "input-3",
-      "text": "Ask for a distance in cm, then a speed in cm per second, in that order. Print how long the trip takes, with one digit after the dot.\n\nFor 100 and 20 the last line should be `5.0 seconds`.",
+      "text": "Ask for a distance in cm, then a speed in cm per second, in that order. Print how long the trip takes, with one digit after the dot.\n\nTime is distance divided by speed. `.toFixed(1)` from Text gives one digit after the dot.\n\nFor 100 and 20 the last line should be `5.0 seconds`.",
       "code": "const distance = prompt(\"Distance in cm: \");\n",
       "check": "for (const [d, s, want] of [[\"100\", \"20\", \"5.0 seconds\"], [\"45\", \"10\", \"4.5 seconds\"], [\"10\", \"3\", \"3.3 seconds\"]]) {\n  const got = last(run(d, s));\n  need((got.match(/\\d+\\.\\d+/g) || []).includes(want.split(\" \")[0]), `For ${d} and ${s} I want ${want}. I got: ${got}`);\n}",
       "solution": "const distance = Number(prompt(\"Distance in cm: \"));\nconst speed = Number(prompt(\"Speed in cm per second: \"));\nconsole.log(`${(distance / speed).toFixed(1)} seconds`);",
       "hints": [
-       "Time is distance divided by speed.",
-       "`.toFixed(1)` gives one digit after the dot."
+       "You need a second question, for the speed. Turn both answers into numbers.",
+       "`(distance / speed).toFixed(1)` works out the time and tidies it."
       ]
      }
     ],
@@ -769,6 +796,23 @@
      2,
      3
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "What happens if the person types 5?",
+     "code": "const n = prompt(\"Number? \");\nconsole.log(n + 2);\n",
+     "options": [
+      "7",
+      "52",
+      "5 2",
+      "Error"
+     ],
+     "answers": [
+      "5"
+     ],
+     "why": "`prompt()` always gives text, so `+` joins. Use `Number()` first to do maths.",
+     "answer": 1
+    },
     "learn": [
      {
       "kind": "learn",
@@ -843,24 +887,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "What happens if the person types 5?",
-     "code": "const n = prompt(\"Number? \");\nconsole.log(n + 2);\n",
-     "options": [
-      "7",
-      "52",
-      "5 2",
-      "Error"
-     ],
-     "answers": [
-      "5"
-     ],
-     "why": "`prompt()` always gives text, so `+` joins. Use `Number()` first to do maths.",
-     "answer": 1
-    }
+    ]
    },
    {
     "id": "if",
@@ -879,7 +906,7 @@
       "kind": "predict",
       "title": "Two equals or three?",
       "id": "if-2",
-      "text": "",
+      "text": "`==` turns text into a number before it compares. `===` also checks that both are the same kind of thing.",
       "code": "console.log(5 == \"5\");\nconsole.log(5 === \"5\");\n",
       "options": [
        "true true",
@@ -926,18 +953,33 @@
     ],
     "flow": [
      "L1",
-     "L2",
      1,
+     "L2",
      2,
      3,
+     "L3",
      4,
      5
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "const d = 10;\nif (d < 10) {\n  console.log(\"stop\");\n} else if (d < 20) {\n  console.log(\"slow\");\n} else {\n  console.log(\"go\");\n}\n",
+     "options": [
+      "stop",
+      "slow",
+      "go",
+      "slow go"
+     ],
+     "why": "10 is not less than 10, so JavaScript tries the `else if`. Only one branch runs.",
+     "answer": 1
+    },
     "learn": [
      {
       "kind": "learn",
       "title": "Choosing a way",
-      "text": "Think of a fork in the road. The question in the round brackets is either `true` or `false`. If it's true, the lines in the curly braces `{ }` run. If not, they're skipped.\n\n`else if` asks another question, but only when the ones before were false. `else` catches everything that's left.",
+      "text": "Think of a fork in the road. The question in the round brackets is either `true` or `false`. If it's true, the lines in the curly braces `{ }` run. If not, they're skipped.\n\n`else if` asks another question, but only when the ones before were false. `else` catches everything that's left.\n\n`if (distance < 10) {` has no `;`, and neither does a closing `}` here. The lines inside still end with one.",
       "walk": "const distance = 20;\nif (distance < 10) {\n  console.log(\"Stop\");\n} else if (distance < 30) {\n  console.log(\"Slow down\");\n} else {\n  console.log(\"Full speed\");\n}\nconsole.log(\"Checked\");",
       "short": "`if (question) { }` runs the lines in the braces only when the answer is true. At most one branch runs.",
       "trace": [
@@ -989,10 +1031,63 @@
      },
      {
       "kind": "learn",
-      "title": "Same, and, or",
-      "text": "One `=` puts a value in a box. To ask \"are these the same?\", use three: `===`. For \"not the same\", use `!==`.\n\nYou can join questions. `&&` means **and**: both must be true. `||` means **or**: one is enough. `!` flips true and false.",
-      "walk": "const battery = 50;\nconst blocked = false;\nconst full = battery === 100;\nconst go = battery > 20 && !blocked;\nconst stop = battery < 5 || blocked;\nconsole.log(full, go, stop);",
-      "short": "`===` same, `!==` not the same, `&&` and, `||` or, `!` not.",
+      "title": "Are they the same?",
+      "text": "One `=` puts a value in a box. To ask \"are these the same?\", use three: `===`. For \"not the same\", use `!==`.\n\nThree equals also check the kind of thing. The number 5 and the text `\"5\"` are not the same.\n\nThere's an older sign, `==`. It turns text into a number before it compares, and that can hide mistakes. So always use three.",
+      "walk": "const typed = \"8\";\nconsole.log(typed === 8);\nconsole.log(typed == 8);\nconsole.log(typed !== 8);",
+      "short": "`===` same, `!==` not the same. Don't use `==`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "typed",
+          "\"8\""
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "typed",
+          "\"8\""
+         ]
+        ],
+        "false\n",
+        "One is text and one is a number, so they're not the same."
+       ],
+       [
+        3,
+        [
+         [
+          "typed",
+          "\"8\""
+         ]
+        ],
+        "true\n",
+        "Two equals turn the text into a number first, so it says yes."
+       ],
+       [
+        4,
+        [
+         [
+          "typed",
+          "\"8\""
+         ]
+        ],
+        "true\n",
+        "Not the same? That's true."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "And, or, not",
+      "text": "You can join questions. `&&` means **and**: both must be true. `||` means **or**: one is enough. `!` flips true and false.",
+      "walk": "const battery = 50;\nconst blocked = false;\nconst go = battery > 20 && !blocked;\nconst stop = battery < 5 || blocked;\nconsole.log(go, stop);",
+      "short": "`&&` and, `||` or, `!` not.",
       "trace": [
        [
         1,
@@ -1032,12 +1127,12 @@
           "false"
          ],
          [
-          "full",
-          "false"
+          "go",
+          "true"
          ]
         ],
         "",
-        "Is it the same as 100? No."
+        "50 is more than 20, and not blocked is true. Both are true."
        ],
        [
         4,
@@ -1048,33 +1143,6 @@
          ],
          [
           "blocked",
-          "false"
-         ],
-         [
-          "full",
-          "false"
-         ],
-         [
-          "go",
-          "true"
-         ]
-        ],
-        "",
-        "50 is more than 20, and not blocked is true. Both are true."
-       ],
-       [
-        5,
-        [
-         [
-          "battery",
-          "50"
-         ],
-         [
-          "blocked",
-          "false"
-         ],
-         [
-          "full",
           "false"
          ],
          [
@@ -1090,7 +1158,7 @@
         "Neither one is true."
        ],
        [
-        6,
+        5,
         [
          [
           "battery",
@@ -1098,10 +1166,6 @@
          ],
          [
           "blocked",
-          "false"
-         ],
-         [
-          "full",
           "false"
          ],
          [
@@ -1113,26 +1177,12 @@
           "false"
          ]
         ],
-        "false true false\n",
+        "true false\n",
         ""
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "const d = 10;\nif (d < 10) {\n  console.log(\"stop\");\n} else if (d < 20) {\n  console.log(\"slow\");\n} else {\n  console.log(\"go\");\n}\n",
-     "options": [
-      "stop",
-      "slow",
-      "go",
-      "slow go"
-     ],
-     "why": "10 is not less than 10, so JavaScript tries the `else if`. Only one branch runs.",
-     "answer": 1
-    }
+    ]
    },
    {
     "id": "for",
@@ -1151,7 +1201,7 @@
       "kind": "predict",
       "title": "How many beeps?",
       "id": "for-2",
-      "text": "",
+      "text": "`beeps++` adds 1 to `beeps`. It works on any number box, not only on `i`.",
       "code": "let beeps = 0;\nfor (let i = 0; i <= 3; i++) {\n  beeps++;\n}\nconsole.log(beeps);\n",
       "options": [
        "3",
@@ -1166,12 +1216,12 @@
       "kind": "code",
       "title": "Count down",
       "id": "for-3",
-      "text": "Make it count `5 4 3 2 1`, one number on each line, and then print `Lift off`.",
+      "text": "A loop can go down too. Start high, keep going while `i` is still above the end, and use `i--`, which takes 1 away. So `for (let i = 3; i > 0; i--)` gives 3, 2, 1.\n\nMake it count `5 4 3 2 1`, one number on each line, and then print `Lift off`.",
       "code": "for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}\n",
       "check": "need(same(lines.slice(0, 5), [\"5\", \"4\", \"3\", \"2\", \"1\"]) && /^lift ?off/i.test(lines[5]) && lines.length === 6, \"I want 5 4 3 2 1 and then Lift off, each on its own line.\");\nneed(loops(), \"Use a loop.\");",
       "solution": "for (let i = 5; i > 0; i--) {\n  console.log(i);\n}\nconsole.log(\"Lift off\");",
       "hints": [
-       "`i--` takes 1 away. Change where it starts and when it stops too."
+       "Three things change: where it starts, the question, and `i++`. Print `Lift off` after the loop."
       ]
      },
      {
@@ -1188,8 +1238,20 @@
      },
      {
       "kind": "code",
-      "title": "Final challenge: FizzBuzz",
+      "title": "Does it divide?",
       "id": "for-5",
+      "text": "`%` gives what's left over. If nothing is left over, the number divides exactly. `6 % 3` is 0, so 6 divides by 3. `7 % 3` is 1, so 7 doesn't.\n\nThis prints the numbers that divide by 3. Change the question so it prints only those that divide by 3 **and** by 2.",
+      "code": "for (let n = 1; n <= 12; n++) {\n  if (n % 3 === 0) {\n    console.log(n);\n  }\n}\n",
+      "check": "need(same(lines, [\"6\", \"12\"]), `I want 6 and 12. You printed: ${lines.join(\", \") || \"nothing\"}`);\nneed(loops(), \"Use a loop.\");",
+      "solution": "for (let n = 1; n <= 12; n++) {\n  if (n % 3 === 0 && n % 2 === 0) {\n    console.log(n);\n  }\n}",
+      "hints": [
+       "Join two questions with `&&`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: FizzBuzz",
+      "id": "for-6",
       "text": "A famous one. Go through the numbers 1 to 20 and print one line for each:\n\n- `Fizz` if it divides by 3\n- `Buzz` if it divides by 5\n- `FizzBuzz` if it divides by both\n- otherwise the number",
       "code": "for (let n = 1; n <= 20; n++) {\n  console.log(n);\n}\n",
       "check": "need(lines.length === 20, `I want 20 lines. You printed ${lines.length}.`);\nfor (let n = 1; n <= 20; n++) {\n  const want = n % 15 === 0 ? \"FizzBuzz\" : n % 3 === 0 ? \"Fizz\" : n % 5 === 0 ? \"Buzz\" : String(n);\n  need(lines[n - 1] === want, `For ${n} I want ${want}, but you printed ${lines[n - 1]}.`);\n}",
@@ -1206,8 +1268,23 @@
      2,
      3,
      4,
-     5
+     5,
+     6
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "let text = \"\";\nfor (let i = 1; i < 6; i += 2) {\n  text += i + \" \";\n}\nconsole.log(text);\n",
+     "options": [
+      "1 2 3 4 5",
+      "1 3 5",
+      "2 4 6",
+      "1 3 5 7"
+     ],
+     "why": "Start at 1, keep going while `i` is under 6, go up in 2s.",
+     "answer": 1
+    },
     "learn": [
      {
       "kind": "learn",
@@ -1341,21 +1418,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "let text = \"\";\nfor (let i = 1; i < 6; i += 2) {\n  text += i + \" \";\n}\nconsole.log(text);\n",
-     "options": [
-      "1 2 3 4 5",
-      "1 3 5",
-      "2 4 6",
-      "1 3 5 7"
-     ],
-     "why": "Start at 1, keep going while `i` is under 6, go up in 2s.",
-     "answer": 1
-    }
+    ]
    },
    {
     "id": "while",
@@ -1379,7 +1442,7 @@
       "kind": "code",
       "title": "Final challenge: command loop",
       "id": "while-2",
-      "text": "Robots often run a loop that waits for commands. Keep asking until the person types `stop`. Then print how many commands came before it, like `3 commands`.",
+      "text": "Robots often run a loop that waits for commands. `while (true)` goes round until a `break`. Keep asking until the person types `stop`. Ask inside the loop, with `const command = prompt(\"Command: \");`, and use `break` when it's time to leave. Then print how many commands came before it, like `3 commands`.",
       "code": "let count = 0;\n",
       "check": "let r = run(\"go\", \"left\", \"go\", \"stop\");\nneed(numbers(last(r)).includes(3), `I typed go, left, go, stop and want 3 commands. I got: ${last(r)}`);\nr = run(\"a\", \"b\", \"c\", \"d\", \"e\", \"stop\");\nneed(numbers(last(r)).includes(5) && !numbers(last(r)).includes(3), `I typed 5 commands and then stop. I got: ${last(r)}`);\nr = run(\"stop\");\nneed(numbers(last(r)).includes(0), \"If I type stop straight away, I want 0 commands.\");",
       "solution": "let count = 0;\nwhile (true) {\n  const command = prompt(\"Command: \");\n  if (command === \"stop\") {\n    break;\n  }\n  count++;\n}\nconsole.log(`${count} commands`);",
@@ -1391,10 +1454,24 @@
     ],
     "flow": [
      "L1",
-     "L2",
      1,
+     "L2",
      2
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "let n = 20;\nwhile (n > 5) {\n  n = Math.floor(n / 2);\n}\nconsole.log(n);\n",
+     "options": [
+      "20",
+      "10",
+      "5",
+      "2"
+     ],
+     "why": "20, 10, 5. Now `5 > 5` is false, so the loop stops.",
+     "answer": 2
+    },
     "learn": [
      {
       "kind": "learn",
@@ -1841,21 +1918,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "let n = 20;\nwhile (n > 5) {\n  n = Math.floor(n / 2);\n}\nconsole.log(n);\n",
-     "options": [
-      "20",
-      "10",
-      "5",
-      "2"
-     ],
-     "why": "20, 10, 5. Now `5 > 5` is false, so the loop stops.",
-     "answer": 2
-    }
+    ]
    }
   ]
  },
@@ -1893,20 +1956,20 @@
       "kind": "code",
       "title": "Arrow functions",
       "id": "funcs-3",
-      "text": "JavaScript has a short way to write small functions. These two do the same:\n\n- `function double(n) { return n * 2; }`\n- `const double = n => n * 2;`\n\nWhat comes after the arrow `=>` is what it returns. Don't put `{ }` round it. With two inputs, use brackets: `(a, b) => a + b`.\n\nWrite `half` and `biggest` as arrow functions. `biggest(a, b)` returns the larger number.",
+      "text": "JavaScript has a short way to write small functions. These two do the same:\n\n- `function double(n) { return n * 2; }`\n- `const double = n => n * 2;`\n\nWhat comes after the arrow `=>` is what it returns. Don't put `{ }` round it. With two inputs, use brackets: `(a, b) => a + b`.\n\n`Math.max(3, 9)` gives the larger number, 9. `Math.min(3, 9)` gives the smaller one, 3.\n\nWrite `half` and `biggest` as arrow functions. `biggest(a, b)` returns the larger number.",
       "code": "const double = n => n * 2;\n\nconsole.log(double(8));\n",
       "check": "need(call(fn(\"half\"), 8) !== undefined && call(fn(\"biggest\"), 3, 9) !== undefined, \"One of them gives nothing back. Take away the { } after the arrow.\");\nneed(call(fn(\"half\"), 8) === 4 && call(fn(\"half\"), 5) === 2.5, \"half(8) should be 4 and half(5) should be 2.5.\");\nneed(call(fn(\"biggest\"), 3, 9) === 9 && call(fn(\"biggest\"), 9, 3) === 9 && call(fn(\"biggest\"), -2, -7) === -2, \"biggest should return the larger number, whichever way round they are.\");\nneed(!has(\"FunctionDeclaration\"), \"Write them with an arrow, like double.\");",
       "solution": "const double = n => n * 2;\nconst half = n => n / 2;\nconst biggest = (a, b) => Math.max(a, b);\n\nconsole.log(half(8), biggest(3, 9));",
       "hints": [
        "`const half = n => n / 2;`",
-       "`Math.max(a, b)` finds the larger one."
+       "`biggest` has two inputs, so it starts with `(a, b) =>`."
       ]
      },
      {
       "kind": "predict",
       "title": "Inside and outside",
       "id": "funcs-4",
-      "text": "",
+      "text": "`let` inside `{ }` makes a separate box that lives only there, even if the name is already used outside.",
       "code": "let speed = 10;\nfunction boost() {\n  let speed = 99;\n}\nboost();\nconsole.log(speed);\n",
       "options": [
        "10",
@@ -1919,8 +1982,20 @@
      },
      {
       "kind": "code",
-      "title": "Final challenge: clamp",
+      "title": "Leave early",
       "id": "funcs-5",
+      "text": "`return` also ends the function at once, so the lines after it don't run. That lets you deal with a special case first, with an `if`.\n\n`mood(10)` leaves at line 3. `mood(50)` skips the `if` and gets to the last line. Add another `if`, so that a battery above 90 gives `\"wide awake\"`.",
+      "code": "function mood(battery) {\n  if (battery < 20) {\n    return \"sleepy\";\n  }\n  return \"fine\";\n}\n\nconsole.log(mood(10), mood(50), mood(95));\n",
+      "check": "const f = fn(\"mood\");\nfor (const [b, want] of [[10, \"sleepy\"], [50, \"fine\"], [90, \"fine\"], [95, \"wide awake\"]]) need(call(f, b) === want, `mood(${b}) should be ${want}, not ${show(call(f, b))}.`);",
+      "solution": "function mood(battery) {\n  if (battery < 20) {\n    return \"sleepy\";\n  }\n  if (battery > 90) {\n    return \"wide awake\";\n  }\n  return \"fine\";\n}\n\nconsole.log(mood(10), mood(50), mood(95));",
+      "hints": [
+       "Put the new `if` above `return \"fine\";`. Nothing after that line runs."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: clamp",
+      "id": "funcs-6",
       "text": "Motors take a power from -100 to 100. Write `clamp(power)` that returns the power, but pulls anything outside back to the nearest limit.\n\nSo `clamp(250)` is 100, `clamp(-130)` is -100 and `clamp(40)` is 40.",
       "code": "function clamp(power) {\n  return power;\n}\n\nconsole.log(clamp(250));\n",
       "check": "const f = fn(\"clamp\");\nneed(call(f, 40) !== undefined, \"clamp(40) gives nothing back. Make sure it always gets to a return.\");\nfor (const [p, want] of [[250, 100], [-130, -100], [40, 40], [0, 0], [100, 100], [-100, -100]]) need(call(f, p) === want, `clamp(${p}) should be ${want}, not ${show(call(f, p))}.`);",
@@ -1932,13 +2007,29 @@
     ],
     "flow": [
      "L1",
-     "L2",
      1,
      2,
+     "L2",
      3,
+     "L3",
      4,
-     5
+     5,
+     6
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "const triple = n => n * 3;\nfunction double(n) {\n  n * 2;\n}\nconsole.log(triple(2), double(4));\n",
+     "options": [
+      "6 8",
+      "6 undefined",
+      "undefined undefined",
+      "Error"
+     ],
+     "why": "An arrow gives back what comes after `=>`. `double` has no `return`, so nothing comes back. Python would say `None`. JavaScript says `undefined`.",
+     "answer": 1
+    },
     "learn": [
      {
       "kind": "learn",
@@ -2088,22 +2179,80 @@
         ""
        ]
       ]
+     },
+     {
+      "kind": "learn",
+      "title": "Boxes inside braces",
+      "text": "A box you make with `let` or `const` inside `{ }` lives only there. If there's a box with the same name outside, they're two different boxes. Changing one doesn't touch the other.",
+      "walk": "let team = \"red\";\nfunction paint() {\n  let team = \"blue\";\n  console.log(\"Inside:\", team);\n}\npaint();\nconsole.log(\"Outside:\", team);",
+      "short": "`let` inside `{ }` makes a separate box, even if the name is already used outside.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "team",
+          "\"red\""
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        6,
+        [
+         [
+          "team",
+          "\"red\""
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "paint"
+         ],
+         [
+          "team",
+          "\"blue\""
+         ]
+        ],
+        "",
+        "This let makes a new box that belongs to paint."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "paint"
+         ],
+         [
+          "team",
+          "\"blue\""
+         ]
+        ],
+        "Inside: blue\n",
+        "In here, team means the new box."
+       ],
+       [
+        7,
+        [
+         [
+          "team",
+          "\"red\""
+         ]
+        ],
+        "Outside: red\n",
+        "The box outside never changed."
+       ]
+      ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "const triple = n => n * 3;\nfunction double(n) {\n  n * 2;\n}\nconsole.log(triple(2), double(4));\n",
-     "options": [
-      "6 8",
-      "6 undefined",
-      "undefined undefined",
-      "Error"
-     ],
-     "why": "An arrow gives back what comes after `=>`. `double` has no `return`, so nothing comes back. Python would say `None`. JavaScript says `undefined`.",
-     "answer": 1
-    }
+    ]
    },
    {
     "id": "arrays",
@@ -2122,7 +2271,7 @@
       "kind": "predict",
       "title": "Past the end",
       "id": "arrays-2",
-      "text": "",
+      "text": "Places are numbered from 0. If you ask for a place that isn't there, you get `undefined`, not an error.",
       "code": "const speeds = [10, 20, 30];\nconsole.log(speeds[3]);\n",
       "options": [
        "30",
@@ -2137,7 +2286,7 @@
       "kind": "code",
       "title": "The last one",
       "id": "arrays-3",
-      "text": "Print the last reading. It has to work for a list of any length, so don't count by hand.\n\nJavaScript doesn't do `readings[-1]`.",
+      "text": "Print the last reading. It has to work for a list of any length, so don't count by hand.\n\nJavaScript doesn't do `readings[-1]`. Use the length: with 4 things, the last place is 3, because the count starts at 0.",
       "code": "const readings = [12, 40, 33, 8];\nconsole.log(readings[-1]);\n",
       "check": "const r = withValues({readings: \"[12, 40, 33, 8]\"});\nneed(same(numbers(last(r)), [8]), `I want just the 8. You printed: ${last(r) || \"nothing\"}`);\nconst w = withValues({readings: \"[12, 40, 33, 8, 5]\"});\nneed(same(numbers(last(w)), [5]), \"I made the list longer, ending in 5, and your program didn't print 5.\");",
       "solution": "const readings = [12, 40, 33, 8];\nconsole.log(readings[readings.length - 1]);",
@@ -2150,7 +2299,7 @@
       "kind": "code",
       "title": "Final challenge: average",
       "id": "arrays-4",
-      "text": "Write `average(numbers)` that returns the average of a list. For an empty list, return 0.",
+      "text": "Write `average(numbers)` that returns the average of a list. To get the average, add all the numbers up and divide by how many there are. For an empty list, return 0.",
       "code": "function average(numbers) {\n  let total = 0;\n  return total;\n}\n\nconsole.log(average([10, 20, 60]));\n",
       "check": "const f = fn(\"average\");\nneed(call(f, [10, 20, 60]) === 30, `average([10, 20, 60]) should be 30, not ${show(call(f, [10, 20, 60]))}.`);\nneed(call(f, [1, 2]) === 1.5, \"average([1, 2]) should be 1.5.\");\nneed(call(f, []) === 0, `average([]) should be 0, not ${show(call(f, []))}.`);",
       "solution": "function average(numbers) {\n  if (numbers.length === 0) {\n    return 0;\n  }\n  let total = 0;\n  for (const n of numbers) {\n    total += n;\n  }\n  return total / numbers.length;\n}\n\nconsole.log(average([10, 20, 60]));",
@@ -2167,11 +2316,25 @@
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "const bag = [\"bolt\", \"gear\"];\nbag.push(\"wire\");\nconsole.log(bag.length, bag[1]);\n",
+     "options": [
+      "2 gear",
+      "3 bolt",
+      "3 gear",
+      "Error"
+     ],
+     "why": "`push` adds to the end, like Python's `append`. Counting starts at 0, so `bag[1]` is the second thing.",
+     "answer": 2
+    },
     "learn": [
      {
       "kind": "learn",
       "title": "Many things in one box",
-      "text": "An **array** is JavaScript's name for a list: one box with many places inside. The places are numbered, and the count starts at **0**. So the first thing is number 0.\n\n`push` puts something on the end. `length` says how many there are. The last thing is always at `length - 1`.\n\n`const` means the name always stays with this same list. You can still change what's inside it.",
+      "text": "An **array** is JavaScript's name for a list: one box with many places inside. The places are numbered, and the count starts at **0**. So the first thing is number 0.\n\n`push` puts something on the end. `length` says how many there are. The last thing is always at `length - 1`. If you ask for a place that isn't there, you don't get an error. You get `undefined`, which means \"nothing here\".\n\n`const` means the name always stays with this same list. You can still change what's inside it.",
       "walk": "const bag = [\"bolt\", \"gear\"];\nbag.push(\"wire\");\nconst first = bag[0];\nconst last = bag[bag.length - 1];\nfor (const part of bag) {\n  console.log(part);\n}",
       "short": "`list[0]` is the first, `list.push(x)` adds one, `list.length` counts them, and `for (const x of list)` visits each one.",
       "trace": [
@@ -2390,21 +2553,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "const bag = [\"bolt\", \"gear\"];\nbag.push(\"wire\");\nconsole.log(bag.length, bag[1]);\n",
-     "options": [
-      "2 gear",
-      "3 bolt",
-      "3 gear",
-      "Error"
-     ],
-     "why": "`push` adds to the end, like Python's `append`. Counting starts at 0, so `bag[1]` is the second thing.",
-     "answer": 2
-    }
+    ]
    },
    {
     "id": "arrows",
@@ -2435,7 +2584,7 @@
       "kind": "predict",
       "title": "Sorting surprise",
       "id": "arrows-3",
-      "text": "",
+      "text": "`sort()` compares everything as text, letter by letter, like words in a dictionary.",
       "code": "const nums = [10, 9, 1];\nnums.sort();\nconsole.log(nums);\n",
       "options": [
        "[1, 9, 10]",
@@ -2450,7 +2599,7 @@
       "kind": "code",
       "title": "Final challenge: clean the data",
       "id": "arrows-4",
-      "text": "Write `clean(readings)` that takes messy sensor readings and returns a new list:\n\n- drop anything below 0\n- change cm to mm (times 10)\n- smallest first\n\nSo `clean([30, -1, 4])` gives `[40, 300]`.",
+      "text": "Write `clean(readings)` that takes messy sensor readings and returns a new list:\n\n- drop anything below 0\n- change cm to mm (times 10)\n- smallest first\n\nSo `clean([30, -1, 4])` gives `[40, 300]`. You can do it in three steps, or join them: `list.filter(...).map(...)`.",
       "code": "function clean(readings) {\n  return readings;\n}\n\nconsole.log(clean([30, -1, 4]));\n",
       "check": "const f = fn(\"clean\");\nfor (const [a, want] of [[[30, -1, 4], [40, 300]], [[9, 100, 0, 10], [0, 90, 100, 1000]], [[-5], []]]) need(same(call(f, a), want), `clean(${show(a)}) should give ${show(want)}. I got ${show(call(f, a))}.`);",
       "solution": "function clean(readings) {\n  return readings\n    .filter(r => r >= 0)\n    .map(r => r * 10)\n    .sort((a, b) => a - b);\n}\n\nconsole.log(clean([30, -1, 4]));",
@@ -2462,12 +2611,26 @@
     ],
     "flow": [
      "L1",
-     "L2",
      1,
      2,
+     "L2",
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "const nums = [1, 2, 3, 4];\nconsole.log(nums.filter(n => n > 2).map(n => n * 10));\n",
+     "options": [
+      "[10, 20, 30, 40]",
+      "[3, 4]",
+      "[30, 40]",
+      "[1, 2]"
+     ],
+     "why": "`filter` keeps 3 and 4. Then `map` turns each one into ten times as much.",
+     "answer": 2
+    },
     "learn": [
      {
       "kind": "learn",
@@ -2625,21 +2788,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "const nums = [1, 2, 3, 4];\nconsole.log(nums.filter(n => n > 2).map(n => n * 10));\n",
-     "options": [
-      "[10, 20, 30, 40]",
-      "[3, 4]",
-      "[30, 40]",
-      "[1, 2]"
-     ],
-     "why": "`filter` keeps 3 and 4. Then `map` turns each one into ten times as much.",
-     "answer": 2
-    }
+    ]
    },
    {
     "id": "objects",
@@ -2680,9 +2829,16 @@
      },
      {
       "kind": "code",
-      "title": "Final challenge: count the parts",
+      "title": "Is it there yet?",
       "id": "objects-4",
-      "text": "Write `count(parts)` that returns an object saying how many there are of each.\n\nSo `count([\"bolt\", \"gear\", \"bolt\"])` gives `{bolt: 2, gear: 1}`.",
+      "text": "Asking for a name that isn't there gives `undefined`, so you can test for it. This adds one part to the stock. If the part is new, it starts at 1. If not, it goes up by 1.\n\nRun it. Then change `part` to `\"bolt\"` and run it again. Which branch runs now?",
+      "code": "const stock = { bolt: 2 };\nconst part = \"gear\";\n\nif (stock[part] === undefined) {\n  stock[part] = 1;\n} else {\n  stock[part]++;\n}\n\nconsole.log(stock);\n"
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: count the parts",
+      "id": "objects-5",
+      "text": "Write `count(parts)` that returns an object saying how many there are of each.\n\nSo `count([\"bolt\", \"gear\", \"bolt\"])` gives `{bolt: 2, gear: 1}`. `{}` is an object with nothing in it yet.",
       "code": "function count(parts) {\n  const totals = {};\n  return totals;\n}\n\nconsole.log(count([\"bolt\", \"gear\", \"bolt\"]));\n",
       "check": "const f = fn(\"count\");\nfor (const [a, want] of [[[\"bolt\", \"gear\", \"bolt\"], {bolt: 2, gear: 1}], [[\"a\", \"a\", \"a\"], {a: 3}], [[], {}]]) need(same(call(f, a), want), `count(${show(a)}) should give ${show(want)}. I got ${show(call(f, a))}.`);",
       "solution": "function count(parts) {\n  const totals = {};\n  for (const part of parts) {\n    if (totals[part] === undefined) {\n      totals[part] = 1;\n    } else {\n      totals[part]++;\n    }\n  }\n  return totals;\n}\n\nconsole.log(count([\"bolt\", \"gear\", \"bolt\"]));",
@@ -2693,13 +2849,28 @@
     ],
     "flow": [
      "L1",
-     "L2",
-     "L3",
      1,
+     "L2",
      2,
+     "L3",
      3,
-     4
+     4,
+     5
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "const bot = { name: \"Zip\", power: 5 };\nbot.power += 1;\nconsole.log(bot.power, bot.colour);\n",
+     "options": [
+      "6 none",
+      "5 undefined",
+      "6 undefined",
+      "Error"
+     ],
+     "why": "You can change what's inside an object, even a `const` one. Asking for something that isn't there gives `undefined`.",
+     "answer": 2
+    },
     "learn": [
      {
       "kind": "learn",
@@ -3016,21 +3187,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "const bot = { name: \"Zip\", power: 5 };\nbot.power += 1;\nconsole.log(bot.power, bot.colour);\n",
-     "options": [
-      "6 none",
-      "5 undefined",
-      "6 undefined",
-      "Error"
-     ],
-     "why": "You can change what's inside an object, even a `const` one. Asking for something that isn't there gives `undefined`.",
-     "answer": 2
-    }
+    ]
    }
   ]
  },
@@ -3164,7 +3321,7 @@
       "kind": "code",
       "title": "Final challenge: unknown corridor",
       "id": "sensors-3",
-      "text": "The corridor bends, and you don't know which way. Get to the flag on **any** corridor like this. `robot.atGoal()` is true when you've arrived.",
+      "text": "The corridor bends, and you don't know which way. Get to the flag on **any** corridor like this. `robot.atGoal()` is true when you've arrived.\n\nThe robot only sees straight ahead. To find out if the way is left, it has to turn left first and then measure.",
       "world": "########\n#>...###\n####.###\n####...#\n######.#\n#G.....#\n########",
       "code": "while (!robot.atGoal()) {\n  if (robot.distance() > 0) {\n    robot.forward(1);\n  }\n}\n",
       "check": "need(world.atGoal, \"Not at the flag yet.\");\nfor (const m of [\"######\\n###G##\\n###.##\\n#>..##\\n######\", \"#######\\n#...###\\n#.#.###\\n#G#.###\\n###.###\\n###^###\\n#######\"]) {\n  const w = runWorld(m);\n  need(!w.error && w.world.atGoal, \"It works here, but got stuck in a different corridor.\");\n}",
@@ -3321,7 +3478,7 @@
       "kind": "code",
       "title": "Final challenge: your own pattern",
       "id": "turtle-3",
-      "text": "Make a pattern with at least 40 lines and at least 3 colours. Keep the colours in an array and pick one with `colours[i % colours.length]`.\n\nTry turning by 91, 121 or 144.",
+      "text": "Make a pattern with at least 40 lines and at least 3 colours. Keep the colours in an array and pick one with `colours[i % colours.length]`. With 3 colours, `i % 3` goes 0, 1, 2, 0, 1, 2, so the colours start again.\n\nTry turning by 91, 121 or 144.",
       "code": "const t = new Turtle();\nconst colours = [\"red\"];\n\nfor (let i = 0; i < 10; i++) {\n  t.color(colours[i % colours.length]);\n  t.forward(i * 3);\n  t.right(90);\n}\n",
       "check": "need(segments >= 40, `That's ${segments} lines. I want at least 40.`);\nconst used = new Set(events.filter(e => e[0] === \"line\").map(e => e[5]));\nneed(used.size >= 3, `You used ${used.size === 1 ? \"1 colour\" : used.size + \" colours\"}. I want at least 3.`);",
       "solution": "const t = new Turtle();\nconst colours = [\"red\", \"orange\", \"blue\", \"green\"];\n\nfor (let i = 0; i < 80; i++) {\n  t.color(colours[i % colours.length]);\n  t.forward(i * 3);\n  t.right(91);\n}",
@@ -3689,23 +3846,37 @@
       "kind": "code",
       "title": "Final challenge: traffic light",
       "id": "timers-4",
-      "text": "Print `red` straight away, `green` after 1 second and `yellow` after 3 seconds. Then `red` again after 4 seconds.\n\nWrite `red`, `green`, `yellow` and `red` on their own lines.",
+      "text": "Print `red` straight away, `green` after 1 second and `yellow` after 3 seconds. Then `red` again after 4 seconds. Each `setTimeout` starts counting as soon as its line runs. These lines all run at the start, so every time counts from the start.\n\nWrite `red`, `green`, `yellow` and `red` on their own lines.",
       "code": "console.log(\"red\");\n",
       "check": "need(same(lines.map(l => l.toLowerCase()), [\"red\", \"green\", \"yellow\", \"red\"]), `I want red, green, yellow, red. I got ${lines.join(\", \")}.`);\nneed(clock === 4000, `The last light should come on after 4 seconds. Yours came after ${clock / 1000} seconds. 1000 means one second.`);\nneed(same(times.map(t => t[0]), [0, 1000, 3000, 4000]), \"The order is right. Now check the times: 1, 3 and 4 seconds from the start.\");",
       "solution": "console.log(\"red\");\nsetTimeout(() => console.log(\"green\"), 1000);\nsetTimeout(() => console.log(\"yellow\"), 3000);\nsetTimeout(() => console.log(\"red\"), 4000);",
       "hints": [
-       "Use three `setTimeout` calls. Every time counts from the start."
+       "Use three `setTimeout` calls, one for each light after the first. 4 seconds is 4000."
       ]
      }
     ],
     "flow": [
      "L1",
-     "L2",
      1,
      2,
+     "L2",
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "setTimeout(() => console.log(\"A\"), 100);\nconsole.log(\"B\");\n",
+     "options": [
+      "A B",
+      "B A",
+      "B",
+      "A"
+     ],
+     "why": "`setTimeout` doesn't wait. It puts the job in a queue and the program carries on, so B comes first.",
+     "answer": 1
+    },
     "learn": [
      {
       "kind": "learn",
@@ -3928,21 +4099,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "setTimeout(() => console.log(\"A\"), 100);\nconsole.log(\"B\");\n",
-     "options": [
-      "A B",
-      "B A",
-      "B",
-      "A"
-     ],
-     "why": "`setTimeout` doesn't wait. It puts the job in a queue and the program carries on, so B comes first.",
-     "answer": 1
-    }
+    ]
    },
    {
     "id": "errors",
@@ -3967,7 +4124,7 @@
       "kind": "predict",
       "title": "The quiet kind",
       "id": "errors-2",
-      "text": "",
+      "text": "Some mistakes give no error. A name that isn't in an object gives `undefined`, and `undefined` is never less than or more than a number. `undefined < 20` is false, and `undefined > 20` is false too.\n\nRead every letter.",
       "code": "const bot = { battery: 80 };\nif (bot.batery < 20) {\n  console.log(\"charge\");\n} else {\n  console.log(\"fine\");\n}\n",
       "options": [
        "charge",
@@ -3989,7 +4146,7 @@
       "kind": "code",
       "title": "Final challenge: safe divide",
       "id": "errors-4",
-      "text": "Write `share(total, robots)` that returns how much each robot gets. If `robots` is 0, throw an error with the message `No robots`.\n\nThen call `share(10, 0)` inside a `try`, and print the message in the `catch`.",
+      "text": "Write `share(total, robots)` that returns how much each robot gets. If `robots` is 0, throw an error with the message `No robots`.\n\nThen call `share(10, 0)` inside a `try`, and print the message in the `catch`. The step before has the pattern: `throw` goes in the function, and `try` goes around the call.",
       "code": "function share(total, robots) {\n  return total / robots;\n}\n\nconsole.log(share(10, 0));\n",
       "check": "const f = fn(\"share\");\nneed(call(f, 10, 4) === 2.5, \"share(10, 4) should return 2.5.\");\nneed(call(() => { try { f(10, 0); } catch (e) { return e.message; } return null; }) === \"No robots\", \"share(10, 0) should throw an error that says No robots.\");\nneed(has(\"TryStatement\"), \"Call share(10, 0) inside a try, with a catch after it.\");\nneed(lines.some(l => l.includes(\"No robots\")), \"In the catch, print e.message.\");",
       "solution": "function share(total, robots) {\n  if (robots === 0) {\n    throw new Error(\"No robots\");\n  }\n  return total / robots;\n}\n\ntry {\n  console.log(share(10, 0));\n} catch (e) {\n  console.log(e.message);\n}",
@@ -4367,10 +4524,10 @@
       "kind": "code",
       "title": "Piece 3: hot and cold",
       "id": "guess-3",
-      "text": "Make the hints better. When a guess is wrong, also print `Hot` if it's 5 or less away, and `Cold` if it isn't.\n\n`Math.abs(x)` takes away a minus sign, so it gives the distance either way.",
+      "text": "Make the hints better. When a guess is wrong, also print `Hot` if it's 5 or less away, and `Cold` if it isn't.\n\n`Math.abs(x)` takes away a minus sign, so it gives the distance either way: `Math.abs(45 - 50)` is 5, and so is `Math.abs(55 - 50)`.",
       "carry": true,
       "check": "const r = runSrc(\"Math.random = () => 0.495;\\n\" + src, \"10\", \"55\", \"45\", \"56\", \"50\");\nneed(!r.error && !r.waiting, \"With secret number 50, I guessed 10, 55, 45, 56, 50 and it crashed or kept asking.\");\nconst temps = (r.out.match(/\\b(hot|cold)\\b/gi) || []).map(x => x[0].toUpperCase() + x.slice(1).toLowerCase());\nneed(same(temps, [\"Cold\", \"Hot\", \"Hot\", \"Cold\"]), `The secret was 50 and I guessed 10, 55, 45, 56. I want Cold, Hot, Hot, Cold. I got ${temps.join(\", \") || \"none\"}.`);\nneed(/got it/i.test(r.out), \"It should still say Got it at the end.\");",
-      "solution": "const secret = Math.floor(Math.random() * 100) + 1;\nlet tries = 0;\n\nwhile (true) {\n  const guess = Number(prompt(\"Your guess: \"));\n  tries++;\n  if (guess === secret) {\n    console.log(`Got it in ${tries} tries`);\n    break;\n  }\n  console.log(guess < secret ? \"Too low\" : \"Too high\");\n  console.log(Math.abs(guess - secret) <= 5 ? \"Hot\" : \"Cold\");\n}",
+      "solution": "const secret = Math.floor(Math.random() * 100) + 1;\nlet tries = 0;\n\nwhile (true) {\n  const guess = Number(prompt(\"Your guess: \"));\n  tries++;\n  if (guess === secret) {\n    console.log(`Got it in ${tries} tries`);\n    break;\n  }\n  if (guess < secret) {\n    console.log(\"Too low\");\n  } else {\n    console.log(\"Too high\");\n  }\n  if (Math.abs(guess - secret) <= 5) {\n    console.log(\"Hot\");\n  } else {\n    console.log(\"Cold\");\n  }\n}",
       "hints": [
        "`Math.abs(guess - secret) <= 5` is true when you're close.",
        "Check it only when `guess !== secret`."

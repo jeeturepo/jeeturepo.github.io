@@ -3,7 +3,7 @@
  {
   "id": "types",
   "title": "Meet types",
-  "blurb": "TypeScript is JavaScript with a helper that reads your code first. First do Variables, Text, Decisions, For loops, Functions and Arrays in JavaScript.",
+  "blurb": "TypeScript is JavaScript with a helper that reads your code first. First do Variables, Text, Numbers, Decisions, For loops, Functions, Arrays and Drive in JavaScript.",
   "topics": [
    {
     "id": "why",
@@ -176,6 +176,20 @@
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "let count = 3;\ncount = \"three\";\nconsole.log(count);\n",
+     "options": [
+      "3",
+      "three",
+      "undefined",
+      "Error"
+     ],
+     "why": "There's no `: number`, but TypeScript worked it out from the 3. After that, only numbers fit.",
+     "answer": 3
+    },
     "learn": [
      {
       "kind": "learn",
@@ -296,21 +310,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "let count = 3;\ncount = \"three\";\nconsole.log(count);\n",
-     "options": [
-      "3",
-      "three",
-      "undefined",
-      "Error"
-     ],
-     "why": "There's no `: number`, but TypeScript worked it out from the 3. After that, only numbers fit.",
-     "answer": 3
-    }
+    ]
    },
    {
     "id": "funcs",
@@ -342,13 +342,13 @@
       "kind": "code",
       "title": "You don't have to give everything",
       "id": "funcs-3",
-      "text": "An input can have a normal value to fall back on. With `times: number = 1`, people can leave it out and get 1.\n\nWrite `honk(times)` that returns `beep` that many times, with a space between. If nobody says how many, it's 1.",
+      "text": "An input can have a normal value to fall back on. With `times: number = 1`, people can leave it out and get 1.\n\nWrite `honk(times)` that returns `beep` that many times, with a space between. If nobody says how many, it's 1.\n\nBuild the text in a loop, starting from `\"\"` and adding `\"beep \"` each time. That leaves a space at the end. `text.trim()` gives the text without spaces at its two ends, so `\"beep beep \".trim()` is `\"beep beep\"`.",
       "code": "function honk(times: number): string {\n  return \"beep\";\n}\n\nconsole.log(honk(3));\n",
       "check": "need(!problems(src + \"\\nhonk();\").length, \"honk() with empty brackets should be allowed.\");\nconst f = fn(\"honk\");\nneed(call(f, 3) === \"beep beep beep\", `honk(3) should return beep beep beep. I got ${show(call(f, 3))}.`);\nneed(call(f, 5) === \"beep beep beep beep beep\", \"honk(5) should return beep five times.\");\nneed(call(f) === \"beep\", `honk() should return beep. I got ${show(call(f))}.`);\nneed(problems(src + '\\nhonk(\"2\");').length > 0, \"times should still only accept a number.\");",
       "solution": "function honk(times: number = 1): string {\n  let text = \"\";\n  for (let i = 0; i < times; i++) {\n    text += \"beep \";\n  }\n  return text.trim();\n}\n\nconsole.log(honk(3));",
       "hints": [
        "`function honk(times: number = 1): string {`",
-       "Build up a text in a loop and use `.trim()`. Or make a list and use `.join(\" \")`."
+       "The loop goes round `times` times: `i < times`. After it, `return text.trim();`"
       ]
      },
      {
@@ -372,6 +372,20 @@
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "function double(n: number): number {\n  return n * 2;\n}\nconsole.log(double(\"4\"));\n",
+     "options": [
+      "8",
+      "44",
+      "undefined",
+      "Error"
+     ],
+     "why": "`double` only takes a number, and `\"4\"` is text. In plain JavaScript this would run and hide the mix-up.",
+     "answer": 3
+    },
     "learn": [
      {
       "kind": "learn",
@@ -448,21 +462,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "function double(n: number): number {\n  return n * 2;\n}\nconsole.log(double(\"4\"));\n",
-     "options": [
-      "8",
-      "44",
-      "undefined",
-      "Error"
-     ],
-     "why": "`double` only takes a number, and `\"4\"` is text. In plain JavaScript this would run and hide the mix-up.",
-     "answer": 3
-    }
+    ]
    },
    {
     "id": "union",
@@ -494,7 +494,7 @@
       "kind": "code",
       "title": "Final challenge: traffic light",
       "id": "union-3",
-      "text": "Make a type `Light` that is `\"red\"`, `\"green\"` or `\"yellow\"`. Write `next(light)` that returns the one that comes after: red, green, yellow, red.\n\nUse your type for the input **and** for what comes back.",
+      "text": "Make a type `Light` that is `\"red\"`, `\"green\"` or `\"yellow\"`. Write `next(light)` that returns the one that comes after: red, green, yellow, red.\n\nUse your type for the input **and** for what comes back. TypeScript wants a `return` that always runs, so after checking two colours, end with a plain `return` for the last one.",
       "code": "function next(light: string): string {\n  return \"green\";\n}\n\nconsole.log(next(\"red\"));\n",
       "check": "const f = fn(\"next\");\nfor (const [a, b] of [[\"red\", \"green\"], [\"green\", \"yellow\"], [\"yellow\", \"red\"]]) need(call(f, a) === b, `next(\"${a}\") should be ${b}, not ${show(call(f, a))}.`);\nneed(!problems(src + '\\nconst kitTest3: Light[] = [\"red\", \"green\", \"yellow\"];').length, \"I can't find a type called Light with all three colours in it.\");\nneed(problems(src + '\\nnext(\"blue\");').length > 0, 'next(\"blue\") should be an error. Use Light for the input.');\nneed(!problems(src + '\\nconst kitTest4: Light = next(\"red\");').length, \"Use Light for what comes back, too.\");",
       "solution": "type Light = \"red\" | \"green\" | \"yellow\";\n\nfunction next(light: Light): Light {\n  if (light === \"red\") {\n    return \"green\";\n  }\n  if (light === \"green\") {\n    return \"yellow\";\n  }\n  return \"red\";\n}\n\nconsole.log(next(\"red\"));",
@@ -506,11 +506,25 @@
     ],
     "flow": [
      "L1",
-     "L2",
      1,
+     "L2",
      2,
      3
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "type Light = \"red\" | \"green\";\nlet light: Light = \"red\";\nlight = \"gren\";\nconsole.log(light);\n",
+     "options": [
+      "red",
+      "green",
+      "gren",
+      "Error"
+     ],
+     "why": "`Light` can only be `\"red\"` or `\"green\"`. The spelling mistake is caught before the program starts.",
+     "answer": 3
+    },
     "learn": [
      {
       "kind": "learn",
@@ -700,21 +714,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "type Light = \"red\" | \"green\";\nlet light: Light = \"red\";\nlight = \"gren\";\nconsole.log(light);\n",
-     "options": [
-      "red",
-      "green",
-      "gren",
-      "Error"
-     ],
-     "why": "`Light` can only be `\"red\"` or `\"green\"`. The spelling mistake is caught before the program starts.",
-     "answer": 3
-    }
+    ]
    }
   ]
  },
@@ -765,7 +765,7 @@
       "kind": "code",
       "title": "Final challenge: a safe route",
       "id": "interfaces-4",
-      "text": "A route is a list of steps, and each step is an object.\n\n- Make an interface `Step` with `action`, which is `\"forward\"`, `\"left\"` or `\"right\"`, and `amount`, a number\n- Write `drive(route)` that does every step. For a turn, ignore the amount\n\nThen get to the flag.",
+      "text": "A route is a list of steps, and each step is an object.\n\n- Make an interface `Step` with `action`, which is `\"forward\"`, `\"left\"` or `\"right\"`, and `amount`, a number\n- Write `drive(route)` that does every step. For a turn, ignore the amount\n\nA fact can have a list of allowed values too, like `size: \"big\" | \"small\";`.\n\nThen get to the flag.",
       "world": "#######\n#>....#\n#####.#\n#####.#\n#####G#\n#######",
       "code": "function drive(route) {\n}\n\ndrive([\n  { action: \"forward\", amount: 4 },\n  { action: \"right\", amount: 0 },\n  { action: \"forward\", amount: 3 },\n]);\n",
       "check": "need(world.atGoal, \"Not at the flag yet.\");\nfn(\"drive\");\nneed(!usesAny(), \"Do it without any.\");\nneed(problems(src + '\\ndrive([{ action: \"jump\", amount: 1 }]);').length > 0, 'An action called \"jump\" should be an error.');\nneed(problems(src + '\\ndrive([{ action: \"left\", amount: \"1\" }]);').length > 0, \"amount should be a number.\");\nneed(!problems(src + '\\nconst kitTest7: Step = { action: \"left\", amount: 1 };').length, \"I can't find a type called Step.\");\nconst w = runWorld(\"####\\n#.G#\\n#^##\\n####\", 'drive([{ action: \"forward\", amount: 1 }, { action: \"right\", amount: 0 }, { action: \"forward\", amount: 1 }]);');\nneed(!w.error && w.world.atGoal, \"It works here, but not with another route.\");",
@@ -783,6 +783,20 @@
      3,
      4
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "interface Bot { name: string; wheels: number; }\nconst b: Bot = { name: \"Zip\" };\nconsole.log(b.name);\n",
+     "options": [
+      "Zip",
+      "undefined",
+      "Zip undefined",
+      "Error"
+     ],
+     "why": "`Bot` says there must be `wheels` too. It's missing, so the program never starts.",
+     "answer": 3
+    },
     "learn": [
      {
       "kind": "learn",
@@ -845,21 +859,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "interface Bot { name: string; wheels: number; }\nconst b: Bot = { name: \"Zip\" };\nconsole.log(b.name);\n",
-     "options": [
-      "Zip",
-      "undefined",
-      "Zip undefined",
-      "Error"
-     ],
-     "why": "`Bot` says there must be `wheels` too. It's missing, so the program never starts.",
-     "answer": 3
-    }
+    ]
    },
    {
     "id": "maybe",
@@ -901,110 +901,119 @@
     ],
     "flow": [
      "L1",
-     "L2",
      1,
+     "L2",
      2,
      3
     ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "interface Bot { name: string; owner?: string; }\nconst b: Bot = { name: \"Zip\" };\nconsole.log(b.owner);\n",
+     "options": [
+      "Zip",
+      "null",
+      "undefined",
+      "Error"
+     ],
+     "why": "The `?` says `owner` can be left out. Then it's `undefined`, and TypeScript knows that might happen.",
+     "answer": 2
+    },
     "learn": [
      {
       "kind": "learn",
       "title": "It might not be there",
-      "text": "Not every robot has a nickname. A `?` after a name in an interface means \"this may be missing\".\n\nIf it's missing, you get `undefined`, which means \"nothing here\". Many crashes happen when a program uses something that isn't there. So TypeScript makes you ask first, with an `if`.",
-      "walk": "interface Pet {\n  name: string;\n  nickname?: string;\n}\nfunction callIt(pet: Pet): string {\n  if (pet.nickname !== undefined) {\n    return pet.nickname;\n  }\n  return pet.name;\n}\nconsole.log(callIt({ name: \"Tom\" }));\nconsole.log(callIt({ name: \"Rex\", nickname: \"Rexy\" }));",
+      "text": "Some books have a second title in small letters, and some don't. A `?` after a name in an interface means \"this may be missing\".\n\nIf it's missing, you get `undefined`, which means \"nothing here\". Many crashes happen when a program uses something that isn't there. So TypeScript makes you ask first, with an `if`.",
+      "walk": "interface Book {\n  title: string;\n  subtitle?: string;\n}\nfunction show(book: Book): void {\n  console.log(book.title);\n  if (book.subtitle !== undefined) {\n    console.log(\"  or:\", book.subtitle);\n  }\n}\nshow({ title: \"Robots\" });\nshow({ title: \"Moss\", subtitle: \"Small and green\" });",
       "short": "`name?: type` means it may be missing. Check it's not `undefined` before you use it.",
       "trace": [
        [
         11,
         [],
         "",
-        "Tom has no nickname. The question mark in line 3 allows that."
+        "This book has no subtitle. The question mark in line 3 allows that."
        ],
        [
         6,
         [
          [
           "in",
-          "callIt"
+          "show"
          ],
          [
-          "pet",
-          "{name: \"Tom\"}"
+          "book",
+          "{title: \"Robots\"}"
          ]
         ],
-        "",
-        "Is there a nickname? No, so skip this part."
-       ],
-       [
-        9,
-        [
-         [
-          "in",
-          "callIt"
-         ],
-         [
-          "pet",
-          "{name: \"Tom\"}"
-         ],
-         [
-          "gives back",
-          "\"Tom\""
-         ]
-        ],
-        "",
-        "Use the name instead."
-       ],
-       [
-        11,
-        [],
-        "Tom\n",
-        "So it shows Tom."
-       ],
-       [
-        12,
-        [],
-        "",
-        "Rex has both."
-       ],
-       [
-        6,
-        [
-         [
-          "in",
-          "callIt"
-         ],
-         [
-          "pet",
-          "{name: \"Rex\", nickname: \"Rexy\"}"
-         ]
-        ],
-        "",
-        "Is there a nickname? Yes."
+        "Robots\n",
+        "Every book has a title, so there's no need to ask."
        ],
        [
         7,
         [
          [
           "in",
-          "callIt"
+          "show"
          ],
          [
-          "pet",
-          "{name: \"Rex\", nickname: \"Rexy\"}"
-         ],
-         [
-          "gives back",
-          "\"Rexy\""
+          "book",
+          "{title: \"Robots\"}"
          ]
         ],
         "",
-        "In here TypeScript knows it's really there."
+        "Is there a subtitle? No, so skip the braces."
        ],
        [
         12,
         [],
-        "Rexy\n",
-        "So it shows Rexy."
+        "",
+        "This book has both."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "show"
+         ],
+         [
+          "book",
+          "{title: \"Moss\", subtitle: \"Small and green\"}"
+         ]
+        ],
+        "Moss\n",
+        "Every book has a title, so there's no need to ask."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "show"
+         ],
+         [
+          "book",
+          "{title: \"Moss\", subtitle: \"Small and green\"}"
+         ]
+        ],
+        "",
+        "Is there a subtitle? Yes."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "show"
+         ],
+         [
+          "book",
+          "{title: \"Moss\", subtitle: \"Small and green\"}"
+         ]
+        ],
+        "  or: Small and green\n",
+        "In here TypeScript knows it's really there."
        ]
       ]
      },
@@ -1111,21 +1120,7 @@
        ]
       ]
      }
-    ],
-    "quick": {
-     "kind": "quick",
-     "title": "",
-     "text": "",
-     "code": "interface Bot { name: string; owner?: string; }\nconst b: Bot = { name: \"Zip\" };\nconsole.log(b.owner);\n",
-     "options": [
-      "Zip",
-      "null",
-      "undefined",
-      "Error"
-     ],
-     "why": "The `?` says `owner` can be left out. Then it's `undefined`, and TypeScript knows that might happen.",
-     "answer": 2
-    }
+    ]
    },
    {
     "id": "classes",
@@ -1137,7 +1132,7 @@
       "kind": "code",
       "title": "Types in a class",
       "id": "classes-1",
-      "text": "In TypeScript you list what each object will hold at the top of the class, with types.\n\n`private` means only code **inside** the class can touch it. Run it. Then add `m.power = 500;` at the end and read the message.",
+      "text": "In TypeScript you list what each object will hold at the top of the class, with types.\n\n`private` means only code **inside** the class can touch it. `Math.min(100, power)` stops it going above 100, and `Math.max(-100, ...)` stops it going below -100. Run it. Then add `m.power = 500;` at the end and read the message.",
       "code": "class Motor {\n  name: string;\n  private power: number = 0;\n\n  constructor(name: string) {\n    this.name = name;\n  }\n\n  set(power: number): void {\n    this.power = Math.max(-100, Math.min(100, power));\n  }\n\n  status(): string {\n    return `${this.name}: ${this.power}`;\n  }\n}\n\nconst m = new Motor(\"left\");\nm.set(250);\nconsole.log(m.status());\n"
      },
      {
@@ -1290,7 +1285,7 @@
  {
   "id": "projects",
   "title": "Projects",
-  "blurb": "Build something whole, one piece at a time. Each piece starts with the code from the last one.",
+  "blurb": "Build something whole, one piece at a time. Each piece starts with the code from the last one. You'll also need Input and While loops from JavaScript.",
   "topics": [
    {
     "id": "shop",
