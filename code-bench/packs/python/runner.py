@@ -1,0 +1,692 @@
+# Runs a learner's program inside Pyodide and checks it. Talks to the page through
+# two functions the worker provides: kit_emit(text) and kit_need(prompt).
+import ast, builtins, copy, io, json, math, random, sys, time, traceback, types
+
+import js
+
+FILE = "your code"
+MAX_OUT = 30000
+MAX_EVENTS = 12000
+sys.setrecursionlimit(320)
+
+
+class NeedInput(BaseException):
+    pass
+
+
+class StopRun(Exception):
+    """A limit was reached. Shown to the learner as a plain message."""
+
+
+class CheckFail(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- one run
+
+class Run:
+    """State for a single execution of a program."""
+    def __init__(self, inputs=(), world=None, live=False, seed=None, tail=""):
+        self.inputs, self.used = list(inputs), 0
+        self.live, self.seed, self.tail = live, seed, tail
+        self.chunks, self.size, self.pending, self.last = [], 0, [], 0.0
+        self.waiting = False
+        self.events = []
+        self.world = World(world) if world else None
+        self.pens = 0
+        self.segs, self.starts, self.first, self.end = 0, set(), None, (0.0, 0.0)
+        self.error, self.ns = None, {}
+
+    # output
+    def write(self, s):
+        if self.waiting:
+            raise NeedInput()
+        s = str(s)
+        self.size += len(s)
+        self.chunks.append(s)
+        if self.live:
+            self.pending.append(s)
+            now = time.monotonic()
+            if self.used >= len(self.inputs) and (len(self.chunks) < 60 or now - self.last > 0.05):
+                self.push(now)
+        if self.size > MAX_OUT:
+            raise StopRun("That's a huge amount of printing, so I stopped it. Is there a loop that never ends?")
+        return len(s)
+
+    def push(self, now=None):
+        if self.live and self.pending:
+            js.kit_emit("".join(self.pending))
+            self.pending.clear()
+            self.last = now or time.monotonic()
+
+    def flush(self):
+        pass
+
+    def event(self, *e):
+        self.events.append(e)
+        if len(self.events) > MAX_EVENTS:
+            raise StopRun("That's a lot of moves, so I stopped it. Is there a loop that never ends?")
+
+    @property
+    def out(self):
+        return "".join(self.chunks)
+
+    @property
+    def lines(self):
+        ls = [l.rstrip() for l in self.out.split("\n")]
+        while ls and not ls[-1]:
+            ls.pop()
+        return ls
+
+    @property
+    def segments(self):
+        return self.segs
+
+    @property
+    def closed(self):
+        return self.first is not None and math.dist(self.first, self.end) < 0.5
+
+
+NOW = None  # the active Run
+
+
+class Out(io.TextIOBase):
+    def write(self, s):
+        return NOW.write(s) if NOW else len(s)
+
+    def flush(self):
+        pass
+
+
+def kit_input(prompt=""):
+    r = NOW
+    r.write(str(prompt))
+    if r.used < len(r.inputs):
+        val = r.inputs[r.used]
+        r.used += 1
+        r.write(val + "\n")
+        return val
+    r.waiting = True
+    r.push()
+    if r.live:
+        js.kit_need()
+    raise NeedInput()
+
+
+def kit_sleep(seconds):
+    if seconds < 0:
+        raise ValueError("sleep length must be non-negative")
+    r = NOW
+    # When we replay a program after an answer, skip the waits already seen.
+    if r and r.live and r.used >= len(r.inputs):
+        r.push()
+        end = time.monotonic() + min(seconds, 30)
+        while time.monotonic() < end:
+            pass
+
+
+builtins.input = kit_input
+time.sleep = kit_sleep
+sys.stdout = Out()
+sys.stderr = Out()
+
+
+# ---------------------------------------------------------------- robot
+
+DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+NAMES = ["east", "south", "west", "north"]
+COLOURS = {"r": "red", "b": "blue", "g": "green"}
+
+
+class World:
+    def __init__(self, text):
+        self.grid = [list(l) for l in text.strip("\n").split("\n")]
+        w = max(map(len, self.grid))
+        self.bolts, self.goal, self.tiles = set(), None, {}
+        self.x = self.y = self.d = 0
+        self.moves = self.actions = 0
+        for y, row in enumerate(self.grid):
+            row += ["#"] * (w - len(row))
+            for x, c in enumerate(row):
+                if c in ">v<^":
+                    self.x, self.y, self.d = x, y, ">v<^".index(c)
+                elif c == "*":
+                    self.bolts.add((x, y))
+                elif c == "G":
+                    self.goal = (x, y)
+                elif c in COLOURS:
+                    self.tiles[x, y] = COLOURS[c]
+        self.start = (self.x, self.y)
+
+    at_goal = property(lambda s: (s.x, s.y) == s.goal)
+    at_start = property(lambda s: (s.x, s.y) == s.start)
+    bolts_left = property(lambda s: len(s.bolts))
+    colour = property(lambda s: s.tiles.get((s.x, s.y), "none"))
+    facing = property(lambda s: NAMES[s.d])
+
+    def wall(self, x, y):
+        return self.grid[y][x] == "#"
+
+    def ahead(self):
+        dx, dy = DIRS[self.d]
+        n, x, y = 0, self.x + dx, self.y + dy
+        while not self.wall(x, y):
+            n, x, y = n + 1, x + dx, y + dy
+        return n
+
+
+class RobotCrash(Exception):
+    pass
+
+
+PLAIN = "############\n#..........#\n#..........#\n#..........#\n#>.........#\n#..........#\n############"
+
+
+def bot():
+    r = NOW
+    if r.world is None:
+        r.world = World(PLAIN)
+        r.event("map", PLAIN)
+    r.world.actions += 1
+    if r.world.actions > 4000:
+        raise StopRun("The robot's battery ran out after 4000 actions. Is there a loop that never ends?")
+    return r.world
+
+
+def make_robot():
+    m = types.ModuleType("robot")
+
+    def forward(squares=1):
+        """Drive forward. Stops with an error if there is a wall."""
+        w = bot()
+        if not isinstance(squares, int):
+            raise TypeError(f"robot.forward needs a whole number, not {squares!r}")
+        if squares < 0:
+            raise ValueError("robot.forward can't go backwards. Turn round first, or use robot.back()")
+        _go(w, squares, 1)
+
+    def back(squares=1):
+        """Reverse without turning."""
+        w = bot()
+        if not isinstance(squares, int):
+            raise TypeError(f"robot.back needs a whole number, not {squares!r}")
+        _go(w, squares, -1)
+
+    def _go(w, n, sign):
+        dx, dy = DIRS[w.d]
+        for _ in range(n):
+            x, y = w.x + dx * sign, w.y + dy * sign
+            if w.wall(x, y):
+                NOW.event("crash")
+                raise RobotCrash("The robot bumped into a wall.")
+            w.x, w.y = x, y
+            w.moves += 1
+            NOW.event("go", x, y)
+
+    def left():
+        """Turn left on the spot."""
+        w = bot()
+        w.d = (w.d - 1) % 4
+        NOW.event("turn", -1)
+
+    def right():
+        """Turn right on the spot."""
+        w = bot()
+        w.d = (w.d + 1) % 4
+        NOW.event("turn", 1)
+
+    def distance():
+        """How many clear squares are ahead."""
+        n = bot().ahead()
+        NOW.event("look", n)
+        return n
+
+    def colour():
+        """The colour of the floor here, or 'none'."""
+        return bot().colour
+
+    def at_goal():
+        """True when the robot is on the flag."""
+        return bot().at_goal
+
+    def on_bolt():
+        """True when there is a bolt here."""
+        w = bot()
+        return (w.x, w.y) in w.bolts
+
+    def pick_up():
+        """Pick up the bolt here."""
+        w = bot()
+        if (w.x, w.y) not in w.bolts:
+            raise RobotCrash("There's no bolt here to pick up.")
+        w.bolts.discard((w.x, w.y))
+        NOW.event("pick", w.x, w.y)
+
+    def say(*words):
+        """Show a speech bubble."""
+        bot()
+        NOW.event("say", " ".join(map(str, words))[:60])
+
+    for f in (forward, back, left, right, distance, colour, at_goal, on_bolt, pick_up, say):
+        setattr(m, f.__name__, f)
+    m.color, m.turn_left, m.turn_right, m.pickup = colour, left, right, pick_up
+    return m
+
+
+# ---------------------------------------------------------------- turtle
+
+def css(*c):
+    if len(c) == 1:
+        c = c[0]
+    if isinstance(c, str):
+        return c.replace(" ", "")
+    k = 255 if all(v <= 1 for v in c) else 1
+    return "rgb(%d,%d,%d)" % tuple(int(v * k) for v in c)
+
+
+class Turtle:
+    def __init__(self, shape="turtle", visible=True, **_):
+        NOW.pens += 1
+        self._id = NOW.pens
+        self._x = self._y = self._h = 0.0
+        self._down, self._size, self._pen, self._fill = True, 2, "black", "black"
+        self._poly = None
+        self._shown = visible
+        self._pos()
+
+    def _pos(self):
+        NOW.event("t", self._id, self._x, self._y, self._h, self._shown, self._pen)
+
+    def _to(self, x, y):
+        r = NOW
+        if self._down:
+            if r.first is None:
+                r.first = (self._x, self._y)
+            r.segs += 1
+            r.event("line", self._x, self._y, x, y, self._pen, self._size, self._id, self._h)
+            r.end = (x, y)
+        self._x, self._y = float(x), float(y)
+        if not self._down:
+            self._pos()
+        if self._poly is not None:
+            self._poly.append((self._x, self._y))
+
+    def _step(self, d):
+        a = math.radians(self._h)
+        self._to(self._x + d * math.cos(a), self._y + d * math.sin(a))
+
+    def _mark(self):
+        if self._down:
+            NOW.starts.add(round(self._h % 360, 1) % 360)
+
+    def forward(self, d):
+        self._mark(); self._step(d)
+
+    def back(self, d):
+        self._mark(); self._step(-d)
+
+    def left(self, a):
+        self._h = (self._h + a) % 360; self._pos()
+
+    def right(self, a):
+        self.left(-a)
+
+    def goto(self, x, y=None):
+        if y is None:
+            x, y = x
+        self._mark(); self._to(x, y)
+
+    def setx(self, x): self.goto(x, self._y)
+    def sety(self, y): self.goto(self._x, y)
+
+    def setheading(self, a):
+        self._h = a % 360; self._pos()
+
+    def home(self):
+        self.goto(0, 0); self.setheading(0)
+
+    def circle(self, radius, extent=360, steps=None):
+        self._mark()
+        n = steps or max(8, min(60, int(abs(extent) / 360 * (10 + abs(radius) ** 0.5 * 3))))
+        a = extent / n * (1 if radius >= 0 else -1)
+        step = 2 * abs(radius) * math.sin(math.radians(abs(extent) / n / 2))
+        if extent < 0:
+            step, a = -step, -a
+            a = -a
+        self._h += a / 2
+        for _ in range(n):
+            self._step(step)
+            self._h += a
+        self._h = (self._h - a / 2) % 360
+        self._pos()
+
+    def dot(self, size=None, *colour):
+        NOW.event("dot", self._x, self._y, size or max(self._size + 4, self._size * 2), css(*colour) if colour else self._pen)
+
+    def stamp(self):
+        NOW.event("stamp", self._x, self._y, self._h, self._pen)
+
+    def write(self, text, move=False, align="left", font=("Arial", 14, "normal")):
+        NOW.event("text", self._x, self._y, str(text), self._pen, align, font[1] if len(font) > 1 else 14)
+
+    def penup(self): self._down = False
+    def pendown(self): self._down = True
+    def isdown(self): return self._down
+
+    def pensize(self, w=None):
+        if w is None:
+            return self._size
+        self._size = w
+
+    def color(self, *c):
+        if not c:
+            return self._pen, self._fill
+        if len(c) == 2:
+            self._pen, self._fill = css(c[0]), css(c[1])
+        else:
+            self._pen = self._fill = css(*c)
+
+    def pencolor(self, *c):
+        if not c:
+            return self._pen
+        self._pen = css(*c)
+
+    def fillcolor(self, *c):
+        if not c:
+            return self._fill
+        self._fill = css(*c)
+
+    def begin_fill(self): self._poly = [(self._x, self._y)]
+
+    def end_fill(self):
+        if self._poly and len(self._poly) > 2:
+            NOW.event("fill", [list(p) for p in self._poly], self._fill)
+        self._poly = None
+
+    def hideturtle(self): self._shown = False; self._pos()
+    def showturtle(self): self._shown = True; self._pos()
+    def isvisible(self): return self._shown
+    def shape(self, *_): return "turtle"
+    def shapesize(self, *_, **__): pass
+    def speed(self, *_): return 0
+    def xcor(self): return self._x
+    def ycor(self): return self._y
+    def position(self): return (self._x, self._y)
+    def heading(self): return self._h
+
+    def distance(self, x, y=None):
+        if isinstance(x, Turtle):
+            x, y = x._x, x._y
+        elif y is None:
+            x, y = x
+        return math.dist((self._x, self._y), (x, y))
+
+    def towards(self, x, y=None):
+        if y is None:
+            x, y = x
+        return math.degrees(math.atan2(y - self._y, x - self._x)) % 360
+
+    def clear(self): NOW.event("clear")
+    def reset(self): NOW.event("clear"); self.penup(); self.home(); self.pendown()
+
+    fd, bk, backward, lt, rt = forward, back, back, left, right
+    seth, setpos, setposition = setheading, goto, goto
+    pu, up, pd, down, width = penup, penup, pendown, pendown, pensize
+    ht, st, pos, turtlesize = hideturtle, showturtle, position, shapesize
+
+
+class Screen:
+    def bgcolor(self, *c):
+        if c:
+            NOW.event("bg", css(*c))
+
+    def title(self, *_): pass
+    def setup(self, *_, **__): pass
+    def colormode(self, *_): pass
+    def tracer(self, *_): pass
+    def update(self): pass
+    def mainloop(self): pass
+    def exitonclick(self): pass
+    def bye(self): pass
+
+
+def make_turtle():
+    m = types.ModuleType("turtle")
+    m.Turtle = m.Pen = m.RawTurtle = Turtle
+    m.Screen = Screen
+    shared = {}
+
+    def forward_to(name):
+        def f(*a, **k):
+            if "t" not in shared:
+                shared["t"] = Turtle()
+            return getattr(shared["t"], name)(*a, **k)
+        f.__name__ = name
+        return f
+
+    for n in dir(Turtle):
+        if not n.startswith("_"):
+            setattr(m, n, forward_to(n))
+    s = Screen()
+    for n in dir(Screen):
+        if not n.startswith("_"):
+            setattr(m, n, getattr(s, n))
+    m.done = s.mainloop
+
+    def missing(name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        raise AttributeError(f"turtle.{name} isn't in this kit's turtle. Most drawing commands are.")
+    m.__getattr__ = missing
+    return m
+
+
+# ---------------------------------------------------------------- running
+
+def execute(src, r):
+    global NOW
+    before = NOW
+    NOW = r
+    sys.modules["robot"], sys.modules["turtle"] = make_robot(), make_turtle()
+    if r.seed is not None:
+        random.seed(r.seed)
+    keep = {k: getattr(random, k) for k in ("randint", "choice", "shuffle", "random")}
+    r.ns = {"__name__": "__main__", "__builtins__": builtins}
+    try:
+        code = compile(src + ("\n" + r.tail if r.tail else ""), FILE, "exec")
+        exec(code, r.ns)
+    except NeedInput:
+        pass
+    except SystemExit:
+        pass
+    except BaseException as e:
+        r.error = explain(e, src)
+    finally:
+        for k, v in keep.items():
+            setattr(random, k, v)
+        r.push()
+        NOW = before
+    return r
+
+
+def suggest(name, options):
+    import difflib
+    m = difflib.get_close_matches(name, [o for o in options if not o.startswith("_")], 1, 0.7)
+    return m[0] if m else None
+
+
+def explain(e, src):
+    """Turn an exception into {line, raw, help}."""
+    kind, msg = type(e).__name__, str(e)
+    line = None
+    if isinstance(e, SyntaxError):
+        line = e.lineno
+        msg = e.msg or ""
+    else:
+        for f, n in traceback.walk_tb(e.__traceback__):
+            if f.f_code.co_filename == FILE:
+                line = n
+    raw = f"{kind}: {msg}" if msg else kind
+    if isinstance(e, StopRun):
+        return dict(line=None, raw="", help=msg)
+    if isinstance(e, RobotCrash):
+        return dict(line=line, raw="", help=msg)
+    h = ""
+    low = msg.lower()
+    if isinstance(e, TabError) or "unindent" in low:
+        h = "The spaces at the start of this line don't match the lines around it. Line them up."
+    elif isinstance(e, IndentationError):
+        h = ("The line before this ends with a colon, so this line needs to be pushed in with Tab."
+             if "expected an indented" in low else
+             "This line has extra spaces at the start. Take them away.")
+    elif isinstance(e, SyntaxError):
+        if "expected ':'" in low:
+            h = "A colon : is missing at the end of this line."
+        elif "never closed" in low:
+            h = "A bracket was opened on this line but never closed."
+        elif "unterminated" in low:
+            h = "A piece of text is missing its closing quote."
+        elif "unmatched" in low or "does not match" in low:
+            h = "There's a closing bracket that doesn't fit an opening one."
+        elif "maybe you meant '=='" in low or "cannot assign" in low:
+            h = "One = stores a value. To compare two things, use ==."
+        elif "forgot a comma" in low:
+            h = "Something is missing here. Often it's a comma."
+        else:
+            h = "Python can't read this line. Look for a missing bracket, quote, comma or colon, here or on the line above."
+    elif isinstance(e, NameError):
+        n = getattr(e, "name", None) or (msg.split("'")[1] if "'" in msg else "that")
+        frame_names = set()
+        if NOW:
+            frame_names |= set(NOW.ns)
+        s = suggest(n, frame_names | set(dir(builtins)))
+        if isinstance(e, UnboundLocalError):
+            h = f"Inside this function, {n} is used before it has a value. Give it as an input, or set it first."
+        elif s:
+            h = f"Python doesn't know the name {n}. Did you mean {s}?"
+        else:
+            h = f"Python doesn't know the name {n}. If it's text, it needs quotes. If it's a variable, make it first."
+    elif isinstance(e, ZeroDivisionError):
+        h = "You can't divide by zero. Check for 0 before you divide."
+    elif isinstance(e, IndexError):
+        h = "That position isn't in the list. Remember that counting starts at 0, so the last one is the length minus 1."
+    elif isinstance(e, KeyError):
+        h = f"The dictionary has no key {msg}. Check the spelling, or use .get()."
+    elif isinstance(e, ModuleNotFoundError):
+        h = "That module isn't in this kit. Python's own modules, plus robot and turtle, work."
+    elif isinstance(e, TypeError):
+        if "concatenate" in low or "unsupported operand" in low:
+            h = "You're mixing types that don't go together, like text and a number. Use int() or str(), or an f-string."
+        elif "positional argument" in low:
+            h = "The number of inputs in the brackets doesn't match what the function asks for."
+        elif "not callable" in low:
+            h = "You put ( ) after something that isn't a function. Did you use a function's name for a variable?"
+        elif "nonetype" in low:
+            h = "One of these is None. Often that means a function forgot to return something."
+        else:
+            h = "Something here is the wrong type for the job."
+    elif isinstance(e, ValueError):
+        h = ("That text can't be turned into a number." if "invalid literal" in low or "could not convert" in low
+             else "The type is right, but the value doesn't work here.")
+    elif isinstance(e, AttributeError):
+        s = getattr(e, "name", None)
+        obj = getattr(e, "obj", None)
+        near = suggest(s, dir(obj)) if s and obj is not None else None
+        h = f"There's no {s} on this. Did you mean {near}?" if near else "This kind of thing doesn't have that ability. Check the name after the dot."
+    elif isinstance(e, RecursionError):
+        h = "A function kept calling itself and never stopped. It needs an if that ends it."
+    elif isinstance(e, AssertionError):
+        h = "This assert is not true yet. That's a test telling you what to fix."
+    return dict(line=line, raw=raw, help=h)
+
+
+# ---------------------------------------------------------------- checking
+
+def check_step(src, r, check, world):
+    """Runs the step's check. Returns None if it passes, or a message."""
+    global NOW
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return "The code has a mistake in it."
+
+    def need(ok, message):
+        if not ok:
+            raise CheckFail(message)
+
+    def run_src(s, *inputs, world=world, tail=""):
+        return execute(s, Run(inputs, world, seed=7, tail=tail))
+
+    def run(*inputs):
+        x = run_src(src, *inputs)
+        if x.waiting:
+            raise CheckFail(f"I typed {', '.join(inputs) or 'nothing'} and your program asked for more.")
+        if x.error:
+            x.chunks.append("\n(crashed: " + (x.error["raw"] or x.error["help"]) + ")")
+        if not x.lines:
+            x.chunks.append("(nothing)")
+        return x
+
+    def parts_only():
+        keep = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom, ast.FunctionDef, ast.ClassDef))
+                or isinstance(n, ast.Assign) and not any(isinstance(c, ast.Call) for c in ast.walk(n))]
+        return "\n".join(ast.unparse(n) for n in keep)
+
+    def run_world(m, extra=None):
+        return run_src(parts_only() + "\n" + extra if extra else src, world=m)
+
+    def fn(name):
+        if name not in r.ns:
+            raise CheckFail(f"I can't find {name}. Check the name is exactly right.")
+        return r.ns[name]
+
+    def guarded(f, a):
+        global NOW
+        before, NOW = NOW, Run(world=world)
+        try:
+            v = f(*copy.deepcopy(a))
+            return v, NOW.out
+        except NeedInput:
+            raise CheckFail("Your function asked for input. It should use what's in the brackets instead.")
+        except CheckFail:
+            raise
+        except Exception as e:
+            x = explain(e, src)
+            name = getattr(f, "__name__", "It")
+            raise CheckFail(f"{name}({', '.join(map(repr, a))}) crashed. {x['raw'] or x['help']}")
+        finally:
+            NOW = before
+
+    def def_src(name):
+        for n in ast.walk(tree):
+            if isinstance(n, ast.FunctionDef) and n.name == name:
+                return ast.unparse(n)
+        raise CheckFail(f"I can't find a function called {name}.")
+
+    env = dict(
+        need=need, run=run, run_src=run_src, run_world=run_world, fn=fn, def_src=def_src,
+        call=lambda f, *a: guarded(f, a)[0], shown=lambda f, *a: guarded(f, a)[1],
+        has=lambda *k: any(type(n).__name__ in k for n in ast.walk(tree)),
+        calls=lambda *k: any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) in k or getattr(n.func, "attr", None) in k)
+                             for n in ast.walk(tree)),
+        out=r.out, lines=r.lines, ns=r.ns, src=src, world=r.world, segments=r.segs, closed=r.closed, headings=r.starts,
+    )
+    try:
+        exec(compile(check, "check", "exec"), env)
+    except CheckFail as e:
+        return str(e)
+    except Exception as e:
+        # A check tripped over something unexpected in the learner's program.
+        return f"Not quite yet. ({type(e).__name__}: {e})"
+    return None
+
+
+def kit_run(job_json):
+    job = json.loads(job_json)
+    src, world = job["code"], job.get("world")
+    r = execute(src, Run(job.get("inputs", []), world, live=True, seed=job.get("seed")))
+    res = dict(waiting=r.waiting, error=r.error, events=r.events, world=bool(r.world or world), out=r.out)
+    if not r.waiting and not r.error and job.get("check"):
+        res["checked"] = True
+        res["fail"] = check_step(src, r, job["check"], world)
+    return json.dumps(res)
