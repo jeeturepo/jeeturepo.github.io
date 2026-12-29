@@ -45,6 +45,75 @@
        "Which line does the message point to? What's wrong with the 5?"
       ]
      }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Labels on the boxes",
+      "text": "In JavaScript, any box can hold anything. That's easy, but nobody warns you when you put text where a number should go.\n\nTypeScript lets you put a label on the box: `let power: number`. The label comes after a colon, and it says what kind of thing belongs inside.\n\nBefore the program starts, TypeScript reads all of it and checks the labels. If something doesn't fit, it tells you the line, and nothing runs. If it all fits, the program runs just like JavaScript.",
+      "walk": "let power: number = 40;\npower = power + 5;\nconst name: string = \"Bolt\";\nconsole.log(name, power);",
+      "short": "`let name: type = value;` The type says what may go in the box, and it's checked before the program runs.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "power",
+          "40"
+         ]
+        ],
+        "",
+        "A box called power, with the label number. 40 fits."
+       ],
+       [
+        2,
+        [
+         [
+          "power",
+          "45"
+         ]
+        ],
+        "",
+        "A number plus a number is a number, so that fits too."
+       ],
+       [
+        3,
+        [
+         [
+          "power",
+          "45"
+         ],
+         [
+          "name",
+          "\"Bolt\""
+         ]
+        ],
+        "",
+        "This box is for text. Its label is string."
+       ],
+       [
+        4,
+        [
+         [
+          "power",
+          "45"
+         ],
+         [
+          "name",
+          "\"Bolt\""
+         ]
+        ],
+        "Bolt 45\n",
+        "Everything was checked, so it runs like JavaScript."
+       ]
+      ]
+     }
     ]
    },
    {
@@ -97,6 +166,134 @@
       "solution": "const bot: string = \"Zip\";\nconst wheels: number = 2;\nconst gaps: number[] = [5, 10, 15];\n\nconsole.log(`${bot} has ${wheels} wheels`);\nconsole.log(gaps);",
       "hints": [
        "TypeScript shows one mistake at a time. Fix it, run it, then read the next one."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     3,
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "The words for types",
+      "text": "There are three small types you'll use all the time. `number` is for numbers. `string` is for text, because it's a string of letters. `boolean` is for `true` or `false`.\n\nPut `[]` after a type and it means \"a list of those\". So `number[]` is a list of numbers.\n\nYou don't always need the label. If you write `let count = 3`, TypeScript sees the 3 and works out that it's a number.",
+      "walk": "const owner: string = \"Mira\";\nconst ready: boolean = true;\nconst speeds: number[] = [10, 20];\nspeeds.push(30);\nlet count = speeds.length;\nconsole.log(owner, ready, count);",
+      "short": "`number`, `string`, `boolean`, and `number[]` for a list of numbers.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "owner",
+          "\"Mira\""
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "owner",
+          "\"Mira\""
+         ],
+         [
+          "ready",
+          "true"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "owner",
+          "\"Mira\""
+         ],
+         [
+          "ready",
+          "true"
+         ],
+         [
+          "speeds",
+          "[10, 20]"
+         ]
+        ],
+        "",
+        "A list where every item must be a number."
+       ],
+       [
+        4,
+        [
+         [
+          "owner",
+          "\"Mira\""
+         ],
+         [
+          "ready",
+          "true"
+         ],
+         [
+          "speeds",
+          "[10, 20, 30]"
+         ]
+        ],
+        "",
+        "30 is a number, so it may join."
+       ],
+       [
+        5,
+        [
+         [
+          "owner",
+          "\"Mira\""
+         ],
+         [
+          "ready",
+          "true"
+         ],
+         [
+          "speeds",
+          "[10, 20, 30]"
+         ],
+         [
+          "count",
+          "3"
+         ]
+        ],
+        "",
+        "No label here. TypeScript works out that it's a number."
+       ],
+       [
+        6,
+        [
+         [
+          "owner",
+          "\"Mira\""
+         ],
+         [
+          "ready",
+          "true"
+         ],
+         [
+          "speeds",
+          "[10, 20, 30]"
+         ],
+         [
+          "count",
+          "3"
+         ]
+        ],
+        "Mira true 3\n",
+        ""
+       ]
       ]
      }
     ],
@@ -168,6 +365,90 @@
       ]
      }
     ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     3,
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "What goes in, what comes out",
+      "text": "Think of a juice machine. The sign on the front says \"put fruit in here\", and the one at the bottom says \"juice comes out here\".\n\nA function in TypeScript has the same two signs. Each input has its type after a colon. The type after the brackets says what comes back. If nothing comes back, write `void`, which means \"empty\".",
+      "walk": "function area(width: number, height: number): number {\n  return width * height;\n}\nfunction show(size: number): void {\n  console.log(\"Size:\", size);\n}\nconst floor = area(3, 4);\nshow(floor);",
+      "short": "`function name(input: type): type { }` The first types go in, and the last one comes out. `void` means nothing comes back.",
+      "trace": [
+       [
+        7,
+        [],
+        "",
+        "Call area. 3 and 4 are both numbers, so they may go in."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "area"
+         ],
+         [
+          "width",
+          "3"
+         ],
+         [
+          "height",
+          "4"
+         ],
+         [
+          "gives back",
+          "12"
+         ]
+        ],
+        "",
+        "The sign said a number comes out, and 12 is one."
+       ],
+       [
+        7,
+        [
+         [
+          "floor",
+          "12"
+         ]
+        ],
+        "",
+        "TypeScript knows floor is a number, because area said so."
+       ],
+       [
+        8,
+        [
+         [
+          "floor",
+          "12"
+         ]
+        ],
+        "",
+        "12 is a number, so show takes it."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "show"
+         ],
+         [
+          "size",
+          "12"
+         ]
+        ],
+        "Size: 12\n",
+        "This one only prints. Nothing comes back."
+       ]
+      ]
+     }
+    ],
     "quick": {
      "kind": "quick",
      "title": "",
@@ -220,6 +501,203 @@
       "hints": [
        "`type Light = \"red\" | \"green\" | \"yellow\";`",
        "Three ifs aren't enough for TypeScript. It wants a `return` that always runs. Use an `if` for red and one for green. Then only yellow is left, so end with `return \"red\";`."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     "L2",
+     1,
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Only these will do",
+      "text": "A light switch can be on or off. It can't be \"banana\". With `|`, which means **or**, you can say exactly that.\n\n`type Light = \"on\" | \"off\";` makes a new type with only two allowed values. If you misspell one of them, TypeScript catches it before the program starts.",
+      "walk": "type Light = \"on\" | \"off\";\nlet lamp: Light = \"off\";\nif (lamp === \"off\") {\n  lamp = \"on\";\n}\nconsole.log(\"The lamp is\", lamp);",
+      "short": "`type Name = \"a\" | \"b\";` allows only those values.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "lamp",
+          "\"off\""
+         ]
+        ],
+        "",
+        "\"off\" is one of the two, so it fits."
+       ],
+       [
+        3,
+        [
+         [
+          "lamp",
+          "\"off\""
+         ]
+        ],
+        "",
+        "It's off, so go in."
+       ],
+       [
+        4,
+        [
+         [
+          "lamp",
+          "\"on\""
+         ]
+        ],
+        "",
+        "\"on\" is allowed too. \"onn\" would be an error."
+       ],
+       [
+        6,
+        [
+         [
+          "lamp",
+          "\"on\""
+         ]
+        ],
+        "The lamp is on\n",
+        ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Text or number?",
+      "text": "Sometimes a box may hold two kinds of things: `string | number`. Then you have to look before you use it, like feeling a parcel before you open it.\n\n`typeof` tells you what's inside, as text: `\"string\"` or `\"number\"`. After you've checked with an `if`, TypeScript knows as well, and lets you use it that way.",
+      "walk": "function toCm(length: string | number): number {\n  if (typeof length === \"number\") {\n    return length;\n  }\n  return Number(length) * 100;\n}\nconst a = toCm(50);\nconst b = toCm(\"2\");\nconsole.log(a, b);",
+      "short": "Check with `if (typeof x === \"number\")` before you use something that could be two types.",
+      "trace": [
+       [
+        7,
+        [],
+        "",
+        "Send in a number."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "toCm"
+         ],
+         [
+          "length",
+          "50"
+         ]
+        ],
+        "",
+        "Is it a number? Yes."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "toCm"
+         ],
+         [
+          "length",
+          "50"
+         ],
+         [
+          "gives back",
+          "50"
+         ]
+        ],
+        "",
+        "Then it's already in cm."
+       ],
+       [
+        7,
+        [
+         [
+          "a",
+          "50"
+         ]
+        ],
+        "",
+        "Back with 50."
+       ],
+       [
+        8,
+        [
+         [
+          "a",
+          "50"
+         ]
+        ],
+        "",
+        "Now send in text."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "toCm"
+         ],
+         [
+          "length",
+          "\"2\""
+         ]
+        ],
+        "",
+        "Is it a number? No, so skip the if."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "toCm"
+         ],
+         [
+          "length",
+          "\"2\""
+         ],
+         [
+          "gives back",
+          "200"
+         ]
+        ],
+        "",
+        "Only text can get this far. Turn it into a number first."
+       ],
+       [
+        8,
+        [
+         [
+          "a",
+          "50"
+         ],
+         [
+          "b",
+          "200"
+         ]
+        ],
+        "",
+        "Back with 200."
+       ],
+       [
+        9,
+        [
+         [
+          "a",
+          "50"
+         ],
+         [
+          "b",
+          "200"
+         ]
+        ],
+        "50 200\n",
+        ""
+       ]
       ]
      }
     ],
@@ -298,6 +776,76 @@
       ]
      }
     ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     3,
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "A checklist for objects",
+      "text": "When you pack for a trip, a checklist tells you what must be in the bag. An **interface** is a checklist for an object. It says which facts must be there, and what type each one is.\n\nIt doesn't make anything by itself. It's only the list. When you write `const bolt: Robot`, TypeScript checks the object against the list: is anything missing, misspelled, or the wrong type?",
+      "walk": "interface Robot {\n  name: string;\n  battery: number;\n}\nconst bolt: Robot = { name: \"Bolt\", battery: 80 };\nbolt.battery = 60;\nconst team: Robot[] = [bolt];\nconsole.log(team.length, bolt.battery);",
+      "short": "`interface Name { fact: type; }` lists what an object must have.",
+      "trace": [
+       [
+        5,
+        [
+         [
+          "bolt",
+          "{name: \"Bolt\", battery: 80}"
+         ]
+        ],
+        "",
+        "Start here. Lines 1 to 4 are only the checklist. This object has everything on it."
+       ],
+       [
+        6,
+        [
+         [
+          "bolt",
+          "{name: \"Bolt\", battery: 60}"
+         ]
+        ],
+        "",
+        "60 is a number, so it may go in."
+       ],
+       [
+        7,
+        [
+         [
+          "bolt",
+          "{name: \"Bolt\", battery: 60}"
+         ],
+         [
+          "team",
+          "[{name: \"Bolt\", battery: 60}]"
+         ]
+        ],
+        "",
+        "Robot[] is a list where every item passes the checklist."
+       ],
+       [
+        8,
+        [
+         [
+          "bolt",
+          "{name: \"Bolt\", battery: 60}"
+         ],
+         [
+          "team",
+          "[{name: \"Bolt\", battery: 60}]"
+         ]
+        ],
+        "1 60\n",
+        ""
+       ]
+      ]
+     }
+    ],
     "quick": {
      "kind": "quick",
      "title": "",
@@ -351,6 +899,219 @@
       ]
      }
     ],
+    "flow": [
+     "L1",
+     "L2",
+     1,
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "It might not be there",
+      "text": "Not every robot has a nickname. A `?` after a name in an interface means \"this may be missing\".\n\nIf it's missing, you get `undefined`, which means \"nothing here\". Many crashes happen when a program uses something that isn't there. So TypeScript makes you ask first, with an `if`.",
+      "walk": "interface Pet {\n  name: string;\n  nickname?: string;\n}\nfunction callIt(pet: Pet): string {\n  if (pet.nickname !== undefined) {\n    return pet.nickname;\n  }\n  return pet.name;\n}\nconsole.log(callIt({ name: \"Tom\" }));\nconsole.log(callIt({ name: \"Rex\", nickname: \"Rexy\" }));",
+      "short": "`name?: type` means it may be missing. Check it's not `undefined` before you use it.",
+      "trace": [
+       [
+        11,
+        [],
+        "",
+        "Tom has no nickname. The question mark in line 3 allows that."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "callIt"
+         ],
+         [
+          "pet",
+          "{name: \"Tom\"}"
+         ]
+        ],
+        "",
+        "Is there a nickname? No, so skip this part."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "callIt"
+         ],
+         [
+          "pet",
+          "{name: \"Tom\"}"
+         ],
+         [
+          "gives back",
+          "\"Tom\""
+         ]
+        ],
+        "",
+        "Use the name instead."
+       ],
+       [
+        11,
+        [],
+        "Tom\n",
+        "So it shows Tom."
+       ],
+       [
+        12,
+        [],
+        "",
+        "Rex has both."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "callIt"
+         ],
+         [
+          "pet",
+          "{name: \"Rex\", nickname: \"Rexy\"}"
+         ]
+        ],
+        "",
+        "Is there a nickname? Yes."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "callIt"
+         ],
+         [
+          "pet",
+          "{name: \"Rex\", nickname: \"Rexy\"}"
+         ],
+         [
+          "gives back",
+          "\"Rexy\""
+         ]
+        ],
+        "",
+        "In here TypeScript knows it's really there."
+       ],
+       [
+        12,
+        [],
+        "Rexy\n",
+        "So it shows Rexy."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Finding one thing in a list",
+      "text": "`find` walks along a list and asks a question about each thing. It gives you the first one that gets a \"yes\".\n\nIf none of them does, it gives you `undefined`. TypeScript knows that can happen, so you have to check before you use what you found.",
+      "walk": "interface Part {\n  name: string;\n  price: number;\n}\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12 },\n  { name: \"motor\", price: 30 },\n];\nconst found = shelf.find(p => p.name === \"motor\");\nif (found !== undefined) {\n  console.log(\"It costs\", found.price);\n}\nconst other = shelf.find(p => p.name === \"banana\");\nconsole.log(other);",
+      "short": "`list.find(x => question)` gives the first match, or `undefined`.",
+      "trace": [
+       [
+        5,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ]
+        ],
+        "",
+        "A shelf with two parts."
+       ],
+       [
+        9,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ]
+        ],
+        "",
+        "Is the wheel called motor? No. Is the next one? Yes, take it."
+       ],
+       [
+        10,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ]
+        ],
+        "",
+        "Did we find something? Yes."
+       ],
+       [
+        11,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ]
+        ],
+        "It costs 30\n",
+        "So it's safe to ask for the price."
+       ],
+       [
+        13,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ],
+         [
+          "other",
+          "undefined"
+         ]
+        ],
+        "",
+        "Nothing on the shelf is called banana."
+       ],
+       [
+        14,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ],
+         [
+          "other",
+          "undefined"
+         ]
+        ],
+        "undefined\n",
+        "So you get undefined."
+       ]
+      ]
+     }
+    ],
     "quick": {
      "kind": "quick",
      "title": "",
@@ -390,6 +1151,136 @@
       "hints": [
        "`private level: number = 100;`",
        "`Math.max(0, this.level - amount)` never goes below 0."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Hands off the insides",
+      "text": "A washing machine has buttons on the front. You use the buttons, and you don't reach in and pull on the motor.\n\nIn a class, `private` locks away the things that only the class's own code may change. Everybody else has to use the methods, which are the buttons. That way nobody can set a power of 5000 by accident.",
+      "walk": "class Motor {\n  private power: number = 0;\n  set(value: number): void {\n    this.power = Math.min(100, value);\n  }\n  read(): number {\n    return this.power;\n  }\n}\nconst m = new Motor();\nm.set(250);\nconsole.log(m.read());",
+      "short": "`private` means only code inside the class can use it. Others go through the methods.",
+      "trace": [
+       [
+        10,
+        [],
+        "",
+        "Build a motor."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "constructor"
+         ],
+         [
+          "this",
+          "Motor {power: 0}"
+         ]
+        ],
+        "",
+        "Its power starts at 0."
+       ],
+       [
+        10,
+        [
+         [
+          "m",
+          "Motor {power: 0}"
+         ]
+        ],
+        "",
+        "The new motor is ready."
+       ],
+       [
+        11,
+        [
+         [
+          "m",
+          "Motor {power: 0}"
+         ]
+        ],
+        "",
+        "Press the \"set\" button with 250."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "set"
+         ],
+         [
+          "value",
+          "250"
+         ],
+         [
+          "this",
+          "Motor {power: 100}"
+         ]
+        ],
+        "",
+        "The method keeps the power at 100 or below."
+       ],
+       [
+        11,
+        [
+         [
+          "m",
+          "Motor {power: 100}"
+         ]
+        ],
+        "",
+        "So the motor is safe. m.power = 250 would be an error, because power is private."
+       ],
+       [
+        12,
+        [
+         [
+          "m",
+          "Motor {power: 100}"
+         ]
+        ],
+        "",
+        "Press the \"read\" button."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "read"
+         ],
+         [
+          "this",
+          "Motor {power: 100}"
+         ],
+         [
+          "gives back",
+          "100"
+         ]
+        ],
+        "",
+        "Hand the power back."
+       ],
+       [
+        12,
+        [
+         [
+          "m",
+          "Motor {power: 100}"
+         ]
+        ],
+        "100\n",
+        "It shows 100."
+       ]
       ]
      }
     ]
@@ -447,6 +1338,117 @@
        "`buy` only gives an answer. To take off the price you need the part, so use `find` again. TypeScript will ask you to check it isn't `undefined`."
       ],
       "code": "interface Part {\n  name: string;\n  price: number;\n  inStock: boolean;\n}\n\ntype Answer = \"no such part\" | \"sold out\" | \"too expensive\" | \"yours\";\n\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12, inStock: true },\n  { name: \"motor\", price: 30, inStock: true },\n  { name: \"laser\", price: 99, inStock: false },\n];\n\nfunction buy(name: string, money: number): Answer {\n  const part = shelf.find(p => p.name === name);\n  if (part === undefined) {\n    return \"no such part\";\n  }\n  if (!part.inStock) {\n    return \"sold out\";\n  }\n  if (part.price > money) {\n    return \"too expensive\";\n  }\n  return \"yours\";\n}\n\nfor (const part of shelf) {\n  console.log(`${part.name} costs ${part.price}`);\n}\nconsole.log(buy(\"motor\", 50));\n"
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Finding one thing in a list",
+      "text": "`find` walks along a list and asks a question about each thing. It gives you the first one that gets a \"yes\".\n\nIf none of them does, it gives you `undefined`. TypeScript knows that can happen, so you have to check before you use what you found.",
+      "walk": "interface Part {\n  name: string;\n  price: number;\n}\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12 },\n  { name: \"motor\", price: 30 },\n];\nconst found = shelf.find(p => p.name === \"motor\");\nif (found !== undefined) {\n  console.log(\"It costs\", found.price);\n}\nconst other = shelf.find(p => p.name === \"banana\");\nconsole.log(other);",
+      "short": "`list.find(x => question)` gives the first match, or `undefined`.",
+      "trace": [
+       [
+        5,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ]
+        ],
+        "",
+        "A shelf with two parts."
+       ],
+       [
+        9,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ]
+        ],
+        "",
+        "Is the wheel called motor? No. Is the next one? Yes, take it."
+       ],
+       [
+        10,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ]
+        ],
+        "",
+        "Did we find something? Yes."
+       ],
+       [
+        11,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ]
+        ],
+        "It costs 30\n",
+        "So it's safe to ask for the price."
+       ],
+       [
+        13,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ],
+         [
+          "other",
+          "undefined"
+         ]
+        ],
+        "",
+        "Nothing on the shelf is called banana."
+       ],
+       [
+        14,
+        [
+         [
+          "shelf",
+          "[{name: \"wheel\", price: 12}, {name: \"motor\", price: 30}]"
+         ],
+         [
+          "found",
+          "{name: \"motor\", price: 30}"
+         ],
+         [
+          "other",
+          "undefined"
+         ]
+        ],
+        "undefined\n",
+        "So you get undefined."
+       ]
+      ]
      }
     ]
    }

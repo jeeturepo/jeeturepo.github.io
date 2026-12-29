@@ -9,6 +9,12 @@ const realTimeout = root.setTimeout.bind(root), realRandom = Math.random;
 
 class NeedInput extends Error {}
 class StopRun extends Error {}
+// A list that grows for ever fills the memory long before the time limit, and an iPad closes a page that does that.
+const push = Array.prototype.push;
+Object.defineProperty(Array.prototype, 'push', {configurable: true, writable: true, enumerable: false, value: function (...items) {
+  if (this.length > 3e6) throw new StopRun('This list grew past 3 million things, so I stopped it. Is there a loop that never ends?');
+  return push.apply(this, items);
+}});
 class CheckFail extends Error {}
 class RobotCrash extends Error {}
 

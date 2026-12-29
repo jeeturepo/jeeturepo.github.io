@@ -125,3 +125,9 @@ code{font-family:var(--mono);font-size:.92em;background:var(--mist);padding:.1em
 @media(max-width:760px){.walk{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.learn header h1{flex-basis:100%}}
 @media (max-height:560px){.learn header{padding:6px 22px}.learn header h1{font-size:22px}.learn nav{padding-top:6px}.learn .walk .code{max-height:calc(var(--h) - 250px);overflow:auto}}
+/* a lesson page inside a topic */
+.lesson{flex:1;min-height:0;overflow-y:auto;background:#fff;width:100%;height:auto;border-radius:0;padding:18px max(22px,calc((100% - 1060px)/2)) 24px}
+.lesson .body{overflow:visible;padding:0}.lesson .body>h2{font-size:32px}.lesson .tag{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:600;color:var(--blue)}.lesson .tag svg,.book svg{width:24px;height:24px}
+.after-lesson{display:flex;align-items:center;gap:14px;flex:none;padding:12px max(22px,calc((100% - 1060px)/2)) calc(12px + env(safe-area-inset-bottom));background:var(--mist);border-top:2px solid #d5dcf5}
+.book svg{display:block;margin:auto}.bar nav{overflow-x:auto}.bar nav button{flex:none}.calm{color:var(--ink)}.off[data-s=update]{background:var(--yel);color:var(--ink)}
+@media (max-height:560px){.lesson{padding-top:8px}.lesson .tag{display:none}.lesson .body>h2{font-size:24px}.after-lesson{padding-top:6px;padding-bottom:6px}}

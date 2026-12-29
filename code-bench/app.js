@@ -52,13 +52,23 @@ document.addEventListener('click', e => {
     const used = new Set(packs.filter(x => x !== p && x.id !== p.id && !(p.needs || []).includes(x.id) && got[x.id]?.s === 'saved').flatMap(needsOf)); send({drop: needsOf(p).filter(id => !used.has(id))}); }
 });
 const topicsOf = areas => areas.flatMap(a => a.topics.map(t => ({...t, area: a.id})));
+const lessonId = (t, f) => `${t.id}-${f}`;
+function resume(p, t) {
+  const flow = t.flow, need = flow.filter((f, i) => {
+    if (typeof f === 'number') return !p.done[t.steps[f - 1].id];
+    if (p.done[lessonId(t, f)]) return false;
+    const next = flow.slice(i).find(y => typeof y === 'number');
+    return !next || !p.done[t.steps[next - 1].id];
+  });
+  return finished(p, t) || !need.length ? flow[0] : need[0];
+}
 const finished = (p, t) => p.known[t.id] || p.done[t.steps.at(-1).id] || t.steps.every(s => p.done[s.id]);
 
 /* ---------- offline ---------- */
 let off = {s: 'none'};
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const ipad = /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const offText = () => off.s === 'saved' ? 'Works offline' : off.s === 'saving' ? `Saving for offline ${Math.floor(off.part * 100)}%` : off.s === 'update' ? 'Update ready' : off.s === 'na' ? 'Online only here' : off.s === 'none' ? 'Checking offline copy' : 'Not saved for offline. Tap to retry';
+const offText = () => off.s === 'saved' ? 'Works offline' : off.s === 'saving' ? `Saving for offline ${Math.floor(off.part * 100)}%` : off.s === 'update' ? 'New version ready. Tap to update' : off.s === 'na' ? 'Online only here' : off.s === 'none' ? 'Checking offline copy' : 'Not saved for offline. Tap to retry';
 const showOff = o => { off = {...off, ...o}; document.querySelectorAll('.off').forEach(e => { e.textContent = offText(); e.dataset.s = off.s; }); };
 if ('serviceWorker' in navigator) {
   const sw = navigator.serviceWorker; let had = !!sw.controller;
@@ -75,8 +85,21 @@ if ('serviceWorker' in navigator) {
   off.retry = () => sw.register('sw.js').then(reg => {
     if (reg.active) reg.active.postMessage('check');
     if (reg === seenReg) return; seenReg = reg;
-    const waiting = () => reg.waiting && reg.active && (off.reg = reg, showOff({s: 'update'}));
-    waiting();
+    const opened = performance.now() < 20e3;
+    const waiting = first => {
+      if (!reg.waiting || !reg.active) return;
+      off.reg = reg;
+      if (first === true && opened) reg.waiting.postMessage('update'); // it was ready last time, so start with it now
+      else showOff({s: 'update'});
+    };
+    waiting(true);
+    let looked = Date.now(), away = 0;
+    const look = () => { if (Date.now() - looked > 60e3 && navigator.onLine) { looked = Date.now(); reg.update().catch(() => {}); } };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { away = Date.now(); return; }
+      if (reg.waiting && reg.active && Date.now() - away > 60e3) reg.waiting.postMessage('update'); else look();
+    });
+    addEventListener('online', look); setInterval(look, 30 * 60e3);
     reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); if (w.state === 'redundant' && !reg.active) showOff({s: 'failed'}); }); });
   }).catch(() => {
     if (tried++ || !navigator.onLine) return showOff({s: 'failed'});
@@ -114,7 +137,11 @@ async function route() {
   else engine(pack.id).onstate = () => {}; // start warming up early
   if (b === 'play') playground(pack);
   else if (b === 'quick') quick(pack, areas);
-  else { const t = topicsOf(areas).find(t => t.id === b); t ? work(pack, areas, t, Math.max(0, Math.min(t.steps.length - 1, (c | 0) - 1 || 0))) : home(pack, areas); }
+  else { const t = topicsOf(areas).find(t => t.id === b); if (!t) home(pack, areas);
+    else {
+      const at = c || String(resume(prog(pack.id), t)), l = /^L(\d+)$/.exec(at);
+      l && t.learn?.[l[1] - 1] ? lesson(pack, areas, t, at) : work(pack, areas, t, Math.max(0, Math.min(t.steps.length - 1, (at | 0) - 1 || 0)));
+    } }
   scrollTo(0, 0);
 }
 
@@ -146,6 +173,28 @@ function people(first) {
   });
 }
 
+/* ---------- one idea: words, a program to step through, and what to remember ---------- */
+function idea(host, pack, x, onend) {
+  const rows = x.trace || []; let at = 0;
+  host.innerHTML = `<h2>${esc(x.title)}</h2>${prose(x.text)}${x.walk ? `<div class="walk"><div class="codeside">${codeBlock(x.walk, pack)}<div class="row"><button class="big ghost" id="prev">Back</button><button class="big" id="next">Next line</button><span class="count"></span></div></div><div class="boxes" aria-live="polite"></div></div>` : ''}
+    ${x.short ? `<div class="short"><b>In short</b>${prose(x.short)}</div>` : ''}`;
+  const step = () => {
+    const row = rows[at - 1], lines = host.querySelectorAll('.walk .code div'), printed = rows.slice(0, at).map(r => r[2]).join('');
+    lines.forEach((l, i) => l.classList.toggle('now', !!row && i + 1 === row[0]));
+    if (row) { const l = lines[row[0] - 1], p = $('.walk .code', host); if (p.scrollHeight > p.clientHeight) p.scrollTop = l.offsetTop - p.clientHeight / 2; }
+    if (at) $('.walk', host).scrollIntoView({block: 'nearest'});
+    const inside = r => r?.[1].find(b => b[0] === 'in')?.[1], place = inside(row);
+    const old = Object.fromEntries(rows.slice(0, Math.max(0, at - 1)).findLast(r => inside(r) === place)?.[1] || []);
+    $('.boxes', host).innerHTML = `<p class="say">${row ? inline(row[3] || (row[2] ? 'It prints.' : 'This line runs.')) : 'Press Next line and watch what each line does.'}</p>
+      ${place ? `<p class="place">${place.startsWith('class ') ? `Reading the ${esc(place)}` : `Inside ${esc(place)}()`}</p>` : ''}<div class="vars">${(row?.[1] || []).filter(b => b[0] !== 'in').map(([k, v]) => `<div class="${old[k] !== v ? 'fresh' : ''}${k === 'gives back' ? ' ret' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+      ${rows.some(r => r[2]) ? `<div class="printed"><b>Printed so far</b><pre>${esc(printed)}</pre></div>` : ''}`;
+    $('#prev', host).disabled = !at; $('#next', host).disabled = at >= rows.length; $('#next', host).textContent = at ? 'Next line' : 'Start'; $('.count', host).textContent = at ? `${at} of ${rows.length}` : '';
+    if (at >= rows.length) onend?.();
+  };
+  if (x.walk) { $('#next', host).onclick = () => { at++; step(); }; $('#prev', host).onclick = () => { at--; step(); }; step(); }
+  if (!x.walk) onend?.();
+}
+
 /* ---------- learn it first: walkthroughs ---------- */
 function learn(pack, topics, topicId, n = 0) {
   document.querySelector('dialog.learn')?.remove();
@@ -161,24 +210,12 @@ function learn(pack, topics, topicId, n = 0) {
   };
   const close = () => { d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close()); };
   const drawIdea = () => {
-    const t = having.find(x => x.id === topicId), x = t.learn[n], rows = x.trace || []; let at = 0;
+    const t = having.find(x => x.id === topicId), x = t.learn[n];
     d.innerHTML = `<header><h1>${esc(t.title)}</h1><button class="quiet" id="all">Look up something else</button><button class="quiet" data-x>${t.steps.some(s => location.hash.includes(`/${t.id}/`)) ? 'Back to the exercise' : 'Close'}</button></header>
       ${t.learn.length > 1 ? `<nav aria-label="Ideas">${t.learn.map((y, i) => `<button data-i="${i}" ${i === n ? 'aria-current="true"' : ''}>${esc(y.title)}</button>`).join('')}</nav>` : ''}
-      <div class="body"><h2>${esc(x.title)}</h2>${prose(x.text)}${x.walk ? `<div class="walk"><div class="codeside">${codeBlock(x.walk, pack)}<div class="row"><button class="big ghost" id="prev">Back</button><button class="big" id="next">Next line</button><span class="count"></span></div></div><div class="boxes" aria-live="polite"></div></div>` : ''}
-      ${x.short ? `<div class="short"><b>In short</b>${prose(x.short)}</div>` : ''}${n + 1 < t.learn.length ? `<button class="big ghost" id="more">Next idea: ${esc(t.learn[n + 1].title)}</button>` : ''}</div>`;
-    const step = () => {
-      const row = rows[at - 1], lines = d.querySelectorAll('.walk .code div'), printed = rows.slice(0, at).map(r => r[2]).join('');
-      lines.forEach((l, i) => l.classList.toggle('now', !!row && i + 1 === row[0]));
-      if (row) { const l = lines[row[0] - 1], p = $('.walk .code', d); if (p.scrollHeight > p.clientHeight) p.scrollTop = l.offsetTop - p.clientHeight / 2; }
-      if (at) $('.walk', d).scrollIntoView({block: 'nearest'});
-      const inside = r => r?.[1].find(b => b[0] === 'in')?.[1], place = inside(row);
-      const old = Object.fromEntries(rows.slice(0, Math.max(0, at - 1)).findLast(r => inside(r) === place)?.[1] || []);
-      $('.boxes', d).innerHTML = `<p class="say">${row ? inline(row[3] || (row[2] ? 'It prints.' : 'This line runs.')) : 'Press Next line and watch what each line does.'}</p>
-        ${place ? `<p class="place">${place.startsWith('class ') ? `Reading the ${esc(place)}` : `Inside ${esc(place)}()`}</p>` : ''}<div class="vars">${(row?.[1] || []).filter(b => b[0] !== 'in').map(([k, v]) => `<div class="${old[k] !== v ? 'fresh' : ''}${k === 'gives back' ? ' ret' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
-        ${rows.some(r => r[2]) ? `<div class="printed"><b>Printed so far</b><pre>${esc(printed)}</pre></div>` : ''}`;
-      $('#prev', d).disabled = !at; $('#next', d).disabled = at >= rows.length; $('#next', d).textContent = at ? 'Next line' : 'Start'; $('.count', d).textContent = at ? `${at} of ${rows.length}` : '';
-    };
-    if (x.walk) { $('#next', d).onclick = () => { at++; step(); }; $('#prev', d).onclick = () => { at--; step(); }; step(); }
+      <div class="body"></div>`;
+    idea($('.body', d), pack, x);
+    if (n + 1 < t.learn.length) $('.body', d).insertAdjacentHTML('beforeend', `<button class="big ghost" id="more">Next idea: ${esc(t.learn[n + 1].title)}</button>`);
     if ($('#more', d)) $('#more', d).onclick = () => { n++; drawIdea(); };
     d.querySelectorAll('nav [data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; drawIdea(); });
     $('#all', d).onclick = drawList; close(); $('.body', d).scrollTop = 0;
@@ -204,15 +241,15 @@ function home(pack, areas) {
       ${packs.length > 1 ? `<div class="langs" role="group" aria-label="Language">${packs.map(l => `<button data-go="#/${l.id}" aria-pressed="${l === pack}">${esc(l.name)}</button>`).join('')}</div>` : ''}
       <button class="off" data-s="${off.s}">${offText()}</button></nav>
     <div class="top"><div><h1>${fresh ? `Pick a piece of ${esc(pack.name)}` : next ? `Next up: ${esc(next.title)}` : 'You finished everything'}</h1>
-      <p>${fresh ? 'Every topic is open. Start where you like and skip what you know.' : next ? esc(next.blurb) : 'Try the playground and build something of your own.'}</p>
-      <div class="row">${fresh && tested ? `<button class="big" data-go="#/${pack.id}/quick">Find my starting point</button><button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}`
-        : `${next ? `<button class="big" data-go="#/${pack.id}/${next.id}/${at + 1}">${p.last === next.id ? 'Carry on' : 'Start'}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}${tested ? `<button class="big ghost" data-go="#/${pack.id}/quick">Quick check</button>` : ''}`}</div></div>
+      <p>${fresh ? 'Each idea is shown first, then you try it. Every topic is open, so start where you like.' : next ? esc(next.blurb) : 'Try the playground and build something of your own.'}</p>
+      <div class="row">${fresh && tested ? `<button class="big" data-go="#/${pack.id}/${next.id}">Start with lesson 1</button><button class="big ghost" data-go="#/${pack.id}/quick">I know some already</button><button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}`
+        : `${next ? `<button class="big" data-go="#/${pack.id}/${next.id}">${p.last === next.id ? 'Carry on' : 'Start'}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}${tested ? `<button class="big ghost" data-go="#/${pack.id}/quick">Quick check</button>` : ''}`}</div></div>
       <canvas id="demo" aria-hidden="true"></canvas></div></header>
     ${ipad && !standalone && off.s !== 'na' ? `<aside class="tip"><b>Put it on your Home Screen to use it offline.</b> Tap Share, then Add to Home Screen. Open it from the new icon once while you're online, and wait for "Works offline".</aside>` : ''}
     ${needsOf(pack).length && off.s !== 'na' ? `<aside class="tip getbox" data-id="${pack.id}">${getBox(pack)}</aside>` : ''}
     ${areas.map((a, n) => `<section class="area c${n % 6}"><h2>${esc(a.title)}</h2><p>${esc(a.blurb)}</p><div class="tiles">${a.topics.map(t => {
       const k = t.steps.filter(s => p.done[s.id]).length, d = finished(p, t);
-      return `<button class="tile${d ? ' done' : ''}" data-go="#/${pack.id}/${t.id}/${Math.max(0, d ? 0 : t.steps.findIndex(s => !p.done[s.id])) + 1}"><code>${esc(t.glyph)}</code><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span>
+      return `<button class="tile${d ? ' done' : ''}" data-go="#/${pack.id}/${t.id}"><code>${esc(t.glyph)}</code><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span>
         <em>${d ? (p.known[t.id] && !k ? 'Known already' : 'Done') : k ? `${k} of ${t.steps.length} done` : `${t.steps.length} pieces`}</em></button>`; }).join('')}</div></section>`).join('')}`;
   if ($('#look')) $('#look').onclick = () => learn(pack, all);
   const st = new Stage($('#demo'), {bare: true}); st.map(DEMO.map); st.play(DEMO.ev);
@@ -227,11 +264,11 @@ function quick(pack, areas) {
       const miss = qs.filter(t => !finished(p, t)), rest = topicsOf(areas).filter(t => !finished(p, t))[0];
       const start = miss[0] || rest;
       app.innerHTML = `<section class="card"><h1>${got.length} of ${qs.length} right</h1><p>${got.length ? `Marked as known: ${got.map(t => esc(t.title)).join(', ')}. You can still open them any time.` : 'No problem. That tells you where to begin.'}</p>
-        ${start ? `<p>Good place to start: <b>${esc(start.title)}</b></p><div class="row"><button class="big" data-go="#/${pack.id}/${start.id}/1">Start ${esc(start.title)}</button>` : '<div class="row">'}<button class="big ghost" data-go="#/${pack.id}">See all topics</button></div></section>`;
+        ${start ? `<p>Good place to start: <b>${esc(start.title)}</b></p><div class="row"><button class="big" data-go="#/${pack.id}/${start.id}">Start ${esc(start.title)}</button>` : '<div class="row">'}<button class="big ghost" data-go="#/${pack.id}">See all topics</button></div></section>`;
       return;
     }
     const t = qs[i], q = t.quick;
-    app.innerHTML = `<section class="card"><div class="cardtop"><button class="quiet" data-go="#/${pack.id}">Stop</button><span>${i + 1} of ${qs.length}: ${esc(t.title)}</span></div>${q.text ? prose(q.text) : `<p>What does this print?</p>`}${codeBlock(q.code, pack)}
+    app.innerHTML = `<section class="card"><div class="cardtop"><button class="quiet" data-go="#/${pack.id}">Stop</button><span>${i + 1} of ${qs.length}: ${esc(t.title)}</span></div>${q.text ? prose(q.text) : `<p>What does this print?</p>`}${i ? '' : '<p class="calm">This only finds what you know already. "Not sure" is a good answer: you\'ll get a lesson on it.</p>'}${codeBlock(q.code, pack)}
       <div class="opts">${q.options.map((o, n) => `<button data-n="${n}">${esc(o)}</button>`).join('')}<button data-n="-1">Not sure</button></div><div class="after" aria-live="polite"></div></section>`;
     app.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
       const ok = +b.dataset.n === q.answer;
@@ -302,22 +339,40 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
   return {run, clear() { q('.verdict').innerHTML = ''; }};
 }
 
-/* ---------- one topic, step by step ---------- */
+/* ---------- one topic, step by step: each lesson comes just before the exercises that need it ---------- */
+const BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.5 3 4.5v13c4 0 7 .3 9 2 2-1.7 5-2 9-2v-13c-4 0-7 .3-9 2zm0 0v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const rail = (p, t, base, now) => `<nav aria-label="Pieces">${t.flow.map(f => {
+  const isStep = typeof f === 'number', x = isStep ? t.steps[f - 1] : t.learn[f.slice(1) - 1], ok = p.done[isStep ? x.id : lessonId(t, f)];
+  return `<button data-go="${base}${f}" class="${ok ? 'ok' : ''}${isStep ? '' : ' book'}" ${f === now ? 'aria-current="step"' : ''} aria-label="${isStep ? `Piece ${f}` : 'Lesson'}: ${esc(x.title)}${ok ? ', done' : ''}">${isStep ? f : BOOK}</button>`; }).join('')}</nav>`;
+function lesson(pack, areas, t, f) {
+  const p = prog(pack.id), base = `#/${pack.id}/${t.id}/`, x = t.learn[f.slice(1) - 1], next = t.flow[t.flow.indexOf(f) + 1], title = next && (typeof next === 'number' ? t.steps[next - 1] : t.learn[next.slice(1) - 1]).title;
+  p.last = t.id; save();
+  app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>${esc(t.title)}</b>
+      ${rail(p, t, base, f)}</header>
+    <div class="lesson learn"><p class="tag">${BOOK} Lesson</p><div class="body"></div></div>
+    <footer class="after-lesson"><button class="big" id="on"></button><span></span></footer></div>`;
+  const on = $('#on'), done = () => { on.textContent = !next ? 'All topics' : typeof next === 'number' ? 'Now try it' : 'Next lesson'; on.classList.remove('ghost'); $('.after-lesson span').textContent = next ? title : ''; };
+  on.textContent = 'Skip this lesson'; on.classList.add('ghost');
+  on.onclick = () => { p.done[lessonId(t, f)] = 1; save(); go(next ? base + next : `#/${pack.id}`); };
+  idea($('.lesson .body'), pack, x, done);
+  document.body.className = 'fixed'; fit();
+  $('.bar [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});
+}
 function work(pack, areas, t, n) {
   document.body.className = 'fixed'; fit();
-  const p = prog(pack.id), s = t.steps[n], base = `#/${pack.id}/${t.id}/`, final = n === t.steps.length - 1;
+  const p = prog(pack.id), s = t.steps[n], next = t.flow[t.flow.indexOf(n + 1) + 1], nextLesson = typeof next === 'string' && t.learn[next.slice(1) - 1], base = `#/${pack.id}/${t.id}/`, final = n === t.steps.length - 1;
   p.last = t.id; save();
   const all = topicsOf(areas), after = all.slice(all.findIndex(x => x.id === t.id) + 1).find(x => !finished(p, x)) || all.find(x => x.id !== t.id && !finished(p, x));
   app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>${esc(t.title)}</b>
-      <nav aria-label="Pieces">${t.steps.map((x, i) => `<button data-go="${base}${i + 1}" class="${p.done[x.id] ? 'ok' : ''}" ${i === n ? 'aria-current="step"' : ''} aria-label="Piece ${i + 1}: ${esc(x.title)}${p.done[x.id] ? ', done' : ''}">${i + 1}</button>`).join('')}</nav></header>
-    <div class="panes"><article class="read">${t.learn ? `<button class="learnbtn" id="learn">${n ? 'Remind me how this works' : 'New to this? Learn it first'}</button>` : ''}<h1>${esc(s.title)}</h1>${prose(s.text)}<div class="map"></div><div class="help"></div>
+      ${rail(p, t, base, n + 1)}</header>
+    <div class="panes"><article class="read">${t.learn ? `<button class="learnbtn" id="learn">Remind me how this works</button>` : ''}<h1>${esc(s.title)}</h1>${prose(s.text)}<div class="map"></div><div class="help"></div>
       ${!final && !finished(p, t) && areas.find(a => a.id === t.area).id !== 'projects' ? `<div class="skipbox"><p>Know this already?</p><button class="quiet" data-go="${base}${t.steps.length}">Jump to the final challenge</button><button class="quiet" id="known">Mark topic as known</button></div>` : ''}</article>
     <section class="do"></section></div></div>`;
-  if ($('#learn')) $('#learn').onclick = () => learn(pack, all, t.id);
+  if ($('#learn')) $('#learn').onclick = () => { const before = t.flow.slice(0, t.flow.indexOf(n + 1)).filter(f => typeof f === 'string'); learn(pack, all, t.id, Math.max(0, before.length - 1)); };
   if ($('#known')) $('#known').onclick = () => { p.known[t.id] = 1; save(); go(`#/${pack.id}`); };
   const box = $('.do');
-  const nextUp = () => final ? `<b>${esc(t.title)} is finished.</b><div class="row">${after ? `<button class="big" data-go="#/${pack.id}/${after.id}/1">Next: ${esc(after.title)}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}">All topics</button></div>` : `<div class="row"><button class="big" data-go="${base}${n + 2}">Next piece</button></div>`;
-  const pass = (v, msg) => { p.done[s.id] = 1; save(); app.querySelectorAll('.bar nav button')[n].classList.add('ok'); v.innerHTML += `<div class="good"><b>${msg}</b>${nextUp()}</div>`; };
+  const nextUp = () => final ? `<b>${esc(t.title)} is finished.</b><div class="row">${after ? `<button class="big" data-go="#/${pack.id}/${after.id}">Next: ${esc(after.title)}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}">All topics</button></div>` : `<div class="row"><button class="big" data-go="${base}${next}">${nextLesson ? `Next lesson: ${esc(nextLesson.title)}` : 'Next piece'}</button></div>`;
+  const pass = (v, msg) => { p.done[s.id] = 1; save(); $('.bar [aria-current]').classList.add('ok'); v.innerHTML += `<div class="good"><b>${msg}</b>${nextUp()}</div>`; };
 
   if (s.kind === 'predict') {
     box.innerHTML = `<div class="scroll">${codeBlock(s.code, pack)}<p class="lead">What will it print?</p><div class="opts">${s.options.map((o, i) => `<button data-n="${i}">${esc(o)}</button>`).join('')}</div><div class="after" aria-live="polite"></div></div>`;

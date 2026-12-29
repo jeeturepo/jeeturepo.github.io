@@ -1,5 +1,11 @@
 // Runs Python away from the page, so a runaway loop can always be stopped.
 importScripts('pyodide/pyodide.js');
+// Python's memory never shrinks, so give it a ceiling. Reaching it is a MemoryError, and the next run works again.
+const grow = WebAssembly.Memory.prototype.grow;
+WebAssembly.Memory.prototype.grow = function (pages) {
+  if (this.buffer.byteLength + pages * 65536 > 600e6) throw new RangeError('enough');
+  return grow.call(this, pages);
+};
 self.kit_emit = t => postMessage({t: 'out', text: t});
 self.kit_need = () => postMessage({t: 'need'});
 // A program that never ends is stopped from inside. Safari does not reliably end a worker
