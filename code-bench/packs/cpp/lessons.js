@@ -96,6 +96,18 @@
         "",
         "Return 0 means everything went well."
        ]
+      ],
+      "ask": [
+       "print something",
+       "hello world",
+       "what is cout",
+       "what does << do",
+       "what is endl",
+       "new line",
+       "what is main",
+       "what does #include do",
+       "semicolon",
+       "comment"
       ]
      }
     ]
@@ -266,6 +278,22 @@
         "3 3.5 8\n",
         "Show them."
        ]
+      ],
+      "ask": [
+       "variable",
+       "what is a variable",
+       "make a variable",
+       "int",
+       "double",
+       "string",
+       "bool",
+       "decimals",
+       "why is my answer 0",
+       "divide",
+       "remainder",
+       "what does % do",
+       "even or odd",
+       "random number"
       ]
      }
     ]
@@ -403,6 +431,16 @@
         "Jolt 4\n",
         "Show both."
        ]
+      ],
+      "ask": [
+       "get input",
+       "ask the user",
+       "what is cin",
+       "getline",
+       "read a whole line",
+       "join text",
+       "length of text",
+       "ask for a name"
       ]
      }
     ]
@@ -587,6 +625,18 @@
         "empty\n",
         "Carry on below."
        ]
+      ],
+      "ask": [
+       "if else",
+       "make a decision",
+       "while loop",
+       "repeat until",
+       "my loop never stops",
+       "what does && do",
+       "compare",
+       "stop a loop",
+       "break",
+       "infinite loop"
       ]
      },
      {
@@ -674,6 +724,16 @@
         "Go\n",
         "Carry on below."
        ]
+      ],
+      "ask": [
+       "loop",
+       "repeat something",
+       "for loop",
+       "do something 10 times",
+       "count to 10",
+       "what does i++ do",
+       "what is a loop",
+       "count down"
       ]
      }
     ]
@@ -871,6 +931,13 @@
         "16\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "make a function",
+       "what is a function",
+       "what does void mean",
+       "return",
+       "def in C++"
       ]
      },
      {
@@ -1009,6 +1076,13 @@
         "1 12\n",
         "Show both."
        ]
+      ],
+      "ask": [
+       "what does & do",
+       "reference",
+       "why does my function not change my variable",
+       "const &",
+       "swap two values"
       ]
      }
     ]
@@ -1268,6 +1342,18 @@
         "15\n",
         "No items left, so the loop is over."
        ]
+      ],
+      "ask": [
+       "list",
+       "vector",
+       "make a list",
+       "what is a vector",
+       "add to a list",
+       "push_back",
+       "loop over a list",
+       "array",
+       "how many things in a list",
+       "remove from a list"
       ]
      },
      {
@@ -1451,6 +1537,12 @@
         "-1\n",
         "The biggest of them all."
        ]
+      ],
+      "ask": [
+       "biggest number",
+       "maximum",
+       "smallest",
+       "highest score"
       ]
      }
     ]
@@ -1716,6 +1808,13 @@
         "o2\n",
         "Print it."
        ]
+      ],
+      "ask": [
+       "dictionary",
+       "what is a map",
+       "count words",
+       "look something up",
+       "keys and values"
       ]
      }
     ]
@@ -1835,6 +1934,12 @@
         "9\n",
         "Now the first one is the biggest."
        ]
+      ],
+      "ask": [
+       "sort a list",
+       "what is a lambda",
+       "biggest first",
+       "put in order"
       ]
      },
      {
@@ -1950,6 +2055,12 @@
         "books\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "struct",
+       "sort by score",
+       "leaderboard",
+       "group values together"
       ]
      }
     ]
@@ -2036,7 +2147,12 @@
       "kind": "learn",
       "title": "An object you can give orders",
       "text": "`#include \"robot.h\"` brings in the robot. Quotes instead of `< >` mean it's a file from this project, not one of C++'s own.\n\n`Robot` is a **type**, just like `int`. So `Robot robot;` makes one, and calls it robot. Then you give it orders with a dot:\n\n- `robot.forward(3);` and `robot.back(1);` drive\n- `robot.left();` and `robot.right();` turn on the spot\n- `robot.pick_up();` picks up a bolt\n- `robot.say(\"Hi\");` shows a speech bubble\n\nA function that lives inside an object is called a **method**. Always write its brackets, even with nothing in them.",
-      "short": "`Robot robot;` makes a robot. `robot.forward(3);`, `robot.left();` and `robot.right();` give it orders."
+      "short": "`Robot robot;` makes a robot. `robot.forward(3);`, `robot.left();` and `robot.right();` give it orders.",
+      "ask": [
+       "move the robot",
+       "turn the robot",
+       "how do I use the robot"
+      ]
      },
      {
       "kind": "learn",
@@ -2176,6 +2292,10 @@
         "6\n",
         "Without the & it would still be 0."
        ]
+      ],
+      "ask": [
+       "robot in a function",
+       "pass the robot"
       ]
      }
     ]
@@ -2238,7 +2358,14 @@
       "kind": "learn",
       "title": "Look, decide, move",
       "text": "Some of the robot's methods give an answer:\n\n- `robot.distance()` is how many clear squares are ahead\n- `robot.at_goal()` and `robot.on_bolt()` are true or false\n- `robot.colour()` is `Colour::red`, `Colour::green`, `Colour::blue` or `Colour::none`\n\n`Colour` is an **enum class**, a type with a fixed list of names. The `::` means \"from\". So `Colour::red` is \"red, from Colour\".\n\nThe usual pattern is a loop: look, decide, take a small step, look again. Real robots do this hundreds of times a second.",
-      "short": "`while (robot.distance() > 0) { robot.forward(1); }`. Compare colours with `robot.colour() == Colour::red`."
+      "short": "`while (robot.distance() > 0) { robot.forward(1); }`. Compare colours with `robot.colour() == Colour::red`.",
+      "ask": [
+       "stop before the wall",
+       "robot crashes",
+       "sensor",
+       "colour",
+       "robot bumps into the wall"
+      ]
      }
     ]
    },
@@ -2293,7 +2420,15 @@
       "kind": "learn",
       "title": "A turtle is an object",
       "text": "`Turtle t;` makes a turtle with a pen. When it moves, it draws a line. You can make as many turtles as you like, and each one has its own place, direction and colour.\n\n- `t.forward(100)` draws, `t.back(100)` goes backwards, and `t.left(90)` turns\n- `t.colour(\"tomato\")` and `t.pensize(4)` change the pen\n- `t.penup()` lifts the pen, and `t.pendown()` puts it back\n- `t.circle(50)`, `t.dot(10)` and `t.go_to(x, y)` do what they say\n\n`t.heading(90)` points it in a direction, wherever it was facing before: 0 is right, 90 is up, 180 is left and 270 is down.\n\nSome colour names to try: `tomato`, `gold`, `orange`, `seagreen`, `teal`, `skyblue`, `royalblue`, `purple`, `hotpink` and `black`.\n\nTo close a shape, the turns have to add up to 360. For n sides, turn `360.0 / n` each time. The `.0` matters: `360 / 7` is cut off to 51, and the shape won't close.",
-      "short": "`Turtle t;` makes one. For a closed shape with n sides, turn `360.0 / n` at each corner."
+      "short": "`Turtle t;` makes one. For a closed shape with n sides, turn `360.0 / n` at each corner.",
+      "ask": [
+       "draw a square",
+       "draw a star",
+       "draw a shape",
+       "pen colour",
+       "angle",
+       "draw a picture"
+      ]
      },
      {
       "kind": "learn",
@@ -2474,6 +2609,11 @@
         "",
         "All finished."
        ]
+      ],
+      "ask": [
+       "recursion",
+       "draw a tree",
+       "fractal"
       ]
      }
     ]
@@ -2689,6 +2829,14 @@
         "100\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "what is a class",
+       "make a class",
+       "what does private mean",
+       "public",
+       "method",
+       "object"
       ]
      }
     ]
@@ -2874,6 +3022,11 @@
         "100\n",
         "Show the answer."
        ]
+      ],
+      "ask": [
+       "what is a constructor",
+       "build an object",
+       "what is __init__ in C++"
       ]
      }
     ]
@@ -3018,6 +3171,11 @@
         "end\n",
         "Back in main."
        ]
+      ],
+      "ask": [
+       "destructor",
+       "what does ~ do",
+       "clean up"
       ]
      },
      {
@@ -3105,6 +3263,17 @@
         "",
         "main ends, b goes away, and the box is given back."
        ]
+      ],
+      "ask": [
+       "unique_ptr",
+       "use unique_ptr",
+       "what is a null pointer",
+       "what is a pointer",
+       "unique_ptr",
+       "what does -> do",
+       "new and delete",
+       "make_unique",
+       "move"
       ]
      }
     ]
@@ -3274,6 +3443,11 @@
         "",
         "A plain Robot couldn't do this."
        ]
+      ],
+      "ask": [
+       "inheritance",
+       "child class",
+       "parent class"
       ]
      },
      {
@@ -3400,6 +3574,11 @@
         "",
         "Done."
        ]
+      ],
+      "ask": [
+       "what does virtual do",
+       "override",
+       "polymorphism"
       ]
      },
      {
@@ -3506,6 +3685,11 @@
         "",
         "Done."
        ]
+      ],
+      "ask": [
+       "what does = 0 mean",
+       "abstract class",
+       "pure virtual"
       ]
      }
     ]
@@ -3702,6 +3886,10 @@
         "2.5\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "what is a template",
+       "function for any type"
       ]
      },
      {
@@ -3811,6 +3999,10 @@
         "7 bolt\n",
         "Each one gives back its own type."
        ]
+      ],
+      "ask": [
+       "template class",
+       "class for any type"
       ]
      }
     ]
@@ -3970,6 +4162,12 @@
         "park\n",
         "Show where we are."
        ]
+      ],
+      "ask": [
+       "make a game",
+       "text adventure",
+       "rooms",
+       "story game"
       ]
      }
     ]
@@ -4263,6 +4461,13 @@
         "OO\n",
         "End the line."
        ]
+      ],
+      "ask": [
+       "noughts and crosses",
+       "tic tac toe",
+       "board",
+       "grid",
+       "check who won"
       ]
      }
     ]
@@ -4514,6 +4719,11 @@
         "1 1\n",
         "Right one, down one."
        ]
+      ],
+      "ask": [
+       "direction",
+       "dx dy",
+       "turn right"
       ]
      },
      {
@@ -4593,6 +4803,13 @@
         "new\n",
         "So it's worth a look."
        ]
+      ],
+      "ask": [
+       "solve a maze",
+       "set",
+       "visited",
+       "been here before",
+       "find a way"
       ]
      }
     ]
@@ -4600,3 +4817,179 @@
   ]
  }
 ];
+(window.ASKS ??= {})["cpp"] = {
+ "errors": [
+  [
+   "expected ';'",
+   "hello",
+   "The shape of a C++ program",
+   "A semicolon ; is missing. It goes at the end of a statement, here or at the end of the line above."
+  ],
+  [
+   "no member named '(\\w+)' in namespace 'std'",
+   "hello",
+   "The shape of a C++ program",
+   "$1 comes from a library. Add its #include at the top, and check the spelling."
+  ],
+  [
+   "did you mean 'std::(\\w+)'",
+   "hello",
+   "The shape of a C++ program",
+   "$1 belongs to std. Put using namespace std; near the top, or write std::$1."
+  ],
+  [
+   "undeclared (identifier|function) '(cout|cin|endl|string|vector|map)'",
+   "hello",
+   "The shape of a C++ program",
+   "$2 comes from a library. Put its #include and using namespace std; at the top."
+  ],
+  [
+   "undeclared (?:identifier|function) '(\\w+)'",
+   "vars",
+   "Types: what kind of box?",
+   "C++ doesn't know the name $1. Say its type when you make it, like int, and check the spelling and which { } it's in."
+  ],
+  [
+   "redefinition of",
+   "vars",
+   "Types: what kind of box?",
+   "This is made twice. The type goes in front only the first time."
+  ],
+  [
+   "no viable conversion",
+   "vars",
+   "Types: what kind of box?",
+   "This kind of value doesn't fit in that kind of box. Look at the type on the left and the value on the right."
+  ],
+  [
+   "unknown type name",
+   "vars",
+   "Types: what kind of box?",
+   "C++ doesn't know this type. Check the spelling, and that the right #include is at the top."
+  ],
+  [
+   "no matching (member )?function|too (few|many) arguments",
+   "funcs",
+   "Functions with types",
+   "The function doesn't work with these values. Check how many there are, and their types."
+  ],
+  [
+   "does not return a value|should return a value|should not return",
+   "funcs",
+   "Functions with types",
+   "The type in front of the function says what it gives back. void means nothing. Any other type needs a return."
+  ],
+  [
+   "is a private member",
+   "classes",
+   "Data and functions together",
+   "This is private, so only the class's own functions can touch it. Use one of its public functions."
+  ],
+  [
+   "abstract class|pure virtual",
+   "family",
+   "A plan with a hole in it",
+   "This class still has a promise that nobody has kept. Write the missing function in the child class."
+  ],
+  [
+   "marked 'override'",
+   "family",
+   "Same order, different work",
+   "override says this replaces a function of the parent, but none matches. Check virtual, the name, the types and const."
+  ],
+  [
+   "no matching constructor",
+   "ctors",
+   "The function that builds an object",
+   "This object can't be made from those values. Check what its constructor asks for."
+  ],
+  [
+   "(call to|use of) .*deleted",
+   "memory",
+   "Pointers and owners",
+   "This can't be copied, because it has only one owner. Hand it over with move, or use a reference."
+  ],
+  [
+   "is a pointer|is not a pointer|indirection requires",
+   "memory",
+   "Pointers and owners",
+   "Use a dot for an object, and an arrow -> for a pointer to one."
+  ],
+  [
+   "segmentation fault|null pointer|out of bounds|out_of_range",
+   "vectors",
+   "A list with one type",
+   "The program used something that isn't there. Often a position is too big: counting starts at 0, so the last one is the size minus 1."
+  ],
+  [
+   "stack overflow",
+   "art",
+   "A function that calls itself",
+   "A function kept calling itself and never stopped. It needs an if that ends it."
+  ],
+  [
+   "division by zero",
+   "vars",
+   "Types: what kind of box?",
+   "Nothing can be divided by 0. Check for 0 with an if first."
+  ],
+  [
+   "binary expression.*(ostream|istream)",
+   "ask",
+   "cin and strings",
+   "Check the arrows: cout << sends out and cin >> reads in. Some types can't be printed directly."
+  ],
+  [
+   "binary expression",
+   "ask",
+   "cin and strings",
+   "This sign doesn't work between these two types. Text and numbers don't mix: to_string(n) turns a number into text."
+  ],
+  [
+   "no member named '(\\w+)' in",
+   "classes",
+   "Data and functions together",
+   "There's nothing called $1 in this. Check the spelling after the dot."
+  ],
+  [
+   "assignment as a condition",
+   "flow",
+   "if and while in C++",
+   "One = stores a value. To compare two things, use ==."
+  ],
+  [
+   "undefined symbol: main",
+   "hello",
+   "The shape of a C++ program",
+   "Every C++ program needs int main(). That's where it starts."
+  ],
+  [
+   "never ends|went on and on",
+   "flow",
+   "if and while in C++",
+   "The program kept running for a long time, so it was stopped. Something inside the loop has to change, so that its test can become false."
+  ],
+  [
+   "bumped into|crashed into",
+   "sense",
+   "Look, decide, move",
+   "The robot drove into something. Let it look before each step, with robot.distance() in the loop's test."
+  ],
+  [
+   "expected '[)}\\]\"(]|expected expression|expected unqualified-id|terminating",
+   "hello",
+   "The shape of a C++ program",
+   "Something is missing here. Look for a bracket, a brace or a quote without its partner, on that line or the one above it."
+  ]
+ ],
+ "try": [
+  "How do I print something?",
+  "How do I make a list?",
+  "What does & do?",
+  "What is a class?"
+ ],
+ "unknown": [
+  "hello",
+  "The shape of a C++ program"
+ ]
+};

@@ -112,6 +112,16 @@
         "",
         "Return 0 means everything went well."
        ]
+      ],
+      "ask": [
+       "print something",
+       "hello world",
+       "what is main",
+       "what does #include do",
+       "why do I need a semicolon",
+       "what does \\n do",
+       "new line",
+       "comment"
       ]
      }
     ]
@@ -284,6 +294,18 @@
         "60\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "variable",
+       "what is a variable",
+       "make a variable",
+       "what does int mean",
+       "double",
+       "char",
+       "decimal",
+       "types",
+       "add one",
+       "what is a float"
       ]
      },
      {
@@ -364,6 +386,16 @@
         "4 and 8\n",
         "Two gaps, so two values, in the same order."
        ]
+      ],
+      "ask": [
+       "print a number",
+       "print a variable",
+       "what does %d mean",
+       "what does %f do",
+       "%s",
+       "printf",
+       "two decimals",
+       "round"
       ]
      }
     ]
@@ -574,6 +606,15 @@
         "3 1 3.5\n",
         "Show all three."
        ]
+      ],
+      "ask": [
+       "divide",
+       "why is my answer 0",
+       "decimals cut off",
+       "remainder",
+       "what does % do",
+       "even or odd",
+       "do maths"
       ]
      }
     ]
@@ -645,7 +686,15 @@
       "kind": "learn",
       "title": "scanf and the & sign",
       "text": "Python's `input()` gives you text, and you turn it into a number. C's `scanf` does it the other way round. You say what kind of thing to read, and which box to put it in.\n\n`scanf(\"%d\", &age);` means: read a whole number, and store it in `age`.\n\nThe `&` means \"the address of\". `scanf` needs to know **where** the box is, so it can put something in it. Without `&` it would only get a copy of what's inside.\n\n- `%d` reads an int\n- `%lf` reads a double (that's a letter L)\n- `%19s` reads one word of up to 19 letters into a `char name[20]`. Text is the exception: no `&`\n\nIf someone types letters when you asked for a number, `scanf` gives up and leaves the box as it was. So type numbers when a program wants numbers.",
-      "short": "`scanf(\"%d\", &x);` reads a number into x. Don't forget the `&`. For text there is no `&`."
+      "short": "`scanf(\"%d\", &x);` reads a number into x. Don't forget the `&`. For text there is no `&`.",
+      "ask": [
+       "get input",
+       "ask the user",
+       "scanf",
+       "why the & sign",
+       "type a number",
+       "ask for a name"
+      ]
      }
     ]
    },
@@ -787,6 +836,16 @@
         "",
         "Carry on after the whole if."
        ]
+      ],
+      "ask": [
+       "if else",
+       "make a decision",
+       "compare",
+       "and or not",
+       "elif in C",
+       "what does && do",
+       "equals",
+       "what does == do"
       ]
      }
     ]
@@ -993,6 +1052,17 @@
         "6\n",
         "Show the total."
        ]
+      ],
+      "ask": [
+       "loop",
+       "repeat something",
+       "for loop",
+       "do something 10 times",
+       "count to 10",
+       "what does i++ do",
+       "count down",
+       "what is a loop",
+       "add up numbers"
       ]
      },
      {
@@ -1248,6 +1318,12 @@
         "123\n",
         "End the line. That's two rows."
        ]
+      ],
+      "ask": [
+       "nested loop",
+       "grid",
+       "times table",
+       "rows and columns"
       ]
      }
     ]
@@ -1480,6 +1556,13 @@
         "2 laps\n",
         "Show the answer."
        ]
+      ],
+      "ask": [
+       "while loop",
+       "repeat until",
+       "my loop never stops",
+       "infinite loop",
+       "stop a loop"
       ]
      },
      {
@@ -1599,6 +1682,11 @@
         "out\n",
         "Carry on below the loop."
        ]
+      ],
+      "ask": [
+       "what does break do",
+       "leave a loop",
+       "loop forever until"
       ]
      },
      {
@@ -1754,6 +1842,12 @@
         "9\n",
         "The biggest was 9. A loop saves you from writing the same if three times."
        ]
+      ],
+      "ask": [
+       "biggest number",
+       "find the maximum",
+       "smallest",
+       "highest score"
       ]
      }
     ]
@@ -1968,6 +2062,13 @@
         "16\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "make a function",
+       "what is a function",
+       "what does void mean",
+       "return",
+       "def in C"
       ]
      },
      {
@@ -2153,6 +2254,10 @@
         "6\n",
         "Now it's 6."
        ]
+      ],
+      "ask": [
+       "why does my function not change my variable",
+       "variable did not change"
       ]
      }
     ]
@@ -2392,6 +2497,14 @@
         "8\n",
         "Show the biggest."
        ]
+      ],
+      "ask": [
+       "what is an array",
+       "list",
+       "make a list",
+       "how long is an array",
+       "add to a list",
+       "first item"
       ]
      },
      {
@@ -2671,6 +2784,11 @@
         "10\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "array in a function",
+       "pass a list",
+       "add up a list"
       ]
      }
     ]
@@ -2906,6 +3024,15 @@
         "3\n",
         "This is exactly what strlen does."
        ]
+      ],
+      "ask": [
+       "text in C",
+       "string",
+       "compare two words",
+       "strcmp",
+       "length of text",
+       "store a name",
+       "copy text"
       ]
      },
      {
@@ -2959,6 +3086,12 @@
         "C 67\n",
         "67 is C, the letter before D."
        ]
+      ],
+      "ask": [
+       "letter to number",
+       "next letter",
+       "ascii",
+       "what is a char"
       ]
      }
     ]
@@ -3138,6 +3271,13 @@
         "70 50\n",
         "Show one part of each."
        ]
+      ],
+      "ask": [
+       "what is a struct",
+       "group values together",
+       "typedef",
+       "class in C",
+       "make an object"
       ]
      },
      {
@@ -3337,6 +3477,10 @@
         "140\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "list of structs",
+       "struct in a function"
       ]
      }
     ]
@@ -3479,6 +3623,12 @@
         "",
         "Carry on below."
        ]
+      ],
+      "ask": [
+       "what is an enum",
+       "what does switch do",
+       "case",
+       "choose between many"
       ]
      }
     ]
@@ -3560,7 +3710,12 @@
       "kind": "learn",
       "title": "Giving the robot orders",
       "text": "`#include \"robot.h\"` brings in the robot. Quotes instead of `< >` mean it's a file from this project, not one of C's own.\n\nC has no `robot.forward(3)`, because it has no objects. So C programmers put the name of the thing at the front of each function: `robot_forward(3)`.\n\n- `robot_forward(3)` drives 3 squares, and `robot_back(1)` reverses\n- `robot_left()` and `robot_right()` turn on the spot\n- `robot_pick_up()` picks up a bolt\n- `robot_say(\"Hi %d\", 5)` works just like `printf`, in a speech bubble\n\nEven with nothing inside, the brackets have to be there. `robot_left;` does nothing at all.",
-      "short": "`#include \"robot.h\"`, then `robot_forward(3);`, `robot_left();`, `robot_right();`. Always write the brackets."
+      "short": "`#include \"robot.h\"`, then `robot_forward(3);`, `robot_left();`, `robot_right();`. Always write the brackets.",
+      "ask": [
+       "move the robot",
+       "turn the robot",
+       "how do I use the robot"
+      ]
      }
     ]
    },
@@ -3621,7 +3776,14 @@
       "kind": "learn",
       "title": "Functions that answer",
       "text": "Some robot functions give something back:\n\n- `robot_distance()` is an int: how many clear squares are ahead\n- `robot_at_goal()` and `robot_on_bolt()` are true or false\n- `robot_colour()` is `RED`, `GREEN`, `BLUE` or `NONE`. Those names come from an enum\n\nThe usual pattern is a loop: look, decide, move a little, look again. If you move far without looking, you crash. Real robots do this hundreds of times a second.",
-      "short": "Look, decide, take a small step, look again. `while (robot_distance() > 0) { robot_forward(1); }`"
+      "short": "Look, decide, take a small step, look again. `while (robot_distance() > 0) { robot_forward(1); }`",
+      "ask": [
+       "stop before the wall",
+       "robot crashes",
+       "sensor",
+       "distance",
+       "robot bumps into the wall"
+      ]
      }
     ]
    },
@@ -3879,6 +4041,11 @@
         "",
         "Done, so the loop ends."
        ]
+      ],
+      "ask": [
+       "state machine",
+       "traffic light",
+       "robot modes"
       ]
      }
     ]
@@ -3933,7 +4100,15 @@
       "kind": "learn",
       "title": "A pen that follows orders",
       "text": "The turtle carries a pen. When it moves, it draws a line.\n\n- `turtle_forward(100)` draws, and `turtle_left(90)` turns\n- `turtle_colour(\"tomato\")` and `turtle_pensize(4)` change the pen\n- `turtle_penup()` lifts the pen, and `turtle_pendown()` puts it back\n- `turtle_circle(50)`, `turtle_dot(10)` and `turtle_goto(x, y)` do what they say\n\nSome colour names to try: `tomato`, `gold`, `orange`, `seagreen`, `teal`, `skyblue`, `royalblue`, `purple`, `hotpink` and `black`.\n\nTo close a shape, the turns have to add up to 360. So for a shape with n sides, turn `360.0 / n` each time. Write `360.0` and not `360`. Otherwise C divides two ints and cuts off the decimals, and shapes with 7 sides won't close.",
-      "short": "For a closed shape with n sides, turn `360.0 / n` at each corner. The `.0` matters."
+      "short": "For a closed shape with n sides, turn `360.0 / n` at each corner. The `.0` matters.",
+      "ask": [
+       "draw a square",
+       "draw a star",
+       "draw a shape",
+       "angle",
+       "pen colour",
+       "draw a picture"
+      ]
      }
     ]
    }
@@ -4149,6 +4324,13 @@
         "7\n",
         "*p opens the house in the note, and that's y now."
        ]
+      ],
+      "ask": [
+       "what is a pointer",
+       "what does * do",
+       "what does & do",
+       "address",
+       "star in front of a variable"
       ]
      }
     ]
@@ -4328,6 +4510,12 @@
         "15\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "change a variable from a function",
+       "swap two numbers",
+       "pointer in a function",
+       "return two values"
       ]
      },
      {
@@ -4435,6 +4623,11 @@
         "35\n",
         "Show it."
        ]
+      ],
+      "ask": [
+       "what does -> do",
+       "arrow",
+       "pointer to a struct"
       ]
      }
     ]
@@ -4777,6 +4970,10 @@
         "60\n",
         "Show the total."
        ]
+      ],
+      "ask": [
+       "pointer to an array",
+       "array is a pointer"
       ]
      }
     ]
@@ -5073,6 +5270,14 @@
         "",
         "Give it back. a still holds the address, but the block isn't yours any more."
        ]
+      ],
+      "ask": [
+       "malloc",
+       "free",
+       "borrow memory",
+       "what is the heap",
+       "list that can grow",
+       "memory leak"
       ]
      },
      {
@@ -5245,6 +5450,11 @@
         "",
         "main has the address, so main gives the block back."
        ]
+      ],
+      "ask": [
+       "realloc",
+       "return an array",
+       "make an array bigger"
       ]
      }
     ]
@@ -5394,6 +5604,16 @@
         "1\n",
         "As a number, it's 1."
        ]
+      ],
+      "ask": [
+       "what are bits",
+       "bits",
+       "binary",
+       "what does << do",
+       "mask",
+       "turn a bit on",
+       "what does | do",
+       "hex"
       ]
      }
     ]
@@ -5559,6 +5779,14 @@
         "3\n",
         "You rolled a 3."
        ]
+      ],
+      "ask": [
+       "random number",
+       "rand",
+       "roll a dice",
+       "guess the number",
+       "srand",
+       "make a game"
       ]
      },
      {
@@ -5820,6 +6048,10 @@
         "6\n",
         "Got it, in 3 guesses."
        ]
+      ],
+      "ask": [
+       "binary search",
+       "guess in the fewest tries"
       ]
      }
     ]
@@ -5973,6 +6205,12 @@
         "d\n",
         "y, z, a, b, c, d. That's 5 steps."
        ]
+      ],
+      "ask": [
+       "secret code",
+       "caesar cipher",
+       "encrypt",
+       "secret message"
       ]
      }
     ]
@@ -6099,6 +6337,12 @@
         "f and 12\n",
         "Now it's a letter and a real number."
        ]
+      ],
+      "ask": [
+       "text to number",
+       "atoi",
+       "split a command",
+       "read a command"
       ]
      }
     ]
@@ -6292,6 +6536,12 @@
         "1 5\n",
         "Read them back."
        ]
+      ],
+      "ask": [
+       "2d array",
+       "grid",
+       "map",
+       "board"
       ]
      },
      {
@@ -6547,6 +6797,12 @@
         "2 2\n",
         "Right one, down one."
        ]
+      ],
+      "ask": [
+       "direction",
+       "solve a maze",
+       "dx dy",
+       "turn right"
       ]
      }
     ]
@@ -6554,3 +6810,167 @@
   ]
  }
 ];
+(window.ASKS ??= {})["c"] = {
+ "errors": [
+  [
+   "expected ';'",
+   "hello",
+   "The shape of a C program",
+   "A semicolon ; is missing. It goes at the end of a statement, here or at the end of the line above."
+  ],
+  [
+   "undeclared (library )?function '(\\w+)'|undeclared function",
+   "funcs",
+   "Functions with types",
+   "C doesn't know this function yet. Check the spelling, write it above the place that uses it, or add the #include it comes from."
+  ],
+  [
+   "undeclared identifier '(\\w+)'",
+   "vars",
+   "Types: what kind of box?",
+   "C doesn't know the name $1. Say its type when you make it, like int, and check the spelling and which { } it's in."
+  ],
+  [
+   "unknown type name",
+   "vars",
+   "Types: what kind of box?",
+   "C doesn't know this type. Check the spelling. Text goes in a char array."
+  ],
+  [
+   "format specifies type|conversions than data|data argument not used|conversion specifier",
+   "vars",
+   "Printing values with %",
+   "The % code doesn't match the value. Use %d for int, %f for double, %c for one character and %s for text."
+  ],
+  [
+   "does not return a value|should return a value|should not return",
+   "funcs",
+   "Functions with types",
+   "The type in front of the function says what it gives back. void means nothing. Any other type needs a return."
+  ],
+  [
+   "too (few|many) arguments",
+   "funcs",
+   "Functions with types",
+   "The number of values in the brackets doesn't match what the function asks for."
+  ],
+  [
+   "comparison against a string literal|array comparison",
+   "text",
+   "The hidden zero",
+   "== can't compare text in C. Use strcmp(a, b) == 0."
+  ],
+  [
+   "array type .* is not assignable",
+   "text",
+   "The hidden zero",
+   "You can't put text into an array with =. Use strcpy(name, \"new text\")."
+  ],
+  [
+   "past the end of the array|before the beginning",
+   "arrays",
+   "Arrays can't grow",
+   "That position isn't in the array. Counting starts at 0, so the last one is the size minus 1."
+  ],
+  [
+   "is a pointer; did you mean|is not a pointer",
+   "ptrfun",
+   "Arrows: a pointer to a struct",
+   "Use a dot for a struct, and an arrow -> for a pointer to one."
+  ],
+  [
+   "indirection requires pointer|incompatible (pointer|integer)",
+   "address",
+   "Boxes have addresses",
+   "A pointer and an ordinary value are mixed up. &x is the address of x. *p goes to the address in p."
+  ],
+  [
+   "no member named '(\\w+)'",
+   "structs",
+   "Make your own type",
+   "There's no part called $1 in this struct. Check the spelling after the dot."
+  ],
+  [
+   "'([^']+)' file not found",
+   "hello",
+   "The shape of a C program",
+   "There's no file called $1 here. Check the spelling."
+  ],
+  [
+   "segmentation fault|out of bounds|null pointer",
+   "address",
+   "Boxes have addresses",
+   "The program used memory that isn't its own. Usually a pointer is wrong or empty, or an array position is too big."
+  ],
+  [
+   "stack overflow",
+   "funcs",
+   "Functions with types",
+   "The program ran out of stack. Usually a function calls itself and never stops."
+  ],
+  [
+   "out of memory",
+   "heap",
+   "Borrow it, then give it back",
+   "The program used up all its memory. Look for a loop that keeps borrowing and never gives back."
+  ],
+  [
+   "division by zero",
+   "maths",
+   "Whole number division",
+   "Nothing can be divided by 0. Check for 0 with an if first."
+  ],
+  [
+   "uninitialized",
+   "vars",
+   "Types: what kind of box?",
+   "This variable is used before it has a value. Give it one when you make it."
+  ],
+  [
+   "assignment as a condition",
+   "ifs",
+   "if in C",
+   "One = stores a value. To compare two things, use ==."
+  ],
+  [
+   "undefined symbol: main",
+   "hello",
+   "The shape of a C program",
+   "Every C program needs int main(). That's where it starts."
+  ],
+  [
+   "redefinition of",
+   "vars",
+   "Types: what kind of box?",
+   "This is made twice. The type goes in front only the first time."
+  ],
+  [
+   "never ends|went on and on",
+   "whiles",
+   "while and break",
+   "The program kept running for a long time, so it was stopped. Something inside the loop has to change, so that its test can become false."
+  ],
+  [
+   "bumped into|crashed into",
+   "sense",
+   "Functions that answer",
+   "The robot drove into something. Let it look before each step, with robot_distance() in the loop's test."
+  ],
+  [
+   "expected '[)}\\]\"(]|expected expression|terminating",
+   "hello",
+   "The shape of a C program",
+   "Something is missing here. Look for a bracket, a brace or a quote without its partner, on that line or the one above it."
+  ]
+ ],
+ "try": [
+  "How do I print a number?",
+  "What is a pointer?",
+  "What does %d mean?",
+  "How do I ask for a number?"
+ ],
+ "unknown": [
+  "hello",
+  "The shape of a C program"
+ ]
+};

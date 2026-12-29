@@ -119,7 +119,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--mist);padding:.1em
  .panes{display:block;overflow-y:auto;overscroll-behavior:contain}.read{overflow:visible;padding:20px var(--r) 20px var(--l)}.do{display:block}.do>.scroll{overflow:visible;padding-left:var(--l)}
  /* exercise: instructions, then the map, then the code, and "Know this already?" last. The map stays in sight while the robot moves. */
  .panes:has(>.read:not(.files)){display:flex;flex-direction:column}.panes>*{flex:none}
- .read:not(.files){display:contents}.read:not(.files)>*{flex:none;margin-left:var(--l);margin-right:var(--r)}.read>.learnbtn{align-self:flex-start;margin-top:18px}
+ .read:not(.files){display:contents}.read:not(.files)>*{flex:none;margin-left:var(--l);margin-right:var(--r)}.read>.helpers{margin-top:18px}
  .panes>.do{order:1}.read>.skipbox{order:2;padding:20px 0 30px;margin-top:0}.read>.help{margin-bottom:16px;margin-top:0}
  .map .stage{margin:0;padding:8px 0}.map .stage canvas{max-height:calc(var(--h)*.34)}.read>.map{background:#fff;z-index:3}
  .panes:not(:has(textarea:focus))>.read>.map{position:sticky;top:0}
@@ -149,3 +149,10 @@ code{font-family:var(--mono);font-size:.92em;background:var(--mist);padding:.1em
 .after-lesson{display:flex;align-items:center;gap:14px;flex:none;padding:12px max(22px,calc((100% - 1060px)/2)) calc(12px + env(safe-area-inset-bottom));background:var(--mist);border-top:2px solid #d5dcf5}
 .book svg{display:block;margin:auto}.bar nav{overflow-x:auto}.bar nav button{flex:none}.calm{color:var(--ink)}.off[data-s=update]{background:var(--yel);color:var(--ink)}
 @media (max-height:560px){.lesson{padding-top:8px}.lesson .tag{display:none}.lesson .body>h2{font-size:24px}.after-lesson{padding-top:6px;padding-bottom:6px}}
+/* ask a question */
+.asking{display:flex;align-items:flex-start;gap:10px;padding:14px 22px 0;flex:none}.asking textarea{flex:1;font:inherit;font-size:18px;line-height:1.4;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:11px 14px;height:52px;resize:none}
+.found .sub{font-size:19px;margin:0 0 10px;padding-top:4px;scroll-margin-top:12px}.found h3{font-size:16px;margin:0 0 6px}.ideas .quiet{text-align:left;padding-block:8px}.ideas small{display:block;font-size:14px;font-weight:450}
+.answer{border:2px solid var(--ink);border-radius:18px;padding:16px 18px;margin-bottom:22px}.answer .from{margin:0 0 4px;font-size:15px}.answer .code{margin:0 0 14px;max-height:300px;overflow:auto}.said{border-radius:14px;padding:14px 18px;margin-bottom:14px}.said p{margin:4px 0 0}.none{max-width:68ch}.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}.reply{margin-bottom:20px;border-radius:18px;padding:18px 20px;max-width:760px}.reply p:last-child{margin:0}.found h2:focus{outline:0}.found{margin-top:6px}.after-lesson .push{background:#fff;flex:none}
+.helpers{margin-bottom:16px}.helpers .learnbtn{margin:0}.push{margin-left:auto}.verdict [data-ask]{margin-top:10px}
+@media (max-height:560px){.asking{padding-top:8px}}
+body.typing .learn{margin-top:calc(env(safe-area-inset-top) + 8px)}

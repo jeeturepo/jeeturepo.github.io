@@ -94,6 +94,28 @@
         "Bye\n",
         "Then the last line. The program ends when there are no more lines."
        ]
+      ],
+      "ask": [
+       "why is my code not doing anything",
+       "say hello",
+       "hello world",
+       "what are comments",
+       "I pressed run and nothing happened",
+       "program does nothing",
+       "what is an algorithm",
+       "blank line",
+       "print two things",
+       "print() with nothing in it",
+       "how do I show words on the screen",
+       "how do I print something",
+       "make the computer say something",
+       "print hello world",
+       "what is a program",
+       "what is code",
+       "what is python",
+       "how to write a comment",
+       "what does # do",
+       "leave a note in my code"
       ]
      },
      {
@@ -127,6 +149,18 @@
         "hahaha\n",
         "Text times 3 is the text three times."
        ]
+      ],
+      "ask": [
+       "print the number 5",
+       "print two numbers",
+       "string",
+       "concatenation",
+       "when do I need quotes",
+       "why does it print 22 and not 4",
+       "what are quotes for",
+       "what is a string",
+       "what is the difference between text and a number",
+       "what does + do with text"
       ]
      },
      {
@@ -154,6 +188,15 @@
         "right\n",
         "So this carries on along the same line."
        ]
+      ],
+      "ask": [
+       "what does \\n do",
+       "make a new line",
+       "print on the same line",
+       "print without a new line",
+       "no space between things",
+       "change the gap",
+       "remove the spaces when I print"
       ]
      }
     ],
@@ -326,6 +369,18 @@
         "15\n",
         "distance was worked out earlier, so it's still 15."
        ]
+      ],
+      "ask": [
+       "variable",
+       "what are variables for",
+       "store a word",
+       "what is a variable",
+       "how do I make a variable",
+       "remember a number",
+       "save a value",
+       "store something",
+       "what does = do",
+       "give something a name"
       ]
      },
      {
@@ -390,6 +445,33 @@
         "12\n",
         ""
        ]
+      ],
+      "ask": [
+       "add 5 to a number",
+       "add to a number",
+       "make a number bigger",
+       "make a number bigger by 10",
+       "make a number smaller",
+       "how do i attack",
+       "attack an enemy",
+       "make the player die",
+       "kill the player",
+       "lives",
+       "health",
+       "take away a life",
+       "subtract one",
+       "add one to my lives",
+       "add one to the score",
+       "lose a life when hit",
+       "change a variable after I made it",
+       "add one to a variable",
+       "keep score",
+       "make the score go up",
+       "what does += do",
+       "change a variable",
+       "count up",
+       "increase a number",
+       "lose a life"
       ]
      },
      {
@@ -501,6 +583,11 @@
         "blue cup red cup\n",
         "Swapped."
        ]
+      ],
+      "ask": [
+       "switch two things around",
+       "swap two variables",
+       "switch two values"
       ]
      }
     ],
@@ -681,6 +768,21 @@
         "3 2 3.4\n",
         ""
        ]
+      ],
+      "ask": [
+       "why does 10/2 say 5.0",
+       "get rid of the .0",
+       "answer has .0",
+       "remove the decimal",
+       "whole number answer",
+       "how do I divide",
+       "what does // do",
+       "what does % do",
+       "what is modulo",
+       "remainder",
+       "what is left over",
+       "divide without decimals",
+       "round down"
       ]
      },
      {
@@ -714,6 +816,25 @@
         "4.0\n",
         "Dividing with `/` always gives a decimal, even when it comes out even."
        ]
+      ],
+      "ask": [
+       "what is 5 times 7",
+       "times",
+       "double star",
+       "what is the double star",
+       "two stars",
+       "plus and minus",
+       "how do I do maths",
+       "multiply",
+       "times two numbers",
+       "take away",
+       "what does * mean",
+       "what does ** do",
+       "power",
+       "squared",
+       "order of operations",
+       "brackets in maths",
+       "calculator"
       ]
      },
      {
@@ -790,6 +911,12 @@
         "3\n",
         ""
        ]
+      ],
+      "ask": [
+       "is a number even or odd",
+       "check if a number is even",
+       "every second one",
+       "wrap round a clock"
       ]
      }
     ],
@@ -961,6 +1088,15 @@
         "Double is 14\n",
         "You can do sums inside the braces too."
        ]
+      ],
+      "ask": [
+       "put a variable in text",
+       "put a variable inside a string",
+       "what is an f-string",
+       "what does f mean before the quotes",
+       "print a variable in a sentence",
+       "join text and a number",
+       "what are the curly brackets in text"
       ]
      },
      {
@@ -1025,6 +1161,12 @@
         "21.6789\n",
         "The real value hasn't changed."
        ]
+      ],
+      "ask": [
+       "too many decimals",
+       "round a number",
+       "round to 2 decimal places",
+       "show money"
       ]
      },
      {
@@ -1098,6 +1240,25 @@
         "robot ROBOT 5\n",
         "word is still in small letters."
        ]
+      ],
+      "ask": [
+       "make text small letters",
+       "small letters",
+       "take out spaces",
+       "get rid of spaces",
+       "all caps",
+       "how do I make caps",
+       "count the letters in a name",
+       "percent of text",
+       "make text capital letters",
+       "uppercase",
+       "lowercase",
+       "how long is a word",
+       "how many letters",
+       "replace a word",
+       "remove spaces from text",
+       "what does len do",
+       "strip"
       ]
      }
     ],
@@ -1223,6 +1384,33 @@
         "10\n",
         "Now the sum works."
        ]
+      ],
+      "ask": [
+       "ask for a number",
+       "ask the player for a number",
+       "ask for their age",
+       "ask the person how old they are",
+       "input",
+       "add input to a number",
+       "input will not add up",
+       "it sticks the numbers together",
+       "it says 55 and not 10",
+       "it says 55 instead of 10",
+       "ask a question",
+       "ask how old they are",
+       "wait until they press enter",
+       "add two numbers the user types",
+       "input is joined and not added",
+       "make a calculator",
+       "ask the user a question",
+       "type something in",
+       "get an answer from the player",
+       "get a number from the user",
+       "ask for a name",
+       "what does int do",
+       "turn text into a number",
+       "convert string to int",
+       "what does input do"
       ]
      },
      {
@@ -1288,6 +1476,12 @@
         "1.25 metres\n",
         "And you can put a sum inside an f-string."
        ]
+      ],
+      "ask": [
+       "ask for a decimal number",
+       "what is a float",
+       "what does float do",
+       "type a decimal"
       ]
      }
     ],
@@ -1455,6 +1649,18 @@
         "True False\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does == do",
+       "what does != mean",
+       "difference between = and ==",
+       "compare two numbers",
+       "is it bigger",
+       "what is True and False",
+       "what is a boolean",
+       "check if two things are the same",
+       "greater than",
+       "less than"
       ]
      },
      {
@@ -1519,6 +1725,27 @@
         "done\n",
         "This line isn't pushed in, so it always runs."
        ]
+      ],
+      "ask": [
+       "what does the : do at the end of a line",
+       "what does the colon do",
+       "why do I have to put spaces",
+       "what is indentation",
+       "why do I need spaces at the start",
+       "why is the line pushed in",
+       "what does the colon do at the end of a line",
+       "do I need else every time",
+       "else",
+       "if",
+       "how do I use if",
+       "what does if do",
+       "what does else do",
+       "what is elif",
+       "do something only if",
+       "make a choice",
+       "make a decision",
+       "if statement",
+       "otherwise do something else"
       ]
      },
      {
@@ -1583,6 +1810,11 @@
         "a new question\n",
         "So this runs as well."
        ]
+      ],
+      "ask": [
+       "why do both my ifs run",
+       "difference between if and elif",
+       "two ifs in a row"
       ]
      },
      {
@@ -1683,6 +1915,21 @@
         "False True\n",
         ""
        ]
+      ],
+      "ask": [
+       "if this or that",
+       "is a number between 1 and 10",
+       "check two things in one if",
+       "two things in one if",
+       "check 2 things",
+       "if yes or y",
+       "check two things at once",
+       "if both are true",
+       "two conditions",
+       "either one",
+       "what does and do",
+       "what does or do",
+       "what does not do"
       ]
      }
     ],
@@ -1893,6 +2140,26 @@
         "Finished\n",
         "Outside the loop, so it runs once."
        ]
+      ],
+      "ask": [
+       "loop",
+       "what does i mean",
+       "what does the i mean",
+       "what is i",
+       "range",
+       "do something 100 times",
+       "for",
+       "how do I repeat something",
+       "do something 10 times",
+       "do it again",
+       "what is a loop",
+       "for loop",
+       "how do I make a loop",
+       "what does range do",
+       "what does for do",
+       "what is i in a loop",
+       "run code again and again",
+       "print something 5 times"
       ]
      },
      {
@@ -2067,6 +2334,34 @@
         "",
         "The next would be 0, so stop."
        ]
+      ],
+      "ask": [
+       "print all numbers up to 30",
+       "print 10 numbers",
+       "write 1 to 10 on the screen",
+       "print numbers 1 to 10",
+       "print the numbers from 1 to 10",
+       "print 1 to 100",
+       "show numbers 1 to 20",
+       "count to 20",
+       "count to 10",
+       "count in 3s",
+       "count in threes",
+       "count up to a number",
+       "go up by 5",
+       "count in fives",
+       "go up in steps",
+       "count up in twos",
+       "miss the last number",
+       "loop misses the last number",
+       "count from 1 to 10",
+       "count down",
+       "count backwards",
+       "count in twos",
+       "why does range stop early",
+       "start a loop at 1",
+       "loop backwards",
+       "countdown"
       ]
      },
      {
@@ -2207,6 +2502,12 @@
         "6\n",
         "1 + 2 + 3 is 6."
        ]
+      ],
+      "ask": [
+       "add up numbers",
+       "get the total",
+       "add numbers in a loop",
+       "sum of numbers from 1 to 100"
       ]
      },
      {
@@ -2497,6 +2798,16 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "pyramid of stars",
+       "nested loop",
+       "loop in a loop",
+       "make a grid",
+       "print a square of stars",
+       "rows and columns",
+       "times table",
+       "triangle of stars"
       ]
      },
      {
@@ -2638,6 +2949,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "fizzbuzz",
+       "every third number",
+       "divides by"
       ]
      }
     ],
@@ -2872,6 +3188,26 @@
         "2 laps\n",
         "Carry on after the loop."
        ]
+      ],
+      "ask": [
+       "why does my loop not work",
+       "while",
+       "loop until",
+       "use while and not for",
+       "program never ends",
+       "program will not stop",
+       "never stops",
+       "what does while do",
+       "while loop",
+       "repeat until",
+       "keep going until",
+       "my loop never stops",
+       "why won't my loop stop",
+       "infinite loop",
+       "loop forever",
+       "my program is stuck",
+       "program keeps running",
+       "difference between for and while"
       ]
      },
      {
@@ -2991,6 +3327,19 @@
         "stopped at 10\n",
         ""
        ]
+      ],
+      "ask": [
+       "kill a loop",
+       "end my program",
+       "get out of the loop",
+       "stop when they type quit",
+       "stop a loop",
+       "how do I stop a loop",
+       "get out of a loop",
+       "end the loop early",
+       "what does break do",
+       "while True",
+       "quit the game"
       ]
      }
     ],
@@ -3166,6 +3515,21 @@
         "Go Bit\n",
         "Now we're inside the function, with its own box."
        ]
+      ],
+      "ask": [
+       "give a function a number",
+       "why does my function do nothing",
+       "my function does not run",
+       "def",
+       "what is a function",
+       "how do I make a function",
+       "what does def do",
+       "make my own command",
+       "what is a parameter",
+       "what is an argument",
+       "give a function an input",
+       "reuse code",
+       "call a function"
       ]
      },
      {
@@ -3285,6 +3649,14 @@
         "24\n",
         "24. You couldn't do this if area only printed."
        ]
+      ],
+      "ask": [
+       "what does return do",
+       "get an answer from a function",
+       "difference between print and return",
+       "why does it say None",
+       "function gives None",
+       "what is None"
       ]
      },
      {
@@ -3356,6 +3728,11 @@
         "yum yum \n",
         "By the way: text times 2 repeats the text."
        ]
+      ],
+      "ask": [
+       "default value",
+       "optional input",
+       "leave out an input"
       ]
      },
      {
@@ -3439,6 +3816,13 @@
         "outside 5\n",
         "The private box is gone. The one outside never changed."
        ]
+      ],
+      "ask": [
+       "why can't I use a variable from my function",
+       "variable inside a function",
+       "local variable",
+       "global variable",
+       "variable not changing in a function"
       ]
      },
      {
@@ -3561,6 +3945,10 @@
         "full price\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "code after return does not run",
+       "leave a function early"
       ]
      }
     ],
@@ -3735,6 +4123,31 @@
         "Cog 3\n",
         "Three items now."
        ]
+      ],
+      "ask": [
+       "how long is my list",
+       "length of a list",
+       "can a list have words and numbers",
+       "list",
+       "third thing in a list",
+       "is my list empty",
+       "shopping list",
+       "change something in a list",
+       "empty list",
+       "join two lists",
+       "add two lists together",
+       "what is a list",
+       "make a list",
+       "add something to a list",
+       "first thing in a list",
+       "last thing in a list",
+       "get one thing from a list",
+       "how many things in a list",
+       "append",
+       "what are square brackets for",
+       "store lots of things",
+       "remove something from a list",
+       "what is an index"
       ]
      },
      {
@@ -3960,6 +4373,13 @@
         "[12, 8]\n",
         ""
        ]
+      ],
+      "ask": [
+       "go through a list",
+       "loop over a list",
+       "print everything in a list",
+       "do something with every item",
+       "for each"
       ]
      },
      {
@@ -4052,6 +4472,11 @@
         "[1, 2, 3] [1, 2]\n",
         "The copy didn't change."
        ]
+      ],
+      "ask": [
+       "copy a list",
+       "why did my other list change",
+       "both lists change"
       ]
      },
      {
@@ -4143,6 +4568,12 @@
         "[7]\n",
         "Only one item to give, so you get one. No error."
        ]
+      ],
+      "ask": [
+       "average of a list",
+       "last three things in a list",
+       "add up a list",
+       "sum of a list"
       ]
      }
     ],
@@ -4299,6 +4730,23 @@
         "0\n",
         "`.get()` gives 0 instead of an error when it's missing."
        ]
+      ],
+      "ask": [
+       "check if a key is there",
+       "is a key in a dictionary",
+       "dictionary",
+       "add something to a dictionary",
+       "change a value in a dictionary",
+       "difference between a list and a dictionary",
+       "store high scores by name",
+       "brackets with a colon",
+       "what is a dictionary",
+       "make a dictionary",
+       "look something up",
+       "keys and values",
+       "store names and scores",
+       "curly brackets",
+       "phone book"
       ]
      },
      {
@@ -4414,6 +4862,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "loop over a dictionary",
+       "print a dictionary",
+       "what does items do"
       ]
      },
      {
@@ -4601,6 +5054,14 @@
         "{'red': 2, 'blue': 1}\n",
         ""
        ]
+      ],
+      "ask": [
+       "most common number in a list",
+       "which one comes up most",
+       "count how many of each",
+       "count letters",
+       "count words",
+       "how many times does it appear"
       ]
      }
     ],
@@ -4743,6 +5204,17 @@
         "t\n",
         "Negative numbers count from the end."
        ]
+      ],
+      "ask": [
+       "write my name backwards",
+       "get part of a word",
+       "first letter of a word",
+       "last letter",
+       "reverse a word",
+       "spell a word backwards",
+       "slice",
+       "what does the colon in square brackets do",
+       "substring"
       ]
      },
      {
@@ -4835,6 +5307,14 @@
         "move-30\n",
         "Glue them together with a dash between."
        ]
+      ],
+      "ask": [
+       "print a list without the brackets",
+       "split a sentence into words",
+       "turn a list into text",
+       "turn text into a list",
+       "join a list",
+       "separate words"
       ]
      },
      {
@@ -4954,6 +5434,10 @@
         "('r', 't') g r\n",
         ""
        ]
+      ],
+      "ask": [
+       "return two things",
+       "return more than one value"
       ]
      },
      {
@@ -5065,6 +5549,11 @@
         "True\n",
         "Cleaned first, they're the same."
        ]
+      ],
+      "ask": [
+       "palindrome",
+       "ignore capital letters when comparing",
+       "compare words"
       ]
      }
     ],
@@ -5389,6 +5878,12 @@
         "[2, 4, 6] [1, 3]\n",
         ""
        ]
+      ],
+      "ask": [
+       "make a list with a loop in one line",
+       "list comprehension",
+       "make a list in one line",
+       "for inside square brackets"
       ]
      },
      {
@@ -5674,6 +6169,14 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "get the position in a loop",
+       "number each item",
+       "loop over two lists",
+       "enumerate",
+       "zip",
+       "index and item"
       ]
      },
      {
@@ -5738,6 +6241,20 @@
         "[5, 2, 9]\n",
         "The old list is still in its own order."
        ]
+      ],
+      "ask": [
+       "sort names",
+       "sort words",
+       "abc order",
+       "biggest first",
+       "sort scores",
+       "sort a list",
+       "put in alphabetical order",
+       "smallest to biggest",
+       "biggest to smallest",
+       "high score table",
+       "sort numbers",
+       "reverse a list"
       ]
      },
      {
@@ -5848,6 +6365,13 @@
         "Bit\n",
         "`reverse=True` put the biggest first."
        ]
+      ],
+      "ask": [
+       "sort by something else",
+       "sort by length",
+       "what does key do in sorted",
+       "what is lambda",
+       "sort by score"
       ]
      },
      {
@@ -5990,6 +6514,11 @@
         "Ben\n",
         "The second part of that pair: just the name."
        ]
+      ],
+      "ask": [
+       "sort names by score",
+       "sort two lists",
+       "leaderboard"
       ]
      }
     ],
@@ -6242,6 +6771,26 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "red writing",
+       "what is an error",
+       "what is a syntax error",
+       "error",
+       "what is syntax",
+       "code is broken",
+       "program crashed",
+       "my code is not doing anything",
+       "what does this error mean",
+       "my code is not working",
+       "it does not work",
+       "fix my code",
+       "find a bug",
+       "what is a bug",
+       "what is a traceback",
+       "red text",
+       "why is it wrong",
+       "how do I debug"
       ]
      },
      {
@@ -6306,6 +6855,12 @@
         "red tan\n",
         "The first is 0. The last is one less than the length."
        ]
+      ],
+      "ask": [
+       "off by one",
+       "list index out of range",
+       "loop runs one too many times",
+       "missing the last one"
       ]
      },
      {
@@ -6508,6 +7063,15 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "stop my program crashing when they type a letter",
+       "how do I stop an error",
+       "what does try do",
+       "try and except",
+       "stop it from crashing",
+       "what if they type a word and not a number",
+       "ignore an error"
       ]
      },
      {
@@ -6751,6 +7315,11 @@
         "6\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "ask again if they type it wrong",
+       "keep asking until they type a number",
+       "check the input"
       ]
      }
     ],
@@ -6878,6 +7447,15 @@
         "7\n",
         "`floor` always rounds down."
        ]
+      ],
+      "ask": [
+       "what does import do",
+       "what is a module",
+       "what is a library",
+       "use maths tools",
+       "square root",
+       "pi",
+       "from import"
       ]
      },
      {
@@ -6940,6 +7518,18 @@
         "2 fish\n",
         ""
        ]
+      ],
+      "ask": [
+       "pick a number 1 to 100",
+       "random number",
+       "pick a random thing",
+       "roll a dice",
+       "flip a coin",
+       "choose something by chance",
+       "shuffle a list",
+       "randint",
+       "lucky dip",
+       "how do I use random"
       ]
      },
      {
@@ -6973,6 +7563,21 @@
         "Go\n",
         "Then the program goes on."
        ]
+      ],
+      "ask": [
+       "how do i use time",
+       "what does time do",
+       "type slowly",
+       "print letters slowly",
+       "wait 3 seconds",
+       "time.sleep",
+       "wait a second",
+       "pause the program",
+       "make it slower",
+       "delay",
+       "what does sleep do",
+       "timer",
+       "countdown timer"
       ]
      },
      {
@@ -7151,6 +7756,12 @@
         "ab12\n",
         ""
        ]
+      ],
+      "ask": [
+       "make a password",
+       "add letters to text in a loop",
+       "build a word",
+       "random password"
       ]
      }
     ],
@@ -7376,6 +7987,20 @@
         "4 3 down\n",
         ""
        ]
+      ],
+      "ask": [
+       "robot goes the wrong way",
+       "robot will not turn",
+       "robot turned the wrong way",
+       "robot",
+       "walk forward",
+       "move the robot",
+       "how do I drive the robot",
+       "turn the robot",
+       "robot commands",
+       "make the robot turn left",
+       "how do I use the robot",
+       "which way is the robot facing"
       ]
      },
      {
@@ -7561,6 +8186,11 @@
         "up across up across up across \n",
         "Six moves from one short piece."
        ]
+      ],
+      "ask": [
+       "robot in a square",
+       "repeat robot moves",
+       "shorter robot program"
       ]
      },
      {
@@ -7654,6 +8284,10 @@
         "clap \n",
         "This part depends on the input."
        ]
+      ],
+      "ask": [
+       "make a robot function",
+       "robot do the same moves again"
       ]
      }
     ]
@@ -7921,6 +8555,20 @@
         "wall after 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "robot smashes into walls",
+       "robot hits the wall",
+       "go forward until there is a wall",
+       "robot keeps hitting the wall",
+       "stop before the wall",
+       "robot sees a wall",
+       "robot keeps crashing",
+       "what is a sensor",
+       "distance sensor",
+       "check if there is a wall",
+       "how far is the wall",
+       "robot bumps into the wall"
       ]
      },
      {
@@ -8136,6 +8784,12 @@
         "stop at 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "robot follow a line",
+       "floor colour",
+       "colour sensor",
+       "line follower"
       ]
      },
      {
@@ -8231,6 +8885,11 @@
         "go right\n",
         "This way is open."
        ]
+      ],
+      "ask": [
+       "robot is stuck",
+       "robot blocked",
+       "find a way round"
       ]
      }
     ]
@@ -8457,6 +9116,10 @@
         "{'here': 'wall', 'next': 'gap'}\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "robot look left and right",
+       "look around"
       ]
      },
      {
@@ -8549,6 +9212,12 @@
         "go straight on\n",
         ""
        ]
+      ],
+      "ask": [
+       "get out of a maze",
+       "solve a maze",
+       "how does the robot solve a maze",
+       "wall follower"
       ]
      }
     ]
@@ -8989,6 +9658,25 @@
         "60.0 360.0\n",
         "All the way round."
        ]
+      ],
+      "ask": [
+       "draw a flower",
+       "draw a house",
+       "turtle",
+       "colour of the line",
+       "fill in a shape",
+       "how do I draw a picture with code",
+       "draw a square",
+       "draw a triangle",
+       "draw a star",
+       "draw a circle",
+       "draw a shape",
+       "draw a picture",
+       "how do I draw",
+       "what angle do I turn",
+       "change the pen colour",
+       "how do I use the turtle",
+       "hexagon"
       ]
      },
      {
@@ -9130,6 +9818,12 @@
         "",
         "Yes. Go back without calling again."
        ]
+      ],
+      "ask": [
+       "draw a tree",
+       "draw a snowflake",
+       "fractal",
+       "draw a spiral"
       ]
      }
     ]
@@ -9369,6 +10063,14 @@
         "right 9.0\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "my code is messy",
+       "my code is too long",
+       "same code twice",
+       "tidy my code",
+       "copy and paste code",
+       "make my code shorter"
       ]
      },
      {
@@ -9484,6 +10186,10 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "put robot moves in a list",
+       "list of instructions"
       ]
      },
      {
@@ -9555,6 +10261,11 @@
         "all good\n",
         "We only get here if every test passed."
        ]
+      ],
+      "ask": [
+       "test my code",
+       "what does assert do",
+       "check my function works"
       ]
      }
     ]
@@ -9828,6 +10539,15 @@
         "Bit 100\n",
         "bit has its own battery, still 100."
        ]
+      ],
+      "ask": [
+       "what is a class",
+       "what is an object",
+       "make an object",
+       "what does __init__ do",
+       "what is self",
+       "object oriented programming",
+       "oop"
       ]
      },
      {
@@ -10035,6 +10755,11 @@
         "2 tricks\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "what is a method",
+       "function inside a class",
+       "make my object do something"
       ]
      },
      {
@@ -10149,6 +10874,13 @@
         "digging\n",
         ""
        ]
+      ],
+      "ask": [
+       "inheritance",
+       "what does super do",
+       "class from another class",
+       "parent class",
+       "child class"
       ]
      }
     ]
@@ -10445,6 +11177,12 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "state machine",
+       "robot with different modes",
+       "traffic light",
+       "what is a state"
       ]
      },
      {
@@ -10670,6 +11408,10 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "states in a dictionary",
+       "next state"
       ]
      }
     ]
@@ -10952,6 +11694,14 @@
         "2\n",
         "Three visits, but only two different places."
        ]
+      ],
+      "ask": [
+       "stop repeats in a list",
+       "no repeats in my list",
+       "what is a set",
+       "no duplicates",
+       "check if something is in it",
+       "no repeats"
       ]
      },
      {
@@ -11055,6 +11805,12 @@
         "2\n",
         ""
        ]
+      ],
+      "ask": [
+       "stop repeats in my list",
+       "take repeats out of a list",
+       "remove duplicates from a list",
+       "get rid of repeats"
       ]
      },
      {
@@ -11155,6 +11911,11 @@
         "1 2\n",
         ""
        ]
+      ],
+      "ask": [
+       "things in both lists",
+       "what is in one but not the other",
+       "common things"
       ]
      },
      {
@@ -11240,6 +12001,14 @@
         "gold\n",
         "Look up a place on a map."
        ]
+      ],
+      "ask": [
+       "tuple",
+       "difference between a tuple and a list",
+       "what is a tuple",
+       "list that cannot change",
+       "x and y together",
+       "round brackets with commas"
       ]
      },
      {
@@ -11511,6 +12280,11 @@
         "",
         "Four turns, and we're back where we started."
        ]
+      ],
+      "ask": [
+       "direction as dx dy",
+       "compass",
+       "coordinates"
       ]
      }
     ]
@@ -11702,6 +12476,16 @@
         "start\nstop\n\n",
         ""
        ]
+      ],
+      "ask": [
+       "save my game",
+       "save something for later",
+       "save the high score",
+       "write to a file",
+       "open a file",
+       "make a file",
+       "keep data after the program stops",
+       "what does with open do"
       ]
      },
      {
@@ -11907,6 +12691,11 @@
         "21\n",
         ""
        ]
+      ],
+      "ask": [
+       "read a file",
+       "read each line",
+       "load a file"
       ]
      },
      {
@@ -12171,6 +12960,12 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "csv",
+       "spreadsheet",
+       "read a table",
+       "comma separated"
       ]
      },
      {
@@ -12265,6 +13060,12 @@
         "31\n",
         "The number is a number again, so sums work."
        ]
+      ],
+      "ask": [
+       "save a list",
+       "save a dictionary",
+       "what is json",
+       "load my saved game"
       ]
      }
     ]
@@ -12542,6 +13343,12 @@
         "12\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "what is recursion",
+       "function calls itself",
+       "factorial",
+       "what is a base case"
       ]
      },
      {
@@ -12937,6 +13744,11 @@
         "6\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "list of lists",
+       "list in a list",
+       "flatten a list"
       ]
      },
      {
@@ -13302,6 +14114,11 @@
         "3\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "fibonacci",
+       "how many ways up the stairs",
+       "tower of hanoi"
       ]
      }
     ]
@@ -13700,6 +14517,13 @@
         "found at 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "search for something quicker",
+       "binary search",
+       "find something fast",
+       "make my code faster",
+       "why is my code slow"
       ]
      },
      {
@@ -13918,6 +14742,15 @@
         "no\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "is a word in a list",
+       "check if something is in a list",
+       "check if it is not in a list",
+       "find something in a list",
+       "where is it in the list",
+       "search a list",
+       "linear search"
       ]
      },
      {
@@ -14200,6 +15033,11 @@
         "[2, 4, 5]\n",
         ""
        ]
+      ],
+      "ask": [
+       "how does sorting work",
+       "bubble sort",
+       "write my own sort"
       ]
      }
     ]
@@ -14455,6 +15293,13 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "make a map",
+       "game board",
+       "grid",
+       "2d list",
+       "grid of squares"
       ]
      },
      {
@@ -15199,6 +16044,15 @@
         "2\n",
         "The shortest way to D takes 2 steps."
        ]
+      ],
+      "ask": [
+       "shortest way through a maze",
+       "shortest path",
+       "find the quickest way",
+       "breadth first search",
+       "bfs",
+       "queue",
+       "what is a queue"
       ]
      },
      {
@@ -15481,6 +16335,10 @@
         "['home', 'wood', 'hut']\n",
         ""
        ]
+      ],
+      "ask": [
+       "remember the path",
+       "show the way back"
       ]
      },
      {
@@ -15732,6 +16590,9 @@
         "",
         "Three places have only two moves between them."
        ]
+      ],
+      "ask": [
+       "turn a path into robot moves"
       ]
      }
     ]
@@ -16006,6 +16867,11 @@
         "1 2\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does yield do",
+       "what is a generator",
+       "what does next do"
       ]
      },
      {
@@ -16134,6 +17000,9 @@
         "full\n",
         "Then the program goes on."
        ]
+      ],
+      "ask": [
+       "loop over a generator"
       ]
      },
      {
@@ -16334,6 +17203,10 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "compare with the one before",
+       "previous value"
       ]
      }
     ]
@@ -16487,6 +17360,11 @@
         "beep\n",
         "beep runs, because twice called it."
        ]
+      ],
+      "ask": [
+       "put a function in a variable",
+       "give a function to a function",
+       "function without brackets"
       ]
      },
      {
@@ -16643,6 +17521,11 @@
         "hey hey hey \n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "function inside a function",
+       "closure",
+       "return a function"
       ]
      },
      {
@@ -16831,6 +17714,11 @@
         "HI ASH\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "what is a decorator",
+       "what does @ do",
+       "at sign above a function"
       ]
      },
      {
@@ -16929,6 +17817,12 @@
         "5\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "what does *args mean",
+       "star in a function",
+       "any number of arguments",
+       "kwargs"
       ]
      },
      {
@@ -17234,6 +18128,9 @@
         "failed\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "catch errors in every function"
       ]
      }
     ]
@@ -17595,6 +18492,14 @@
         "(4, 2)\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "print my object",
+       "what does __str__ do",
+       "add two objects",
+       "double underscore",
+       "dunder",
+       "magic methods"
       ]
      },
      {
@@ -17831,6 +18736,11 @@
         "50 -50\n",
         "Go through the robot to reach each motor."
        ]
+      ],
+      "ask": [
+       "object inside an object",
+       "when to use inheritance",
+       "composition"
       ]
      },
      {
@@ -17941,6 +18851,11 @@
         "No: speed is too high\n",
         "Show what went wrong."
        ]
+      ],
+      "ask": [
+       "what does raise do",
+       "make my own error",
+       "refuse a bad value"
       ]
      },
      {
@@ -18106,6 +19021,10 @@
         "True False\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "use len on my class",
+       "what does __len__ do"
       ]
      }
     ]
@@ -18814,6 +19733,12 @@
         "3 9\n",
         "3 things, 9 jobs. Make n ten times bigger and there's a hundred times more work."
        ]
+      ],
+      "ask": [
+       "why is my program slow",
+       "make my program faster",
+       "big O",
+       "how fast is my code"
       ]
      },
      {
@@ -20811,6 +21736,11 @@
         "now on games\n",
         "Peek at the top. It stays on the pile."
        ]
+      ],
+      "ask": [
+       "what is a stack",
+       "stack",
+       "push and pop"
       ]
      },
      {
@@ -22965,6 +23895,13 @@
         "5\n",
         "ways(2) was worked out once. The second time it came from the notebook."
        ]
+      ],
+      "ask": [
+       "make recursion faster",
+       "memoization",
+       "remember answers",
+       "dynamic programming",
+       "cache"
       ]
      },
      {
@@ -24269,6 +25206,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "solve a maze",
+       "backtracking",
+       "find a way out of a maze"
       ]
      },
      {
@@ -26118,6 +27060,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "eight queens",
+       "solve sudoku",
+       "sudoku"
       ]
      }
     ]
@@ -27546,6 +28493,12 @@
         "2 ['A', 'C']\n",
         "Its cost, and how it got there."
        ]
+      ],
+      "ask": [
+       "shortest path with costs",
+       "cheapest route",
+       "dijkstra",
+       "shortest route on a map"
       ]
      },
      {
@@ -27656,6 +28609,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "if in one line",
+       "one line if else",
+       "ternary"
       ]
      }
     ]
@@ -27954,6 +28912,15 @@
         "5\n",
         "The median. The 80 made no difference."
        ]
+      ],
+      "ask": [
+       "find the average",
+       "find the average of my marks",
+       "average",
+       "mean and median",
+       "what is an average",
+       "work out the average",
+       "what is the median"
       ]
      },
      {
@@ -28073,6 +29040,10 @@
         "2.24\n",
         "The square root brings it back to centimetres. Runs are usually about 2 cm off."
        ]
+      ],
+      "ask": [
+       "standard deviation",
+       "how spread out are my numbers"
       ]
      }
     ]
@@ -28128,7 +29099,16 @@
       "kind": "learn",
       "title": "Draw your numbers",
       "text": "Nobody can look at 200 numbers and see what's going on. Draw them, and you see it at once.\n\n`matplotlib` is the module that scientists use for this. The line `import matplotlib.pyplot as plt` borrows it under a short name. This kit has a small version of it, and the same programs work with the big one on a computer.\n\nYou build a chart piece by piece, and nothing appears until `plt.show()`. So the title and the labels go before it. In this kit a new chart takes the place of the one before, so look at one at a time.\n\n- `plt.plot(x, y)` joins the points with a line. Good for something that changes over **time**.\n- `plt.bar(names, values)` draws bars. Good for **comparing** things.\n- `plt.scatter(x, y)` draws only dots. Good to see if two things **belong together**.\n\nSay what the numbers are: `plt.title(...)`, `plt.xlabel(...)` for the bottom and `plt.ylabel(...)` for the side.\n\n**Do these topics first:** What's typical? and Dictionaries.",
-      "short": "Line for time, bars for comparing, dots for two things together. Then a title, labels and `plt.show()`."
+      "short": "Line for time, bars for comparing, dots for two things together. Then a title, labels and `plt.show()`.",
+      "ask": [
+       "make a graph",
+       "make a chart",
+       "draw a graph",
+       "plot numbers",
+       "bar chart",
+       "line chart",
+       "matplotlib"
+      ]
      },
      {
       "kind": "learn",
@@ -28847,6 +29827,13 @@
         "0.5\n",
         "2 of 4 is 0.5. Four tries are far too few to trust this."
        ]
+      ],
+      "ask": [
+       "probability",
+       "what is probability",
+       "what are the chances",
+       "how likely is it",
+       "simulation"
       ]
      },
      {
@@ -29341,6 +30328,12 @@
         "[121  47 303]\n",
         "Two arrays: first with first, second with second, and so on."
        ]
+      ],
+      "ask": [
+       "numpy",
+       "what is numpy",
+       "import numpy",
+       "add two lists together number by number"
       ]
      },
      {
@@ -29929,6 +30922,12 @@
         "(2, 2)\n",
         "(2, 3) @ (3, 2) is (2, 2)."
        ]
+      ],
+      "ask": [
+       "matrix",
+       "what is a matrix",
+       "multiply matrices",
+       "dot product"
       ]
      }
     ]
@@ -30150,6 +31149,20 @@
         "1.4142135623730951\n",
         "Much closer to the apple. So we say it's an apple."
        ]
+      ],
+      "ask": [
+       "what is machine learning",
+       "guess if it is a cat or a dog",
+       "tell cats from dogs",
+       "machine learning",
+       "what is AI",
+       "how does AI work",
+       "artificial intelligence",
+       "make an AI",
+       "teach the computer",
+       "nearest neighbour",
+       "what is training data",
+       "train a computer"
       ]
      },
      {
@@ -30668,6 +31681,13 @@
         "0.75\n",
         "3 of 4: the accuracy is 0.75."
        ]
+      ],
+      "ask": [
+       "training data and test data",
+       "how good is my model",
+       "accuracy",
+       "overfitting",
+       "test my AI"
       ]
      }
     ]
@@ -31399,6 +32419,14 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "what is a model",
+       "draw a line through points",
+       "predict a number",
+       "guess the next number",
+       "make a prediction",
+       "linear regression"
       ]
      },
      {
@@ -31649,6 +32677,11 @@
         "2.98 0.0\n",
         "Nobody told it the answer was 3."
        ]
+      ],
+      "ask": [
+       "what is gradient descent",
+       "how does a computer learn",
+       "what is a learning rate"
       ]
      },
      {
@@ -32330,6 +33363,12 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "what is a neuron",
+       "sigmoid",
+       "what is a weight",
+       "make an AI say yes or no"
       ]
      },
      {
@@ -33487,6 +34526,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "what is a neural network",
+       "neural network",
+       "why do we need layers"
       ]
      },
      {
@@ -34320,6 +35364,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "backpropagation",
+       "how does a neural network learn",
+       "what is deep learning"
       ]
      },
      {
@@ -34614,6 +35663,13 @@
         "0\n",
         "Answer 0 wins."
        ]
+      ],
+      "ask": [
+       "read handwriting",
+       "recognise digits",
+       "teach the computer to read numbers",
+       "recognise a picture",
+       "image recognition"
       ]
      },
      {
@@ -34762,7 +35818,11 @@
       "kind": "learn",
       "title": "What it doesn't know",
       "text": "Your network has seen the numbers 0 to 9, written by 13 people, and nothing else in the world. Show it a drawing of a cat, and it will still say a number. It may even be 99% sure! It has no way to say \"that's not a number\".\n\nIt also learned **how** those people write. If nobody in the examples puts a line through their 7, it may get yours wrong. That's not your mistake. It's a hole in the examples.\n\nThe same goes for big AI systems. If they learned mostly from one kind of people, they work worse for everyone else. So always ask: **who is in the examples, and who is missing?**",
-      "short": "A model only knows its examples. It always answers, even when it has no idea."
+      "short": "A model only knows its examples. It always answers, even when it has no idea.",
+      "ask": [
+       "why does AI get things wrong",
+       "can AI make mistakes"
+      ]
      }
     ]
    },
@@ -35106,6 +36166,12 @@
         "right\n",
         "Right has the most points."
        ]
+      ],
+      "ask": [
+       "reinforcement learning",
+       "learn to play a game by itself",
+       "make an AI that plays a game",
+       "give a robot rewards"
       ]
      },
      {
@@ -36085,6 +37151,12 @@
         "heavy\n",
         "So this path runs, and the last one is skipped."
        ]
+      ],
+      "ask": [
+       "guess the number game",
+       "higher or lower",
+       "how do I make a game",
+       "make a guessing game"
       ]
      },
      {
@@ -36382,6 +37454,11 @@
         "open after 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "count the guesses",
+       "how many tries",
+       "keep guessing"
       ]
      },
      {
@@ -36647,6 +37724,10 @@
         "found 6\n",
         ""
        ]
+      ],
+      "ask": [
+       "best way to guess a number",
+       "guess in the fewest tries"
       ]
      }
     ]
@@ -36793,6 +37874,13 @@
         "b\n",
         ""
        ]
+      ],
+      "ask": [
+       "turn a letter into a number",
+       "what does ord do",
+       "what does chr do",
+       "next letter in the alphabet",
+       "ascii"
       ]
      },
      {
@@ -37023,6 +38111,15 @@
         "H I!\n",
         ""
        ]
+      ],
+      "ask": [
+       "secret message",
+       "caesar cipher",
+       "write in code",
+       "encrypt",
+       "make a secret code",
+       "loop over letters",
+       "go through each letter"
       ]
      },
      {
@@ -37163,6 +38260,11 @@
         "3\n",
         "Adding a minus number is the same as going back."
        ]
+      ],
+      "ask": [
+       "crack a code",
+       "break a cipher",
+       "decode a message"
       ]
      }
     ]
@@ -37315,6 +38417,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "make a quiz",
+       "quiz game",
+       "questions and answers"
       ]
      },
      {
@@ -37403,6 +38510,13 @@
         "True\n",
         "Now they match."
        ]
+      ],
+      "ask": [
+       "player says yes or y",
+       "answer yes or y",
+       "check if the answer is right",
+       "they typed the answer with capitals",
+       "accept yes or YES"
       ]
      },
      {
@@ -37544,6 +38658,14 @@
         "bye\n",
         ""
        ]
+      ],
+      "ask": [
+       "restart the program",
+       "start again from the beginning",
+       "play again",
+       "ask to play again",
+       "restart the game",
+       "random questions"
       ]
      }
     ]
@@ -37712,6 +38834,13 @@
         "False\n",
         "The lab has no exit to the east."
        ]
+      ],
+      "ask": [
+       "make an adventure game",
+       "text adventure",
+       "story game",
+       "rooms in a game",
+       "nested dictionary"
       ]
      },
      {
@@ -37900,6 +39029,14 @@
         "['roll'] ['egg']\n",
         ""
        ]
+      ],
+      "ask": [
+       "pick up an item",
+       "inventory",
+       "remove from a list",
+       "move an item",
+       "delete from a list",
+       "take something out of a list"
       ]
      },
      {
@@ -38077,6 +39214,10 @@
         "",
         "Leave the loop. The game is over."
        ]
+      ],
+      "ask": [
+       "how does the player win",
+       "end the game when you win"
       ]
      }
     ]
@@ -38237,6 +39378,11 @@
         "f 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "first letter of a command",
+       "commands like F3",
+       "read a command"
       ]
      },
      {
@@ -38389,6 +39535,11 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "read many commands",
+       "control the robot by typing",
+       "remote control"
       ]
      },
      {
@@ -38486,6 +39637,12 @@
         "4\n",
         "They asked for 9, but there's only room for 4."
        ]
+      ],
+      "ask": [
+       "check if text is a number",
+       "isdigit",
+       "user types rubbish",
+       "limit a number"
       ]
      }
     ]
@@ -39034,6 +40191,12 @@
         "",
         "Nothing left, so this loop ends."
        ]
+      ],
+      "ask": [
+       "make a grid",
+       "print a grid",
+       "draw a board",
+       "draw with characters"
       ]
      },
      {
@@ -39393,6 +40556,11 @@
         "3\n",
         "Exactly 3, so this dead cell comes alive next turn."
        ]
+      ],
+      "ask": [
+       "game of life",
+       "count neighbours",
+       "cells"
       ]
      },
      {
@@ -39675,6 +40843,10 @@
         "{2, 3}\n",
         ""
        ]
+      ],
+      "ask": [
+       "animation",
+       "update everything at once"
       ]
      }
     ]
@@ -40110,6 +41282,10 @@
         "2 first at 09:14\n",
         "Sum up."
        ]
+      ],
+      "ask": [
+       "work with data",
+       "read a log"
       ]
      },
      {
@@ -40320,6 +41496,14 @@
         "{'Al': 3, 'Bo': 1}\n",
         ""
        ]
+      ],
+      "ask": [
+       "best score for each player",
+       "biggest number in a list",
+       "highest score",
+       "find the smallest number",
+       "max",
+       "min"
       ]
      },
      {
@@ -40534,6 +41718,10 @@
         "None\n",
         "Back on this line, now that the function has finished."
        ]
+      ],
+      "ask": [
+       "find the first one",
+       "first match"
       ]
      }
     ]
@@ -40869,6 +42057,11 @@
         "",
         "Not true any more, so this loop ends."
        ]
+      ],
+      "ask": [
+       "make my own programming language",
+       "how does python work inside",
+       "interpreter"
       ]
      },
      {
@@ -43367,6 +44560,13 @@
         "1\n",
         "I can win: take both."
        ]
+      ],
+      "ask": [
+       "tic tac toe",
+       "noughts and crosses",
+       "a computer player that never loses",
+       "minimax",
+       "make the computer play against me"
       ]
      }
     ]
@@ -43374,3 +44574,485 @@
   ]
  }
 ];
+(window.ASKS ??= {})["python"] = {
+ "errors": [
+  [
+   "Did you forget to import '(\\w+)'",
+   "modules",
+   "Borrowing tools",
+   "$1 is one of Python's boxes of tools. Put import $1 at the top of your program."
+  ],
+  [
+   "name '?(random|math|time|json|string|robot|turtle)'? is not defined",
+   "modules",
+   "Borrowing tools",
+   "$1 is a box of tools. Put import $1 at the top of your program."
+  ],
+  [
+   "name '?(randint|choice|shuffle)'? is not defined",
+   "modules",
+   "Random things",
+   "$1 lives in the random module. Put import random at the top, and write random.$1( )."
+  ],
+  [
+   "name '?(sleep)'? is not defined",
+   "modules",
+   "Waiting",
+   "sleep lives in the time module. Put import time at the top, and write time.sleep(1)."
+  ],
+  [
+   "name '?(sqrt|pi|floor|ceil)'? is not defined",
+   "modules",
+   "Borrowing tools",
+   "$1 lives in the math module. Put import math at the top, and write math.$1."
+  ],
+  [
+   "name '?(\\w+)'? is not defined",
+   "vars",
+   "A name for a value",
+   "Python doesn't know the name $1. Check the spelling and the capital letters. If it's text, it needs quotes. If it's a variable, make it first, on a line above."
+  ],
+  [
+   "Python doesn't know the name (\\w+)",
+   "vars",
+   "A name for a value",
+   "Check the spelling and the capital letters of $1. If it's text, it needs quotes. If it's a variable, make it first, on a line above."
+  ],
+  [
+   "cannot access local variable '(\\w+)'",
+   "functions",
+   "What happens inside, stays inside",
+   "Inside the function, $1 is used before it has a value. A function has its own variables. Give $1 to it as an input, or set it first."
+  ],
+  [
+   "local variable '(\\w+)' referenced",
+   "functions",
+   "What happens inside, stays inside",
+   "Inside the function, $1 is used before it has a value. Give it as an input, or set it first."
+  ],
+  [
+   "can only concatenate list",
+   "lists",
+   "Many values, one name",
+   "+ only joins a list to another list. To put one more thing in a list, use .append()."
+  ],
+  [
+   "can only concatenate (tuple|set)",
+   "sets",
+   "Tuples",
+   "+ only joins a tuple to another tuple."
+  ],
+  [
+   "can only concatenate str|must be str, not|unsupported operand type.*'str'",
+   "text",
+   "Joining text and values",
+   "You're joining text and something that isn't text. An f-string can do it: f\"Score: {score}\". To do maths instead, turn the text into a number with int()."
+  ],
+  [
+   "module '(\\w+)' has no attribute.*(partially|circular)|partially initialized module '(\\w+)'",
+   "modules",
+   "Borrowing tools",
+   "Python opened the wrong file. Is one of your own files called the same as the module, like random.py? Give yours another name."
+  ],
+  [
+   "module '(\\w+)' has no attribute '(\\w+)'",
+   "modules",
+   "Borrowing tools",
+   "There's no $2 in $1. Check the spelling after the dot."
+  ],
+  [
+   "'(Turtle|Screen)' object has no attribute '(\\w+)'",
+   "turtle",
+   "Angles",
+   "The turtle has no order called $2. Check the spelling after the dot, like forward(100)."
+  ],
+  [
+   "(\\w+)\\(\\) takes no arguments",
+   "classes",
+   "Things that know",
+   "To give $1 a value in the brackets, its class needs def __init__(self, ...). Check that there are two underscores on each side of init."
+  ],
+  [
+   "'Robot' object has no attribute '(\\w+)'",
+   "drive",
+   "Thinking like the robot",
+   "The robot has no order called $1. Check the spelling after the dot, like robot.forward(2)."
+  ],
+  [
+   "'NoneType' object has no attribute|object of type 'NoneType'",
+   "functions",
+   "Getting an answer back",
+   "Something here is None, which means \"nothing\". Often a function printed its answer but forgot to return it."
+  ],
+  [
+   "'(str|int|float|list|dict|tuple|set|bool)' object has no attribute '(\\w+)'",
+   "text",
+   "Text has tools",
+   "There's no $2 for this kind of value ($1). Check the spelling. Each kind has its own tools: .append() is for lists, .upper() is for text."
+  ],
+  [
+   "'(\\w+)' object has no attribute '(\\w+)'",
+   "classes",
+   "Things that know",
+   "The $1 object has nothing called $2. Check the spelling after the dot. If it's a value, did you set self.$2 in __init__?"
+  ],
+  [
+   "input expected at most|input\\(\\) takes",
+   "text",
+   "Joining text and values",
+   "input() takes just one piece of text. To put a variable in the question, use an f-string: input(f\"Your turn, {name}: \")."
+  ],
+  [
+   "unsupported operand type.*NoneType|'NoneType' object",
+   "functions",
+   "Getting an answer back",
+   "Something here is None, which means \"nothing\". Often a function printed its answer but forgot to return it."
+  ],
+  [
+   "unsupported operand type",
+   "print",
+   "Text or number?",
+   "This sign can't be used between these two kinds of value. Print each one to see what it really is."
+  ],
+  [
+   "not supported between instances of.*NoneType",
+   "functions",
+   "Getting an answer back",
+   "One side of the question is None, which means \"nothing\". Often a function printed its answer but forgot to return it."
+  ],
+  [
+   "not supported between instances of.*'str'",
+   "input",
+   "input gives you text",
+   "You're comparing text with a number. If the text came from input(), wrap it in int()."
+  ],
+  [
+   "not supported between",
+   "if",
+   "Asking yes or no questions",
+   "These two kinds of value can't be compared. For a list, did you mean its length, len(), or one item in it?"
+  ],
+  [
+   "could not convert string to float|text can't be turned into a number",
+   "input",
+   "Decimals from input",
+   "This text isn't a number, so it can't be turned into one. Look at the end of the message to see the text. Is there a letter or a space in it?"
+  ],
+  [
+   "invalid literal for int\\(\\)",
+   "input",
+   "input gives you text",
+   "int() was given text that isn't a whole number. Look at what's inside the quotes at the end of the message. For a number with a dot, use float()."
+  ],
+  [
+   "\\w+\\.\\w+\\(\\) takes (0|\\d+) positional arguments? but|__init__\\(\\) (takes|missing)",
+   "classes",
+   "Things that do",
+   "A function inside a class needs self as its first input: def bark(self). After self, the inputs have to match the brackets where you use it."
+  ],
+  [
+   "missing \\d+ required positional argument|takes .*positional argument|unexpected keyword argument|number of inputs in the brackets|expected (at (least|most) )?\\d+ arguments?, got",
+   "functions",
+   "Make your own command",
+   "The call gives a different number of values from what the function asks for. Compare the brackets in the def line with the brackets where you use it."
+  ],
+  [
+   "'(\\w+)' object is not callable",
+   "functions",
+   "Make your own command",
+   "There are round brackets after something that isn't a function. Is a variable using the same name as a function, like list or max? For one item of a list, use square brackets."
+  ],
+  [
+   "'(function|builtin_function_or_method|method)' object is not subscriptable",
+   "functions",
+   "Make your own command",
+   "This is a function, so it needs round brackets, not square ones."
+  ],
+  [
+   "object is not subscriptable",
+   "lists",
+   "Many values, one name",
+   "Square brackets only work on things with parts, like a list, text or a dictionary. This is something else, maybe one number."
+  ],
+  [
+   "object is not iterable",
+   "for",
+   "Doing something many times",
+   "A for loop needs something with many parts, like a list or range(5). A plain number has no parts, so put it in range()."
+  ],
+  [
+   "object does not support item assignment",
+   "strings",
+   "Cutting text into pieces",
+   "Text and tuples can't be changed one piece at a time. Make a new one from the pieces you want."
+  ],
+  [
+   "unhashable type: '(\\w+)'",
+   "sets",
+   "Tuples",
+   "A $1 can change, so it can't be a dictionary key or go in a set. A tuple, with round brackets, can."
+  ],
+  [
+   "indices must be integers",
+   "lists",
+   "Many values, one name",
+   "A position in a list has to be a whole number, like items[0]. With names in the brackets, you need a dictionary."
+  ],
+  [
+   "IndexError|index out of range|pop from empty list|position isn't in the list|choose from an empty",
+   "debug",
+   "One too many, one too few",
+   "You asked for a position that isn't there. Counting starts at 0, so the last one is the length minus 1. Is the list shorter than you think, or empty?"
+  ],
+  [
+   "KeyError: '([^'\\n]+)'|KeyError: (\\d+)",
+   "dicts",
+   "Look things up by name",
+   "The dictionary doesn't have that key. Look at the key in the message, and check its spelling and capital letters. Or use .get(), which doesn't stop the program."
+  ],
+  [
+   "KeyError: |has no key",
+   "dicts",
+   "Look things up by name",
+   "The dictionary doesn't have that key. Check the spelling and capital letters, or use .get(), which doesn't stop the program."
+  ],
+  [
+   "KeyError",
+   "dicts",
+   "Look things up by name",
+   "The dictionary doesn't have that key. Check the spelling, or use .get()."
+  ],
+  [
+   "division by zero|modulo by zero|divide by zero|ZeroDivision",
+   "if",
+   "Asking yes or no questions",
+   "Nothing can be divided by 0. Before you divide, use an if to check that the number isn't 0."
+  ],
+  [
+   "expected an indented block|needs to be pushed in",
+   "if",
+   "if, elif, else",
+   "After a line that ends with a colon, the next line has to be pushed in. Put your cursor at the start of it and press Tab."
+  ],
+  [
+   "unexpected indent|unindent does not match|inconsistent use of tabs|IndentationError|TabError|extra spaces at the start|spaces at the start of this line",
+   "if",
+   "if, elif, else",
+   "The spaces at the start of the line are wrong. Lines that belong together start at the same place. Only push a line in after one that ends with a colon."
+  ],
+  [
+   "expected 'except' or 'finally'",
+   "debug",
+   "Catching an error",
+   "Every try needs an except after it, at the same place as the try."
+  ],
+  [
+   "continue' not properly in loop",
+   "while",
+   "Repeat while it's true",
+   "continue only works inside a loop. Check how far it's pushed in."
+  ],
+  [
+   "expected ':'|colon : is missing",
+   "if",
+   "if, elif, else",
+   "A colon is missing. Lines that start with if, elif, else, for, while, def and class end with a colon."
+  ],
+  [
+   "was never closed|closing bracket that doesn't fit|unmatched '|does not match opening|never closed",
+   "print",
+   "What a program is",
+   "The brackets don't pair up. Every opening bracket needs a closing one of the same kind. Count them on that line and the line above."
+  ],
+  [
+   "unterminated (triple-quoted )?(f-)?string|EOL while scanning|missing its closing quote",
+   "print",
+   "Text or number?",
+   "A piece of text is missing its closing quote. Text starts and ends with the same kind of quote."
+  ],
+  [
+   "Missing parentheses in call to 'print'|print needs brackets",
+   "print",
+   "What a program is",
+   "print needs round brackets: print(\"hello\")."
+  ],
+  [
+   "cannot assign to (literal|function call|True|False|None|expression|attribute)(?!.*meant '==')",
+   "vars",
+   "A name for a value",
+   "The name goes on the left of the =, and the value on the right, like speed = 5. If you were asking a question, use two: ==."
+  ],
+  [
+   "cannot assign to (literal|function call|expression) here",
+   "vars",
+   "A name for a value",
+   "In speed = 5, the name goes on the left and the value on the right. If you were asking whether two things are the same, use two: ==."
+  ],
+  [
+   "Maybe you meant '=='|cannot assign to|One = stores a value",
+   "if",
+   "Asking yes or no questions",
+   "One = puts a value in a variable. To ask if two things are the same, use two: ==."
+  ],
+  [
+   "invalid character|invalid decimal literal",
+   "print",
+   "Text or number?",
+   "There's a character here that Python can't read. Curly quotes from a message or a web page are a common one: delete them and type them again. A name can't start with a digit."
+  ],
+  [
+   "break' outside loop|not properly in loop",
+   "while",
+   "Leaving early with break",
+   "break only works inside a loop. Check how far it's pushed in."
+  ],
+  [
+   "return' outside function",
+   "functions",
+   "Getting an answer back",
+   "return only works inside a function. Check how far it's pushed in."
+  ],
+  [
+   "SyntaxError|invalid syntax|can't read this line",
+   "debug",
+   "Reading an error",
+   "Python couldn't read the line. Look for a missing bracket, quote, comma or colon, on that line or the one above it."
+  ],
+  [
+   "No module named '?([\\w.]+)",
+   "modules",
+   "Borrowing tools",
+   "$1 isn't in this kit. Check the spelling first. Python's own modules, like random, math and time, work here, and so do robot and turtle."
+  ],
+  [
+   "isn't in this kit|ModuleNotFoundError",
+   "modules",
+   "Borrowing tools",
+   "That module isn't in this kit. Check the spelling first. Python's own modules, like random, math and time, work here, and so do robot and turtle."
+  ],
+  [
+   "cannot import name",
+   "modules",
+   "Borrowing tools",
+   "The module is there, but that tool isn't in it. Check the spelling and the capital letters."
+  ],
+  [
+   "No such file|FileNotFoundError|no file called",
+   "files",
+   "Why files?",
+   "There's no file with that name yet. Check the spelling, or make the file first by opening it with \"w\"."
+  ],
+  [
+   "maximum recursion|RecursionError|calling itself and never stopped",
+   "recursion",
+   "Trust the smaller answer",
+   "The function kept calling itself and never stopped. It needs an if that ends it, and each call has to be smaller than the last."
+  ],
+  [
+   "StopIteration|generator has finished",
+   "generators",
+   "A loop asks for you",
+   "next() asked for another value, but there were none left. A for loop stops by itself at the end."
+  ],
+  [
+   "AssertionError|assert is not true",
+   "tidy",
+   "assert, a tiny test",
+   "An assert checked something and it wasn't true. That's a test doing its job. Print the value to see what you really got."
+  ],
+  [
+   "has no attribute|There's no (\\w+) on this|doesn't have that ability|AttributeError",
+   "text",
+   "Text has tools",
+   "The name after the dot doesn't exist on this kind of value. Check the spelling. Text, lists and dictionaries each have their own tools: .append() is for lists, .upper() is for text."
+  ],
+  [
+   "too many values to unpack|not enough values to unpack",
+   "strings",
+   "Two answers at once",
+   "The number of names on the left of = doesn't match the number of values on the right."
+  ],
+  [
+   "went on and on|never ends",
+   "while",
+   "Repeat while it's true",
+   "The program was still running after a long time, so it was stopped. A while loop needs something inside it that changes, so that its question can become false."
+  ],
+  [
+   "crashed into|hit a wall|bumped|RobotCrash|robot crashed|drove into",
+   "sensors",
+   "Sense, think, act",
+   "The robot drove into something. Let it look before each step, with robot.distance() in the loop's question."
+  ],
+  [
+   "MemoryError|filled up all the memory",
+   "while",
+   "Repeat while it's true",
+   "Something kept growing until the memory was full. Look for a loop that never ends and adds to a list or text."
+  ],
+  [
+   "TypeError",
+   "print",
+   "Text or number?",
+   "Two kinds of value are mixed up, like text where a number should be. Print each one to see what it really is."
+  ],
+  [
+   "not in list|x not in",
+   "search",
+   "One by one",
+   "That thing isn't in the list. Check with in first: if name in names."
+  ],
+  [
+   "is an empty sequence|iterable argument is empty",
+   "lists",
+   "The last few",
+   "The list is empty, so there's nothing to pick from. Check with if before you use it."
+  ],
+  [
+   "empty range for|empty range in",
+   "modules",
+   "Random things",
+   "The smaller number goes first, like random.randint(1, 6)."
+  ],
+  [
+   "ValueError",
+   "debug",
+   "Catching an error",
+   "The kind of value is right, but this one can't be used here. Print it to see what it is."
+  ],
+  [
+   "NameError",
+   "vars",
+   "A name for a value",
+   "NameError means Python doesn't know a name. Check the spelling and the capital letters. If it's text, it needs quotes. If it's a variable, make it first."
+  ],
+  [
+   "ImportError",
+   "modules",
+   "Borrowing tools",
+   "Python couldn't get that tool. Check the spelling of the module and of the tool."
+  ],
+  [
+   "EOFError",
+   "input",
+   "input gives you text",
+   "input() asked a question, but there was no answer to read. Run it again and type one."
+  ],
+  [
+   "KeyboardInterrupt",
+   "while",
+   "Repeat while it's true",
+   "The program was stopped by hand while it was still running. Did it have a loop that never ends?"
+  ]
+ ],
+ "try": [
+  "How do I repeat something?",
+  "What does % do?",
+  "How do I pick a random number?",
+  "Why won't my loop stop?"
+ ],
+ "unknown": [
+  "debug",
+  "Reading an error"
+ ]
+};

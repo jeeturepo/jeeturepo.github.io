@@ -90,6 +90,14 @@
         "Wheels: 4\n",
         "Two things, with a space put between them."
        ]
+      ],
+      "ask": [
+       "how do I print something",
+       "show words on the screen",
+       "write a comment",
+       "what is console.log",
+       "hello world",
+       "do I need a semicolon"
       ]
      }
     ]
@@ -249,6 +257,16 @@
         "Bolt 85\n",
         "Names without quotes show what's in the boxes."
        ]
+      ],
+      "ask": [
+       "what is a variable",
+       "make a variable",
+       "difference between let and const",
+       "remember a value",
+       "add one to a variable",
+       "keep score",
+       "change a variable",
+       "what does += do"
       ]
      }
     ]
@@ -437,6 +455,16 @@
         "ZIP\n",
         "toUpperCase does a job, so it needs brackets."
        ]
+      ],
+      "ask": [
+       "put a variable in text",
+       "join text",
+       "what are backticks",
+       "f-string in javascript",
+       "what is a string",
+       "what does ${} do",
+       "uppercase",
+       "lowercase"
       ]
      }
     ]
@@ -647,6 +675,18 @@
         "3 each, 1 left over\n",
         ""
        ]
+      ],
+      "ask": [
+       "how do I divide",
+       "what does % do",
+       "remainder",
+       "is a number even or odd",
+       "round down",
+       "round a number",
+       "decimals",
+       "do maths",
+       "multiply",
+       "power"
       ]
      },
      {
@@ -747,6 +787,13 @@
         "51 6 4\n",
         ""
        ]
+      ],
+      "ask": [
+       "turn text into a number",
+       "why does it join and not add",
+       "what is NaN",
+       "why does it say NaN",
+       "convert string to number"
       ]
      }
     ]
@@ -885,6 +932,14 @@
         "Twice that is 40\n",
         ""
        ]
+      ],
+      "ask": [
+       "ask the user something",
+       "get input",
+       "what does prompt do",
+       "type an answer",
+       "ask for a name",
+       "ask for a number"
       ]
      }
     ]
@@ -1027,6 +1082,14 @@
         "Checked\n",
         "After the branches, the program carries on here."
        ]
+      ],
+      "ask": [
+       "how do I use if",
+       "what does else do",
+       "elif in javascript",
+       "make a decision",
+       "choose",
+       "if statement"
       ]
      },
      {
@@ -1080,6 +1143,13 @@
         "true\n",
         "Not the same? That's true."
        ]
+      ],
+      "ask": [
+       "what does === do",
+       "difference between = and ===",
+       "compare two things",
+       "not equal",
+       "what is a boolean"
       ]
      },
      {
@@ -1180,6 +1250,14 @@
         "false true true\n",
         "raining is false, so !raining is true."
        ]
+      ],
+      "ask": [
+       "check two things at once",
+       "what does && do",
+       "what does || do",
+       "what does ! do",
+       "two conditions",
+       "and or not"
       ]
      }
     ]
@@ -1417,6 +1495,18 @@
         "6\n",
         "Add them all up: 1 + 2 + 3."
        ]
+      ],
+      "ask": [
+       "loop",
+       "how do I repeat something",
+       "do something 10 times",
+       "for loop",
+       "what is a loop",
+       "count to 10",
+       "count down",
+       "what does i++ do",
+       "print something 5 times",
+       "add up numbers"
       ]
      },
      {
@@ -1548,6 +1638,11 @@
         "Done\n",
         ""
        ]
+      ],
+      "ask": [
+       "fizzbuzz",
+       "every third number",
+       "if in a loop"
       ]
      }
     ]
@@ -1744,6 +1839,14 @@
         "Empty\n",
         ""
        ]
+      ],
+      "ask": [
+       "while loop",
+       "repeat until",
+       "my loop never stops",
+       "infinite loop",
+       "loop forever",
+       "program is stuck"
       ]
      },
      {
@@ -2048,6 +2151,12 @@
         "Finished\n",
         "The program carries on after the loop."
        ]
+      ],
+      "ask": [
+       "stop a loop",
+       "leave a loop",
+       "what does break do",
+       "quit the game"
       ]
      }
     ]
@@ -2248,6 +2357,15 @@
         "12\n",
         ""
        ]
+      ],
+      "ask": [
+       "make a function",
+       "what is a function",
+       "what does return do",
+       "def in javascript",
+       "parameter",
+       "argument",
+       "why does it say undefined"
       ]
      },
      {
@@ -2310,6 +2428,11 @@
         "8 9\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does => do",
+       "arrow function",
+       "short function"
       ]
      },
      {
@@ -2382,6 +2505,12 @@
         "Outside: red\n",
         "The box outside never changed."
        ]
+      ],
+      "ask": [
+       "variable inside braces",
+       "variable not changing",
+       "scope",
+       "local variable"
       ]
      }
     ]
@@ -2546,6 +2675,18 @@
         "bolt wire 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "list",
+       "array",
+       "what is a list",
+       "what is an array",
+       "add to a list",
+       "first item",
+       "last item",
+       "how many things",
+       "push",
+       "remove from a list"
       ]
      },
      {
@@ -2725,6 +2866,12 @@
         "15\n",
         ""
        ]
+      ],
+      "ask": [
+       "loop over a list",
+       "go through an array",
+       "for of",
+       "do something with every item"
       ]
      }
     ]
@@ -2896,6 +3043,12 @@
         "[40, 70]\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does map do",
+       "what does filter do",
+       "change every item",
+       "keep some items"
       ]
      },
      {
@@ -2960,6 +3113,13 @@
         "[1, 9, 10]\n",
         ""
        ]
+      ],
+      "ask": [
+       "sort a list",
+       "sort numbers",
+       "biggest first",
+       "smallest first",
+       "high score table"
       ]
      }
     ]
@@ -3108,6 +3268,16 @@
         "undefined\n",
         "There's no colour on the card, so you get undefined."
        ]
+      ],
+      "ask": [
+       "difference between null and undefined",
+       "what is undefined",
+       "null",
+       "what is an object",
+       "dictionary in javascript",
+       "make an object",
+       "keys and values",
+       "look something up"
       ]
      },
      {
@@ -3264,6 +3434,11 @@
         "",
         "No names left, so the loop ends."
        ]
+      ],
+      "ask": [
+       "dot or brackets",
+       "key in a variable",
+       "count how many of each"
       ]
      },
      {
@@ -3424,6 +3599,10 @@
         "[\"Zip\"]\n",
         ""
        ]
+      ],
+      "ask": [
+       "list of dictionaries",
+       "loop over objects"
       ]
      }
     ]
@@ -3520,6 +3699,12 @@
         "Parked\n",
         ""
        ]
+      ],
+      "ask": [
+       "move the robot",
+       "turn the robot",
+       "how do I use the robot",
+       "robot in a square"
       ]
      }
     ]
@@ -3684,6 +3869,14 @@
         "Close enough 4\n",
         ""
        ]
+      ],
+      "ask": [
+       "stop before the wall",
+       "robot keeps crashing",
+       "robot bumps into the wall",
+       "distance",
+       "what is a sensor",
+       "solve a maze"
       ]
      }
     ]
@@ -4030,6 +4223,15 @@
         "Turned 360\n",
         "Altogether that's one full turn."
        ]
+      ],
+      "ask": [
+       "draw a square",
+       "draw a star",
+       "draw a shape",
+       "draw a picture",
+       "pen colour",
+       "angle",
+       "draw a circle"
       ]
      }
     ]
@@ -4153,6 +4355,14 @@
         "Pizza ready\n",
         "A second later the alarm rings, and now the job runs."
        ]
+      ],
+      "ask": [
+       "wait a second",
+       "delay",
+       "pause",
+       "setTimeout",
+       "sleep in javascript",
+       "do something later"
       ]
      },
      {
@@ -4336,6 +4546,14 @@
         "",
         "Switch the alarm off, or it would ring for ever."
        ]
+      ],
+      "ask": [
+       "setInterval",
+       "do something every second",
+       "stop a timer",
+       "countdown",
+       "clock",
+       "animation"
       ]
      }
     ]
@@ -4480,6 +4698,12 @@
         "Still running\n",
         "The program didn't stop."
        ]
+      ],
+      "ask": [
+       "what does try do",
+       "catch an error",
+       "stop it crashing",
+       "throw an error"
       ]
      }
     ]
@@ -4717,6 +4941,14 @@
         "90 100\n",
         "Each robot has its own battery."
        ]
+      ],
+      "ask": [
+       "what is a class",
+       "what does new do",
+       "what is this",
+       "constructor",
+       "method",
+       "what is self in javascript"
       ]
      }
     ]
@@ -4937,6 +5169,15 @@
         "Too high\n",
         ""
        ]
+      ],
+      "ask": [
+       "random number",
+       "roll a dice",
+       "Math.random",
+       "guess the number game",
+       "pick a random thing",
+       "make a game",
+       "flip a coin"
       ]
      }
     ]
@@ -5127,6 +5368,14 @@
         "F 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "first letter",
+       "cut text",
+       "split text into words",
+       "slice",
+       "get part of a word",
+       "reverse a word"
       ]
      }
     ]
@@ -5134,3 +5383,113 @@
   ]
  }
 ];
+(window.ASKS ??= {})["javascript"] = {
+ "errors": [
+  [
+   "\\b(\\w{1,40}) is not defined",
+   "vars",
+   "Boxes with names",
+   "JavaScript doesn't know the name $1. Check the spelling and the capital letters. If it's text, it needs quotes. If it's a variable, make it first with let or const."
+  ],
+  [
+   "Can't find variable: (\\w+)",
+   "vars",
+   "Boxes with names",
+   "JavaScript doesn't know the name $1. Check the spelling and the capital letters. If it's text, it needs quotes. If it's a variable, make it first with let or const."
+  ],
+  [
+   "before initialization|uninitialized variable",
+   "vars",
+   "Boxes with names",
+   "This name is used before the line that makes it. Move that line up."
+  ],
+  [
+   "constant variable|readonly property|read only property|read-only|const can't be given",
+   "vars",
+   "Boxes with names",
+   "A const can't be given a new value. Use let if it needs to change."
+  ],
+  [
+   "already been declared|duplicate variable",
+   "vars",
+   "Boxes with names",
+   "This variable is made twice. Write let or const only the first time."
+  ],
+  [
+   "of undefined|of null|undefined is not an object|null is not an object",
+   "objects",
+   "One thing, many facts",
+   "The thing before the dot or bracket is empty (undefined or null). Print it to see where it went missing."
+  ],
+  [
+   "not iterable|Symbol\\.iterator|spread syntax|\\(near '\\.\\.\\.",
+   "arrays",
+   "One at a time",
+   "for...of needs a list or text. For an object, use Object.keys() or Object.entries()."
+  ],
+  [
+   "is not a function",
+   "funcs",
+   "Teach it a new word",
+   "There's no function with this name here. Check the spelling after the dot and the capital letters, or write the function first."
+  ],
+  [
+   "without 'new'|without `new`|class constructor",
+   "classes",
+   "A plan for making things",
+   "To make one from a class, put new in front."
+  ],
+  [
+   "call stack size|kept calling itself",
+   "funcs",
+   "Teach it a new word",
+   "A function kept calling itself and never stopped. It needs an if that ends it."
+  ],
+  [
+   "never ends|went on and on",
+   "while",
+   "Keep going while it's true",
+   "The program kept running for a long time, so it was stopped. Something inside the loop has to change, so that its question can become false."
+  ],
+  [
+   "bumped into|crashed into",
+   "sensors",
+   "Look, then move",
+   "The robot drove into something. Let it look before each step, with robot.distance() in the loop's question."
+  ],
+  [
+   "await is only valid|await only works",
+   "timers",
+   "Set an alarm and carry on",
+   "await only works inside an async function. To do something later, use setTimeout."
+  ],
+  [
+   "missing \\) after|Unexpected end|Unexpected token|Unexpected identifier|Invalid or unexpected|Unexpected string|SyntaxError",
+   "log",
+   "Showing things",
+   "JavaScript couldn't read the line. Look for a missing bracket, quote, comma or brace, on that line or the one above it."
+  ],
+  [
+   "ReferenceError",
+   "vars",
+   "Boxes with names",
+   "JavaScript doesn't know a name in this line. Check the spelling and the capital letters."
+  ],
+  [
+   "TypeError",
+   "text",
+   "Filling in the gaps",
+   "Something here is the wrong kind of value for the job. Print it to see what it really is."
+  ]
+ ],
+ "try": [
+  "How do I repeat something?",
+  "How do I ask a question?",
+  "Why does it say NaN?",
+  "How do I pick a random number?"
+ ],
+ "unknown": [
+  "errors",
+  "A safety net"
+ ]
+};

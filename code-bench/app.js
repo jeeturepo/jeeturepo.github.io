@@ -244,37 +244,74 @@ function idea(host, pack, x, onend) {
   if (!x.walk) onend?.();
 }
 
-/* ---------- learn it first: walkthroughs ---------- */
-function learn(pack, topics, topicId, n = 0) {
+/* ---------- walkthroughs, and "Ask a question": an answer from the lessons, or what an error message means ---------- */
+const helpers = {}, helperOf = (pack, areas) => helpers[pack.id] ??= new Helper(areas, window.ASKS?.[pack.id]);
+const askBtn = cls => `<button class="${cls}" data-ask>Ask a question</button>`;
+// at: {topic, n} opens an idea. {q} opens with a question already asked. Nothing opens an empty question.
+function learn(pack, areas, {topic, n = 0, q = ''} = {}) {
   document.querySelector('dialog.learn')?.remove();
   const d = document.createElement('dialog'), back = document.activeElement; d.className = 'learn';
-  const having = topics.filter(t => t.learn);
-  const drawList = () => {
-    d.innerHTML = `<header><h1>Look it up</h1><button class="quiet" data-x>Close</button></header><div class="body"><input id="find" type="search" placeholder="Search, like loop or list" aria-label="Search ideas" autocapitalize="off" autocorrect="off" autocomplete="off"><div class="found"></div></div>`;
-    const list = q => { const w = q.toLowerCase().split(/\s+/).filter(Boolean);
-      const hit = having.map(t => [t, t.learn.map((x, i) => [x, i]).filter(([x]) => { const hay = [t.title, t.glyph, t.blurb, x.title, x.text, x.walk, x.short].join(' ').toLowerCase(); return w.every(k => hay.includes(k)); })]).filter(([, l]) => l.length);
-      $('.found', d).innerHTML = hit.map(([t, l]) => `<h2>${esc(t.title)}</h2><div class="ideas">${l.map(([x, i]) => `<button class="quiet" data-t="${t.id}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div>`).join('') || '<p>Nothing here about that yet. Try another word, or see every idea.</p><button class="quiet" id="every">See every idea</button>';
-      if ($('#every', d)) $('#every', d).onclick = () => { $('#find', d).value = ''; list(''); };
-      d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { topicId = b.dataset.t; n = +b.dataset.i; drawIdea(); }); };
-    list(''); $('#find', d).oninput = e => list(e.target.value); close();
+  const topics = topicsOf(areas).filter(t => t.learn), helper = helperOf(pack, areas), [, , inside, piece] = location.hash.split('/'), working = inside && inside !== 'quick'; // working: a lesson, an exercise or a program is open behind this
+  const shut = !working ? 'Close' : inside === 'play' ? 'Back to my program' : /^L/.test(piece) ? 'Back to the lesson' : 'Back to the exercise', pill = x => `<button class="quiet" data-t="${x.topic.id}" data-i="${x.n}">${esc(x.idea.title)}<small>${esc(x.topic.title)}</small></button>`;
+  let timer, asked = !!q, all = false;
+  const wire = () => {
+    d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close());
+    d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { topic = b.dataset.t; n = +b.dataset.i; drawIdea(); });
+    d.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { $('#find', d).value = q = b.dataset.q; $('#find', d).dispatchEvent(new Event('input')); asked = true; answer(); });
   };
-  const close = () => { d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close()); };
+  const every = () => `<h2 class="sub">Every idea in ${esc(pack.name)}</h2>${topics.map(t => `<h3>${esc(t.title)}</h3><div class="ideas">${t.learn.map((x, i) => `<button class="quiet" data-t="${t.id}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div>`).join('')}`;
+  const answer = () => {
+    clearTimeout(timer); const box = $('.found', d), r = helper.ask(q, !asked), b = r.best, x = b?.idea, name = esc(pack.name);
+    const sub = t => `<h2 class="sub">${t}</h2>`, pills = title => r.more.length ? `${sub(title)}<div class="ideas">${r.more.map(pill).join('')}</div>` : '';
+    const examples = helper.extra.try.length ? `${sub('You could ask')}<div class="ideas">${helper.extra.try.map(t => `<button class="quiet" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '';
+    const list = () => all ? every() : '<button class="quiet" id="every">See every idea</button>', none = (big, small) => `<p class="none"><b>${big}</b> ${small}</p>`;
+    let status = '';
+    if (!q.trim()) box.innerHTML = `<p class="none">I'm a word search, not a person. I look for your words in the ${name} lessons.</p>${examples}${every()}`;
+    else if (r.kind === 'care' || r.kind === 'note' && asked) { status = r.title; box.innerHTML = `<div class="note reply"><h2 tabindex="-1">${esc(r.title)}</h2>${prose(r.text)}</div>${pills('Check the basics')}`; }
+    else if (!asked && r.kind !== 'error') { // still typing: only lesson names, so that nothing big jumps about
+      const some = r.kind === 'none' || r.kind === 'vague' || r.kind === 'note' ? [] : [b, ...r.more].filter(Boolean).slice(0, 4);
+      box.innerHTML = `${sub(some.length ? 'Is it about one of these?' : 'Keep typing, then tap Ask')}<div class="ideas">${some.map(pill).join('')}</div>`;
+    } else if (b) {
+      const err = r.kind === 'error', code = x?.walk?.trimEnd().split('\n') || [], cut = code.length > 8 ? 6 : code.length; status = err ? b.help : `Found: ${x.title}`;
+      box.innerHTML = `${err ? `<div class="bad said"><b>${r.unknown ? "I don't know this message." : 'What this message means'}</b><p>${b.line ? `<b>Look at line ${b.line}.</b> ` : ''}${inline(b.help)}</p></div>` : ''}
+        ${x ? `<article class="answer"><p class="from">${err ? 'This lesson can help:' : 'From the lesson on'} <b>${esc(b.topic.title)}</b></p><h2 tabindex="-1">${esc(x.title)}</h2>${prose(x.short || x.text.split(/\n\s*\n/)[0])}
+        ${cut ? codeBlock(code.slice(0, cut).join('\n'), pack) : ''}${cut < code.length ? `<p class="from">The first ${cut} of ${code.length} lines</p>` : ''}<div class="row"><button class="big" data-t="${b.topic.id}" data-i="${b.n}">${x.walk ? 'See it step by step' : 'Read the lesson'}</button>${working ? '' : `<button class="big ghost" data-go="#/${pack.id}/${b.topic.id}/L${b.n + 1}">Go to ${esc(b.topic.title)}</button>`}</div></article>` : ''}${pills('Not what you meant? Try one of these')}`;
+    } else {
+      const maybe = r.kind === 'maybe', vague = r.kind === 'vague'; status = maybe ? "I'm not sure what you mean" : vague ? 'Tell me a bit more' : "I can't find that";
+      box.innerHTML = (vague ? none('Tell me a bit more.', 'What is it about?') : maybe ? none("I'm not sure what you mean.", 'Is it one of these? If not, ask it another way.') : none(`I can't find that in the ${name} lessons.`, (helper.extra.none ? esc(helper.extra.none) + ' ' : '') + 'I only know what the lessons teach. Try one or two main words, like ' + inline(helper.hints()) + '.')) + (r.worry ? '<p class="none">If something is worrying you, or someone is hurting you, please tell a grown-up you trust. In India you can also call <b>1098</b>, the free child helpline.</p>' : '') + (r.more.length ? `<div class="ideas">${r.more.map(pill).join('')}</div>` : examples) + list();
+    }
+    $('[role=status]', d).textContent = asked ? status : '';
+    if ($('#every', d)) $('#every', d).onclick = () => { all = true; answer(); $('.sub:last-of-type', box)?.scrollIntoView(); };
+    wire(); if (!all) $('.body', d).scrollTop = 0;
+  };
+  const drawAsk = () => {
+    d.innerHTML = `<header><h1>Ask a question</h1><button class="quiet" data-x>${shut}</button></header>
+      <form class="asking"><textarea id="find" rows="1" placeholder="Type a question, or paste an error message" aria-label="Your question" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search"></textarea><button class="big">Ask</button></form><p class="unseen" role="status"></p><div class="body"><div class="found"></div></div>`;
+    const i = $('#find', d); i.value = q; requestAnimationFrame(() => q && grow());
+    const grow = () => { i.style.height = '52px'; i.style.height = Math.min(102, i.scrollHeight + 4) + 'px'; }; // a pasted error has several lines
+    const send = () => { q = i.value; asked = true; all = false; i.blur(); answer(); };
+    i.oninput = () => { q = i.value; asked = all = false; grow(); clearTimeout(timer); timer = setTimeout(answer, 350); };
+    i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } };
+    $('form', d).onsubmit = e => { e.preventDefault(); send(); };
+    answer(); wire();
+  };
   const drawIdea = () => {
-    const t = having.find(x => x.id === topicId), x = t.learn[n];
-    d.innerHTML = `<header><h1>${esc(t.title)}</h1><button class="quiet" id="all">Look up something else</button><button class="quiet" data-x>${t.steps.some(s => location.hash.includes(`/${t.id}/`)) ? 'Back to the exercise' : 'Close'}</button></header>
+    clearTimeout(timer); const t = topics.find(x => x.id === topic), x = t.learn[n];
+    d.innerHTML = `<header><h1>${esc(t.title)}</h1><button class="quiet" id="all">${q.trim() ? 'Back to my question' : 'Ask a question'}</button><button class="quiet" data-x>${shut}</button></header>
       ${t.learn.length > 1 ? `<nav aria-label="Ideas">${t.learn.map((y, i) => `<button data-i="${i}" ${i === n ? 'aria-current="true"' : ''}>${esc(y.title)}</button>`).join('')}</nav>` : ''}
       <div class="body"></div>`;
     idea($('.body', d), pack, x);
     if (n + 1 < t.learn.length) $('.body', d).insertAdjacentHTML('beforeend', `<button class="big ghost" id="more">Next idea: ${esc(t.learn[n + 1].title)}</button>`);
     if ($('#more', d)) $('#more', d).onclick = () => { n++; drawIdea(); };
     d.querySelectorAll('nav [data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; drawIdea(); });
-    $('#all', d).onclick = drawList; close(); $('.body', d).scrollTop = 0;
+    $('#all', d).onclick = () => { asked = true; drawAsk(); ($('.found h2[tabindex]', d) || $('[data-x]', d)).focus({preventScroll: true}); }; wire(); $('.body', d).scrollTop = 0;
   };
-  d.addEventListener('close', () => { d.remove(); back?.focus?.({preventScroll: true}); });
+  d.addEventListener('close', () => { clearTimeout(timer); d.remove(); if (back?.isConnected) back.focus({preventScroll: true}); });
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
-  leave.push(() => d.remove());
-  document.body.append(d); topicId ? drawIdea() : drawList(); d.showModal();
+  leave.push(() => { clearTimeout(timer); d.remove(); });
+  document.body.append(d); topic ? drawIdea() : drawAsk(); d.showModal();
 }
+document.addEventListener('click', async e => { const b = e.target.closest('[data-ask]'), pack = b && packOf(me()?.lang); if (pack) learn(pack, await lessons(pack.id), {q: b.dataset.ask}); });
 
 /* ---------- the topic map ---------- */
 const DEMO = {map: '#########\n#>...*..#\n#.##.##.#\n#....*.G#\n#########', ev: []};
@@ -302,7 +339,7 @@ function home(pack, areas) {
     <div class="top"><div><h1>${fresh ? `Pick a piece of ${esc(pack.name)}` : next ? `Next up: ${esc(next.title)}` : `You've ${sums.every(x => x.done === x.all) ? 'finished' : 'cleared'} every ${esc(pack.name)} topic`}</h1>
       <p>${fresh ? 'Each idea is shown first, then you try it. Every topic is open, so start where you like.' : next ? `<b>${esc(areaOf(next).title)}:</b> ${esc(next.blurb)}` : `Now build something of your own. One idea: ${idea1}.`}</p>
       <div class="row">${(() => {
-        const btn = (words, to, main) => `<button class="big${main ? '' : ' ghost'}" data-go="#/${to}">${words}</button>`, look = all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : '';
+        const btn = (words, to, main) => `<button class="big${main ? '' : ' ghost'}" data-go="#/${to}">${words}</button>`, look = all.some(t => t.learn) ? askBtn('big ghost') : '';
         if (!next) return btn('Build it in the Playground', pack.id + '/play', 1) + (again ? btn(`Try what you skipped: ${esc(again.title)}`, `${pack.id}/${again.id}`) : '') + (other ? btn(`Start ${esc(other.name)}`, other.id) : '') + look;
         if (fresh && tested) return btn('Start at the beginning', `${pack.id}/${next.id}`, 1) + btn('I know some already', pack.id + '/quick') + btn('Playground', pack.id + '/play') + look;
         return btn(count(p, next) ? 'Carry on' : 'Start', `${pack.id}/${next.id}`, 1) + btn('Playground', pack.id + '/play') + look + (tested && all.some(t => t.quick && !finished(p, t)) ? btn('Quick check', pack.id + '/quick') : '');
@@ -317,7 +354,6 @@ function home(pack, areas) {
       const k = count(p, t), n = t.steps.length, st = status(p, t);
       return `<button class="tile ${st}" data-go="#/${pack.id}/${t.id}"><code>${esc(t.glyph)}</code><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span>
         <em>${isNew(t) ? '<mark>New</mark> ' : ''}${{done: '✓ Done', final: `✓ Final challenge passed. ${many(n - k, 'piece')} left to try`, known: 'Known already', part: `${k} of ${n} done`, new: many(n, 'piece')}[st]}</em></button>`; }).join('')}</div></section>`).join('')}`;
-  if ($('#look')) $('#look').onclick = () => learn(pack, all);
   app.querySelectorAll('[data-area]').forEach(b => b.onclick = () => $(`#area-${b.dataset.area}`).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
   if ($('.news')) $('.news').onclick = e => { if (e.target.closest('button')) { seen.note = null; save(); $('.news').remove(); } };
   $('.langs [aria-pressed=true]')?.scrollIntoView({block: 'nearest', inline: 'center'});
@@ -400,6 +436,9 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
     if (res.error) {
       const x = res.error; if (x.line) ed?.mark(x.line);
       v.innerHTML = `<div class="bad"><b>${x.line ? `Look at line ${x.line}` : 'It stopped'}</b><p>${esc(x.help)}</p>${x.raw ? `<p class="raw">${esc(x.raw)}</p>` : ''}</div>`;
+      const said = (x.raw || x.help).split('\n')[0]; // offered only when there's a lesson that fits
+      let fits; try { fits = helperOf(pack, window.LESSONS[pack.id]).error(said)?.idea; } catch {} // an extra must never hide the error itself
+      if (fits) $('.bad', v).insertAdjacentHTML('beforeend', `<button class="quiet" data-ask="${esc(said)}">Show me a lesson about this</button>`);
     } else if (!pre.textContent && !res.events?.length) pre.textContent = '(It ran, but printed nothing.)';
     onresult(res, v); v.scrollIntoView({block: 'nearest', behavior: 'smooth'});
   }
@@ -421,7 +460,7 @@ function lesson(pack, areas, t, f) {
   app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>${esc(t.title)}</b>
       ${rail(p, t, base, f)}</header>
     <div class="lesson learn"><p class="tag">${BOOK} Lesson</p><div class="body"></div></div>
-    <footer class="after-lesson"><button class="big" id="on"></button><span></span></footer></div>`;
+    <footer class="after-lesson"><button class="big" id="on"></button><span></span>${askBtn('quiet push')}</footer></div>`;
   const on = $('#on'), done = () => { on.textContent = !next ? 'All topics' : typeof next === 'number' ? 'Now try it' : 'Next lesson'; on.classList.remove('ghost'); $('.after-lesson span').textContent = next ? title : ''; };
   on.textContent = 'Skip this lesson'; on.classList.add('ghost');
   on.onclick = () => { p.done[lessonId(t, f)] = 1; save(); go(next ? base + next : `#/${pack.id}`); };
@@ -436,10 +475,10 @@ function work(pack, areas, t, n) {
   const area = areas.find(a => a.id === t.area), all = topicsOf(areas), after = all.slice(all.findIndex(x => x.id === t.id) + 1).find(x => !finished(p, x)) || all.find(x => x.id !== t.id && !finished(p, x));
   app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>${esc(t.title)}</b>
       ${rail(p, t, base, n + 1)}</header>
-    <div class="panes"><article class="read">${t.learn ? `<button class="learnbtn" id="learn">Remind me how this works</button>` : ''}<h1>${esc(s.title)}</h1>${prose(s.text)}<div class="map"></div><div class="help"></div>
+    <div class="panes"><article class="read">${t.learn ? `<div class="row helpers"><button class="learnbtn" id="learn">Remind me how this works</button>${askBtn('quiet')}</div>` : ''}<h1>${esc(s.title)}</h1>${prose(s.text)}<div class="map"></div><div class="help"></div>
       ${!final && !finished(p, t) && area.id !== 'projects' ? `<div class="skipbox"><p>Know this already?</p><button class="quiet" data-go="${base}${t.steps.length}">Jump to the final challenge</button><button class="quiet" id="known">Mark topic as known</button></div>` : ''}</article>
     <section class="do"></section></div></div>`;
-  if ($('#learn')) $('#learn').onclick = () => { const before = t.flow.slice(0, t.flow.indexOf(n + 1)).filter(f => typeof f === 'string'); learn(pack, all, t.id, Math.max(0, before.length - 1)); };
+  if ($('#learn')) $('#learn').onclick = () => { const before = t.flow.slice(0, t.flow.indexOf(n + 1)).filter(f => typeof f === 'string'); learn(pack, areas, {topic: t.id, n: Math.max(0, before.length - 1)}); };
   if ($('#known')) $('#known').onclick = () => { p.known[t.id] = 1; save(); go(`#/${pack.id}`); };
   const box = $('.do');
   const nextUp = () => {
@@ -516,7 +555,7 @@ function playground(pack) {
   let f = p.files.find(x => x.id === p.file) || p.files[0] || add('My first program', Object.values(kinds)[0]);
   const draw = gone => {
     leave.forEach(x => x()); leave = []; p.file = f.id; save();
-    app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>Playground</b></header><div class="panes"><aside class="read files"><h1>My programs</h1>
+    app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>Playground</b>${askBtn('back push')}</header><div class="panes"><aside class="read files"><h1>My programs</h1>
       <div class="new">${Object.keys(kinds).map(k => `<button class="quiet" data-new="${esc(k)}">New: ${esc(k)}</button>`).join('')}</div>
       <ul>${p.files.map(x => `<li><button data-f="${x.id}" ${x === f ? 'aria-current="true"' : ''}>${esc(x.name)}</button></li>`).join('')}</ul></aside>
       <section class="do"><div class="scroll">${gone ? `<div class="undo"><span>Deleted ${esc(gone[0].name)}.</span><button class="quiet" id="undo">Undo</button></div>` : ''}<div class="row filebar"><input id="fname" value="${esc(f.name)}" maxlength="40" aria-label="Program name"><button class="quiet" id="share">Share</button><button class="quiet" id="del">Delete</button></div><div class="edbox"></div><div class="benchbox"></div></div></section></div></div>`;

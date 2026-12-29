@@ -100,13 +100,28 @@
         "",
         "The closing bracket ends main, and the program."
        ]
+      ],
+      "ask": [
+       "print something",
+       "hello world",
+       "what is println",
+       "what does ! do after println",
+       "what is main",
+       "semicolon",
+       "comment"
       ]
      },
      {
       "kind": "learn",
       "title": "When Rust says no",
       "text": "Rust reads your whole program before it runs a single line. If it finds a mistake, nothing runs at all, not even the lines above it.\n\nThat sounds strict, but the message is there to help. It has three parts worth reading:\n\n- the **line number**, which is where to look first\n- what Rust **expected** there, such as a `;`\n- sometimes a line that starts with `help`, which shows the fix\n\nFix the first mistake and run it again. The next one may go away by itself.\n\nThe two slips everyone makes at the start are a missing `;` at the end of a line, and `println` without its `!`.",
-      "short": "Go to the line in the message, fix one thing, and run it again."
+      "short": "Go to the line in the message, fix one thing, and run it again.",
+      "ask": [
+       "what does this error mean",
+       "my program does not work",
+       "compiler error",
+       "what is a compiler"
+      ]
      },
      {
       "kind": "learn",
@@ -127,6 +142,11 @@
         "Left: 7\n",
         "10 - 3 is worked out first, so the gap gets 7."
        ]
+      ],
+      "ask": [
+       "print two values",
+       "what does {} do",
+       "print on the same line"
       ]
      }
     ],
@@ -258,6 +278,12 @@
         "Bolt has 4 wheels\n",
         "Each name in { } is swapped for its value."
        ]
+      ],
+      "ask": [
+       "variable",
+       "what is a variable",
+       "make a variable",
+       "what does let do"
       ]
      },
      {
@@ -322,6 +348,13 @@
         "65%\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does mut mean",
+       "change a variable",
+       "add one",
+       "keep score",
+       "what does += do"
       ]
      },
      {
@@ -364,6 +397,10 @@
         "10\n",
         "From here on, width means the new one."
        ]
+      ],
+      "ask": [
+       "shadowing",
+       "let twice"
       ]
      }
     ],
@@ -556,6 +593,13 @@
         "9\n",
         "3 times 3."
        ]
+      ],
+      "ask": [
+       "divide",
+       "remainder",
+       "what does % do",
+       "even or odd",
+       "do maths"
       ]
      },
      {
@@ -629,6 +673,13 @@
         "10\n",
         "println! leaves out the .0, so 10.0 is shown as 10."
        ]
+      ],
+      "ask": [
+       "decimals",
+       "what is f64",
+       "what does as do",
+       "turn a whole number into a decimal",
+       "round a number"
       ]
      },
      {
@@ -679,6 +730,12 @@
         "255\n",
         ""
        ]
+      ],
+      "ask": [
+       "what is i32",
+       "what is u8",
+       "overflow",
+       "number too big"
       ]
      }
     ],
@@ -854,6 +911,12 @@
         "-----\n",
         "One dash, five times."
        ]
+      ],
+      "ask": [
+       "length of a word",
+       "uppercase",
+       "lowercase",
+       "replace text"
       ]
      },
      {
@@ -927,6 +990,12 @@
         "<Bolt> no. 7\n",
         ""
        ]
+      ],
+      "ask": [
+       "difference between &str and String",
+       "what is &str",
+       "join text",
+       "format!"
       ]
      },
      {
@@ -980,6 +1049,11 @@
         "gear\n",
         ""
        ]
+      ],
+      "ask": [
+       "add to text",
+       "push_str",
+       "add a letter"
       ]
      }
     ],
@@ -1095,6 +1169,12 @@
         "Hi, Asha!\n",
         "Without trim, the ! would land on the next line."
        ]
+      ],
+      "ask": [
+       "get input",
+       "ask the user",
+       "read_line",
+       "stdin"
       ]
      },
      {
@@ -1183,13 +1263,23 @@
         "5\n",
         ""
        ]
+      ],
+      "ask": [
+       "text to number",
+       "parse",
+       "what does unwrap do",
+       "ask for a number"
       ]
      },
      {
       "kind": "learn",
       "title": "A helper called ask",
       "text": "Four steps for every question is a lot of typing. The next programs come with a helper function called `ask` that does them all.\n\nYou don't need to understand the inside of it yet. Functions have their own lesson soon. Use it like `input()` in Python:\n\n- `ask(\"How old are you?\")` prints the question, waits, and gives you the answer as text\n- `ask(\"How old are you?\").parse().unwrap()` turns that answer straight into a number\n\nSo one whole question fits on one line:\n\n`let age: i32 = ask(\"How old are you?\").parse().unwrap();`",
-      "short": "`let n: i32 = ask(\"...\").parse().unwrap();` asks a question and gives you a number."
+      "short": "`let n: i32 = ask(\"...\").parse().unwrap();` asks a question and gives you a number.",
+      "ask": [
+       "ask function",
+       "shorter input"
+      ]
      }
     ]
    },
@@ -1308,6 +1398,13 @@
         "Slow down\n",
         "Only this one runs. The else is skipped."
        ]
+      ],
+      "ask": [
+       "if else",
+       "make a decision",
+       "elif in rust",
+       "compare",
+       "what does == do"
       ]
      },
      {
@@ -1388,6 +1485,11 @@
         "",
         "40 > 90 is false, and !raining is false. Neither, so skip it."
        ]
+      ],
+      "ask": [
+       "what does && do",
+       "what does || do",
+       "two conditions"
       ]
      },
      {
@@ -1438,6 +1540,10 @@
         "red\n",
         ""
        ]
+      ],
+      "ask": [
+       "if in one line",
+       "set a variable with if"
       ]
      }
     ],
@@ -1611,6 +1717,17 @@
         "Gate 2\n",
         ""
        ]
+      ],
+      "ask": [
+       "loop",
+       "what does ..= do",
+       "repeat something",
+       "for loop",
+       "do something 10 times",
+       "what does .. do",
+       "range",
+       "count to 10",
+       "what is a loop"
       ]
      },
      {
@@ -1708,6 +1825,11 @@
         "5\n",
         "The next would be 10, but 0..10 stops before it."
        ]
+      ],
+      "ask": [
+       "count down",
+       "count in twos",
+       "step"
       ]
      },
      {
@@ -1761,6 +1883,11 @@
         "3 ===\n",
         "Now there are three."
        ]
+      ],
+      "ask": [
+       "print stars",
+       "triangle of stars",
+       "repeat text"
       ]
      },
      {
@@ -1942,6 +2069,11 @@
         "6\n",
         "2 + 4. The loop is over, and n is gone."
        ]
+      ],
+      "ask": [
+       "total",
+       "sum",
+       "add up numbers"
       ]
      }
     ],
@@ -2128,6 +2260,12 @@
         "Done\n",
         ""
        ]
+      ],
+      "ask": [
+       "while loop",
+       "repeat until",
+       "infinite loop",
+       "my loop never stops"
       ]
      },
      {
@@ -2244,6 +2382,12 @@
         "8\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does loop do",
+       "stop a loop",
+       "break",
+       "loop forever"
       ]
      }
     ],
@@ -2453,6 +2597,13 @@
         "Zip wins 1 times\n",
         ""
        ]
+      ],
+      "ask": [
+       "make a function",
+       "what does fn do",
+       "what is a function",
+       "parameter",
+       "def in rust"
       ]
      },
      {
@@ -2594,6 +2745,12 @@
         "16\n",
         ""
        ]
+      ],
+      "ask": [
+       "return",
+       "what does -> do",
+       "give back an answer",
+       "no semicolon at the end"
       ]
      },
      {
@@ -2686,6 +2843,10 @@
         "5 and 40\n",
         ""
        ]
+      ],
+      "ask": [
+       "return two values",
+       "tuple"
       ]
      },
      {
@@ -2781,6 +2942,9 @@
         "4\n",
         ""
        ]
+      ],
+      "ask": [
+       "return from an if"
       ]
      }
     ],
@@ -2917,6 +3081,17 @@
         "4 of 3\n",
         "The first item, and how many there are."
        ]
+      ],
+      "ask": [
+       "list",
+       "vec",
+       "make a list",
+       "what is a vec",
+       "add to a list",
+       "push",
+       "first item",
+       "array",
+       "how many things in a list"
       ]
      },
      {
@@ -3043,6 +3218,10 @@
         "2 items, total 11\n",
         "We only looked, so list is still here."
        ]
+      ],
+      "ask": [
+       "loop over a list",
+       "go through a list"
       ]
      },
      {
@@ -3245,6 +3424,10 @@
         "2\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does * do",
+       "star in front of a variable"
       ]
      },
      {
@@ -3547,6 +3730,10 @@
         "0\n",
         ""
        ]
+      ],
+      "ask": [
+       "list in a function",
+       "pass a list"
       ]
      }
     ],
@@ -3697,6 +3884,12 @@
         "Lamp { colour: \"red\", watts: 7 }\n",
         "{:?} shows the whole thing, because of derive(Debug)."
        ]
+      ],
+      "ask": [
+       "what is a struct",
+       "group values together",
+       "class in rust",
+       "make an object"
       ]
      },
      {
@@ -3823,6 +4016,11 @@
         "70 false\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does impl do",
+       "method",
+       "what is &self"
       ]
      },
      {
@@ -3933,6 +4131,11 @@
         "2\n",
         ""
        ]
+      ],
+      "ask": [
+       "constructor",
+       "what is Self",
+       "new"
       ]
      }
     ],
@@ -4096,6 +4299,12 @@
         "offices\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does match do",
+       "switch in rust",
+       "choose between many",
+       "what does _ do"
       ]
      },
      {
@@ -4179,6 +4388,10 @@
         "100\n",
         ""
        ]
+      ],
+      "ask": [
+       "what is an enum",
+       "choices"
       ]
      },
      {
@@ -4309,6 +4522,9 @@
         "3 steps\n",
         ""
        ]
+      ],
+      "ask": [
+       "enum with data"
       ]
      }
     ],
@@ -4448,6 +4664,12 @@
         "false\n",
         ""
        ]
+      ],
+      "ask": [
+       "dictionary",
+       "hashmap",
+       "look something up",
+       "keys and values"
       ]
      },
      {
@@ -4506,6 +4728,9 @@
         "Mia is 11\n",
         ""
        ]
+      ],
+      "ask": [
+       "loop over a dictionary"
       ]
      },
      {
@@ -4627,6 +4852,12 @@
         "a: 2\n",
         "A char goes in single quotes. Looking it up takes an &."
        ]
+      ],
+      "ask": [
+       "count words",
+       "count letters",
+       "or_insert",
+       "entry"
       ]
      }
     ],
@@ -4774,6 +5005,12 @@
         "[10, 40, 60] 110\n",
         ""
        ]
+      ],
+      "ask": [
+       "iterator",
+       "what does map do",
+       "what does iter do",
+       "collect"
       ]
      },
      {
@@ -4839,6 +5076,12 @@
         "1\n",
         "Only the 8 is under 10."
        ]
+      ],
+      "ask": [
+       "filter",
+       "keep some items",
+       "what do the | | lines mean",
+       "closure"
       ]
      },
      {
@@ -4889,6 +5132,12 @@
         "11\n",
         ""
        ]
+      ],
+      "ask": [
+       "chain",
+       "sum of a list",
+       "biggest number",
+       "max"
       ]
      }
     ],
@@ -4982,7 +5231,13 @@
       "kind": "learn",
       "title": "How to read a Rust error",
       "text": "Rust checks everything before it runs, so you'll see error messages a lot. Everyone does. They're written to help.\n\nA message has these parts:\n\n- `error[E0308]: mismatched types` is what kind of problem it is\n- `--> main.rs:3:20` is where: line 3, letter 20\n- `^^^^` points at the exact spot\n- `help:` often shows the fix\n\nIf there are many errors, fix the **first** one and run again. The others often disappear.\n\nSome words you'll meet: **expected** is what Rust wanted, **found** is what you gave it, and **not found in this scope** means it doesn't know that name, often because of a typo.",
-      "short": "Fix the first error first. Look for the `^^^^` and the `help:`."
+      "short": "Fix the first error first. Look for the `^^^^` and the `help:`.",
+      "ask": [
+       "read an error",
+       "my code is not working",
+       "fix a bug",
+       "what does this error mean"
+      ]
      },
      {
       "kind": "learn",
@@ -5103,6 +5358,11 @@
         "7\n",
         ""
        ]
+      ],
+      "ask": [
+       "see what is inside a variable",
+       "dbg",
+       "find a bug"
       ]
      },
      {
@@ -5153,6 +5413,11 @@
         "6\n",
         "list[2] would have been a panic."
        ]
+      ],
+      "ask": [
+       "panic",
+       "what is a panic",
+       "wrong answer"
       ]
      },
      {
@@ -5206,6 +5471,10 @@
         "All good\n",
         "We only get here if every test passed."
        ]
+      ],
+      "ask": [
+       "test my code",
+       "assert"
       ]
      }
     ]
@@ -5397,6 +5666,14 @@
         "map map 5 5\n",
         ""
        ]
+      ],
+      "ask": [
+       "ownership",
+       "what does moved mean",
+       "value moved",
+       "clone",
+       "why can't I use it again",
+       "borrow of moved value"
       ]
      },
      {
@@ -5500,6 +5777,10 @@
         "Here is my yo-yo\n",
         ""
        ]
+      ],
+      "ask": [
+       "function took my variable",
+       "give it back"
       ]
      },
      {
@@ -5603,6 +5884,9 @@
         "[\"Mia\", \"Zoe\"]\n",
         ""
        ]
+      ],
+      "ask": [
+       "mut in a function input"
       ]
      }
     ],
@@ -5770,6 +6054,12 @@
         "3 steps, first 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does borrow mean",
+       "what does & do",
+       "borrowing",
+       "reference"
       ]
      },
      {
@@ -5953,6 +6243,9 @@
         "1\n",
         ""
        ]
+      ],
+      "ask": [
+       "loop over a borrowed list"
       ]
      }
     ],
@@ -6176,6 +6469,11 @@
         "70\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does &mut do",
+       "change a variable in a function",
+       "change something borrowed"
       ]
      },
      {
@@ -6248,6 +6546,10 @@
         "[5, 6, 7]\n",
         ""
        ]
+      ],
+      "ask": [
+       "cannot borrow twice",
+       "two borrows"
       ]
      },
      {
@@ -6339,6 +6641,10 @@
         "[101, 105]\n",
         "The list itself changed."
        ]
+      ],
+      "ask": [
+       "iter_mut",
+       "change a list in a loop"
       ]
      }
     ],
@@ -6501,6 +6807,13 @@
         "Nothing there\n",
         ""
        ]
+      ],
+      "ask": [
+       "what is an option",
+       "what is Some",
+       "what is None",
+       "maybe a value",
+       "null in rust"
       ]
      },
      {
@@ -6646,6 +6959,10 @@
         "Some(8)\n",
         ""
        ]
+      ],
+      "ask": [
+       "return an option",
+       "not found"
       ]
      },
      {
@@ -6707,6 +7024,9 @@
         "",
         "This is None. It doesn't fit Some(n), so skip it."
        ]
+      ],
+      "ask": [
+       "what does if let do"
       ]
      },
      {
@@ -6818,6 +7138,10 @@
         "2 0\n",
         ""
        ]
+      ],
+      "ask": [
+       "unwrap_or",
+       "default value"
       ]
      }
     ],
@@ -6977,6 +7301,13 @@
         "not a number\n",
         "_ means we don't care what the error says."
        ]
+      ],
+      "ask": [
+       "what is a result",
+       "what is Ok",
+       "what is Err",
+       "handle an error",
+       "try except in rust"
       ]
      },
      {
@@ -7110,6 +7441,11 @@
         "true\n",
         "is_err() asks if it's an Err."
        ]
+      ],
+      "ask": [
+       "what does ? do",
+       "what does ? do",
+       "question mark"
       ]
      },
      {
@@ -7236,6 +7572,9 @@
         "No: too hot\n",
         "The second arm fits, and why is the text inside."
        ]
+      ],
+      "ask": [
+       "return an error"
       ]
      }
     ],
@@ -7393,6 +7732,12 @@
         "Beep 7\n",
         ""
        ]
+      ],
+      "ask": [
+       "what is a trait",
+       "interface",
+       "impl for",
+       "inheritance in rust"
       ]
      },
      {
@@ -7458,6 +7803,11 @@
         "2 wheels\n",
         "A Car would work here too, as soon as it keeps the promise."
        ]
+      ],
+      "ask": [
+       "generic",
+       "any type",
+       "impl trait"
       ]
      }
     ],
@@ -7674,6 +8024,11 @@
         "",
         "Another left turn. Now it faces back the way it came."
        ]
+      ],
+      "ask": [
+       "move the robot",
+       "turn the robot",
+       "how do I use the robot"
       ]
      },
      {
@@ -7793,6 +8148,10 @@
         "",
         ""
        ]
+      ],
+      "ask": [
+       "pick up a bolt",
+       "repeat robot moves"
       ]
      },
      {
@@ -7907,6 +8266,9 @@
         "",
         "It's back where it started."
        ]
+      ],
+      "ask": [
+       "robot function"
       ]
      }
     ]
@@ -8050,6 +8412,13 @@
         "Stopped\n",
         ""
        ]
+      ],
+      "ask": [
+       "stop before the wall",
+       "robot crashes",
+       "sensor",
+       "distance",
+       "robot bumps into the wall"
       ]
      },
      {
@@ -8125,6 +8494,10 @@
         "left\n",
         ""
        ]
+      ],
+      "ask": [
+       "colour",
+       "follow colours"
       ]
      },
      {
@@ -8200,6 +8573,10 @@
         "Right: 1\n",
         ""
        ]
+      ],
+      "ask": [
+       "look both ways",
+       "robot is stuck"
       ]
      }
     ]
@@ -8399,6 +8776,10 @@
         "Report { ahead: 9, left: 3 } 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "look left and right",
+       "return a struct"
       ]
      },
      {
@@ -8533,6 +8914,10 @@
         "turn left\n",
         "After turning left, the robot asks again from there."
        ]
+      ],
+      "ask": [
+       "solve a maze",
+       "get out of a maze"
       ]
      }
     ]
@@ -8679,6 +9064,10 @@
         "Done\n",
         ""
        ]
+      ],
+      "ask": [
+       "state machine",
+       "traffic light"
       ]
      },
      {
@@ -8969,6 +9358,12 @@
         "",
         "Now forward goes up the page."
        ]
+      ],
+      "ask": [
+       "draw something",
+       "draw a picture",
+       "pen colour",
+       "how do I use the turtle"
       ]
      },
      {
@@ -9084,6 +9479,12 @@
         "",
         "One corner. Do these two lines 3 times, and you have a triangle."
        ]
+      ],
+      "ask": [
+       "draw a square",
+       "draw a star",
+       "angle",
+       "draw a shape"
       ]
      },
      {
@@ -9297,6 +9698,11 @@
         "blue 2\n",
         ""
        ]
+      ],
+      "ask": [
+       "nested loop",
+       "pattern",
+       "grid"
       ]
      }
     ]
@@ -9539,6 +9945,12 @@
         "Got it\n",
         "Not less and not more, so it must be equal."
        ]
+      ],
+      "ask": [
+       "guess the number",
+       "make a game",
+       "random number",
+       "roll a dice"
       ]
      },
      {
@@ -9679,6 +10091,10 @@
         "",
         "break leaves the loop."
        ]
+      ],
+      "ask": [
+       "count the guesses",
+       "keep guessing"
       ]
      },
      {
@@ -9861,6 +10277,11 @@
         "7\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does continue do",
+       "user types rubbish",
+       "skip a round"
       ]
      }
     ]
@@ -10034,6 +10455,12 @@
         "b\n",
         ""
        ]
+      ],
+      "ask": [
+       "letter to number",
+       "next letter",
+       "ascii",
+       "what is b'a'"
       ]
      },
      {
@@ -10245,6 +10672,12 @@
         "Hx!\n",
         ""
        ]
+      ],
+      "ask": [
+       "go through each letter",
+       "loop over text",
+       "chars",
+       "reverse a word"
       ]
      },
      {
@@ -10318,6 +10751,11 @@
         "24 1 24\n",
         ""
        ]
+      ],
+      "ask": [
+       "secret code",
+       "caesar cipher",
+       "encrypt"
       ]
      }
     ]
@@ -10454,6 +10892,10 @@
         "forward 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "read a command",
+       "text to enum"
       ]
      },
      {
@@ -10617,6 +11059,9 @@
         "None\n",
         ""
        ]
+      ],
+      "ask": [
+       "wrong command"
       ]
      },
      {
@@ -10707,6 +11152,10 @@
         "hm?\n",
         "read gave back None."
        ]
+      ],
+      "ask": [
+       "split text",
+       "split_whitespace"
       ]
      },
      {
@@ -10843,6 +11292,10 @@
         "Bye\n",
         ""
        ]
+      ],
+      "ask": [
+       "keep asking",
+       "quit when they type stop"
       ]
      }
     ]
@@ -11049,6 +11502,11 @@
         "Lab Lab\n",
         ""
        ]
+      ],
+      "ask": [
+       "text adventure",
+       "rooms",
+       "make an adventure game"
       ]
      },
      {
@@ -11371,3 +11829,215 @@
   ]
  }
 ];
+(window.ASKS ??= {})["rust"] = {
+ "errors": [
+  [
+   "E0382|borrow of moved value|use of moved value|moved to a new owner",
+   "own",
+   "One owner at a time",
+   "The value was moved to a new owner, so the old name can't use it any more. Lend it with &, or make a copy with .clone()."
+  ],
+  [
+   "E0384|twice to immutable variable|only be set once",
+   "vars",
+   "let mut makes one you can change",
+   "A variable made with let stays the same. Write let mut if you want to change it later."
+  ],
+  [
+   "E0596|E0594|as mutable, as it is not|which is behind a `&`",
+   "vars",
+   "let mut makes one you can change",
+   "Only things marked mut can be changed. Look at where it's made, or at the & that borrows it."
+  ],
+  [
+   "E0499|E0502|E0506|also borrowed as|more than once at a time",
+   "mutborrow",
+   "One writer, or many readers",
+   "Something is still using this value, so it can't be changed yet. Finish with the first borrow, then start the next."
+  ],
+  [
+   "E0505|E0507|E0515|E0597|E0106|does not live long enough|out of .* behind a shared",
+   "borrow",
+   "Lend it with &",
+   "A borrow can't outlast the thing it borrows, and what's borrowed can't be given away. Giving back the value itself, or a copy with .clone(), is usually easier."
+  ],
+  [
+   "E0308|mismatched types",
+   "debug",
+   "How to read a Rust error",
+   "Rust wanted one type here and found another. The message names both: \"expected\" is what it wanted, \"found\" is what it got."
+  ],
+  [
+   "cannot find (?:value|function) `(\\w+)`",
+   "vars",
+   "let makes a variable",
+   "Rust doesn't know the name $1. Check the spelling. If it's text, it needs double quotes. If it's a variable, make it first with let."
+  ],
+  [
+   "undeclared type `?HashMap",
+   "maps",
+   "Rust's dictionary",
+   "HashMap has to be fetched first. Put use std::collections::HashMap; at the top."
+  ],
+  [
+   "E0425",
+   "vars",
+   "let makes a variable",
+   "Rust doesn't know a name in this line. Check the spelling. If it's a variable, make it first with let."
+  ],
+  [
+   "E0004|non-exhaustive|doesn't cover every case",
+   "enums",
+   "match picks one",
+   "The match doesn't cover every case. Add the missing one, or use _ for everything else."
+  ],
+  [
+   "E0599|no method named|no function or associated item",
+   "text",
+   "Text tools use a dot",
+   "This kind of value has nothing with that name after the dot. Check the spelling."
+  ],
+  [
+   "E0061|arguments to this function|this function takes",
+   "functions",
+   "Give an input a type",
+   "The number of values in the brackets doesn't match what the function asks for."
+  ],
+  [
+   "E0277.*(Display|Debug)|doesn't implement",
+   "structs",
+   "Your own type",
+   "println! doesn't know how to show this. Try {:?}. For your own type, put #[derive(Debug)] on the line above it."
+  ],
+  [
+   "cannot be indexed by",
+   "vecs",
+   "Vec, Rust's list",
+   "A position in a list has to be a usize. Add as usize to the number."
+  ],
+  [
+   "can't compare|cannot compare",
+   "input",
+   "From text to a number",
+   "These two types can't be compared. If one is text and one is a number, turn the text into a number with .parse().unwrap()."
+  ],
+  [
+   "cannot (add|subtract|multiply|divide).*(str|String)",
+   "input",
+   "From text to a number",
+   "One of these is text and the other is a number. Turn the text into a number with .parse().unwrap(), or join them with format!."
+  ],
+  [
+   "E0277|cannot (add|subtract|multiply|divide)|E0369",
+   "numbers",
+   "Two families of numbers",
+   "These two types can't be used together. Whole numbers and decimals don't mix until you change one with as. Text and numbers don't mix either."
+  ],
+  [
+   "E0282|E0283|type annotations needed",
+   "input",
+   "From text to a number",
+   "Rust can't work out the type. Say what it is, like let n: i32 = ..."
+  ],
+  [
+   "E0063|E0560|missing field|has no field",
+   "structs",
+   "Your own type",
+   "Every field of a struct needs a value, with the same name as in the struct."
+  ],
+  [
+   "E0601|main.* not found",
+   "print",
+   "What every Rust program looks like",
+   "Every Rust program needs fn main() { } to start from."
+  ],
+  [
+   "E0381|isn't initialized",
+   "vars",
+   "let makes a variable",
+   "The variable has a name but no value yet. Give it one first."
+  ],
+  [
+   "index out of bounds|isn't in the list",
+   "vecs",
+   "Vec, Rust's list",
+   "That position isn't in the list. Counting starts at 0, so the last one is the length minus 1."
+  ],
+  [
+   "divide by zero|by zero",
+   "numbers",
+   "Dividing whole numbers",
+   "Nothing can be divided by 0. Check for 0 with an if first."
+  ],
+  [
+   "overflowed its stack",
+   "functions",
+   "Types on the door",
+   "A function kept calling itself and never stopped. It needs an if that ends it."
+  ],
+  [
+   "with overflow|arithmetic.*overflow|out of range for",
+   "numbers",
+   "Big and small boxes for numbers",
+   "The number doesn't fit in its type. Use a bigger type, like i64, or check before you add."
+  ],
+  [
+   "ParseIntError|ParseFloatError|invalid digit",
+   "input",
+   "From text to a number",
+   "The text wasn't a number, so it couldn't be turned into one. Use .trim() first, and match or unwrap_or if people may type anything."
+  ],
+  [
+   "called `Option::unwrap",
+   "option",
+   "A spare value",
+   "There was nothing inside this Option, so unwrap stopped the program. Use match, if let or unwrap_or."
+  ],
+  [
+   "called `Result::unwrap",
+   "result",
+   "Result: it worked, or here's why not",
+   "This Result held an error, so unwrap stopped the program. Use match to deal with both cases."
+  ],
+  [
+   "call stack|kept calling itself",
+   "functions",
+   "Types on the door",
+   "A function kept calling itself and never stopped. It needs an if that ends it."
+  ],
+  [
+   "never ends|went on and on",
+   "while",
+   "loop and break",
+   "The program kept running for a long time, so it was stopped. Something inside the loop has to change, or it needs a break."
+  ],
+  [
+   "bumped into|crashed into",
+   "sensors",
+   "Ask, then act",
+   "The robot drove into something. Let it look before each step."
+  ],
+  [
+   "expected `;`|expected one of|unclosed delimiter|mismatched closing|unterminated|this file contains",
+   "print",
+   "When Rust says no",
+   "Something is missing here. Look for a semicolon, a bracket or a quote, on that line or the one above it."
+  ],
+  [
+   "panicked",
+   "debug",
+   "Two kinds of trouble",
+   "The program started, then hit something it couldn't do and stopped. The message says what."
+  ]
+ ],
+ "try": [
+  "How do I change a variable?",
+  "What does borrow mean?",
+  "What does mut mean?",
+  "How do I make a list?"
+ ],
+ "unknown": [
+  "debug",
+  "How to read a Rust error"
+ ]
+};

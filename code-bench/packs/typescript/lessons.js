@@ -112,6 +112,17 @@
         "Bolt 45\n",
         "Everything was checked, so it runs like JavaScript."
        ]
+      ],
+      "ask": [
+       "what does : mean",
+       "what does : string mean",
+       "what does : number mean",
+       "what is a type",
+       "what is typescript",
+       "why use typescript",
+       "what does the colon do",
+       "difference between javascript and typescript",
+       "make a variable"
       ]
      }
     ]
@@ -308,6 +319,15 @@
         "Mira true 3\n",
         ""
        ]
+      ],
+      "ask": [
+       "what types are there",
+       "list of numbers",
+       "array of strings",
+       "boolean",
+       "text type",
+       "number type",
+       "string or number"
       ]
      }
     ]
@@ -461,6 +481,13 @@
         "Size: 12\n",
         "This one only prints. Nothing comes back."
        ]
+      ],
+      "ask": [
+       "type of a function",
+       "what does void mean",
+       "return type",
+       "make a function",
+       "parameter types"
       ]
      },
      {
@@ -532,6 +559,10 @@
         "Waiting 5 seconds\n",
         "Empty brackets, so seconds is 5."
        ]
+      ],
+      "ask": [
+       "default value",
+       "optional input"
       ]
      }
     ]
@@ -649,6 +680,13 @@
         "The lamp is on\n",
         ""
        ]
+      ],
+      "ask": [
+       "only allow some words",
+       "what does | do",
+       "union type",
+       "pick from a few choices",
+       "type alias"
       ]
      },
      {
@@ -784,6 +822,11 @@
         "50 200\n",
         ""
        ]
+      ],
+      "ask": [
+       "what does typeof do",
+       "two types",
+       "check the type"
       ]
      }
     ]
@@ -929,6 +972,11 @@
         "1 60\n",
         ""
        ]
+      ],
+      "ask": [
+       "what is an interface",
+       "type for an object",
+       "describe an object"
       ]
      }
     ]
@@ -1087,6 +1135,15 @@
         "  or: Small and green\n",
         "In here TypeScript knows it's really there."
        ]
+      ],
+      "ask": [
+       "what does ? do",
+       "what does ? mean",
+       "what does ? mean after a name",
+       "optional",
+       "undefined",
+       "might be missing",
+       "possibly undefined"
       ]
      },
      {
@@ -1190,6 +1247,11 @@
         "undefined\n",
         "So you get undefined."
        ]
+      ],
+      "ask": [
+       "find something in a list",
+       "search a list",
+       "what does find do"
       ]
      }
     ]
@@ -1348,6 +1410,13 @@
         "100\n",
         "It shows 100."
        ]
+      ],
+      "ask": [
+       "what does private mean",
+       "class",
+       "public",
+       "constructor",
+       "secret variable in a class"
       ]
      }
     ]
@@ -1522,3 +1591,126 @@
   ]
  }
 ];
+(window.ASKS ??= {})["typescript"] = {
+ "errors": [
+  [
+   "is not assignable to type 'never'",
+   "union",
+   "Text or number?",
+   "TypeScript has worked out that nothing can be here. Look at the ifs above: one of them already ruled this out."
+  ],
+  [
+   "is not assignable to parameter",
+   "funcs",
+   "What goes in, what comes out",
+   "The function asks for one type, and it's being given another. Look at the type after the colon in the function's brackets."
+  ],
+  [
+   "Type '(.+?)' is not assignable to type '(.+?)'",
+   "why",
+   "Labels on the boxes",
+   "This place is for $2, but it's being given $1. Change the value, or change the type."
+  ],
+  [
+   "Expected \\d+.* arguments, but got",
+   "funcs",
+   "What goes in, what comes out",
+   "The number of values in the brackets doesn't match what the function asks for."
+  ],
+  [
+   "possibly '?(undefined|null)",
+   "maybe",
+   "It might not be there",
+   "This might be empty ($1). Check it with an if before you use it."
+  ],
+  [
+   "Cannot find name '(\\w+)'",
+   "why",
+   "Labels on the boxes",
+   "TypeScript doesn't know the name $1. Check the spelling. If it's text, it needs quotes."
+  ],
+  [
+   "Property '(\\w+)' is private",
+   "classes",
+   "Hands off the insides",
+   "$1 is private, so only code inside the class can use it. Use one of the class's methods."
+  ],
+  [
+   "Property '(\\w+)' is missing|missing the following properties",
+   "interfaces",
+   "A checklist for objects",
+   "A part that the type asks for is missing. Add it to the object."
+  ],
+  [
+   "Property '(\\w+)' does not exist",
+   "interfaces",
+   "A checklist for objects",
+   "There's nothing called $1 on this. Check the spelling, or add it to the type."
+  ],
+  [
+   "may only specify known properties",
+   "interfaces",
+   "A checklist for objects",
+   "The object has a part that the type doesn't list. Check the spelling, or add it to the type."
+  ],
+  [
+   "no overlap",
+   "union",
+   "Only these will do",
+   "These two can never be the same, so the question makes no sense. Check the spelling."
+  ],
+  [
+   "implicitly has an 'any' type",
+   "funcs",
+   "What goes in, what comes out",
+   "TypeScript needs to know the type of this input. Write it after a colon, like n: number."
+  ],
+  [
+   "whose declared type is neither|lacks ending return|Not all code paths",
+   "funcs",
+   "What goes in, what comes out",
+   "The function promises to give something back, but it doesn't always do it. Add a return."
+  ],
+  [
+   "arithmetic operation|cannot be applied to types",
+   "basic",
+   "The words for types",
+   "This maths doesn't work with these types. Is one of them text?"
+  ],
+  [
+   "(TypeScript |TS ?)1\\d{3}\\b|^'.{1,3}' expected",
+   "why",
+   "Labels on the boxes",
+   "TypeScript couldn't read the line. A bracket, quote, comma or semicolon is missing, on that line or the one above it."
+  ],
+  [
+   "Cannot assign to '(\\w+)' because it is a (constant|read-only)",
+   "why",
+   "Labels on the boxes",
+   "$1 can't be given a new value. Use let if it needs to change."
+  ],
+  [
+   "Cannot redeclare|Duplicate identifier",
+   "why",
+   "Labels on the boxes",
+   "This name is used twice. Write let or const only the first time."
+  ],
+  [
+   "TypeScript \\d+:|TS ?\\d{4}",
+   "why",
+   "Labels on the boxes",
+   "The types don't fit together. Read the message slowly: it names the two things that clash."
+  ]
+ ],
+ "try": [
+  "What is a type?",
+  "How do I make a list of numbers?",
+  "What does ? mean after a name?",
+  "What is an interface?"
+ ],
+ "none": "Loops, lists and functions work the same as in JavaScript, so you can ask about those there.",
+ "unknown": [
+  "why",
+  "Labels on the boxes"
+ ]
+};
