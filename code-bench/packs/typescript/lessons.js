@@ -1,0 +1,455 @@
+// Made by build.py from packs/typescript/content. Edit those, not this.
+(window.LESSONS ??= {})["typescript"] = [
+ {
+  "id": "types",
+  "title": "Meet types",
+  "blurb": "TypeScript is JavaScript with a helper that reads your code first. First do Variables, Text, Decisions, For loops, Functions and Arrays in JavaScript.",
+  "topics": [
+   {
+    "id": "why",
+    "title": "Why TypeScript?",
+    "glyph": "let power: number",
+    "blurb": "Catch the mistake before the robot moves",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "The helper",
+      "id": "why-1",
+      "text": "In JavaScript, a mix-up can hide until the robot does something strange. In TypeScript you say what **type** of thing goes where, after a colon. It checks the whole program **before** running any of it.\n\nRun it. Then change 40 to `\"40\"`, with quotes, and run it again.",
+      "code": "let power: number = 40;\n\npower = power + 5;\nconsole.log(\"Power:\", power);\n"
+     },
+     {
+      "kind": "predict",
+      "title": "Before or during?",
+      "id": "why-2",
+      "text": "",
+      "code": "console.log(\"Starting\");\nlet power: number = 40;\npower = \"fast\";\n",
+      "options": [
+       "Starting",
+       "Starting fast",
+       "40",
+       "Error"
+      ],
+      "why": "The mistake is on line 3, but not even `Starting` is printed. TypeScript checks everything first, and only runs it if it all fits.",
+      "answer": 3
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: find the bug",
+      "id": "why-3",
+      "text": "Someone's robot has a power of `\"505\"`. It should be 55. Read what TypeScript says and fix the program. Leave the types as they are.",
+      "code": "const base: number = 50;\nconst extra: number = \"5\";\nconst power: number = base + extra;\n\nconsole.log(power);\n",
+      "check": "need(get(\"power\") === 55, `power should be the number 55. Yours is ${show(get(\"power\"))}.`);\nneed((src.match(/:\\s*number/g) || []).length === 3, \"Keep all three marked as numbers.\");\nneed(!/=\\s*55/.test(src), \"Let the program add up 50 and 5.\");",
+      "solution": "const base: number = 50;\nconst extra: number = 5;\nconst power: number = base + extra;\n\nconsole.log(power);",
+      "hints": [
+       "Which line does the message point to? What's wrong with the 5?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "basic",
+    "title": "Everyday types",
+    "glyph": "string, boolean",
+    "blurb": "The four you'll use most",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Four types",
+      "id": "basic-1",
+      "text": "- `number` is any number, whole or not\n- `string` is text\n- `boolean` is `true` or `false`\n- `number[]` is a list of numbers\n\nRun it. Then add a `string[]` called `parts` and print it.",
+      "code": "const name: string = \"Bolt\";\nconst wheels: number = 4;\nconst ready: boolean = true;\nconst readings: number[] = [12, 40, 33];\n\nconsole.log(name, wheels, ready, readings);\n"
+     },
+     {
+      "kind": "code",
+      "title": "Label them",
+      "id": "basic-2",
+      "text": "Replace every `any` with the right type. `any` means \"don't check this\", so it switches the helper off.",
+      "code": "const owner: any = \"Mira\";\nconst battery: any = 87.5;\nconst charging: any = false;\nconst route: any = [\"left\", \"right\", \"left\"];\n\nconsole.log(owner, battery, charging, route);\n",
+      "check": "need(!usesAny(), \"There's still an any.\");\nneed(!/:\\s*(String|Number|Boolean)\\b/.test(src), \"Type names start with a small letter: string, number, boolean.\");\nfor (const [name, type] of [[\"owner\", \"string\"], [\"battery\", \"number\"], [\"charging\", \"boolean\"], [\"route\", \"string[]\"]])\n  need(!problems(src + `\\nconst kitTest1: ${type} = ${name};`).length && new RegExp(`${name}\\\\s*:`).test(src), `${name} should be marked ${type}.`);\nneed(lines.length === 1, \"Keep the line that prints them.\");",
+      "solution": "const owner: string = \"Mira\";\nconst battery: number = 87.5;\nconst charging: boolean = false;\nconst route: string[] = [\"left\", \"right\", \"left\"];\n\nconsole.log(owner, battery, charging, route);",
+      "hints": [
+       "The list holds text, so it's `string` with `[]` after it."
+      ]
+     },
+     {
+      "kind": "predict",
+      "title": "One bad item",
+      "id": "basic-3",
+      "text": "",
+      "code": "const speeds: number[] = [10, 20];\nspeeds.push(30);\nconsole.log(speeds.length);\n",
+      "options": [
+       "2",
+       "3",
+       "30",
+       "Error"
+      ],
+      "why": "30 is a number, so it fits. `speeds.push(\"30\")` would be an error.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: mend the program",
+      "id": "basic-4",
+      "text": "Every line that TypeScript complains about has a wrong **value** or a wrong **type**. Fix them so it prints:\n\n`Zip has 2 wheels`\n`[5, 10, 15]`",
+      "code": "const bot: number = \"Zip\";\nconst wheels: string = 2;\nconst gaps: number[] = [5, 10, \"15\"];\n\nconsole.log(`${bot} has ${wheels} wheels`);\nconsole.log(gaps);\n",
+      "check": "need(same(lines, [\"Zip has 2 wheels\", \"[5, 10, 15]\"]), \"Compare your two lines with the example.\");\nneed(!usesAny(), \"Fix it without any.\");\nneed(typeof get(\"wheels\") === \"number\", \"wheels should be a number.\");",
+      "solution": "const bot: string = \"Zip\";\nconst wheels: number = 2;\nconst gaps: number[] = [5, 10, 15];\n\nconsole.log(`${bot} has ${wheels} wheels`);\nconsole.log(gaps);",
+      "hints": [
+       "TypeScript shows one mistake at a time. Fix it, run it, then read the next one."
+      ]
+     }
+    ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "let count = 3;\ncount = \"three\";\nconsole.log(count);\n",
+     "options": [
+      "3",
+      "three",
+      "undefined",
+      "Error"
+     ],
+     "why": "There's no `: number`, but TypeScript worked it out from the 3. After that, only numbers fit.",
+     "answer": 3
+    }
+   },
+   {
+    "id": "funcs",
+    "title": "Typed functions",
+    "glyph": "(n: number): number",
+    "blurb": "Say what goes in and what comes out",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "In and out",
+      "id": "funcs-1",
+      "text": "Each input gets a type. The type after the brackets is what comes back. `void` means nothing comes back.\n\nRun it. Then try `area(\"3\", 4)` and read the message.",
+      "code": "function area(width: number, height: number): number {\n  return width * height;\n}\n\nfunction report(name: string, size: number): void {\n  console.log(`${name}: ${size}`);\n}\n\nreport(\"Floor\", area(3, 4));\n"
+     },
+     {
+      "kind": "code",
+      "title": "Add the types",
+      "id": "funcs-2",
+      "text": "TypeScript won't run this, because it doesn't know what the inputs are. Add types to both inputs, and say what comes back.",
+      "code": "function label(name, power) {\n  return `${name} at ${power}%`;\n}\n\nconsole.log(label(\"left\", 40));\n",
+      "check": "need(call(fn(\"label\"), \"arm\", 5) === \"arm at 5%\", 'label(\"arm\", 5) should return arm at 5%.');\nneed(problems(src + '\\nlabel(1, 2);').length > 0, \"name should only accept text.\");\nneed(problems(src + '\\nlabel(\"a\", \"b\");').length > 0, \"power should only accept a number.\");\nneed(/\\)\\s*:\\s*string\\b/.test(src), \"Say what comes back, after the brackets.\");",
+      "solution": "function label(name: string, power: number): string {\n  return `${name} at ${power}%`;\n}\n\nconsole.log(label(\"left\", 40));",
+      "hints": [
+       "Inside the brackets: `name: string, power: number`.",
+       "A template makes text, so what comes back is a `string`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "You don't have to give everything",
+      "id": "funcs-3",
+      "text": "An input can have a normal value to fall back on. With `times: number = 1`, people can leave it out and get 1.\n\nWrite `honk(times)` that returns `beep` that many times, with a space between. If nobody says how many, it's 1.",
+      "code": "function honk(times: number): string {\n  return \"beep\";\n}\n\nconsole.log(honk(3));\n",
+      "check": "need(!problems(src + \"\\nhonk();\").length, \"honk() with empty brackets should be allowed.\");\nconst f = fn(\"honk\");\nneed(call(f, 3) === \"beep beep beep\", `honk(3) should return beep beep beep. I got ${show(call(f, 3))}.`);\nneed(call(f, 5) === \"beep beep beep beep beep\", \"honk(5) should return beep five times.\");\nneed(call(f) === \"beep\", `honk() should return beep. I got ${show(call(f))}.`);\nneed(problems(src + '\\nhonk(\"2\");').length > 0, \"times should still only accept a number.\");",
+      "solution": "function honk(times: number = 1): string {\n  let text = \"\";\n  for (let i = 0; i < times; i++) {\n    text += \"beep \";\n  }\n  return text.trim();\n}\n\nconsole.log(honk(3));",
+      "hints": [
+       "`function honk(times: number = 1): string {`",
+       "Build up a text in a loop and use `.trim()`. Or make a list and use `.join(\" \")`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: speed",
+      "id": "funcs-4",
+      "text": "Write `speed(distance, seconds)`. Both are numbers, and it returns a number. If `seconds` is 0, return 0.\n\nThen write `show(name, value)`. It takes text and a number, prints `Bolt: 5 cm/s`, and returns nothing.",
+      "code": "function speed() {\n}\n\nconsole.log(speed());\n",
+      "check": "const a = fn(\"speed\"), b = fn(\"show\");\nneed(call(a, 9, 2) !== undefined, \"speed gives nothing back. Use return, not console.log.\");\nneed(call(a, 100, 20) === 5 && call(a, 9, 2) === 4.5, \"speed(100, 20) should return 5.\");\nneed(call(a, 10, 0) === 0, `speed(10, 0) should return 0. I got ${show(call(a, 10, 0))}.`);\nneed(shown(b, \"Bolt\", 5) === \"Bolt: 5 cm/s\", `show(\"Bolt\", 5) should print Bolt: 5 cm/s. I got ${shown(b, \"Bolt\", 5) || \"nothing\"}.`);\nneed(!usesAny() && problems(src + '\\nspeed(\"1\", 2);').length && problems(src + '\\nspeed(1, \"2\");').length, \"speed should only accept numbers.\");\nneed(problems(src + '\\nshow(1, 2);').length && problems(src + '\\nshow(\"a\", \"b\");').length, \"show should only accept text and then a number.\");\nneed(problems(src + '\\nconst kitTestV: number = show(\"a\", 1);').length, \"show should give nothing back. Its type is void.\");\nneed(!problems(src + '\\nconst kitTest2: number = speed(1, 2);').length, \"speed should say it returns a number.\");",
+      "solution": "function speed(distance: number, seconds: number): number {\n  if (seconds === 0) {\n    return 0;\n  }\n  return distance / seconds;\n}\n\nfunction show(name: string, value: number): void {\n  console.log(`${name}: ${value} cm/s`);\n}\n\nshow(\"Bolt\", speed(100, 20));",
+      "hints": [
+       "`function speed(distance: number, seconds: number): number {`",
+       "`show` gives nothing back, so its type is `void`."
+      ]
+     }
+    ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "function double(n: number): number {\n  return n * 2;\n}\nconsole.log(double(\"4\"));\n",
+     "options": [
+      "8",
+      "44",
+      "undefined",
+      "Error"
+     ],
+     "why": "`double` only takes a number, and `\"4\"` is text. In plain JavaScript this would run and hide the mix-up.",
+     "answer": 3
+    }
+   },
+   {
+    "id": "union",
+    "title": "One of these",
+    "glyph": "\"left\"|\"right\"",
+    "blurb": "Only allow the values that make sense",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Make your own type",
+      "id": "union-1",
+      "text": "`type` gives a name to a type. The `|` means **or**, so `Turn` below is one of two words and nothing else.\n\nRun it. Then misspell one of the words and see what happens.",
+      "code": "type Turn = \"left\" | \"right\";\n\nfunction steer(way: Turn): void {\n  if (way === \"left\") {\n    robot.left();\n  } else {\n    robot.right();\n  }\n  robot.forward(2);\n}\n\nsteer(\"left\");\nsteer(\"right\");\nsteer(\"right\");\n"
+     },
+     {
+      "kind": "code",
+      "title": "Text or number",
+      "id": "union-2",
+      "text": "A type can also be `string | number`. `typeof length` tells you which one you have, as text: `\"string\"` or `\"number\"`. After you check, TypeScript knows too.\n\nFinish `toCm(length)`. A number is already in cm. Text is like `\"2 m\"`, which should give 200.\n\n`length.split(\" \")` cuts text at the spaces, so `length.split(\" \")[0]` is `\"2\"`.",
+      "code": "function toCm(length: string | number): number {\n  if (typeof length === \"number\") {\n    return length;\n  }\n  return 0;\n}\n\nconsole.log(toCm(50), toCm(\"2 m\"));\n",
+      "check": "const f = fn(\"toCm\");\nneed(call(f, 50) === 50, `toCm(50) should return 50. I got ${show(call(f, 50))}.`);\nfor (const [text, want] of [[\"2 m\", 200], [\"7 m\", 700]]) need(call(f, text) === want, `toCm(\"${text}\") should return ${want}. I got ${show(call(f, text))}.`);\nneed(call(f, \"15 m\") === 1500, 'toCm(\"15 m\") should return 1500.');\nneed(!usesAny(), \"Do it without any.\");",
+      "solution": "function toCm(length: string | number): number {\n  if (typeof length === \"number\") {\n    return length;\n  }\n  return Number(length.split(\" \")[0]) * 100;\n}\n\nconsole.log(toCm(50), toCm(\"2 m\"));",
+      "hints": [
+       "After the `if`, you have text. Only the last `return` needs to change.",
+       "Turn the part before the space into a number with `Number(...)`. How many cm are in a metre?"
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: traffic light",
+      "id": "union-3",
+      "text": "Make a type `Light` that is `\"red\"`, `\"green\"` or `\"yellow\"`. Write `next(light)` that returns the one that comes after: red, green, yellow, red.\n\nUse your type for the input **and** for what comes back.",
+      "code": "function next(light: string): string {\n  return \"green\";\n}\n\nconsole.log(next(\"red\"));\n",
+      "check": "const f = fn(\"next\");\nfor (const [a, b] of [[\"red\", \"green\"], [\"green\", \"yellow\"], [\"yellow\", \"red\"]]) need(call(f, a) === b, `next(\"${a}\") should be ${b}, not ${show(call(f, a))}.`);\nneed(!problems(src + '\\nconst kitTest3: Light[] = [\"red\", \"green\", \"yellow\"];').length, \"I can't find a type called Light with all three colours in it.\");\nneed(problems(src + '\\nnext(\"blue\");').length > 0, 'next(\"blue\") should be an error. Use Light for the input.');\nneed(!problems(src + '\\nconst kitTest4: Light = next(\"red\");').length, \"Use Light for what comes back, too.\");",
+      "solution": "type Light = \"red\" | \"green\" | \"yellow\";\n\nfunction next(light: Light): Light {\n  if (light === \"red\") {\n    return \"green\";\n  }\n  if (light === \"green\") {\n    return \"yellow\";\n  }\n  return \"red\";\n}\n\nconsole.log(next(\"red\"));",
+      "hints": [
+       "`type Light = \"red\" | \"green\" | \"yellow\";`",
+       "Three ifs aren't enough for TypeScript. It wants a `return` that always runs. Use an `if` for red and one for green. Then only yellow is left, so end with `return \"red\";`."
+      ]
+     }
+    ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "type Light = \"red\" | \"green\";\nlet light: Light = \"red\";\nlight = \"gren\";\nconsole.log(light);\n",
+     "options": [
+      "red",
+      "green",
+      "gren",
+      "Error"
+     ],
+     "why": "`Light` can only be `\"red\"` or `\"green\"`. The spelling mistake is caught before the program starts.",
+     "answer": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "shapes",
+  "title": "Shapes of things",
+  "blurb": "Describe your objects, and TypeScript makes sure they stay that way. You'll use Objects, List superpowers and Classes from JavaScript.",
+  "topics": [
+   {
+    "id": "interfaces",
+    "title": "Interfaces",
+    "glyph": "interface Robot { }",
+    "blurb": "A checklist for objects",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "A checklist",
+      "id": "interfaces-1",
+      "text": "An **interface** lists what an object must have. If something is missing or misspelled, TypeScript tells you.\n\nRun it. Then take out `wheels` and see the message.",
+      "code": "interface Robot {\n  name: string;\n  wheels: number;\n  battery: number;\n}\n\nconst bolt: Robot = { name: \"Bolt\", wheels: 4, battery: 80 };\n\nconsole.log(bolt.name, bolt.battery);\n"
+     },
+     {
+      "kind": "code",
+      "title": "Write the interface",
+      "id": "interfaces-2",
+      "text": "Write the missing interface `Sensor` so this program runs.",
+      "code": "const front: Sensor = { name: \"front\", reading: 42, working: true };\nconst back: Sensor = { name: \"back\", reading: 7, working: false };\n\nconsole.log(front.name, front.reading);\nconsole.log(back.name, back.working);\n",
+      "check": "need(/interface\\s+Sensor|type\\s+Sensor/.test(src), \"Make an interface called Sensor.\");\nneed(same(lines, [\"front 42\", \"back false\"]), \"Leave the rest of the program as it was.\");\nconst bad = v => problems(src + `\\nconst kitTest5: Sensor = ${v};`).length > 0;\nneed(bad('{ name: 1, reading: 1, working: true }'), \"name should be text.\");\nneed(bad('{ name: \"a\", reading: \"1\", working: true }'), \"reading should be a number.\");\nneed(bad('{ name: \"a\", reading: 1, working: \"yes\" }'), \"working should be true or false.\");\nneed(bad('{ name: \"a\", reading: 1 }'), \"All three should be needed.\");",
+      "solution": "interface Sensor {\n  name: string;\n  reading: number;\n  working: boolean;\n}\n\nconst front: Sensor = { name: \"front\", reading: 42, working: true };\nconst back: Sensor = { name: \"back\", reading: 7, working: false };\n\nconsole.log(front.name, front.reading);\nconsole.log(back.name, back.working);",
+      "hints": [
+       "It goes at the top: `interface Sensor {` and then one line for each thing."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "A list of them",
+      "id": "interfaces-3",
+      "text": "`Robot[]` is a list of robots. Write `tired(robots)` that returns the **names** of the ones with a battery under 20. Say what comes in and what goes out.",
+      "code": "interface Robot {\n  name: string;\n  battery: number;\n}\n\nconst team: Robot[] = [\n  { name: \"Bolt\", battery: 80 },\n  { name: \"Zip\", battery: 12 },\n  { name: \"Moss\", battery: 5 },\n];\n\nfunction tired(robots) {\n  return [];\n}\n\nconsole.log(tired(team));\n",
+      "check": "const f = fn(\"tired\"), team = [{name: \"A\", battery: 19}, {name: \"B\", battery: 20}, {name: \"C\", battery: 0}];\nneed(same(call(f, team), [\"A\", \"C\"]), `For batteries 19, 20 and 0 I want the first and third name. I got ${show(call(f, team))}.`);\nneed(!problems(src + \"\\nconst kitTest6: string[] = tired([]);\").length && !usesAny(), \"It should give back a string[].\");\nneed(problems(src + \"\\ntired([1]);\").length > 0, \"It should only accept a list of robots.\");",
+      "solution": "interface Robot {\n  name: string;\n  battery: number;\n}\n\nconst team: Robot[] = [\n  { name: \"Bolt\", battery: 80 },\n  { name: \"Zip\", battery: 12 },\n  { name: \"Moss\", battery: 5 },\n];\n\nfunction tired(robots: Robot[]): string[] {\n  return robots.filter(r => r.battery < 20).map(r => r.name);\n}\n\nconsole.log(tired(team));",
+      "hints": [
+       "`function tired(robots: Robot[]): string[] {`",
+       "`filter` the robots, then `map` each one to its name."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: a safe route",
+      "id": "interfaces-4",
+      "text": "A route is a list of steps, and each step is an object.\n\n- Make an interface `Step` with `action`, which is `\"forward\"`, `\"left\"` or `\"right\"`, and `amount`, a number\n- Write `drive(route)` that does every step. For a turn, ignore the amount\n\nThen get to the flag.",
+      "world": "#######\n#>....#\n#####.#\n#####.#\n#####G#\n#######",
+      "code": "function drive(route) {\n}\n\ndrive([\n  { action: \"forward\", amount: 4 },\n  { action: \"right\", amount: 0 },\n  { action: \"forward\", amount: 3 },\n]);\n",
+      "check": "need(world.atGoal, \"Not at the flag yet.\");\nfn(\"drive\");\nneed(!usesAny(), \"Do it without any.\");\nneed(problems(src + '\\ndrive([{ action: \"jump\", amount: 1 }]);').length > 0, 'An action called \"jump\" should be an error.');\nneed(problems(src + '\\ndrive([{ action: \"left\", amount: \"1\" }]);').length > 0, \"amount should be a number.\");\nneed(!problems(src + '\\nconst kitTest7: Step = { action: \"left\", amount: 1 };').length, \"I can't find a type called Step.\");\nconst w = runWorld(\"####\\n#.G#\\n#^##\\n####\", 'drive([{ action: \"forward\", amount: 1 }, { action: \"right\", amount: 0 }, { action: \"forward\", amount: 1 }]);');\nneed(!w.error && w.world.atGoal, \"It works here, but not with another route.\");",
+      "solution": "interface Step {\n  action: \"forward\" | \"left\" | \"right\";\n  amount: number;\n}\n\nfunction drive(route: Step[]): void {\n  for (const step of route) {\n    if (step.action === \"forward\") {\n      robot.forward(step.amount);\n    } else if (step.action === \"left\") {\n      robot.left();\n    } else {\n      robot.right();\n    }\n  }\n}\n\ndrive([\n  { action: \"forward\", amount: 4 },\n  { action: \"right\", amount: 0 },\n  { action: \"forward\", amount: 3 },\n]);",
+      "hints": [
+       "Inside the interface: `action: \"forward\" | \"left\" | \"right\";`",
+       "`for (const step of route)` and then an if for each action."
+      ]
+     }
+    ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "interface Bot { name: string; wheels: number; }\nconst b: Bot = { name: \"Zip\" };\nconsole.log(b.name);\n",
+     "options": [
+      "Zip",
+      "undefined",
+      "Zip undefined",
+      "Error"
+     ],
+     "why": "`Bot` says there must be `wheels` too. It's missing, so the program never starts.",
+     "answer": 3
+    }
+   },
+   {
+    "id": "maybe",
+    "title": "Maybe it's empty",
+    "glyph": "name?: string",
+    "blurb": "No more surprises from undefined",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Might be missing",
+      "id": "maybe-1",
+      "text": "A `?` in an interface means \"might not be there\". TypeScript then makes you check before you use it.\n\nRun it. Then take away the `if` and its braces, and read the message.",
+      "code": "interface Robot {\n  name: string;\n  owner?: string;\n}\n\nfunction tag(robot: Robot): void {\n  console.log(robot.name);\n  if (robot.owner !== undefined) {\n    console.log(\"Belongs to\", robot.owner.toUpperCase());\n  }\n}\n\ntag({ name: \"Bolt\", owner: \"Mira\" });\ntag({ name: \"Zip\" });\n"
+     },
+     {
+      "kind": "code",
+      "title": "Not found",
+      "id": "maybe-2",
+      "text": "`find` gives the first match, or `undefined` if there isn't one. So TypeScript won't let you use it straight away.\n\nWrite `batteryOf(name)`. If there's no robot with that name, return -1.",
+      "code": "const team = [\n  { name: \"Bolt\", battery: 80 },\n  { name: \"Zip\", battery: 12 },\n];\n\nfunction batteryOf(name: string): number {\n  const found = team.find(r => r.name === name);\n  return found.battery;\n}\n\nconsole.log(batteryOf(\"Zip\"));\nconsole.log(batteryOf(\"Nobody\"));\n",
+      "check": "const f = fn(\"batteryOf\");\nneed(call(f, \"Zip\") === 12 && call(f, \"Bolt\") === 80, 'batteryOf(\"Zip\") should be 12.');\nneed(call(f, \"Nobody\") === -1, `batteryOf(\"Nobody\") should be -1. I got ${show(call(f, \"Nobody\"))}.`);\nneed(!(usesAny() || /found!/.test(src)), \"Use an if to check it.\");",
+      "solution": "const team = [\n  { name: \"Bolt\", battery: 80 },\n  { name: \"Zip\", battery: 12 },\n];\n\nfunction batteryOf(name: string): number {\n  const found = team.find(r => r.name === name);\n  if (found === undefined) {\n    return -1;\n  }\n  return found.battery;\n}\n\nconsole.log(batteryOf(\"Zip\"));\nconsole.log(batteryOf(\"Nobody\"));",
+      "hints": [
+       "`if (found === undefined) {` and then return -1."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: name tags",
+      "id": "maybe-3",
+      "text": "Make an interface `Pet` with a `name`, and a `nickname` that can be left out. Write `callIt(pet)` that returns the nickname if there is one, and the name if there isn't.",
+      "code": "function callIt(pet) {\n  return pet.name;\n}\n\nconsole.log(callIt({ name: \"Sir Barks\", nickname: \"Barky\" }));\nconsole.log(callIt({ name: \"Tom\" }));\n",
+      "check": "const f = fn(\"callIt\");\nneed(call(f, {name: \"Sir Barks\", nickname: \"Barky\"}) === \"Barky\", `With a nickname I want Barky. I got ${show(call(f, {name: \"Sir Barks\", nickname: \"Barky\"}))}.`);\nneed(call(f, {name: \"Tom\"}) === \"Tom\", `Without a nickname I want Tom. I got ${show(call(f, {name: \"Tom\"}))}.`);\nneed(!usesAny(), \"Do it without any.\");\nneed(!problems(src + '\\nconst kitTest8: Pet = { name: \"a\" };\\nconst kitTest9: string = callIt(kitTest8);').length, \"Pet should allow a missing nickname, and callIt should give back text.\");\nneed(problems(src + '\\ncallIt({ nickname: \"a\" });').length > 0, \"A Pet must always have a name.\");",
+      "solution": "interface Pet {\n  name: string;\n  nickname?: string;\n}\n\nfunction callIt(pet: Pet): string {\n  if (pet.nickname !== undefined) {\n    return pet.nickname;\n  }\n  return pet.name;\n}\n\nconsole.log(callIt({ name: \"Sir Barks\", nickname: \"Barky\" }));\nconsole.log(callIt({ name: \"Tom\" }));",
+      "hints": [
+       "`nickname?: string;`"
+      ]
+     }
+    ],
+    "quick": {
+     "kind": "quick",
+     "title": "",
+     "text": "",
+     "code": "interface Bot { name: string; owner?: string; }\nconst b: Bot = { name: \"Zip\" };\nconsole.log(b.owner);\n",
+     "options": [
+      "Zip",
+      "null",
+      "undefined",
+      "Error"
+     ],
+     "why": "The `?` says `owner` can be left out. Then it's `undefined`, and TypeScript knows that might happen.",
+     "answer": 2
+    }
+   },
+   {
+    "id": "classes",
+    "title": "Typed classes",
+    "glyph": "private power",
+    "blurb": "Keep the insides safe",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Types in a class",
+      "id": "classes-1",
+      "text": "In TypeScript you list what each object will hold at the top of the class, with types.\n\n`private` means only code **inside** the class can touch it. Run it. Then add `m.power = 500;` at the end and read the message.",
+      "code": "class Motor {\n  name: string;\n  private power: number = 0;\n\n  constructor(name: string) {\n    this.name = name;\n  }\n\n  set(power: number): void {\n    this.power = Math.max(-100, Math.min(100, power));\n  }\n\n  status(): string {\n    return `${this.name}: ${this.power}`;\n  }\n}\n\nconst m = new Motor(\"left\");\nm.set(250);\nconsole.log(m.status());\n"
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: a safe battery",
+      "id": "classes-2",
+      "text": "Write a class `Battery`:\n\n- a **private** `level` that starts at 100\n- `use(amount)` takes some away, but never goes below 0\n- `left()` returns the level\n- `isEmpty()` returns true or false\n\nGive every input and every answer a type.",
+      "code": "class Battery {\n  level: number = 100;\n}\n\nconst b = new Battery();\nconsole.log(b.level);\n",
+      "check": "const b = call(fn(\"Battery\"));\nneed(call(method(b, \"left\")) === 100, \"A new battery should have 100 left.\");\nneed(call(method(b, \"isEmpty\")) === false, \"A new battery isn't empty, so isEmpty() should be false.\");\ncall(method(b, \"use\"), 30);\nneed(call(method(b, \"left\")) === 70, `After use(30), left() should be 70. I got ${show(call(method(b, \"left\")))}.`);\ncall(method(b, \"use\"), 500);\nneed(call(method(b, \"left\")) === 0, \"After using far too much, left() should be 0.\");\nneed(call(method(b, \"isEmpty\")) === true, \"Now isEmpty() should be true.\");\nneed(problems(src + \"\\nnew Battery().level = 5;\").length > 0, \"Make level private.\");\nneed(problems(src + '\\nnew Battery().use(\"5\");').length > 0 && !usesAny(), \"use should only accept a number.\");\nneed(!problems(src + \"\\nconst kitTestA: number = new Battery().left();\\nconst kitTestB: boolean = new Battery().isEmpty();\").length, \"left() should give a number and isEmpty() should give a boolean.\");",
+      "solution": "class Battery {\n  private level: number = 100;\n\n  use(amount: number): void {\n    this.level = Math.max(0, this.level - amount);\n  }\n\n  left(): number {\n    return this.level;\n  }\n\n  isEmpty(): boolean {\n    return this.level === 0;\n  }\n}\n\nconst b = new Battery();\nb.use(30);\nconsole.log(b.left(), b.isEmpty());",
+      "hints": [
+       "`private level: number = 100;`",
+       "`Math.max(0, this.level - amount)` never goes below 0."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Projects",
+  "blurb": "Build something whole, one piece at a time. Each piece starts with the code from the last one.",
+  "topics": [
+   {
+    "id": "shop",
+    "title": "Robot shop",
+    "glyph": "Budget: 50",
+    "blurb": "A shop that can't be fooled",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Piece 1: the shelf",
+      "id": "shop-1",
+      "text": "Make an interface `Part` with a `name` (text), a `price` (number) and `inStock` (true or false). Then make a list `shelf` of type `Part[]` with at least 3 parts, and print each one like `wheel costs 12`, with nothing after it.",
+      "code": "interface Part {\n  name: string;\n}\n\nconst shelf: Part[] = [];\n",
+      "check": "const shelf = get(\"shelf\");\nneed(Array.isArray(shelf) && shelf.length >= 3, \"Put at least 3 parts in shelf.\");\nneed(!problems(src + '\\nconst kitTest1: Part = { name: \"a\", price: 1, inStock: true };').length, \"Part needs a name, a price and inStock, and nothing else.\");\nneed(problems(src + '\\nconst kitTest2: Part = { name: \"a\", price: \"1\", inStock: true };').length > 0, \"price should be a number.\");\nfor (const p of shelf) need(lines.includes(`${p.name} costs ${p.price}`), `I can't see the line: ${p.name} costs ${p.price}`);",
+      "solution": "interface Part {\n  name: string;\n  price: number;\n  inStock: boolean;\n}\n\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12, inStock: true },\n  { name: \"motor\", price: 30, inStock: true },\n  { name: \"laser\", price: 99, inStock: false },\n];\n\nfor (const part of shelf) {\n  console.log(`${part.name} costs ${part.price}`);\n}",
+      "hints": [
+       "`{ name: \"wheel\", price: 12, inStock: true },`",
+       "`for (const part of shelf)` goes through them all."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Piece 2: can I have it?",
+      "id": "shop-2",
+      "text": "Write `buy(name, money)` that returns one of these four words:\n\n- `\"no such part\"` if it isn't on the shelf\n- `\"sold out\"` if it isn't in stock\n- `\"too expensive\"` if it costs more than the money\n- `\"yours\"` if all is well\n\nMake a type `Answer` for the four, and use it for what comes back.",
+      "carry": true,
+      "check": "const f = fn(\"buy\"), shelf = get(\"shelf\");\nconst ask = (n, m, want) => need(call(f, n, m) === want, `buy(\"${n}\", ${m}) should be ${want}. I got ${show(call(f, n, m))}.`);\nask(\"banana\", 999, \"no such part\");\nfor (const p of shelf) {\n  if (!p.inStock) { ask(p.name, 9999, \"sold out\"); continue; }\n  ask(p.name, p.price, \"yours\");\n  ask(p.name, p.price - 1, \"too expensive\");\n}\nneed(shelf.some(p => p.inStock) && shelf.some(p => !p.inStock), \"Have at least one part in stock and one sold out, so you can test both.\");\nneed(!problems(src + '\\nconst kitTest3: Answer[] = [\"no such part\", \"sold out\", \"too expensive\", \"yours\"];\\nconst kitTest4: Answer = buy(\"a\", 1);').length, \"Make a type called Answer with exactly those four, and use it for what comes back.\");\nneed(problems(src + '\\nconst kitTest5: Answer = \"maybe\";').length > 0, \"Answer should only allow the four words.\");",
+      "solution": "interface Part {\n  name: string;\n  price: number;\n  inStock: boolean;\n}\n\ntype Answer = \"no such part\" | \"sold out\" | \"too expensive\" | \"yours\";\n\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12, inStock: true },\n  { name: \"motor\", price: 30, inStock: true },\n  { name: \"laser\", price: 99, inStock: false },\n];\n\nfunction buy(name: string, money: number): Answer {\n  const part = shelf.find(p => p.name === name);\n  if (part === undefined) {\n    return \"no such part\";\n  }\n  if (!part.inStock) {\n    return \"sold out\";\n  }\n  if (part.price > money) {\n    return \"too expensive\";\n  }\n  return \"yours\";\n}\n\nfor (const part of shelf) {\n  console.log(`${part.name} costs ${part.price}`);\n}\nconsole.log(buy(\"motor\", 50));",
+      "hints": [
+       "Use `shelf.find(p => p.name === name)` and check for `undefined` first.",
+       "Go through the list in order. Each `if` returns straight away."
+      ],
+      "code": "interface Part {\n  name: string;\n  price: number;\n  inStock: boolean;\n}\n\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12, inStock: true },\n  { name: \"motor\", price: 30, inStock: true },\n  { name: \"laser\", price: 99, inStock: false },\n];\n\nfor (const part of shelf) {\n  console.log(`${part.name} costs ${part.price}`);\n}\n"
+     },
+     {
+      "kind": "code",
+      "title": "Piece 3: open the shop",
+      "id": "shop-3",
+      "text": "Start with 50 coins. Keep asking `What would you like? ` until the customer types `stop`.\n\nAfter each try, print the answer. When it's `\"yours\"`, take the price off the money. At the end, print what's left, like `You have 8 left`.\n\nYour shelf needs a `wheel` for 12 and a `motor` for 30, both in stock.",
+      "carry": true,
+      "check": "let r = run(\"wheel\", \"motor\", \"wheel\", \"stop\");\nneed(r.lines[r.lines.length - 1].endsWith(\"You have 8 left\"), `I bought a wheel and a motor, tried another wheel, and said stop. 50 - 12 - 30 is 8. I got: ${r.lines[r.lines.length - 1]}`);\nneed(r.out.includes(\"too expensive\"), \"With 8 coins left, a wheel should be too expensive.\");\nr = run(\"banana\", \"stop\");\nneed(r.out.includes(\"no such part\") && r.lines[r.lines.length - 1].endsWith(\"You have 50 left\"), \"I asked for a banana and then said stop. I want no such part, and 50 left.\");",
+      "solution": "interface Part {\n  name: string;\n  price: number;\n  inStock: boolean;\n}\n\ntype Answer = \"no such part\" | \"sold out\" | \"too expensive\" | \"yours\";\n\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12, inStock: true },\n  { name: \"motor\", price: 30, inStock: true },\n  { name: \"laser\", price: 99, inStock: false },\n];\n\nfunction buy(name: string, money: number): Answer {\n  const part = shelf.find(p => p.name === name);\n  if (part === undefined) {\n    return \"no such part\";\n  }\n  if (!part.inStock) {\n    return \"sold out\";\n  }\n  if (part.price > money) {\n    return \"too expensive\";\n  }\n  return \"yours\";\n}\n\nfor (const part of shelf) {\n  console.log(`${part.name} costs ${part.price}`);\n}\n\nlet money = 50;\nwhile (true) {\n  const wanted = prompt(\"What would you like? \");\n  if (wanted === \"stop\") {\n    break;\n  }\n  const answer = buy(wanted, money);\n  console.log(answer);\n  const part = shelf.find(p => p.name === wanted);\n  if (answer === \"yours\" && part !== undefined) {\n    money -= part.price;\n  }\n}\nconsole.log(`You have ${money} left`);",
+      "hints": [
+       "`while (true) {` with a `break;` when they type `stop`.",
+       "`buy` only gives an answer. To take off the price you need the part, so use `find` again. TypeScript will ask you to check it isn't `undefined`."
+      ],
+      "code": "interface Part {\n  name: string;\n  price: number;\n  inStock: boolean;\n}\n\ntype Answer = \"no such part\" | \"sold out\" | \"too expensive\" | \"yours\";\n\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12, inStock: true },\n  { name: \"motor\", price: 30, inStock: true },\n  { name: \"laser\", price: 99, inStock: false },\n];\n\nfunction buy(name: string, money: number): Answer {\n  const part = shelf.find(p => p.name === name);\n  if (part === undefined) {\n    return \"no such part\";\n  }\n  if (!part.inStock) {\n    return \"sold out\";\n  }\n  if (part.price > money) {\n    return \"too expensive\";\n  }\n  return \"yours\";\n}\n\nfor (const part of shelf) {\n  console.log(`${part.name} costs ${part.price}`);\n}\nconsole.log(buy(\"motor\", 50));\n"
+     }
+    ]
+   }
+  ]
+ }
+];

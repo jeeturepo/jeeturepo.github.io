@@ -498,7 +498,7 @@ def make_turtle():
 # ---------------------------------------------------------------- running
 
 HOME = os.path.join(tempfile.gettempdir(), "my-files")  # the learner's files, kept between runs
-before_run = {}  # what was there when the program first started
+BEFORE = HOME + "-before"  # a copy of them from when the program first started
 
 
 def read_files(folder):
@@ -513,16 +513,13 @@ def read_files(folder):
 
 def live_folder(first):
     """A program that asks for input is run again from the top, so its files must go back too."""
-    global before_run
     os.makedirs(HOME, exist_ok=True)
     if first:
-        before_run = read_files(HOME)
+        shutil.rmtree(BEFORE, ignore_errors=True)
+        shutil.copytree(HOME, BEFORE)
     else:
         shutil.rmtree(HOME, ignore_errors=True)
-        os.makedirs(HOME)
-        for name, data in before_run.items():
-            with open(os.path.join(HOME, name), "wb") as f:
-                f.write(data)
+        shutil.copytree(BEFORE, HOME)
     return HOME
 
 
@@ -588,11 +585,13 @@ def explain(e, src):
                 line = n
     raw = f"{kind}: {msg}" if msg else kind
     if isinstance(e, KeyboardInterrupt):
-        return dict(line=line, raw="", help="This ran for a long time without finishing, so I stopped it. Is there a loop that never ends?")
+        return dict(line=line, raw="", help="This went on and on, so I stopped it. Is there a loop or a list that never ends?")
     if isinstance(e, StopRun):
         return dict(line=None, raw="", help=msg)
     if isinstance(e, RobotCrash):
         return dict(line=line, raw="", help=msg)
+    if isinstance(e, MemoryError):
+        return dict(line=line, raw=raw, help="The program filled up all the memory. Is there a list that never stops growing?")
     h = ""
     low = msg.lower()
     if isinstance(e, TabError) or "unindent" in low:

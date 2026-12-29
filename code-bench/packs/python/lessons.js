@@ -6364,7 +6364,7 @@
         [
          [
           "in",
-          "Robot"
+          "class Robot"
          ]
         ],
         "",
@@ -6375,7 +6375,7 @@
         [
          [
           "in",
-          "Robot"
+          "class Robot"
          ]
         ],
         "",
@@ -6584,7 +6584,7 @@
         [
          [
           "in",
-          "Robot"
+          "class Robot"
          ]
         ],
         "",
@@ -6601,7 +6601,7 @@
         [
          [
           "in",
-          "Digger"
+          "class Digger"
          ]
         ],
         "",
@@ -7019,7 +7019,7 @@
       "kind": "code",
       "title": "Final challenge: explore without repeats",
       "id": "sets-4",
-      "text": "Drive the robot until it lands on a square it has **already been on**. Then stop and print `Loop found`. Use a set of `(x, y)` positions to remember.\n\nKeep your own `x` and `y`, starting at 0, 0. `turns` tells you which way to turn at the red corners: always right.",
+      "text": "Drive the robot until it lands on a square it has **already been on**. Then stop and print `Loop found`. Use a set of `(x, y)` positions to remember.\n\nKeep your own `x` and `y`, starting at 0, 0. At every red square, turn right.\n\n`dx, dy` is the way the robot faces: `1, 0` means right, so x goes up by 1. When the robot turns, change them too.",
       "world": "#######\n#>...r#\n#.###.#\n#.###.#\n#r...r#\n#######",
       "code": "import robot\n\nx, y = 0, 0\ndx, dy = 1, 0\nseen = {(x, y)}\n\nrobot.forward(1)\nx += dx\ny += dy\nprint(x, y)\n",
       "check": "need(lines and lines[-1].strip().lower().startswith(\"loop found\"), \"At the end, print Loop found.\")\nneed(world.at_start, \"The first square it meets twice is where it started. It should stop there.\")\nneed(world.moves == 14, f\"One time round is 14 moves. The robot made {world.moves}.\")\nneed(has(\"Set\") or calls(\"set\"), \"Use a set to remember the squares.\")\nw = run_world(\"#####\\n#>.r#\\n#.#.#\\n#r.r#\\n#####\")\nneed(w.error is None and w.world.moves == 8 and \"loop found\" in w.out.lower(), \"It works here, but not on a smaller track.\")",
@@ -7451,11 +7451,11 @@
       "title": "Read a robot's log",
       "id": "files-3",
       "text": "The program makes a log file. Read it, and print the **biggest** distance as a number.",
-      "code": "with open(\"distances.txt\", \"w\") as f:\n    f.write(\"42\\n17\\n88\\n5\\n\")\n",
-      "check": "need(88 in numbers(out), f\"The biggest distance is 88. You printed: {out.strip() or 'nothing'}\")\nneed(\"88\" not in code.replace(\"42\\\\n17\\\\n88\\\\n5\", \"\"), \"Find it from the file, not by typing 88.\")\nneed(calls(\"open\") and code.count(\"open(\") >= 2, \"Open the file again to read it.\")",
-      "solution": "with open(\"distances.txt\", \"w\") as f:\n    f.write(\"42\\n17\\n88\\n5\\n\")\n\nwith open(\"distances.txt\") as f:\n    readings = [int(line) for line in f]\nprint(max(readings))",
+      "code": "with open(\"distances.txt\", \"w\") as f:\n    f.write(\"42\\n17\\n88\\n9\\n\")\n",
+      "check": "need(88 in numbers(out), f\"The biggest distance is 88. You printed: {out.strip() or 'nothing'}\")\nneed(\"88\" not in code.replace(\"42\\\\n17\\\\n88\\\\n9\", \"\"), \"Find it from the file, not by typing 88.\")\nneed(code.count(\"open(\") >= 2 or \"read_text\" in code, \"Open the file again to read it.\")",
+      "solution": "with open(\"distances.txt\", \"w\") as f:\n    f.write(\"42\\n17\\n88\\n9\\n\")\n\nwith open(\"distances.txt\") as f:\n    readings = [int(line) for line in f]\nprint(max(readings))",
       "hints": [
-       "Text `\"5\"` is bigger than text `\"42\"`, because text is compared letter by letter. Turn each line into a number.",
+       "Text `\"9\"` is bigger than text `\"88\"`, because text is compared letter by letter. Turn each line into a number.",
        "Keep the biggest so far as you loop over the lines, or build a list and use `max()`."
       ]
      },
@@ -7478,7 +7478,7 @@
       "id": "files-5",
       "text": "Write two functions for a game:\n\n- `save(scores)` writes a dictionary to `scores.json`\n- `load()` reads it back. If there's no file yet, it returns `{}`\n\n`open` raises `FileNotFoundError` when the file isn't there.",
       "code": "import json\n\ndef save(scores):\n    pass\n\ndef load():\n    return {}\n\nsave({\"Ash\": 12})\nprint(load())\n",
-      "check": "r = run_src(parts(\"save\", \"load\"), tail=\"result = load()\")\nneed(r.error is None, \"With no file yet, load() crashed. Catch FileNotFoundError and return {}.\")\nneed(r.ns.get(\"result\") == {}, \"With no file yet, load() should return {}.\")\nr = run_src(parts(\"save\", \"load\"), tail=\"save({'Bit': 30, 'Cog': [1, 2]})\\nresult = load()\\nsave({'Dot': 1})\\nresult2 = load()\")\nneed(r.error is None, f\"I saved some scores and loaded them, and it crashed. {r.error and r.error['raw']}\")\nneed(r.ns[\"result\"] == {\"Bit\": 30, \"Cog\": [1, 2]}, f\"I saved Bit and Cog and got back {r.ns['result']}.\")\nneed(r.ns[\"result2\"] == {\"Dot\": 1}, \"Saving again should replace the old scores.\")\nneed(\"scores.json\" in r.files, \"Use a file called scores.json.\")",
+      "check": "r = run_src(parts(\"save\", \"load\"), tail=\"result = load()\")\nneed(r.error is None, f\"With no file yet, load() crashed. Catch FileNotFoundError and return {{}}. {r.error and r.error['raw']}\")\nneed(r.ns.get(\"result\") == {}, \"With no file yet, load() should return {}.\")\nr = run_src(parts(\"save\", \"load\"), tail=\"save({'Bit': 30, 'Cog': [1, 2]})\\nresult = load()\\nsave({'Dot': 1})\\nresult2 = load()\")\nneed(r.error is None, f\"I saved some scores and loaded them, and it crashed. {r.error and r.error['raw']}\")\nneed(r.ns[\"result\"] == {\"Bit\": 30, \"Cog\": [1, 2]}, f\"I saved Bit and Cog and got back {r.ns['result']}.\")\nneed(r.ns[\"result2\"] == {\"Dot\": 1}, \"Saving again should replace the old scores.\")\nneed(\"scores.json\" in r.files, \"Use a file called scores.json.\")",
       "solution": "import json\n\ndef save(scores):\n    with open(\"scores.json\", \"w\") as f:\n        f.write(json.dumps(scores))\n\ndef load():\n    try:\n        with open(\"scores.json\") as f:\n            return json.loads(f.read())\n    except FileNotFoundError:\n        return {}\n\nsave({\"Ash\": 12})\nprint(load())",
       "hints": [
        "`f.write(json.dumps(scores))` saves. `json.loads(f.read())` loads.",
@@ -8000,7 +8000,7 @@
       "id": "search-3",
       "text": "Now the fast way. Write `binary(nums, want)` for a sorted list. It returns the position, or -1.\n\nI'll give it a list of 1000 numbers and count how often it looks. More than 25 looks is too slow.",
       "code": "def binary(nums, want):\n    low = 0\n    high = len(nums) - 1\n    return -1\n\nprint(binary([3, 8, 15, 21, 40], 21))\n",
-      "check": "class Counted(list):\n    looks = 0\n    def __getitem__(self, i):\n        Counted.looks += 1\n        if isinstance(i, slice): Counted.looks += len(range(*i.indices(len(self))))\n        return list.__getitem__(self, i)\n    def __iter__(self):\n        for x in list.__iter__(self):\n            Counted.looks += 1\n            yield x\n    def index(self, *a): Counted.looks += 999; return list.index(self, *a)\n    def __contains__(self, x): Counted.looks += 999; return list.__contains__(self, x)\nf = fn(\"binary\")\nfor a, w in [(([3,8,15,21,40],21),3),(([3,8,15,21,40],3),0),(([3,8,15,21,40],40),4),(([3,8,15,21,40],9),-1),(([],1),-1),(([5],5),0)]:\n    need(call(f, *a) == w, f\"binary{a} should be {w}, not {call(f, *a)}.\")\nnums = Counted(range(0, 3000, 3))\nCounted.looks = 0\ngot = f(nums, 2997)\nneed(got == 999, f\"In a list of 1000 numbers, the last one is at 999. I got {got}.\")\nneed(Counted.looks <= 45, f\"It found the number, but looked {Counted.looks} times. Halve the list each time.\")",
+      "check": "class Counted(list):\n    looks = 0\n    def __getitem__(self, i):\n        Counted.looks += 1\n        if isinstance(i, slice): Counted.looks += len(range(*i.indices(len(self))))\n        return list.__getitem__(self, i)\n    def __iter__(self):\n        for x in list.__iter__(self):\n            Counted.looks += 1\n            yield x\n    def index(self, *a): Counted.looks += 999; return list.index(self, *a)\n    def __contains__(self, x): Counted.looks += 999; return list.__contains__(self, x)\nf = fn(\"binary\")\nfor a, w in [(([3,8,15,21,40],21),3),(([3,8,15,21,40],3),0),(([3,8,15,21,40],40),4),(([3,8,15,21,40],9),-1),(([],1),-1),(([5],5),0)]:\n    need(call(f, *a) == w, f\"binary{a} should be {w}, not {call(f, *a)}.\")\nnums = Counted(range(0, 3000, 3))\nCounted.looks = 0\ngot = f(nums, 2997)\nneed(got == 999, f\"In a list of 1000 numbers, the last one is at 999. I got {got}.\")\nneed(Counted.looks <= 45, f\"It found the number, but looked {Counted.looks} times. Halve what's left each time, by moving low and high. Copying part of the list counts as looking at it.\")",
       "solution": "def binary(nums, want):\n    low = 0\n    high = len(nums) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == want:\n            return mid\n        if nums[mid] < want:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\nprint(binary([3, 8, 15, 21, 40], 21))",
       "hints": [
        "Loop while `low <= high`, and look at `mid = (low + high) // 2`.",
@@ -9476,7 +9476,7 @@
       "id": "generators-4",
       "text": "Join generators like pipes, and data flows through one value at a time. Real sensor code works like this.\n\n- `clean(readings)` yields only the readings that aren't -1\n- `changes(readings)` yields the difference between each reading and the one before it\n\nSo `changes(clean([10, 12, -1, 9]))` gives 2, then -3. Both must work with endless input too.",
       "code": "def clean(readings):\n    for r in readings:\n        yield r\n\ndef changes(readings):\n    for r in readings:\n        yield r\n\nfor c in changes(clean([10, 12, -1, 9])):\n    print(c)\n",
-      "check": "c, d = fn(\"clean\"), fn(\"changes\")\nneed(take(call(c, [5, -1, -1, 6]), 50) == [5, 6], \"clean([5, -1, -1, 6]) should give 5 and 6.\")\ngot = take(call(d, [10, 12, 9]), 50)\nneed(got == [2, -3], f\"changes([10, 12, 9]) should give 2 and -3. I got {got}.\")\nneed(take(call(d, []), 50) == [], \"changes([]) should give nothing.\")\ndef forever():\n    n = 0\n    while True:\n        yield n\n        n += 2\ng = d(c(forever()))\nneed(hasattr(g, \"__next__\"), \"Use yield in both functions, so that nothing waits for the whole list.\")\nneed(take(g, 5) == [2, 2, 2, 2, 2], \"With endless input, it should still give one change at a time.\")",
+      "check": "c, d = fn(\"clean\"), fn(\"changes\")\nneed(take(call(c, [5, -1, -1, 6]), 50) == [5, 6], \"clean([5, -1, -1, 6]) should give 5 and 6.\")\ngot = take(call(d, [10, 12, 9]), 50)\nneed(got == [2, -3], f\"changes([10, 12, 9]) should give 2 and -3. I got {got}.\")\nneed(take(call(d, [0, 5]), 50) == [5], \"changes([0, 5]) should give 5. A reading of 0 is still a reading.\")\nneed(take(call(d, []), 50) == [], \"changes([]) should give nothing.\")\ndef forever():\n    n = 0\n    while True:\n        yield n\n        n += 2\ng = d(c(forever()))\nneed(hasattr(g, \"__next__\"), \"Use yield in both functions, so that nothing waits for the whole list.\")\nneed(take(g, 5) == [2, 2, 2, 2, 2], \"With endless input, it should still give one change at a time.\")",
       "solution": "def clean(readings):\n    for r in readings:\n        if r != -1:\n            yield r\n\ndef changes(readings):\n    last = None\n    for r in readings:\n        if last is not None:\n            yield r - last\n        last = r\n\nfor c in changes(clean([10, 12, -1, 9])):\n    print(c)",
       "hints": [
        "In `changes`, remember the last reading in a variable that starts as `None`.",
@@ -9518,7 +9518,7 @@
          ]
         ],
         "",
-        "Press the button once. The first value landed in a."
+        "Press the button once."
        ],
        [
         2,
@@ -9582,7 +9582,7 @@
          ]
         ],
         "",
-        "Back on this line, now that the function has finished."
+        "The function has paused. Its first value landed in a."
        ],
        [
         9,
@@ -9597,7 +9597,7 @@
          ]
         ],
         "",
-        "And again."
+        "Press it again."
        ],
        [
         5,
@@ -9665,7 +9665,7 @@
          ]
         ],
         "",
-        "Back on this line, now that the function has finished."
+        "The second value landed in b."
        ],
        [
         10,
@@ -9717,7 +9717,7 @@
       "id": "decorators-2",
       "text": "Put functions in a dictionary and you can choose one by name. Finish `calculate(a, sign, b)` for `+`, `-` and `*`, using the dictionary and no `if`.",
       "code": "def add(a, b):\n    return a + b\n\ntools = {\"+\": add}\n\ndef calculate(a, sign, b):\n    return tools[\"+\"](a, b)\n\nprint(calculate(6, \"+\", 2))\n",
-      "check": "f = fn(\"calculate\")\nfor a, w in [((6,\"+\",2),8),((6,\"-\",2),4),((6,\"*\",2),12)]:\n    need(call(f, *a) == w, f\"calculate{a} should be {w}, not {call(f, *a)}.\")\nneed(not has(\"If\", \"IfExp\", \"Match\"), \"It works. Now do it without any if.\")",
+      "check": "f = fn(\"calculate\")\nfor a, w in [((6,\"+\",2),8),((6,\"-\",2),4),((6,\"*\",2),12),((7,\"-\",9),-2),((5,\"*\",5),25)]:\n    need(call(f, *a) == w, f\"calculate{a} should be {w}, not {call(f, *a)}.\")\nneed(not has(\"If\", \"IfExp\", \"Match\"), \"It works. Now do it without any if.\")",
       "solution": "def add(a, b):\n    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef times(a, b):\n    return a * b\n\ntools = {\"+\": add, \"-\": subtract, \"*\": times}\n\ndef calculate(a, sign, b):\n    return tools[sign](a, b)\n\nprint(calculate(6, \"+\", 2))",
       "hints": [
        "Write `subtract` and `times`, and add them to `tools`. No brackets after their names.",
@@ -10032,7 +10032,7 @@
       "id": "design-1",
       "text": "Give `Robot` a `__str__` so that `print(r)` shows `Ash (80%)`.",
       "code": "class Robot:\n    def __init__(self, name, battery):\n        self.name = name\n        self.battery = battery\n\nr = Robot(\"Ash\", 80)\nprint(r)\n",
-      "check": "got = call(str, call(fn(\"Robot\"), \"Bit\", 5))\nneed(got == \"Bit (5%)\", f\"For a robot called Bit with battery 5, I want Bit (5%). I got {got}\")",
+      "check": "bit = call(fn(\"Robot\"), \"Bit\", 5)\nneed(\"__str__\" in vars(type(bit)), \"Add a method called __str__ to Robot.\")\ngot = call(bit.__str__)\nneed(got is not None, \"__str__ must return the text, not print it.\")\nneed(got == \"Bit (5%)\", f\"For a robot called Bit with battery 5, I want Bit (5%). I got {got}\")",
       "solution": "class Robot:\n    def __init__(self, name, battery):\n        self.name = name\n        self.battery = battery\n\n    def __str__(self):\n        return f\"{self.name} ({self.battery}%)\"\n\nr = Robot(\"Ash\", 80)\nprint(r)",
       "hints": [
        "`def __str__(self):` must **return** the text, not print it."
@@ -10083,7 +10083,7 @@
         [
          [
           "in",
-          "Point"
+          "class Point"
          ]
         ],
         "",
@@ -10094,7 +10094,7 @@
         [
          [
           "in",
-          "Point"
+          "class Point"
          ]
         ],
         "",
@@ -10105,7 +10105,7 @@
         [
          [
           "in",
-          "Point"
+          "class Point"
          ]
         ],
         "",
@@ -10376,7 +10376,7 @@
         [
          [
           "in",
-          "Motor"
+          "class Motor"
          ]
         ],
         "",
@@ -10393,7 +10393,7 @@
         [
          [
           "in",
-          "Robot"
+          "class Robot"
          ]
         ],
         "",
@@ -10404,7 +10404,7 @@
         [
          [
           "in",
-          "Robot"
+          "class Robot"
          ]
         ],
         "",
@@ -12051,7 +12051,7 @@
       "kind": "code",
       "title": "Piece 3: the report",
       "id": "logs-3",
-      "text": "Write `first_alarm(rows, limit)`. It returns the time and motor of the first reading **above** the limit, like `(\"09:30\", \"right\")`, or `None` if there isn't one.\n\nThen write a file `report.txt` that says which motor failed and when. You solved the case.",
+      "text": "Write `first_alarm(rows, limit)`. It returns the time and motor of the first reading **above** the limit, like `(\"09:30\", \"right\")`, or `None` if there isn't one.\n\nA motor shouldn't go above 60. So use your function with a limit of 60, and write a file `report.txt` that says which motor failed and when. You solved the case.",
       "carry": true,
       "check": "f = fn(\"first_alarm\")\nrows = [{\"time\": \"1\", \"motor\": \"a\", \"temp\": 60}, {\"time\": \"2\", \"motor\": \"b\", \"temp\": 61}, {\"time\": \"3\", \"motor\": \"a\", \"temp\": 99}]\ngot = call(f, rows, 60)\nneed(got is not None and tuple(got) == (\"2\", \"b\"), f\"With limit 60 and readings 60, 61, 99, the first alarm is the 61. I got {got}.\")\nneed(call(f, rows, 100) is None, \"If nothing is above the limit, return None.\")\nr = run_src(src)\nneed(\"report.txt\" in r.files, \"Write a file called report.txt.\")\nneed(\"right\" in r.files[\"report.txt\"] and \"09:30\" in r.files[\"report.txt\"], \"The report should name the motor and the time. With a limit of 60, that's the right motor at 09:30.\")",
       "solution": "with open(\"night.csv\", \"w\") as f:\n    f.write(\"\"\"09:10,left,41\n09:10,right,40\n09:20,left,44\n09:20,right,58\n09:30,left,43\n09:30,right,81\n09:40,left,45\n09:40,right,97\n\"\"\")\n\ndef read_log(name):\n    rows = []\n    with open(name) as f:\n        for line in f:\n            time, motor, temp = line.strip().split(\",\")\n            rows.append({\"time\": time, \"motor\": motor, \"temp\": int(temp)})\n    return rows\n\ndef first_alarm(rows, limit):\n    for row in rows:\n        if row[\"temp\"] > limit:\n            return row[\"time\"], row[\"motor\"]\n    return None\n\ntime, motor = first_alarm(read_log(\"night.csv\"), 60)\nwith open(\"report.txt\", \"w\") as f:\n    f.write(f\"The {motor} motor got too hot at {time}.\\n\")\nprint(open(\"report.txt\").read())",

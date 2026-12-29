@@ -170,10 +170,11 @@ function learn(pack, topics, topicId, n = 0) {
       const row = rows[at - 1], lines = d.querySelectorAll('.walk .code div'), printed = rows.slice(0, at).map(r => r[2]).join('');
       lines.forEach((l, i) => l.classList.toggle('now', !!row && i + 1 === row[0]));
       if (row) { const l = lines[row[0] - 1], p = $('.walk .code', d); if (p.scrollHeight > p.clientHeight) p.scrollTop = l.offsetTop - p.clientHeight / 2; }
+      if (at) $('.walk', d).scrollIntoView({block: 'nearest'});
       const inside = r => r?.[1].find(b => b[0] === 'in')?.[1], place = inside(row);
       const old = Object.fromEntries(rows.slice(0, Math.max(0, at - 1)).findLast(r => inside(r) === place)?.[1] || []);
       $('.boxes', d).innerHTML = `<p class="say">${row ? inline(row[3] || (row[2] ? 'It prints.' : 'This line runs.')) : 'Press Next line and watch what each line does.'}</p>
-        ${place ? `<p class="place">Inside ${esc(place)}()</p>` : ''}<div class="vars">${(row?.[1] || []).filter(b => b[0] !== 'in').map(([k, v]) => `<div class="${old[k] !== v ? 'fresh' : ''}${k === 'gives back' ? ' ret' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+        ${place ? `<p class="place">${place.startsWith('class ') ? `Reading the ${esc(place)}` : `Inside ${esc(place)}()`}</p>` : ''}<div class="vars">${(row?.[1] || []).filter(b => b[0] !== 'in').map(([k, v]) => `<div class="${old[k] !== v ? 'fresh' : ''}${k === 'gives back' ? ' ret' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
         ${rows.some(r => r[2]) ? `<div class="printed"><b>Printed so far</b><pre>${esc(printed)}</pre></div>` : ''}`;
       $('#prev', d).disabled = !at; $('#next', d).disabled = at >= rows.length; $('#next', d).textContent = at ? 'Next line' : 'Start'; $('.count', d).textContent = at ? `${at} of ${rows.length}` : '';
     };
@@ -204,7 +205,7 @@ function home(pack, areas) {
       <button class="off" data-s="${off.s}">${offText()}</button></nav>
     <div class="top"><div><h1>${fresh ? `Pick a piece of ${esc(pack.name)}` : next ? `Next up: ${esc(next.title)}` : 'You finished everything'}</h1>
       <p>${fresh ? 'Every topic is open. Start where you like and skip what you know.' : next ? esc(next.blurb) : 'Try the playground and build something of your own.'}</p>
-      <div class="row">${fresh && tested ? `<button class="big" data-go="#/${pack.id}/quick">Find my starting point</button><button class="big ghost" data-go="#/${pack.id}/play">Playground</button>`
+      <div class="row">${fresh && tested ? `<button class="big" data-go="#/${pack.id}/quick">Find my starting point</button><button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}`
         : `${next ? `<button class="big" data-go="#/${pack.id}/${next.id}/${at + 1}">${p.last === next.id ? 'Carry on' : 'Start'}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}${tested ? `<button class="big ghost" data-go="#/${pack.id}/quick">Quick check</button>` : ''}`}</div></div>
       <canvas id="demo" aria-hidden="true"></canvas></div></header>
     ${ipad && !standalone && off.s !== 'na' ? `<aside class="tip"><b>Put it on your Home Screen to use it offline.</b> Tap Share, then Add to Home Screen. Open it from the new icon once while you're online, and wait for "Works offline".</aside>` : ''}
