@@ -1,6 +1,6 @@
 # Runs a learner's program inside Pyodide and checks it. Talks to the page through
 # two functions the worker provides: kit_emit(text) and kit_need(prompt).
-import ast, builtins, copy, io, json, math, random, sys, time, traceback, types
+import ast, builtins, copy, io, json, math, random, re, sys, time, traceback, types
 
 import js
 
@@ -63,6 +63,8 @@ class Run:
         pass
 
     def event(self, *e):
+        if any(isinstance(v, float) and not math.isfinite(v) for v in e):
+            raise ValueError("that number is too big to draw")
         self.events.append(e)
         if len(self.events) > MAX_EVENTS:
             raise StopRun("That's a lot of moves, so I stopped it. Is there a loop that never ends?")
@@ -540,7 +542,15 @@ def explain(e, src):
              if "expected an indented" in low else
              "This line has extra spaces at the start. Take them away.")
     elif isinstance(e, SyntaxError):
-        if "expected ':'" in low:
+        words = (src.split("\n")[line - 1] if line and line <= src.count("\n") + 1 else "").split()
+        first = words[0].rstrip(":") if words else ""
+        if first == "else" and words[1:2] == ["if"]:
+            h = "In Python, else if is one short word: elif."
+        elif first != first.lower() and first.lower() in ("if", "for", "while", "else", "elif", "def", "class", "return", "import", "print", "try"):
+            h = f"Python cares about capital letters. Write {first.lower()}, not {first}."
+        elif "missing parentheses" in low:
+            h = "print needs brackets round what you want to show, like print(\"hello\")."
+        elif "expected ':'" in low:
             h = "A colon : is missing at the end of this line."
         elif "never closed" in low:
             h = "A bracket was opened on this line but never closed."
@@ -627,6 +637,24 @@ def check_step(src, r, check, world):
             x.chunks.append("(nothing)")
         return x
 
+    code = ast.unparse(tree)  # the program without its comments
+
+    def numbers(text):
+        return [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", text)]
+
+    def with_values(**values):
+        """Runs the program with some of its starting variables set to other values."""
+        t, left = ast.parse(src), dict(values)
+        for n in t.body:
+            if isinstance(n, ast.Assign) and len(n.targets) == 1 and getattr(n.targets[0], "id", None) in left:
+                n.value = ast.parse(repr(left.pop(n.targets[0].id)), mode="eval").body
+        if left:
+            raise CheckFail(f"Keep a line near the top that sets {next(iter(left))}, so I can try other values.")
+        x = run_src(ast.unparse(ast.fix_missing_locations(t)))
+        if x.error:
+            raise CheckFail(f"I tried {', '.join(f'{k} = {v!r}' for k, v in values.items())} and it crashed. {x.error['raw'] or x.error['help']}")
+        return x
+
     def parts_only():
         keep = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom, ast.FunctionDef, ast.ClassDef))
                 or isinstance(n, ast.Assign) and not any(isinstance(c, ast.Call) for c in ast.walk(n))]
@@ -669,15 +697,20 @@ def check_step(src, r, check, world):
         has=lambda *k: any(type(n).__name__ in k for n in ast.walk(tree)),
         calls=lambda *k: any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) in k or getattr(n.func, "attr", None) in k)
                              for n in ast.walk(tree)),
-        out=r.out, lines=r.lines, ns=r.ns, src=src, world=r.world, segments=r.segs, closed=r.closed, headings=r.starts,
+        code=code, numbers=numbers, with_values=with_values, out=r.out, lines=r.lines, ns=r.ns, src=src, world=r.world, segments=r.segs, closed=r.closed, headings=r.starts,
     )
     try:
         exec(compile(check, "check", "exec"), env)
     except CheckFail as e:
         return str(e)
+    except AttributeError as e:
+        thing = e.obj.__name__ if isinstance(e.obj, type) else type(e.obj).__name__
+        return f"Not quite yet. I looked for {e.name} in {thing} and it isn't there."
+    except KeyError as e:
+        return f"Not quite yet. I looked for {e} and couldn't find it."
     except Exception as e:
         # A check tripped over something unexpected in the learner's program.
-        return f"Not quite yet. ({type(e).__name__}: {e})"
+        return f"Not quite yet. Something isn't the kind of value I expected. ({e})"
     return None
 
 

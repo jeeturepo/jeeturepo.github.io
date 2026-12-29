@@ -39,38 +39,41 @@ const finished = (p, t) => p.known[t.id] || p.done[t.steps.at(-1).id] || t.steps
 let off = {s: 'none'};
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const ipad = /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const offText = () => off.s === 'saved' ? 'Works offline' : off.s === 'saving' ? `Saving for offline ${Math.floor(off.part * 100)}%` : off.s === 'update' ? 'Update ready' : off.s === 'na' ? 'Online only here' : 'Not saved for offline yet';
+const offText = () => off.s === 'saved' ? 'Works offline' : off.s === 'saving' ? `Saving for offline ${Math.floor(off.part * 100)}%` : off.s === 'update' ? 'Update ready' : off.s === 'na' ? 'Online only here' : off.s === 'none' ? 'Checking offline copy' : 'Not saved for offline. Tap to retry';
 const showOff = o => { off = {...off, ...o}; document.querySelectorAll('.off').forEach(e => { e.textContent = offText(); e.dataset.s = off.s; }); };
 if ('serviceWorker' in navigator) {
   const sw = navigator.serviceWorker; let had = !!sw.controller;
   sw.addEventListener('message', ({data}) => {
     if (data.t === 'saving' && off.s !== 'saved' && off.s !== 'update') showOff({s: 'saving', part: data.part});
     if (data.t === 'saved' && off.s !== 'update') showOff({s: 'saved'});
-    if (data.t === 'unsaved' && off.s !== 'update') showOff({s: 'none'});
+    if (data.t === 'unsaved' && off.s !== 'update') showOff({s: 'failed'});
   });
   sw.addEventListener('controllerchange', () => { if (had) { flushSave(); location.reload(); } had = true; });
-  sw.register('sw.js').then(reg => {
+  let seenReg;
+  off.retry = () => sw.register('sw.js').then(reg => {
     if (reg.active) reg.active.postMessage('check');
+    if (reg === seenReg) return; seenReg = reg;
     const waiting = () => reg.waiting && reg.active && (off.reg = reg, showOff({s: 'update'}));
     waiting();
-    reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); if (w.state === 'redundant' && !reg.active) showOff({s: 'none'}); }); });
+    reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); if (w.state === 'redundant' && !reg.active) showOff({s: 'failed'}); }); });
   }).catch(() => { showOff({s: 'na'}); document.querySelector('.tip')?.remove(); });
+  off.retry();
   navigator.storage?.persist?.().catch(() => {});
 }
 else off.s = 'na';
-document.addEventListener('click', e => { if (e.target.closest('.off') && off.s === 'update') off.reg.waiting.postMessage('update'); });
+document.addEventListener('click', e => { if (!e.target.closest('.off')) return; if (off.s === 'update') off.reg.waiting.postMessage('update'); if (off.s === 'failed') { showOff({s: 'saving', part: 0}); off.retry(); } });
 
 /* ---------- moving around ---------- */
 let leave = [];
 const go = h => { if (location.hash === h) route(); else location.hash = h; };
 addEventListener('hashchange', route);
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-const fit = () => { const v = visualViewport; document.documentElement.style.setProperty('--h', (v ? v.height : innerHeight) + 'px'); if (v && $('.work')) scrollTo(0, 0); };
+const fit = () => { const v = visualViewport; document.documentElement.style.setProperty('--h', (v ? v.height : innerHeight) + 'px'); document.body.classList.toggle('typing', !!v && v.height < innerHeight * .78); if (v && $('.work')) scrollTo(0, 0); };
 visualViewport?.addEventListener('resize', fit); addEventListener('resize', fit); fit();
 
 async function route() {
   leave.forEach(f => f()); leave = [];
-  document.body.className = '';
+  document.body.className = ''; fit();
   if (!db.open) return gate();
   if (!me()) return people(true);
   const [, a, b, c] = location.hash.split('/');
@@ -179,7 +182,7 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
   const q = s => $(s, host) || $(s, stageBox) || (s === '.stage' ? stageBox : null), pre = q('.term pre'), form = q('.ask'), state = q('.state'), stage = new Stage(q('canvas'));
   if (world) stage.map(world);
   let token = 0, slow;
-  const say = () => { state.textContent = eng.state === 'loading' ? `Starting ${pack.name}` : eng.state === 'broken' ? `${pack.name} could not start` : ''; };
+  let wait; const say = () => { clearTimeout(wait); if (eng.state === 'loading') wait = setTimeout(() => { state.textContent = `Still starting ${pack.name}. If this lasts, connect to the internet and open the app again.`; }, 15000); state.textContent = eng.state === 'loading' ? `Starting ${pack.name}` : eng.state === 'broken' ? `${pack.name} could not start` : ''; };
   eng.onstate = () => { if (!q('.stop').hidden || eng.state !== 'ready') say(); else say(); }; say();
   const busy = on => { q('.run').hidden = on; q('.stop').hidden = !on; clearTimeout(slow); if (on) slow = setTimeout(() => { if (eng.state === 'ready') state.textContent = 'Still going. If it looks stuck, press Stop.'; }, 6000); else say(); };
   async function run() {
@@ -192,7 +195,7 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
       const res = await eng.run({code, inputs, seed, world, check}, t => { if (my !== token) return; if (first) { pre.textContent = ''; first = false; } pre.textContent += t; pre.scrollTop = 1e9; });
       if (my !== token) return;
       busy(false);
-      if (res.broken) { q('.verdict').innerHTML = `<div class="bad"><b>${esc(pack.name)} could not start on this device.</b><p>Close the app and open it again. If it keeps happening, update iPadOS.</p><p class="raw">${esc(eng.why || '')}</p></div>`; return; }
+      if (res.broken) { q('.verdict').innerHTML = `<div class="bad"><b>${esc(pack.name)} could not start on this device.</b><p>Connect to the internet and open the app again, so it can fetch anything that's missing. If it keeps happening, update iPadOS.</p><p class="raw">${esc(eng.why || '')}</p></div>`; return; }
       if (res.stopped) { q('.verdict').innerHTML = '<div class="note"><b>Stopped.</b></div>'; return; }
       if (res.events?.length || world) {
         q('.stage').hidden = false; q('.skip').hidden = (res.events.length - seen) < 12;
@@ -221,13 +224,13 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
   q('.run').onclick = run;
   q('.stop').onclick = () => eng.stop();
   q('.skip').onclick = () => stage.finish();
-  leave.push(() => { token++; eng.stop(); eng.onstate = () => {}; clearTimeout(slow); stage.close(); });
+  leave.push(() => { token++; eng.stop(); eng.onstate = () => {}; clearTimeout(slow); clearTimeout(wait); stage.close(); });
   return {run, clear() { q('.verdict').innerHTML = ''; }};
 }
 
 /* ---------- one topic, step by step ---------- */
 function work(pack, areas, t, n) {
-  document.body.className = 'fixed';
+  document.body.className = 'fixed'; fit();
   const p = prog(pack.id), s = t.steps[n], base = `#/${pack.id}/${t.id}/`, final = n === t.steps.length - 1;
   p.last = t.id; save();
   const all = topicsOf(areas), after = all.slice(all.findIndex(x => x.id === t.id) + 1).find(x => !finished(p, x)) || all.find(x => x.id !== t.id && !finished(p, x));
@@ -289,7 +292,6 @@ function work(pack, areas, t, n) {
   const before = s.carry && p.code[t.steps[n - 1].id], start = before || s.code;
   box.innerHTML = '<div class="scroll"><div class="edbox"></div><div class="benchbox"></div><button class="quiet" id="reset">Start this piece again</button></div>';
   const ed = makeEditor($('.edbox'), pack, p.code[s.id] ?? start, v => { p.code[s.id] = v; save(); });
-  if (s.carry) p.code[s.id] ??= start;
   const b = bench(pack, $('.benchbox'), {world: s.world, stageAt: s.world && $('.map'), check: s.check, getCode: ed.get, onresult: (res, v) => { onresult(res, v); if (res.checked && !res.fail) p.code[s.id] = ed.get(); }, ed});
   ed.onrun = b.run;
   const rs = $('#reset'); let armed;
@@ -298,7 +300,7 @@ function work(pack, areas, t, n) {
 
 /* ---------- playground ---------- */
 function playground(pack) {
-  document.body.className = 'fixed';
+  document.body.className = 'fixed'; fit();
   const p = prog(pack.id), kinds = pack.playground;
   const add = (name, code) => { const f = {id: Date.now().toString(36), name, code}; p.files.unshift(f); save(); return f; };
   let f = p.files.find(x => x.id === p.file) || p.files[0] || add('My first program', Object.values(kinds)[0]);

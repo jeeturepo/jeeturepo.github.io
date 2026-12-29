@@ -1,28 +1,34 @@
 // Saves every file on the device, so the app opens with no connection.
 // Files are stored under their content hash: a new version downloads only what changed,
 // and a download that was cut off carries on where it stopped.
-const FILES = {"app.js": ["92f2e5402ae5", 27599], "editor.js": ["833d3f84cb87", 6463], "engine.js": ["36f740e6e231", 1513], "fonts/LICENSE-jetbrains-mono.txt": ["b2fe5e898759", 4399], "fonts/LICENSE-lexend.txt": ["5da8505887d0", 4436], "fonts/jetbrains-mono-latin-wght-normal.woff2": ["71994b58182d", 39540], "fonts/lexend-latin-wght-normal.woff2": ["303a46296ab6", 41644], "icon-180.png": ["c5c7d3a0fc32", 4904], "icon-192.png": ["0b76a43a1840", 5337], "icon-512.png": ["59a1afa570aa", 16663], "index.html": ["d7a91ba20a8d", 898], "manifest.webmanifest": ["720d40703387", 311], "packs/python/lessons.js": ["41b0b5c6e79b", 112067], "packs/python/pyodide/pyodide-lock.json": ["cb18729b18db", 129150], "packs/python/pyodide/pyodide.asm.js": ["8bd8175d6b97", 1255688], "packs/python/pyodide/pyodide.asm.wasm": ["92160102d09f", 10105545], "packs/python/pyodide/pyodide.js": ["11394774b02f", 14913], "packs/python/pyodide/python_stdlib.zip": ["cb5f8d7eae38", 2360738], "packs/python/runner.py": ["65d17c18a745", 23267], "packs/python/worker.js": ["2195018b0937", 801], "packs.js": ["cc46f8ba225d", 1289], "stage.js": ["ea972f24f1e6", 8794], "style.css": ["498b5619650e", 10973]};
+const FILES = {"app.js": ["1a142a5ce982", 28187], "editor.js": ["5e4f3e170142", 6654], "engine.js": ["36f740e6e231", 1513], "fonts/LICENSE-jetbrains-mono.txt": ["b2fe5e898759", 4399], "fonts/LICENSE-lexend.txt": ["5da8505887d0", 4436], "fonts/jetbrains-mono-latin-wght-normal.woff2": ["71994b58182d", 39540], "fonts/lexend-latin-wght-normal.woff2": ["303a46296ab6", 41644], "icon-180.png": ["c5c7d3a0fc32", 4904], "icon-192.png": ["0b76a43a1840", 5337], "icon-512.png": ["59a1afa570aa", 16663], "index.html": ["d7a91ba20a8d", 898], "manifest.webmanifest": ["720d40703387", 311], "packs/python/lessons.js": ["4876a37c3579", 114752], "packs/python/pyodide/pyodide-lock.json": ["cb18729b18db", 129150], "packs/python/pyodide/pyodide.asm.js": ["8bd8175d6b97", 1255688], "packs/python/pyodide/pyodide.asm.wasm": ["92160102d09f", 10105545], "packs/python/pyodide/pyodide.js": ["11394774b02f", 14913], "packs/python/pyodide/python_stdlib.zip": ["cb5f8d7eae38", 2360738], "packs/python/runner.py": ["a9e31d1033a4", 25363], "packs/python/worker.js": ["2195018b0937", 801], "packs.js": ["cc46f8ba225d", 1289], "stage.js": ["ea972f24f1e6", 8794], "style.css": ["4db2c36eb967", 11162]};
 const STORE = 'bench-files';
 const key = rel => new URL(rel + '?h=' + FILES[rel][0], self.registration.scope).href;
 const total = Object.values(FILES).reduce((a, f) => a + f[1], 0);
 const tell = async m => (await clients.matchAll({includeUncontrolled: true})).forEach(c => c.postMessage(m));
 
+const digest = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
+
 async function save() {
   const store = await caches.open(STORE);
-  let done = 0;
+  let done = 0, failed = false;
   const todo = Object.keys(FILES);
   const one = async () => {
-    for (let rel; rel = todo.shift();) {
+    for (let rel; !failed && (rel = todo.shift());) {
       if (!await store.match(key(rel))) {
-        const r = await fetch(new URL(rel, self.registration.scope), {cache: 'no-cache'});
+        // The hash in the address avoids an old copy from a cache on the way.
+        const r = await fetch(new URL(rel + '?v=' + FILES[rel][0], self.registration.scope), {cache: 'no-cache'});
         if (!r.ok) throw new Error(rel + ' ' + r.status);
-        await store.put(key(rel), r);
+        const buf = await r.arrayBuffer();
+        // Never keep a file from another version. Failing here means trying again later.
+        if (await digest(buf) !== FILES[rel][0]) throw new Error(rel + ' is not the expected version');
+        await store.put(key(rel), new Response(buf, {headers: {'content-type': r.headers.get('content-type') || 'application/octet-stream'}}));
       }
       done += FILES[rel][1];
-      tell({t: 'saving', part: done / total});
+      if (!failed) tell({t: 'saving', part: done / total});
     }
   };
-  await Promise.all([one(), one(), one()]);
+  try { await Promise.all([one(), one(), one()]); } catch (e) { failed = true; throw e; }
 }
 self.addEventListener('install', e => e.waitUntil(save()));
 self.addEventListener('activate', e => e.waitUntil((async () => {

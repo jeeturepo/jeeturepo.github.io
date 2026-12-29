@@ -37,7 +37,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--mist);padding:.1em
 .name{min-height:44px;font-weight:700;font-size:19px}.name span{font-size:14px;font-weight:450;margin-left:10px;text-decoration:underline;text-underline-offset:3px}
 .langs{display:flex;gap:4px;margin-left:10px}.langs button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:600}.langs [aria-pressed=true]{background:#fff;color:var(--blue)}
 .off{margin-left:auto;min-height:36px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;background:#ffffff2b}
-.off[data-s=saved]{background:#fff;color:#0c6b3d}.off[data-s=update]{background:var(--yel);color:var(--ink)}
+.off[data-s=failed]{background:var(--red);color:#1b0a04}.off[data-s=saved]{background:#fff;color:#0c6b3d}.off[data-s=update]{background:var(--yel);color:var(--ink)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;max-width:1240px;margin:0 auto}
 .top p{font-size:19px;max-width:36ch;margin:14px 0 20px}#demo{width:100%;display:block}
 .tip{background:var(--yel);padding:14px var(--r) 14px var(--l)}
@@ -85,7 +85,8 @@ code{font-family:var(--mono);font-size:.92em;background:var(--mist);padding:.1em
 .sheet textarea{width:100%;height:100%;resize:none;border:0;margin:0;padding:0 16px 0 52px;background:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:#fff;font:500 17px/1.6 var(--mono);font-variant-ligatures:none;white-space:pre;overflow:hidden;outline:0;tab-size:4;z-index:1;border-radius:0}
 .sheet textarea::selection{background:#6d8dff80}
 .editor:focus-within{box-shadow:0 0 0 3px var(--blue)}
-.keys{display:flex;gap:5px;overflow-x:auto;background:#0c1740;border-radius:0 0 14px 14px;padding:7px;scrollbar-width:none}
+.keys{display:flex;gap:5px;overflow-x:auto;background:#0c1740;border-radius:0 0 14px 14px;padding:7px;scrollbar-width:none;position:sticky;bottom:0;z-index:2}
+.keys .gokey{display:none;background:var(--red);color:#1b0a04}.typing .keys .gokey{display:block}
 .keys button{flex:none;min-width:44px;height:44px;border-radius:9px;background:#2a3d85;color:#fff;font:600 17px var(--mono);font-variant-ligatures:none}.keys .wide{padding:0 12px;font-size:15px}.keys button:active{background:var(--red)}
 .runbar{display:flex;align-items:center;gap:14px;margin:12px 0}.run{min-width:130px;background:var(--red);color:#1b0a04;font-size:19px}.stop{min-width:130px;background:var(--ink);color:#fff}.state{font-size:15px}
 .stage{margin-bottom:12px;position:relative}.stage canvas{display:block;width:100%;max-height:46vh;margin:auto;border-radius:14px}.stage .skip{position:absolute;right:8px;bottom:8px;background:#fff}

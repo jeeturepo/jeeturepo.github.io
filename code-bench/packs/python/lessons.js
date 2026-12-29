@@ -15,8 +15,8 @@
       "kind": "code",
       "title": "Say something",
       "id": "print-1",
-      "text": "`print()` shows whatever you put in the brackets. Words need quotes. Numbers don't.\n\nPress **Run**. Then change the words and run it again.",
-      "code": "print(\"Hello, workshop!\")\nprint(2026)\nprint(\"Motors:\", 2)\n"
+      "text": "`print()` shows whatever you put in the brackets. Words need quotes. Numbers don't.\n\nAnything after a `#` is a note for people. Python skips it.\n\nPress **Run**. Then change the words and run it again.",
+      "code": "# This line is a note. Python skips it.\nprint(\"Hello, workshop!\")\nprint(2026)\nprint(\"Motors:\", 2)\n"
      },
      {
       "kind": "predict",
@@ -84,7 +84,7 @@
       "kind": "code",
       "title": "Give it a name",
       "id": "vars-1",
-      "text": "A variable is a name stuck on a value. Use the name and Python swaps in the value.\n\nRun it, then change `speed` to 80. Notice that you only have to change it in one place.",
+      "text": "A variable is a name stuck on a value. Use the name and Python swaps in the value.\n\nRun it, then change `speed` to 80. Notice that you only have to change it in one place.\n\nTo change a variable using its old value, write `speed = speed + 10`. The short way is `speed += 10`. There's `-=`, `*=` and `/=` too.",
       "code": "speed = 50\nprint(\"Left motor:\", speed)\nprint(\"Right motor:\", speed)\n"
      },
      {
@@ -108,7 +108,7 @@
       "id": "vars-3",
       "text": "This should swap the two motor speeds, but both end up the same. Fix it.",
       "code": "left = 30\nright = 70\n\nleft = right\nright = left\n\nprint(left, right)\n",
-      "check": "need(ns.get(\"left\") == 70 and ns.get(\"right\") == 30, f\"left should be 70 and right should be 30. Yours are {ns.get('left')} and {ns.get('right')}.\")\nneed(src.count(\"70\") == 1 and src.count(\"30\") == 1, \"Swap them without typing the numbers 30 or 70 again.\")",
+      "check": "need(ns.get(\"left\") == 70 and ns.get(\"right\") == 30, f\"left should be 70 and right should be 30. Yours are {ns.get('left')} and {ns.get('right')}.\")\nneed(code.count(\"70\") == 1 and code.count(\"30\") == 1, \"Swap them without typing the numbers 30 or 70 again.\")",
       "solution": "left = 30\nright = 70\n\nleft, right = right, left\n\nprint(left, right)",
       "hints": [
        "After `left = right`, the number 30 is gone. Save it somewhere first.",
@@ -121,7 +121,7 @@
       "id": "vars-4",
       "text": "A battery starts at 100. It loses 15, then loses 20, then gains 5 from charging.\n\nUse **one** variable called `battery`, update it three times, and print it after each change. You should see 85, 65, 70.",
       "code": "battery = 100\n",
-      "check": "need([l.split()[-1] if l.split() else \"\" for l in lines] == [\"85\", \"65\", \"70\"], \"I want three lines ending in 85, 65 and 70.\")\nneed(ns.get(\"battery\") == 70, \"At the end, battery should be 70.\")\nneed(src.count(\"battery\") >= 7, \"Update battery using its old value, like battery = battery - 15.\")",
+      "check": "need([l.split()[-1] if l.split() else \"\" for l in lines] == [\"85\", \"65\", \"70\"], \"I want three lines ending in 85, 65 and 70.\")\nneed(ns.get(\"battery\") == 70, \"At the end, battery should be 70.\")\nneed(code.count(\"battery\") >= 7, \"Update battery using its old value, like battery = battery - 15.\")",
       "solution": "battery = 100\nbattery -= 15\nprint(battery)\nbattery -= 20\nprint(battery)\nbattery += 5\nprint(battery)",
       "hints": [
        "`battery = battery - 15` takes 15 away. The short way is `battery -= 15`."
@@ -177,7 +177,7 @@
       "id": "numbers-3",
       "text": "A robot wheel travels 20 cm in one full turn. The robot needs to go 150 cm.\n\nWork out `turns`, the number of wheel turns, and print it. Let Python do the maths.",
       "code": "distance = 150\nper_turn = 20\nturns = 0\nprint(turns)\n",
-      "check": "need(ns.get(\"turns\") == 7.5, f\"turns should be 7.5, yours is {ns.get('turns')}.\")\nneed(\"7.5\" not in src, \"Let Python work out 7.5 from distance and per_turn.\")",
+      "check": "need(ns.get(\"turns\") == 7.5, f\"turns should be 7.5, yours is {ns.get('turns')}.\")\nneed(\"7.5\" not in code, \"Let Python work out 7.5 from distance and per_turn.\")\nneed(7.5 in numbers(out), \"Print turns too.\")",
       "solution": "distance = 150\nper_turn = 20\nturns = distance / per_turn\nprint(turns)",
       "hints": [
        "How many 20s fit in 150? Which sign gives decimals?"
@@ -189,7 +189,7 @@
       "id": "numbers-4",
       "text": "A robot ran for 500 seconds. Print it as minutes and seconds: `8 min 20 sec`.\n\nIt has to work if someone changes `total` too.",
       "code": "total = 500\n",
-      "check": "need(lines and lines[-1] == \"8 min 20 sec\", f\"I want 8 min 20 sec. You printed: {out.strip()}\")\nr = run_src(src.replace(\"500\", \"135\"))\nneed(r.lines and r.lines[-1] == \"2 min 15 sec\", \"It works for 500, but when I changed total to 135 I didn't get 2 min 15 sec.\")",
+      "check": "r = with_values(total=500)\nneed(r.lines and r.lines[-1] == \"8 min 20 sec\", f\"For 500 seconds I want 8 min 20 sec. I got: {r.out.strip()}\")\nr = with_values(total=135)\nneed(r.lines and r.lines[-1] == \"2 min 15 sec\", \"It works for 500, but when I changed total to 135 I didn't get 2 min 15 sec.\")",
       "solution": "total = 500\nminutes = total // 60\nseconds = total % 60\nprint(minutes, \"min\", seconds, \"sec\")",
       "hints": [
        "`total // 60` gives whole minutes.",
@@ -258,7 +258,7 @@
       "id": "text-4",
       "text": "Make a badge from the two variables. It should print exactly:\n\n`*** MIRA ***`\n`Mira has 4 letters`\n\nUse `.upper()` for capitals and `len()` to count letters. It has to work for any name.",
       "code": "name = \"Mira\"\n",
-      "check": "need(lines == [\"*** MIRA ***\", \"Mira has 4 letters\"], \"Compare your two lines with the example, letter by letter.\")\nr = run_src(src.replace('\"Mira\"', '\"Robin\"').replace(\"'Mira'\", \"'Robin'\"))\nneed(r.lines == [\"*** ROBIN ***\", \"Robin has 5 letters\"], \"It works for Mira, but not when I change the name to Robin.\")",
+      "check": "need(with_values(name=\"Mira\").lines == [\"*** MIRA ***\", \"Mira has 4 letters\"], \"With the name Mira, compare your two lines with the example, letter by letter.\")\nr = with_values(name=\"Robin\")\nneed(r.lines == [\"*** ROBIN ***\", \"Robin has 5 letters\"], \"It works for Mira, but not when I change the name to Robin.\")",
       "solution": "name = \"Mira\"\nprint(f\"*** {name.upper()} ***\")\nprint(f\"{name} has {len(name)} letters\")",
       "hints": [
        "You can call things inside the braces: `{name.upper()}`."
@@ -299,7 +299,7 @@
       "id": "input-2",
       "text": "This should add two numbers, but 2 and 3 gives 23. Fix it.",
       "code": "a = input(\"First number: \")\nb = input(\"Second number: \")\nprint(a + b)\n",
-      "check": "need(\"5\" in run(\"2\", \"3\").lines[-1].split(), f\"I typed 2 and 3 and got {run('2','3').lines[-1]}\")\nneed(\"41\" in run(\"40\", \"1\").lines[-1].split(), \"I typed 40 and 1 and didn't get 41.\")",
+      "check": "need(5 in numbers(run(\"2\", \"3\").lines[-1]), f\"I typed 2 and 3 and got: {run('2', '3').lines[-1]}\")\nneed(41 in numbers(run(\"40\", \"1\").lines[-1]), \"I typed 40 and 1 and didn't get 41.\")",
       "solution": "a = int(input(\"First number: \"))\nb = int(input(\"Second number: \"))\nprint(a + b)",
       "hints": [
        "What `input()` gives you is text, even if it looks like a number.",
@@ -312,7 +312,7 @@
       "id": "input-3",
       "text": "Ask for a distance in cm, then a speed in cm per second (in that order). Print how many seconds the trip takes.\n\nFor 100 and 20 the last line should be `5.0 seconds`.",
       "code": "distance = input(\"Distance in cm: \")\n",
-      "check": "r = run(\"100\", \"20\")\nneed(r.lines and r.lines[-1].endswith(\"5.0 seconds\"), f\"For 100 and 20 I want 5.0 seconds. I got: {r.lines[-1] if r.lines else 'nothing'}\")\nr = run(\"45\", \"10\")\nneed(r.lines[-1].endswith(\"4.5 seconds\"), \"For 45 and 10 I want 4.5 seconds.\")",
+      "check": "r = run(\"100\", \"20\")\nneed(5 in numbers(r.lines[-1]) and \"second\" in r.lines[-1].lower(), f\"For 100 and 20 I want 5.0 seconds. I got: {r.lines[-1] if r.lines else 'nothing'}\")\nr = run(\"45\", \"10\")\nneed(4.5 in numbers(r.lines[-1]), \"For 45 and 10 I want 4.5 seconds.\")",
       "solution": "distance = float(input(\"Distance in cm: \"))\nspeed = float(input(\"Speed in cm per second: \"))\nprint(f\"{distance / speed} seconds\")",
       "hints": [
        "Time is distance divided by speed.",
@@ -348,7 +348,7 @@
       "kind": "code",
       "title": "If, elif, else",
       "id": "if-1",
-      "text": "Python checks from the top and runs the **first** branch that is true. Then it skips the rest.\n\nChange `distance` until you have seen all three messages.",
+      "text": "Python checks from the top and runs the **first** branch that is true. Then it skips the rest.\n\nYou can compare with:\n\n- `<` less than, `>` more than\n- `<=` less than or the same, `>=` more than or the same\n- `==` the same, `!=` not the same\n\nOne `=` stores a value. Two `==` ask a question.\n\nChange `distance` until you have seen all three messages.",
       "code": "distance = 15\n\nif distance < 10:\n    print(\"STOP! Wall ahead\")\nelif distance < 30:\n    print(\"Slow down\")\nelse:\n    print(\"Full speed\")\n"
      },
      {
@@ -372,7 +372,8 @@
       "id": "if-3",
       "text": "Build a program that prints `Charge me` when the battery is under 20 and `Ready` when it isn't. One line is not needed.",
       "code": "battery = 12\nif battery < 20:\n    print(\"Charge me\")\nelse:\n    print(\"Ready\")\n",
-      "extra": "if battery > 20:"
+      "extra": "if battery > 20:",
+      "check": "for b, want in [(12, \"Charge me\"), (50, \"Ready\"), (20, \"Ready\")]:\n    r = with_values(battery=b)\n    need(r.out.strip() == want, f\"When the battery is {'exactly ' if b == 20 else ''}{b}, it should print {want}.\")"
      },
      {
       "kind": "code",
@@ -380,7 +381,7 @@
       "id": "if-4",
       "text": "`and` needs both parts to be true. `or` needs at least one. `not` flips it.\n\nThe robot may drive only if the battery is above 20 **and** the path is clear. Fix the condition.",
       "code": "battery = 10\npath_clear = True\n\nif battery > 20 or path_clear:\n    print(\"Drive\")\nelse:\n    print(\"Wait\")\n",
-      "check": "def t(b, p):\n    s = src.replace(\"battery = 10\", f\"battery = {b}\").replace(\"path_clear = True\", f\"path_clear = {p}\")\n    return run_src(s).out.strip()\nneed(t(10, True) == \"Wait\", \"With battery 10 and a clear path it should print Wait.\")\nneed(t(90, True) == \"Drive\", \"With battery 90 and a clear path it should print Drive.\")\nneed(t(90, False) == \"Wait\", \"With battery 90 and a blocked path it should print Wait.\")",
+      "check": "def t(b, p):\n    return with_values(battery=b, path_clear=p).out.strip()\nneed(t(10, True) == \"Wait\", \"With battery 10 and a clear path it should print Wait.\")\nneed(t(90, True) == \"Drive\", \"With battery 90 and a clear path it should print Drive.\")\nneed(t(90, False) == \"Wait\", \"With battery 90 and a blocked path it should print Wait.\")",
       "solution": "battery = 10\npath_clear = True\n\nif battery > 20 and path_clear:\n    print(\"Drive\")\nelse:\n    print(\"Wait\")",
       "hints": [
        "Only one word needs to change."
@@ -449,7 +450,7 @@
       "id": "for-3",
       "text": "To add things up, start a variable at 0 before the loop and add to it inside.\n\nMake `total` the sum of every number from 1 to 100, then print it.",
       "code": "total = 0\nfor n in range(1, 10):\n    total = n\nprint(total)\n",
-      "check": "need(ns.get(\"total\") == 5050, f\"The answer is not {ns.get('total')} yet. Check that you add to total and that the loop reaches 100.\")\nneed(has(\"For\"), \"Use a for loop.\")",
+      "check": "need(ns.get(\"total\") == 5050, f\"The answer is not {ns.get('total')} yet. Check that you add to total and that the loop reaches 100.\")\nneed(has(\"For\", \"While\"), \"Use a loop.\")\nneed(5050 in numbers(out), \"Print total too.\")",
       "solution": "total = 0\nfor n in range(1, 101):\n    total += n\nprint(total)",
       "hints": [
        "Two things are wrong. `total = n` forgets the old total.",
@@ -704,7 +705,7 @@
       "id": "lists-3",
       "text": "`for r in readings:` gives you each item, one at a time.\n\nCount how many readings are under 20 (too close to the wall). Store it in `close` and print it.",
       "code": "readings = [45, 12, 30, 8, 19, 20, 55]\nclose = 0\n",
-      "check": "need(ns.get(\"close\") == 3, f\"There are 3 readings under 20. You have {ns.get('close')}.\")\nneed(has(\"For\", \"ListComp\", \"GeneratorExp\"), \"Let a loop do the counting.\")\nneed(\"3\" in out, \"Print the answer too.\")",
+      "check": "need(ns.get(\"close\") == 3, f\"There are 3 readings under 20. You have {ns.get('close')}.\")\nneed(has(\"For\", \"While\", \"ListComp\", \"GeneratorExp\"), \"Let a loop do the counting.\")\nneed(3 in numbers(out), \"Print the answer too.\")",
       "solution": "readings = [45, 12, 30, 8, 19, 20, 55]\nclose = 0\nfor r in readings:\n    if r < 20:\n        close += 1\nprint(close)",
       "hints": [
        "Loop through `readings`. Inside, use `if r < 20:`."
@@ -716,7 +717,7 @@
       "id": "lists-4",
       "text": "Start with an empty list and `append` to it. This is how you filter, clean or change data.\n\nSensors sometimes give -1 when they fail. Make `good` a list of only the real readings.",
       "code": "readings = [31, -1, 28, 27, -1, -1, 25]\ngood = []\nprint(good)\n",
-      "check": "need(ns.get(\"good\") == [31, 28, 27, 25], f\"good should be [31, 28, 27, 25]. Yours is {ns.get('good')}.\")\nneed(has(\"For\", \"ListComp\"), \"Use a loop, so it would work for a thousand readings.\")",
+      "check": "need(ns.get(\"good\") == [31, 28, 27, 25], f\"good should be [31, 28, 27, 25]. Yours is {ns.get('good')}.\")\nneed(has(\"For\", \"While\", \"ListComp\"), \"Use a loop, so it would work for a thousand readings.\")",
       "solution": "readings = [31, -1, 28, 27, -1, -1, 25]\ngood = []\nfor r in readings:\n    if r != -1:\n        good.append(r)\nprint(good)",
       "hints": [
        "Loop, test, then `good.append(r)`."
@@ -840,7 +841,7 @@
       "id": "strings-2",
       "text": "Robots often get commands as text, like `\"move 30\"`. `.split()` turns that into a list: `[\"move\", \"30\"]`.\n\nWrite `parse(text)` that returns the command and the number as two values: `parse(\"move 30\")` returns `(\"move\", 30)`. The 30 must be a real number.",
       "code": "def parse(text):\n    parts = text.split()\n    return parts\n\nprint(parse(\"move 30\"))\n",
-      "check": "f = fn(\"parse\")\ngot = call(f, \"move 30\")\nneed(tuple(got) != (\"move\", \"30\"), \"Nearly. The 30 is still text. Turn it into a number.\")\nneed(got == (\"move\", 30), f'I want (\"move\", 30) and got {got!r}.')\nneed(call(f, \"turn -90\") == (\"turn\", -90), 'parse(\"turn -90\") should give (\"turn\", -90).')",
+      "check": "f = fn(\"parse\")\ngot = call(f, \"move 30\")\nneed(isinstance(got, (tuple, list)), \"parse should return two values, like return a, b.\")\ngot = tuple(got)\nneed(got != (\"move\", \"30\"), \"Nearly. The 30 is still text. Turn it into a number.\")\nneed(got == (\"move\", 30), f'I want (\"move\", 30) and got {got!r}.')\nneed(tuple(call(f, \"turn -90\")) == (\"turn\", -90), 'parse(\"turn -90\") should give (\"turn\", -90).')",
       "solution": "def parse(text):\n    name, number = text.split()\n    return name, int(number)\n\nprint(parse(\"move 30\"))",
       "hints": [
        "`return a, b` gives back two values at once."
@@ -852,7 +853,7 @@
       "id": "strings-3",
       "text": "`.join()` is the opposite of split. The text in front goes between the items.\n\nPrint the parts as `gear > belt > wheel`.",
       "code": "parts = [\"gear\", \"belt\", \"wheel\"]\nprint(parts)\n",
-      "check": "need(lines[-1:] == [\"gear > belt > wheel\"], \"The last line should be: gear > belt > wheel\")\nneed(src.count(\"gear\") == 1, \"Build it from the list, not by typing it out.\")",
+      "check": "need(lines[-1:] == [\"gear > belt > wheel\"], \"The last line should be: gear > belt > wheel\")\nneed(code.count(\"gear\") == 1, \"Build it from the list, not by typing it out.\")",
       "solution": "parts = [\"gear\", \"belt\", \"wheel\"]\nprint(\" > \".join(parts))",
       "hints": [
        "`\" > \".join(...)`"
@@ -906,7 +907,7 @@
       "id": "loops2-2",
       "text": "This pattern is so common that Python has a short form:\n\n`good = [r for r in readings if r > 0]`\n\nRead it as \"r, for each r in readings, if r is above 0\".\n\nTurn the loop below into one line that makes the same `cm` list.",
       "code": "mm = [120, 45, 300, 88]\ncm = []\nfor m in mm:\n    cm.append(m / 10)\nprint(cm)\n",
-      "check": "need(ns.get(\"cm\") == [12.0, 4.5, 30.0, 8.8], f\"cm should be [12.0, 4.5, 30.0, 8.8]. Yours is {ns.get('cm')}.\")\nneed(has(\"ListComp\") and \"append\" not in src, \"That works. Now do it in one line, with the loop inside the square brackets.\")",
+      "check": "need(ns.get(\"cm\") == [12.0, 4.5, 30.0, 8.8], f\"cm should be [12.0, 4.5, 30.0, 8.8]. Yours is {ns.get('cm')}.\")\nneed(has(\"ListComp\") and \"append\" not in code, \"That works. Now do it in one line, with the loop inside the square brackets.\")",
       "solution": "mm = [120, 45, 300, 88]\ncm = [m / 10 for m in mm]\nprint(cm)",
       "hints": [
        "`[ what you want  for each one  in the list ]`"
@@ -1044,7 +1045,7 @@
       "id": "modules-2",
       "text": "Computers are good at doing things thousands of times. Roll a dice 6000 times and count each number.\n\nFill in the loop so `counts` holds how many times each number came up.",
       "code": "import random\n\ncounts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}\n\nfor n, c in counts.items():\n    print(n, \"#\" * (c // 50), c)\n",
-      "check": "c = ns.get(\"counts\")\nneed(isinstance(c, dict) and sum(c.values()) == 6000, f\"The counts should add up to 6000. Yours add up to {sum(c.values())}.\")\nneed(len(c) == 6 and all(800 < v < 1200 for v in c.values()), \"Each number from 1 to 6 should come up about 1000 times.\")",
+      "check": "c = ns.get(\"counts\")\nneed(isinstance(c, dict), \"Keep counts as a dictionary.\")\nneed(sum(c.values()) == 6000, f\"The counts should add up to 6000. Yours add up to {sum(c.values())}.\")\nneed(len(c) == 6 and all(800 < v < 1200 for v in c.values()), \"Each number from 1 to 6 should come up about 1000 times.\")",
       "solution": "import random\n\ncounts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}\n\nfor i in range(6000):\n    counts[random.randint(1, 6)] += 1\n\nfor n, c in counts.items():\n    print(n, \"#\" * (c // 50), c)",
       "hints": [
        "`for i in range(6000):` then roll, then add 1 to the count for that number."
@@ -1063,7 +1064,7 @@
       "id": "modules-4",
       "text": "Write `password(length)` that returns a random password made of letters and numbers.\n\nThe `string` module has `string.ascii_letters` and `string.digits` ready for you.",
       "code": "import random\nimport string\n\ndef password(length):\n    return \"secret\"\n\nprint(password(12))\n",
-      "check": "f = fn(\"password\")\na, b = call(f, 12), call(f, 12)\nneed(isinstance(a, str) and len(a) == 12, \"password(12) should return text with 12 characters.\")\nneed(a != b, \"I called it twice and got the same password. It should be random.\")\nneed(len(call(f, 30)) == 30, \"password(30) should have 30 characters.\")\nneed(\"\".join(call(f, 200)).isalnum(), \"Use only letters and numbers.\")\nneed(any(c.isdigit() for c in call(f, 300)), \"Some characters should be numbers.\")",
+      "check": "f = fn(\"password\")\na, b = call(f, 12), call(f, 12)\nneed(isinstance(a, str) and len(a) == 12, \"password(12) should return text with 12 characters.\")\nneed(len(set(call(f, 200))) > 10, \"Every character should be picked at random, not the same one again and again.\")\nneed(a != b, \"I called it twice and got the same password. It should be random.\")\nneed(len(call(f, 30)) == 30, \"password(30) should have 30 characters.\")\nneed(\"\".join(call(f, 200)).isalnum(), \"Use only letters and numbers.\")\nneed(any(c.isdigit() for c in call(f, 300)), \"Some characters should be numbers.\")",
       "solution": "import random\nimport string\n\ndef password(length):\n    letters = string.ascii_letters + string.digits\n    result = \"\"\n    for i in range(length):\n        result += random.choice(letters)\n    return result\n\nprint(password(12))",
       "hints": [
        "Put all the allowed characters in one string: `string.ascii_letters + string.digits`.",
@@ -1140,10 +1141,10 @@
       "kind": "code",
       "title": "The staircase",
       "id": "drive-4",
-      "text": "This path repeats. Use a `for` loop so the program stays short. Your challenge is 6 lines or fewer, not counting blank ones.",
+      "text": "This path repeats. Use a `for` loop so the program stays short. Your challenge is 6 lines or fewer, not counting blank lines and notes.",
       "world": "#######\n#>.####\n##..###\n###..##\n####..#\n#####G#\n#######",
       "code": "import robot\n\nrobot.forward(1)\nrobot.right()\nrobot.forward(1)\nrobot.left()\n",
-      "check": "need(world.at_goal, \"Not at the flag yet.\")\nn = len([l for l in src.splitlines() if l.strip()])\nneed(n <= 6, f\"It gets there in {n} lines. Can you do it in 6 or fewer with a loop?\")",
+      "check": "need(world.at_goal, \"Not at the flag yet.\")\nn = len([l for l in code.splitlines() if l.strip()])\nneed(n <= 6, f\"It gets there in {n} lines. Can you do it in 6 or fewer with a loop?\")",
       "solution": "import robot\n\nfor step in range(4):\n    robot.forward(1)\n    robot.right()\n    robot.forward(1)\n    robot.left()",
       "hints": [
        "Which 4 lines happen again and again? How many times?"
@@ -1289,7 +1290,7 @@
       "id": "turtle-2",
       "text": "Write `polygon(sides, length)` so it can draw any shape. Then draw a hexagon, which has 6 sides.",
       "code": "import turtle\n\nt = turtle.Turtle()\nt.pensize(3)\n\ndef polygon(sides, length):\n    for i in range(4):\n        t.forward(100)\n        t.right(90)\n\npolygon(6, 70)\n",
-      "check": "need(segments == 6, f\"A hexagon has 6 sides. You drew {segments}.\")\nneed(closed, \"The shape should end where it started. Check the angle.\")\nr = run_src(\"import turtle\\n\" + def_src(\"polygon\") + \"\\nt = turtle.Turtle()\\npolygon(9, 40)\")\nneed(r.error is None and r.segments == 9 and r.closed, \"It draws a hexagon, but polygon(9, 40) didn't draw 9 sides.\")",
+      "check": "need(segments == 6, f\"A hexagon has 6 sides. You drew {segments}.\")\nneed(closed, \"The shape should end where it started. Check the angle.\")\nr = run_src(src, tail=\"polygon(9, 40)\")\nneed(r.error is None, \"It draws a hexagon, but polygon(9, 40) crashed.\")\nlast = [e for e in r.events if e[0] == \"line\"][segments:]\nneed(len(last) == 9, f\"It draws a hexagon, but polygon(9, 40) drew {len(last)} sides, not 9.\")\ndef far(x1, y1, x2, y2): return ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5\nneed(all(abs(far(*e[1:5]) - 40) < 0.5 for e in last), \"polygon(9, 40) should have sides 40 long. Is length used?\")\nneed(far(*last[0][1:3], *last[-1][3:5]) < 0.5, \"polygon(9, 40) didn't end where it started. Check the angle.\")",
       "solution": "import turtle\n\nt = turtle.Turtle()\nt.pensize(3)\n\ndef polygon(sides, length):\n    for i in range(sides):\n        t.forward(length)\n        t.right(360 / sides)\n\npolygon(6, 70)",
       "hints": [
        "Use `sides` in two places and `length` in one."
@@ -1333,7 +1334,7 @@
    {
     "id": "tidy",
     "title": "Tidy up",
-    "glyph": "main()",
+    "glyph": "def report():",
     "blurb": "Turn a long script into clear pieces",
     "steps": [
      {
@@ -1357,7 +1358,7 @@
       "id": "tidy-2",
       "text": "This works, but the same three lines appear three times. If you change one, you must remember the others.\n\nWrite one function `drive(name, power, seconds)` and use it three times. The output must stay the same.",
       "code": "print(\"Moving forward\")\nprint(\"  power 60\")\nprint(\"  for 2 s\")\nprint(\"Moving back\")\nprint(\"  power 40\")\nprint(\"  for 1 s\")\nprint(\"Moving forward\")\nprint(\"  power 90\")\nprint(\"  for 3 s\")\n",
-      "check": "need(lines == [\"Moving forward\",\"  power 60\",\"  for 2 s\",\"Moving back\",\"  power 40\",\"  for 1 s\",\"Moving forward\",\"  power 90\",\"  for 3 s\"], \"The output should be exactly the same as before.\")\nneed(\"drive\" in ns, \"Make a function called drive.\")\nneed(src.count(\"print\") <= 3, \"Good. Now the print lines should only be inside drive().\")",
+      "check": "need(lines == [\"Moving forward\",\"  power 60\",\"  for 2 s\",\"Moving back\",\"  power 40\",\"  for 1 s\",\"Moving forward\",\"  power 90\",\"  for 3 s\"], \"The output should be exactly the same as before.\")\nneed(\"drive\" in ns, \"Make a function called drive.\")\nneed(code.count(\"print(\") <= 3, \"Good. Now the print lines should only be inside drive().\")",
       "solution": "def drive(name, power, seconds):\n    print(f\"Moving {name}\")\n    print(f\"  power {power}\")\n    print(f\"  for {seconds} s\")\n\ndrive(\"forward\", 60, 2)\ndrive(\"back\", 40, 1)\ndrive(\"forward\", 90, 3)",
       "hints": [
        "Which parts change each time? Those become the inputs."
@@ -1369,7 +1370,7 @@
       "id": "tidy-3",
       "text": "Even better: put the plan in a list, and let a loop do the driving. Then changing the route means changing data, not code.\n\nUse `route` to print the same kind of lines: `forward 60`, `back 40`, `forward 90`, `left 30`.",
       "code": "route = [(\"forward\", 60), (\"back\", 40), (\"forward\", 90), (\"left\", 30)]\n\nprint(\"forward 60\")\n",
-      "check": "need(lines == [\"forward 60\",\"back 40\",\"forward 90\",\"left 30\"], \"I want 4 lines, one for each step of the route.\")\nneed(has(\"For\"), \"Use a loop over route.\")\nr = run_src(src.replace('(\"left\", 30)', '(\"left\", 30), (\"back\", 5)'))\nneed(r.lines[-1:] == [\"back 5\"], \"I added a step to route and it wasn't printed.\")",
+      "check": "need(lines == [\"forward 60\",\"back 40\",\"forward 90\",\"left 30\"], \"I want 4 lines, one for each step of the route.\")\nneed(has(\"For\"), \"Use a loop over route.\")\nr = with_values(route=[(\"forward\", 60), (\"back\", 40), (\"forward\", 90), (\"left\", 30), (\"back\", 5)])\nneed(r.lines[-1:] == [\"back 5\"], \"I added a step to route and it wasn't printed.\")",
       "solution": "route = [(\"forward\", 60), (\"back\", 40), (\"forward\", 90), (\"left\", 30)]\n\nfor move, power in route:\n    print(move, power)",
       "hints": [
        "`for move, power in route:`"
@@ -1545,7 +1546,7 @@
       "id": "guess-1",
       "text": "Pick a secret number from 1 to 100. Ask for one guess and print `Too low`, `Too high` or `Got it`.",
       "code": "import random\n\nsecret = random.randint(1, 100)\n",
-      "check": "def play(*g):\n    r = run_src(src + \"\\nprint('SECRET', secret)\", *g)\n    need(r.error is None, \"It crashed when I made a guess.\")\n    s = int(r.out.split(\"SECRET\")[1])\n    return r.out, s\no, s = play(\"0\"); need(\"Too low\" in o, \"I guessed 0 and wanted Too low.\")\no, s = play(\"101\"); need(\"Too high\" in o, \"I guessed 101 and wanted Too high.\")\no, s = play(str(s)); need(\"Got it\" in o, \"I guessed the right number and wanted Got it.\")",
+      "check": "def play(guess):\n    r = run_src(src, str(guess))\n    need(r.error is None, f\"It crashed when I guessed {guess}. {r.error and r.error['raw']}\")\n    need(\"secret\" in r.ns, \"Call the number secret, so I can find it.\")\n    return r.out, r.ns[\"secret\"]\no, s = play(0)\no, s = play(s - 1); need(\"too low\" in o.lower(), \"I guessed one below the secret and wanted Too low.\")\no, s = play(s + 1); need(\"too high\" in o.lower(), \"I guessed one above the secret and wanted Too high.\")\no, s = play(s); need(\"got it\" in o.lower(), \"I guessed the right number and wanted Got it.\")",
       "solution": "import random\n\nsecret = random.randint(1, 100)\n\nguess = int(input(\"Your guess: \"))\nif guess < secret:\n    print(\"Too low\")\nelif guess > secret:\n    print(\"Too high\")\nelse:\n    print(\"Got it\")",
       "hints": [
        "Turn the guess into a number with `int(input(...))`."
@@ -1557,7 +1558,7 @@
       "id": "guess-2",
       "text": "Put the guessing in a loop that ends when they get it right. Count the tries, and at the end print something like `Got it in 5 tries`.",
       "carry": true,
-      "check": "r = run_src(\"import random\\nrandom.randint = lambda a, b: 50\\n\" + src, \"10\", \"90\", \"50\")\nneed(r.error is None, \"With secret number 50, I guessed 10, 90, 50 and it crashed or kept asking.\")\nneed(\"Too low\" in r.out and \"Too high\" in r.out, \"It should still say Too low and Too high.\")\nneed(\"3\" in r.lines[-1], f\"That took 3 tries, so the last line should say so. I got: {r.lines[-1]}\")",
+      "check": "r = run_src(src, \"0\")\nneed(\"secret\" in r.ns, \"Call the number secret, so I can find it.\")\ns = r.ns[\"secret\"]\nr = run_src(src, str(s - 1), str(s + 1), str(s))\nneed(r.error is None, f\"I guessed one too low, one too high, then right, and it crashed. {r.error and r.error['raw']}\")\nneed(not r.waiting, \"I guessed the right number and it still asked for another guess.\")\nneed(\"too low\" in r.out.lower() and \"too high\" in r.out.lower(), \"It should still say Too low and Too high.\")\nneed(3 in numbers(r.lines[-1]), f\"That took 3 tries, so the last line should say so. I got: {r.lines[-1]}\")",
       "solution": "import random\n\nsecret = random.randint(1, 100)\ntries = 0\n\nwhile True:\n    guess = int(input(\"Your guess: \"))\n    tries += 1\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(f\"Got it in {tries} tries\")\n        break",
       "hints": [
        "`while True:` with a `break` when the guess is right."
@@ -1639,7 +1640,7 @@
       "id": "quiz-1",
       "text": "Each question is a dictionary with `\"q\"` and `\"a\"`. Ask them all and print the score at the end, like `Score: 2/2`.\n\nChange the questions to your own if you like. Keep at least 2.",
       "code": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\nscore = 0\n",
-      "check": "qs = ns.get(\"questions\")\nr = run(*[q[\"a\"] for q in qs])\nneed(r.lines and r.lines[-1].endswith(f\"{len(qs)}/{len(qs)}\"), f\"With every answer right, I want Score: {len(qs)}/{len(qs)} at the end.\")\nr = run(*[\"zzz\" for q in qs])\nneed(r.lines[-1].endswith(f\"0/{len(qs)}\"), f\"With every answer wrong, I want Score: 0/{len(qs)}.\")",
+      "check": "qs = ns.get(\"questions\")\nr = run(*[q[\"a\"] for q in qs])\nneed(f\"{len(qs)}/{len(qs)}\" in r.out, f\"With every answer right, I want Score: {len(qs)}/{len(qs)} at the end.\")\nr = run(*[\"zzz\" for q in qs])\nneed(f\"0/{len(qs)}\" in r.out, f\"With every answer wrong, I want Score: 0/{len(qs)}.\")",
       "solution": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer == item[\"a\"]:\n        score += 1\n\nprint(f\"Score: {score}/{len(questions)}\")",
       "hints": [
        "`for item in questions:` then `input(item[\"q\"])`."
@@ -1651,7 +1652,7 @@
       "id": "quiz-2",
       "text": "People type `Divides ` or `DIVIDES`. Accept answers whatever the capitals, and ignore spaces at the ends. When an answer is wrong, show the right one.",
       "carry": true,
-      "check": "qs = ns.get(\"questions\")\nr = run(*[\"  \" + q[\"a\"].upper() + \" \" for q in qs])\nneed(r.lines[-1].endswith(f\"{len(qs)}/{len(qs)}\"), \"I added spaces and capitals to the right answers and they were marked wrong.\")\nr = run_src(src.replace(\"input(\", \"(lambda p: 'zzz')(\"))\nneed(all(q[\"a\"].lower() in r.out.lower() for q in qs), \"When I get one wrong, show me the right answer.\")",
+      "check": "qs = ns.get(\"questions\")\nr = run(*[\"  \" + q[\"a\"].upper() + \" \" for q in qs])\nneed(f\"{len(qs)}/{len(qs)}\" in r.out, \"I added spaces and capitals to the right answers and they were marked wrong.\")\nr = run_src(src.replace(\"input(\", \"(lambda p: 'zzz')(\"))\nneed(all(q[\"a\"].lower() in r.out.lower() for q in qs), \"When I get one wrong, show me the right answer.\")",
       "solution": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer.strip().lower() == item[\"a\"].lower():\n        score += 1\n        print(\"Yes!\")\n    else:\n        print(\"No, it was\", item[\"a\"])\n\nprint(f\"Score: {score}/{len(questions)}\")",
       "hints": [
        "`.strip()` removes spaces at the ends. `.lower()` makes small letters. Do it to both sides."
@@ -1664,7 +1665,7 @@
       "id": "quiz-3",
       "text": "Ask the questions in a random order. When the round is over, ask `Again? ` and start a new round if they type `y`.",
       "carry": true,
-      "check": "qs = ns.get(\"questions\")\nn = len(qs)\nr = run(*([\"zzz\"] * n + [\"y\"] + [\"zzz\"] * n + [\"n\"]))\nneed(r.error is None, \"I played a round, typed y, played again, then typed n. It crashed or didn't stop.\")\nneed(r.out.count(f\"0/{n}\") == 2, f\"I want the score after each round, starting again from 0. After two rounds I looked for 0/{n} twice.\")\nneed(calls(\"shuffle\", \"sample\"), \"Shuffle the questions with random.shuffle(questions).\")",
+      "check": "qs = ns.get(\"questions\")\nn = len(qs)\nr = run(*([\"zzz\"] * n + [\"y\"] + [\"zzz\"] * n + [\"n\"]))\nneed(r.error is None, \"I played a round, typed y, played again, then typed n. It crashed or didn't stop.\")\nneed(r.out.count(f\"0/{n}\") == 2, f\"I want the score after each round, starting again from 0. After two rounds I looked for 0/{n} twice.\")\nneed(calls(\"shuffle\", \"sample\", \"choice\", \"randint\", \"randrange\", \"random\"), \"Shuffle the questions with random.shuffle(questions).\")",
       "solution": "import random\n\nquestions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\n\ndef play():\n    score = 0\n    random.shuffle(questions)\n    for item in questions:\n        answer = input(item[\"q\"])\n        if answer.strip().lower() == item[\"a\"].lower():\n            score += 1\n            print(\"Yes!\")\n        else:\n            print(\"No, it was\", item[\"a\"])\n    print(f\"Score: {score}/{len(questions)}\")\n\nwhile True:\n    play()\n    if input(\"Again? \") != \"y\":\n        break",
       "hints": [
        "Put one round in a function called `play()`.",
@@ -1686,7 +1687,7 @@
       "id": "adventure-1",
       "text": "The whole world is one dictionary. Each room has a description and its exits.\n\nRun it and walk around. Type `north` or `south`. Then add a third room of your own, with a way in and a way back.",
       "code": "rooms = {\n    \"workshop\": {\"text\": \"Tools hang on every wall.\", \"exits\": {\"north\": \"yard\"}},\n    \"yard\": {\"text\": \"A broken robot sits in the rain.\", \"exits\": {\"south\": \"workshop\"}},\n}\n\nhere = \"workshop\"\nwhile True:\n    print(f\"\\nYou are in the {here}. {rooms[here]['text']}\")\n    print(\"Exits:\", \", \".join(rooms[here][\"exits\"]))\n    move = input(\"> \")\n    if move == \"quit\":\n        break\n    if move in rooms[here][\"exits\"]:\n        here = rooms[here][\"exits\"][move]\n    else:\n        print(\"You can't go that way.\")\n",
-      "check": "rooms = ns.get(\"rooms\")\nneed(isinstance(rooms, dict) and len(rooms) >= 3, \"Add a third room to the rooms dictionary.\")\nfor name, room in rooms.items():\n    for way, to in room[\"exits\"].items():\n        need(to in rooms, f\"The {name} has an exit to {to}, but there's no room with that name.\")\nseen, todo = set(), [\"workshop\"]\nwhile todo:\n    x = todo.pop()\n    if x not in seen:\n        seen.add(x); todo += rooms[x][\"exits\"].values()\nneed(seen == set(rooms), \"There's a room nobody can get to. Add an exit that leads to it.\")",
+      "check": "fresh = run(\"quit\").ns\nstart = fresh.get(\"here\")\nneed(isinstance(fresh.get(\"rooms\"), dict), \"Keep the map in a dictionary called rooms.\")\nneed(start in fresh[\"rooms\"], \"Keep the player's room in a variable called here, and start it in one of your rooms.\")\nrooms = fresh[\"rooms\"]\nneed(len(rooms) >= 3, \"Add a third room to the rooms dictionary.\")\nfor name, room in rooms.items():\n    for way, to in room[\"exits\"].items():\n        need(to in rooms, f\"The {name} has an exit to {to}, but there's no room with that name.\")\nseen, todo = set(), [start]\nwhile todo:\n    x = todo.pop()\n    if x not in seen:\n        seen.add(x); todo += rooms[x][\"exits\"].values()\nneed(seen == set(rooms), \"There's a room nobody can get to. Add an exit that leads to it.\")",
       "solution": "rooms = {\n    \"workshop\": {\"text\": \"Tools hang on every wall.\", \"exits\": {\"north\": \"yard\"}},\n    \"yard\": {\"text\": \"A broken robot sits in the rain.\", \"exits\": {\"south\": \"workshop\", \"east\": \"tower\"}},\n    \"tower\": {\"text\": \"A radio crackles.\", \"exits\": {\"west\": \"yard\"}},\n}\n\nhere = \"workshop\"\nwhile True:\n    print(f\"\\nYou are in the {here}. {rooms[here]['text']}\")\n    print(\"Exits:\", \", \".join(rooms[here][\"exits\"]))\n    move = input(\"> \")\n    if move == \"quit\":\n        break\n    if move in rooms[here][\"exits\"]:\n        here = rooms[here][\"exits\"][move]\n    else:\n        print(\"You can't go that way.\")",
       "hints": [
        "Copy one of the room lines, change it, then add an exit to it from another room."
@@ -1696,9 +1697,9 @@
       "kind": "code",
       "title": "Piece 2: things to find",
       "id": "adventure-2",
-      "text": "Put items in rooms and let the player carry them. Add:\n\n- an `\"items\"` list in every room, for example `\"items\": [\"battery\"]`\n- a list called `bag`\n- the command `take battery`, which moves it from the room to the bag\n\nPut at least one item in the workshop.",
+      "text": "Put items in rooms and let the player carry them. Add:\n\n- an `\"items\"` list in every room, for example `\"items\": [\"battery\"]`\n- a list called `bag`\n- the command `take battery`, which moves it from the room to the bag\n\nPut at least one item in the room where the player starts.",
       "carry": true,
-      "check": "rooms = ns.get(\"rooms\")\nneed(all(\"items\" in r for r in rooms.values()), 'Every room needs an \"items\" list, even if it is empty: \"items\": [].')\nneed(rooms[\"workshop\"][\"items\"] or ns.get(\"bag\"), \"Put at least one item in the workshop.\")\nitem = (rooms[\"workshop\"][\"items\"] or ns[\"bag\"])[0]\nr = run(f\"take {item}\", \"quit\")\nneed(r.error is None, f\"I typed take {item} and it crashed.\")\nneed(item in r.ns.get(\"bag\", []), f\"After take {item}, it should be in the bag.\")\nneed(item not in r.ns[\"rooms\"][\"workshop\"][\"items\"], f\"After take {item}, it should be gone from the room.\")\nneed(run(\"take zzz\", \"quit\").error is None, \"I tried to take something that isn't there and it crashed.\")",
+      "check": "fresh = run(\"quit\").ns\nstart = fresh.get(\"here\")\nneed(isinstance(fresh.get(\"rooms\"), dict), \"Keep the map in a dictionary called rooms.\")\nneed(start in fresh[\"rooms\"], \"Keep the player's room in a variable called here, and start it in one of your rooms.\")\nrooms = fresh[\"rooms\"]\nneed(all(\"items\" in r for r in rooms.values()), 'Every room needs an \"items\" list, even if it is empty: \"items\": [].')\nneed(rooms[start][\"items\"], f\"Put at least one item in the {start}, where the player starts.\")\nneed(\"bag\" in fresh, \"Make a list called bag.\")\nitem = rooms[start][\"items\"][0]\nr = run(f\"take {item}\", \"quit\")\nneed(r.error is None, f\"I typed take {item} and it crashed.\")\nneed(item in r.ns.get(\"bag\", []), f\"After take {item}, it should be in the bag.\")\nneed(item not in r.ns[\"rooms\"][start][\"items\"], f\"After take {item}, it should be gone from the room.\")\nneed(run(\"take zzz\", \"quit\").error is None, \"I tried to take something that isn't there and it crashed.\")",
       "solution": "rooms = {\n    \"workshop\": {\"text\": \"Tools hang on every wall.\", \"exits\": {\"north\": \"yard\"}, \"items\": [\"battery\"]},\n    \"yard\": {\"text\": \"A broken robot sits in the rain.\", \"exits\": {\"south\": \"workshop\", \"east\": \"tower\"}, \"items\": []},\n    \"tower\": {\"text\": \"A radio crackles.\", \"exits\": {\"west\": \"yard\"}, \"items\": [\"wrench\"]},\n}\n\nbag = []\nhere = \"workshop\"\nwhile True:\n    room = rooms[here]\n    print(f\"\\nYou are in the {here}. {room['text']}\")\n    print(\"Exits:\", \", \".join(room[\"exits\"]))\n    print(\"You see:\", \", \".join(room[\"items\"]) or \"nothing useful\")\n    move = input(\"> \")\n    if move == \"quit\":\n        break\n    if move.startswith(\"take \"):\n        item = move[5:]\n        if item in room[\"items\"]:\n            room[\"items\"].remove(item)\n            bag.append(item)\n            print(\"Taken.\")\n        else:\n            print(\"There isn't one here.\")\n    elif move in room[\"exits\"]:\n        here = room[\"exits\"][move]\n    else:\n        print(\"You can't do that.\")",
       "hints": [
        "`move.startswith(\"take \")` spots the command. `move[5:]` is the rest.",
@@ -1712,7 +1713,7 @@
       "id": "adventure-3",
       "text": "A game needs an ending. Choose one item and one room. When the player is in that room with that item in the bag, print `You win` and stop.\n\nSet `goal_item` and `goal_room` at the top so the rule is easy to change. Then let someone else play it.",
       "carry": true,
-      "check": "gi, gr = ns.get(\"goal_item\"), ns.get(\"goal_room\")\nrooms = ns.get(\"rooms\")\nneed(gr in rooms, \"Set goal_room to the name of one of your rooms.\")\nneed(gi, \"Set goal_item to the name of one of your items.\")\nfresh = run(\"quit\").ns\nrooms = fresh[\"rooms\"]\ndef path(a, b):\n    todo, seen = [(a, [])], set()\n    while todo:\n        x, p = todo.pop(0)\n        if x == b: return p\n        if x in seen: continue\n        seen.add(x)\n        todo += [(t, p + [w]) for w, t in rooms[x][\"exits\"].items()]\nstart = \"workshop\"\nwhere = [n for n, r in rooms.items() if gi in r[\"items\"]]\nneed(where, f\"No room has the item {gi} in it.\")\na, b = path(start, where[0]), path(where[0], gr)\nneed(a is not None and b is not None, \"I can't find a way to win. Check the exits.\")\nr = run(*(a + [f\"take {gi}\"] + b + [\"quit\"]))\nneed(\"You win\" in r.out, f\"I took the {gi} to the {gr} and didn't see You win.\")\nr = run(*((path(start, gr) or []) + [\"quit\"]))\nneed(\"You win\" not in r.out, f\"I went to the {gr} without the {gi} and still won.\")",
+      "check": "fresh = run(\"quit\").ns\nstart = fresh.get(\"here\")\nneed(isinstance(fresh.get(\"rooms\"), dict), \"Keep the map in a dictionary called rooms.\")\nneed(start in fresh[\"rooms\"], \"Keep the player's room in a variable called here, and start it in one of your rooms.\")\nrooms = fresh[\"rooms\"]\ngi, gr = ns.get(\"goal_item\"), ns.get(\"goal_room\")\nrooms = fresh[\"rooms\"]\nneed(gr in rooms, \"Set goal_room to the name of one of your rooms.\")\nneed(gi, \"Set goal_item to the name of one of your items.\")\ndef path(a, b):\n    todo, seen = [(a, [])], set()\n    while todo:\n        x, p = todo.pop(0)\n        if x == b: return p\n        if x in seen: continue\n        seen.add(x)\n        todo += [(t, p + [w]) for w, t in rooms[x][\"exits\"].items()]\nwhere = [n for n, r in rooms.items() if gi in r[\"items\"]]\nneed(where, f\"No room has the item {gi} in it.\")\na, b = path(start, where[0]), path(where[0], gr)\nneed(a is not None and b is not None, \"I can't find a way to win. Check the exits.\")\nr = run(*(a + [f\"take {gi}\"] + b + [\"quit\"]))\nneed(\"You win\" in r.out, f\"I took the {gi} to the {gr} and didn't see You win.\")\nr = run(*((path(start, gr) or []) + [\"quit\"]))\nneed(\"You win\" not in r.out, f\"I went to the {gr} without the {gi} and still won.\")",
       "solution": "goal_item = \"battery\"\ngoal_room = \"yard\"\n\nrooms = {\n    \"workshop\": {\"text\": \"Tools hang on every wall.\", \"exits\": {\"north\": \"yard\"}, \"items\": [\"battery\"]},\n    \"yard\": {\"text\": \"A broken robot sits in the rain.\", \"exits\": {\"south\": \"workshop\", \"east\": \"tower\"}, \"items\": []},\n    \"tower\": {\"text\": \"A radio crackles.\", \"exits\": {\"west\": \"yard\"}, \"items\": [\"wrench\"]},\n}\n\nbag = []\nhere = \"workshop\"\nwhile True:\n    if here == goal_room and goal_item in bag:\n        print(\"The robot blinks and stands up. You win!\")\n        break\n    room = rooms[here]\n    print(f\"\\nYou are in the {here}. {room['text']}\")\n    print(\"Exits:\", \", \".join(room[\"exits\"]))\n    print(\"You see:\", \", \".join(room[\"items\"]) or \"nothing useful\")\n    move = input(\"> \")\n    if move == \"quit\":\n        break\n    if move.startswith(\"take \"):\n        item = move[5:]\n        if item in room[\"items\"]:\n            room[\"items\"].remove(item)\n            bag.append(item)\n            print(\"Taken.\")\n        else:\n            print(\"There isn't one here.\")\n    elif move in room[\"exits\"]:\n        here = room[\"exits\"][move]\n    else:\n        print(\"You can't do that.\")",
       "hints": [
        "Check at the top of the loop: `if here == goal_room and goal_item in bag:`"
@@ -1758,10 +1759,10 @@
       "kind": "code",
       "title": "Piece 3: live control",
       "id": "remote-3",
-      "text": "Let a person drive. Ask for commands with `input(\"> \")` until they type `stop`.\n\nIf they type rubbish, print `?` instead of crashing. If there's a wall in the way, stop before it.",
+      "text": "Let a person drive. Ask for commands with `input(\"> \")` until they type `stop`.\n\nFirst delete your old `run(...)` line at the bottom, because this is a new map.\n\nIf they type rubbish, print `?` instead of crashing. If there's a wall in the way, stop before it.",
       "carry": true,
       "world": "########\n#>.....#\n#.####.#\n#.#..#.#\n#......#\n########",
-      "check": "r = run(\"f2\", \"stop\")\nneed(r.error is None and r.world.moves == 2, \"I typed f2 then stop. The robot should move 2 and the program should end.\")\nr = run(\"banana\", \"f\", \"fx\", \"stop\")\nneed(r.error is None, \"I typed banana, f and fx, and it crashed.\")\nneed(r.out.count(\"?\") >= 3, \"For each bad command it should print ?\")\nr = run(\"f99\", \"stop\")\nneed(r.error is None and r.world.moves == 5, \"I typed f99. It should drive to the wall and stop there.\")",
+      "check": "r = run(\"f2\", \"stop\")\nneed(r.error is None and r.world.moves == 2, \"I typed f2 then stop. The robot should move 2 and the program should end.\")\nr = run(\"banana\", \"f\", \"fx\", \"stop\")\nneed(r.error is None, \"I typed banana, f and fx, and it crashed.\")\nneed(r.out.count(\"?\") - run(\"l\", \"l\", \"l\", \"stop\").out.count(\"?\") >= 3, \"For each bad command it should print ?\")\nr = run(\"f99\", \"stop\")\nneed(r.error is None and r.world.moves == 5, \"I typed f99. It should drive to the wall and stop there.\")",
       "solution": "import robot\n\ndef do(command):\n    if command == \"l\":\n        robot.left()\n    elif command == \"r\":\n        robot.right()\n    elif command == \"p\":\n        robot.pick_up()\n    elif command.startswith(\"f\"):\n        try:\n            steps = int(command[1:])\n            robot.forward(min(steps, robot.distance()))\n        except ValueError:\n            print(\"?\")\n    else:\n        print(\"?\")\n\nwhile True:\n    command = input(\"> \")\n    if command == \"stop\":\n        break\n    do(command)",
       "hints": [
        "`min(steps, robot.distance())` never goes too far.",

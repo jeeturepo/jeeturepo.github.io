@@ -89,6 +89,8 @@ function makeEditor(host, pack, value, onchange) {
     b.addEventListener('click', act);
     keys.append(b);
   }
+  const go = document.createElement('button');
+  go.type = 'button'; go.className = 'wide gokey'; go.textContent = 'Run'; go.tabIndex = -1; go.onclick = () => ed.onrun?.(); keys.prepend(go);
   ed.get = () => ta.value;
   ed.set = v => { ta.value = v; ed.bad = 0; draw(); onchange(v); };
   ed.mark = n => { ed.bad = n || 0; draw(); };
