@@ -7,6 +7,7 @@ import js
 FILE = "your code"
 MAX_OUT = 30000
 MAX_EVENTS = 12000
+MAX_SECONDS = 10  # of work, not counting sleep
 sys.setrecursionlimit(320)
 
 
@@ -122,7 +123,9 @@ def kit_sleep(seconds):
     # When we replay a program after an answer, skip the waits already seen.
     if r and r.live and r.used >= len(r.inputs):
         r.push()
-        end = time.monotonic() + min(seconds, 30)
+        seconds = min(seconds, 30)
+        js.kit_pause(seconds)
+        end = time.monotonic() + seconds
         while time.monotonic() < end:
             pass
 
@@ -496,14 +499,17 @@ def execute(src, r):
     r.ns = {"__name__": "__main__", "__builtins__": builtins}
     try:
         code = compile(src + ("\n" + r.tail if r.tail else ""), FILE, "exec")
+        js.kit_limit(MAX_SECONDS)
         exec(code, r.ns)
     except NeedInput:
         pass
     except SystemExit:
         pass
     except BaseException as e:
+        js.kit_limit(0)
         r.error = explain(e, src)
     finally:
+        js.kit_limit(0)
         for k, v in keep.items():
             setattr(random, k, v)
         r.push()
@@ -529,6 +535,8 @@ def explain(e, src):
             if f.f_code.co_filename == FILE:
                 line = n
     raw = f"{kind}: {msg}" if msg else kind
+    if isinstance(e, KeyboardInterrupt):
+        return dict(line=line, raw="", help="This ran for a long time without finishing, so I stopped it. Is there a loop that never ends?")
     if isinstance(e, StopRun):
         return dict(line=None, raw="", help=msg)
     if isinstance(e, RobotCrash):
@@ -677,17 +685,23 @@ def check_step(src, r, check, world):
         global NOW
         before, NOW = NOW, Run(world=world)
         try:
+            js.kit_limit(MAX_SECONDS)
             v = f(*copy.deepcopy(a))
+            js.kit_limit(0)
             return v, NOW.out
         except NeedInput:
             raise CheckFail("Your function asked for input. It should use what's in the brackets instead.")
         except CheckFail:
             raise
+        except KeyboardInterrupt:
+            js.kit_limit(0)
+            raise CheckFail(f"{getattr(f, '__name__', 'It')}({', '.join(map(repr, a))}) never finished. Is there a loop that never ends?")
         except Exception as e:
             x = explain(e, src)
             name = getattr(f, "__name__", "It")
             raise CheckFail(f"{name}({', '.join(map(repr, a))}) crashed. {x['raw'] or x['help']}")
         finally:
+            js.kit_limit(0)
             NOW = before
 
     def def_src(name):

@@ -31,7 +31,26 @@ const lessons = id => loaded[id] ??= new Promise((ok, no) => {
   s.src = `packs/${id}/lessons.js`; s.onload = () => ok(window.LESSONS[id]); s.onerror = () => { delete loaded[id]; no(new Error('lessons')); };
   document.head.append(s);
 });
-const engine = id => engines[id] ??= new Engine(packOf(id));
+// One language in memory at a time: compilers are big, and iPads close pages that use too much.
+const engine = id => {
+  for (const x in engines) if (x !== id) { engines[x].close(); delete engines[x]; }
+  return engines[id] ??= new Engine(packOf(id));
+};
+// Optional packs: 'saved', 'none', 'getting' or 'failed'
+const got = {}, needsOf = p => [p.id, ...(p.needs || [])].filter(id => packOf(id)?.optional);
+const missing = p => needsOf(p).length > 0 && off.s !== 'na' && !!navigator.serviceWorker?.controller && got[p.id]?.s !== 'saved';
+const getBox = p => { const g = got[p.id] || {}, mb = Math.max(1, Math.round(p.bytes / 1e6));
+  return g.s === 'saved' ? `<p><b>${esc(p.name)} works offline.</b></p><button class="quiet" data-drop="${p.id}">Remove it to save ${mb} MB</button>`
+    : g.s === 'getting' ? `<p><b>Getting ${esc(p.name)}: ${Math.floor((g.part || 0) * 100)}%</b> Keep the app open.</p><progress value="${g.part || 0}"></progress>`
+    : `<p><b>${g.s === 'failed' ? `The download stopped. It carries on from where it was.` : `${esc(p.name)} needs a download first.`}</b> It's ${mb} MB, once. After that it works offline.</p><button class="big" data-get="${p.id}">${g.s === 'failed' ? 'Try again' : `Get ${esc(p.name)}`}</button>`; };
+const showGot = () => { document.querySelectorAll('.getbox').forEach(b => { b.innerHTML = getBox(packOf(b.dataset.id)); }); document.querySelectorAll('.runbar').forEach(b => b.dispatchEvent(new Event('packs'))); };
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-get]'), d = e.target.closest('[data-drop]'), send = m => navigator.serviceWorker.controller?.postMessage(m);
+  if (g) { const p = packOf(g.dataset.get); got[p.id] = {s: 'getting', part: 0}; showGot(); send({get: p.id, needs: needsOf(p)}); }
+  if (d) { if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = 'Tap again to remove. Programs and progress stay.'; return; }
+    const p = packOf(d.dataset.drop); engines[p.id]?.close(); delete engines[p.id];
+    const used = new Set(packs.filter(x => x !== p && x.id !== p.id && !(p.needs || []).includes(x.id) && got[x.id]?.s === 'saved').flatMap(needsOf)); send({drop: needsOf(p).filter(id => !used.has(id))}); }
+});
 const topicsOf = areas => areas.flatMap(a => a.topics.map(t => ({...t, area: a.id})));
 const finished = (p, t) => p.known[t.id] || p.done[t.steps.at(-1).id] || t.steps.every(s => p.done[s.id]);
 
@@ -44,7 +63,9 @@ const showOff = o => { off = {...off, ...o}; document.querySelectorAll('.off').f
 if ('serviceWorker' in navigator) {
   const sw = navigator.serviceWorker; let had = !!sw.controller;
   sw.addEventListener('message', ({data}) => {
-    if (data.t === 'saving' && off.s !== 'saved' && off.s !== 'update') showOff({s: 'saving', part: data.part});
+    if (data.t === 'packs') { for (const p of packs) if (needsOf(p).length) { const ok = needsOf(p).every(id => data.saved.includes(id)); if (ok) got[p.id] = {s: 'saved'}; else if (got[p.id]?.s !== 'getting') got[p.id] = {s: 'none'}; } showGot(); }
+    if (data.t === 'pack') { got[data.id] = data.failed ? {s: 'failed'} : {s: 'getting', part: data.part}; showGot(); }
+    if (data.t === 'saving' && off.s !== 'failed' && off.s !== 'saved' && off.s !== 'update') showOff({s: 'saving', part: data.part});
     if (data.t === 'saved' && off.s !== 'update') showOff({s: 'saved'});
     if (data.t === 'unsaved' && off.s !== 'update') showOff({s: 'failed'});
   });
@@ -87,8 +108,8 @@ async function route() {
   try { areas = await lessons(pack.id); }
   catch { app.innerHTML = `<section class="card"><h1>Can't open the lessons</h1><p>Connect to the internet once, then try again.</p><button class="big" onclick="location.reload()">Try again</button></section>`; return; }
   if (me().lang !== pack.id) { me().lang = pack.id; save(); }
-  const e = engine(pack.id); // start warming up early
-  e.onstate = () => {};
+  if (missing(pack)) Object.keys(engines).forEach(x => { engines[x].close(); delete engines[x]; });
+  else engine(pack.id).onstate = () => {}; // start warming up early
   if (b === 'play') playground(pack);
   else if (b === 'quick') quick(pack, areas);
   else { const t = topicsOf(areas).find(t => t.id === b); t ? work(pack, areas, t, Math.max(0, Math.min(t.steps.length - 1, (c | 0) - 1 || 0))) : home(pack, areas); }
@@ -123,6 +144,47 @@ function people(first) {
   });
 }
 
+/* ---------- learn it first: walkthroughs ---------- */
+function learn(pack, topics, topicId, n = 0) {
+  document.querySelector('dialog.learn')?.remove();
+  const d = document.createElement('dialog'), back = document.activeElement; d.className = 'learn';
+  const having = topics.filter(t => t.learn);
+  const drawList = () => {
+    d.innerHTML = `<header><h1>Look it up</h1><button class="quiet" data-x>Close</button></header><div class="body"><input id="find" type="search" placeholder="Search, like loop or list" aria-label="Search ideas" autocapitalize="off" autocorrect="off" autocomplete="off"><div class="found"></div></div>`;
+    const list = q => { const w = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const hit = having.map(t => [t, t.learn.map((x, i) => [x, i]).filter(([x]) => { const hay = [t.title, t.glyph, t.blurb, x.title, x.text, x.walk, x.short].join(' ').toLowerCase(); return w.every(k => hay.includes(k)); })]).filter(([, l]) => l.length);
+      $('.found', d).innerHTML = hit.map(([t, l]) => `<h2>${esc(t.title)}</h2><div class="ideas">${l.map(([x, i]) => `<button class="quiet" data-t="${t.id}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div>`).join('') || '<p>Nothing found. Try a shorter word.</p>';
+      d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { topicId = b.dataset.t; n = +b.dataset.i; drawIdea(); }); };
+    list(''); $('#find', d).oninput = e => list(e.target.value); close();
+  };
+  const close = () => { d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close()); };
+  const drawIdea = () => {
+    const t = having.find(x => x.id === topicId), x = t.learn[n], rows = x.trace || []; let at = 0;
+    d.innerHTML = `<header><h1>${esc(t.title)}</h1><button class="quiet" id="all">Look up something else</button><button class="quiet" data-x>${t.steps.some(s => location.hash.includes(`/${t.id}/`)) ? 'Back to the exercise' : 'Close'}</button></header>
+      ${t.learn.length > 1 ? `<nav aria-label="Ideas">${t.learn.map((y, i) => `<button data-i="${i}" ${i === n ? 'aria-current="true"' : ''}>${esc(y.title)}</button>`).join('')}</nav>` : ''}
+      <div class="body"><h2>${esc(x.title)}</h2>${prose(x.text)}${x.walk ? `<div class="walk"><div class="codeside">${codeBlock(x.walk, pack)}<div class="row"><button class="big ghost" id="prev">Back</button><button class="big" id="next">Next line</button><span class="count"></span></div></div><div class="boxes" aria-live="polite"></div></div>` : ''}
+      ${x.short ? `<div class="short"><b>In short</b>${prose(x.short)}</div>` : ''}${n + 1 < t.learn.length ? `<button class="big ghost" id="more">Next idea: ${esc(t.learn[n + 1].title)}</button>` : ''}</div>`;
+    const step = () => {
+      const row = rows[at - 1], lines = d.querySelectorAll('.walk .code div'), printed = rows.slice(0, at).map(r => r[2]).join('');
+      lines.forEach((l, i) => l.classList.toggle('now', !!row && i + 1 === row[0]));
+      if (row) { const l = lines[row[0] - 1], p = $('.walk .code', d); if (p.scrollHeight > p.clientHeight) p.scrollTop = l.offsetTop - p.clientHeight / 2; }
+      const old = Object.fromEntries((rows[at - 2]?.[1] || [])), place = row?.[1].find(b => b[0] === 'in')?.[1];
+      $('.boxes', d).innerHTML = `<p class="say">${row ? inline(row[3] || (row[2] ? 'It prints.' : 'This line runs.')) : 'Press Next line and watch what each line does.'}</p>
+        ${place ? `<p class="place">Inside ${esc(place)}()</p>` : ''}<div class="vars">${(row?.[1] || []).filter(b => b[0] !== 'in').map(([k, v]) => `<div class="${old[k] !== v ? 'fresh' : ''}${k === 'gives back' ? ' ret' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+        ${rows.some(r => r[2]) ? `<div class="printed"><b>Printed so far</b><pre>${esc(printed)}</pre></div>` : ''}`;
+      $('#prev', d).disabled = !at; $('#next', d).disabled = at >= rows.length; $('#next', d).textContent = at ? 'Next line' : 'Start'; $('.count', d).textContent = at ? `${at} of ${rows.length}` : '';
+    };
+    if (x.walk) { $('#next', d).onclick = () => { at++; step(); }; $('#prev', d).onclick = () => { at--; step(); }; step(); }
+    if ($('#more', d)) $('#more', d).onclick = () => { n++; drawIdea(); };
+    d.querySelectorAll('nav [data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; drawIdea(); });
+    $('#all', d).onclick = drawList; close(); $('.body', d).scrollTop = 0;
+  };
+  d.addEventListener('close', () => { d.remove(); back?.focus?.({preventScroll: true}); });
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  leave.push(() => d.remove());
+  document.body.append(d); topicId ? drawIdea() : drawList(); d.showModal();
+}
+
 /* ---------- the topic map ---------- */
 const DEMO = {map: '#########\n#>...*..#\n#.##.##.#\n#....*.G#\n#########', ev: []};
 { let x = 1, y = 1; const f = n => { for (let i = 0; i < n; i++) { x += FACE[d][0]; y += FACE[d][1]; DEMO.ev.push(['go', x, y]); } }, t = n => { d = (d + n + 4) % 4; DEMO.ev.push(['turn', n]); }; let d = 0;
@@ -140,13 +202,15 @@ function home(pack, areas) {
     <div class="top"><div><h1>${fresh ? `Pick a piece of ${esc(pack.name)}` : next ? `Next up: ${esc(next.title)}` : 'You finished everything'}</h1>
       <p>${fresh ? 'Every topic is open. Start where you like and skip what you know.' : next ? esc(next.blurb) : 'Try the playground and build something of your own.'}</p>
       <div class="row">${fresh && tested ? `<button class="big" data-go="#/${pack.id}/quick">Find my starting point</button><button class="big ghost" data-go="#/${pack.id}/play">Playground</button>`
-        : `${next ? `<button class="big" data-go="#/${pack.id}/${next.id}/${at + 1}">${p.last === next.id ? 'Carry on' : 'Start'}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${tested ? `<button class="big ghost" data-go="#/${pack.id}/quick">Quick check</button>` : ''}`}</div></div>
+        : `${next ? `<button class="big" data-go="#/${pack.id}/${next.id}/${at + 1}">${p.last === next.id ? 'Carry on' : 'Start'}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}${tested ? `<button class="big ghost" data-go="#/${pack.id}/quick">Quick check</button>` : ''}`}</div></div>
       <canvas id="demo" aria-hidden="true"></canvas></div></header>
     ${ipad && !standalone && off.s !== 'na' ? `<aside class="tip"><b>Put it on your Home Screen to use it offline.</b> Tap Share, then Add to Home Screen. Open it from the new icon once while you're online, and wait for "Works offline".</aside>` : ''}
+    ${needsOf(pack).length && off.s !== 'na' ? `<aside class="tip getbox" data-id="${pack.id}">${getBox(pack)}</aside>` : ''}
     ${areas.map((a, n) => `<section class="area c${n % 5}"><h2>${esc(a.title)}</h2><p>${esc(a.blurb)}</p><div class="tiles">${a.topics.map(t => {
       const k = t.steps.filter(s => p.done[s.id]).length, d = finished(p, t);
       return `<button class="tile${d ? ' done' : ''}" data-go="#/${pack.id}/${t.id}/${Math.max(0, d ? 0 : t.steps.findIndex(s => !p.done[s.id])) + 1}"><code>${esc(t.glyph)}</code><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span>
         <em>${d ? (p.known[t.id] && !k ? 'Known already' : 'Done') : k ? `${k} of ${t.steps.length} done` : `${t.steps.length} pieces`}</em></button>`; }).join('')}</div></section>`).join('')}`;
+  if ($('#look')) $('#look').onclick = () => learn(pack, all);
   const st = new Stage($('#demo'), {bare: true}); st.map(DEMO.map); st.play(DEMO.ev);
   leave.push(() => st.close());
 }
@@ -178,18 +242,20 @@ function quick(pack, areas) {
 
 /* ---------- running code: shared by lessons and the playground ---------- */
 function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
-  const eng = engine(pack.id);
-  host.innerHTML = `<div class="runbar"><button class="run big">Run</button><button class="stop big" hidden>Stop</button><span class="state" role="status"></span></div>
+  let eng = missing(pack) ? null : engine(pack.id);
+  host.innerHTML = `<div class="getbox" data-id="${pack.id}"${eng ? ' hidden' : ''}>${needsOf(pack).length ? getBox(pack) : ''}</div><div class="runbar"${eng ? '' : ' hidden'}><button class="run big">Run</button><button class="stop big" hidden>Stop</button><span class="state" role="status"></span></div>
     <div class="stage"${world ? '' : ' hidden'}><canvas role="img" aria-label="Drawing area"></canvas><button class="quiet skip" hidden>Skip to end</button></div>
     <div class="term"><pre></pre><form class="ask" hidden><input id="ans" aria-label="Type your answer" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"><button>Enter</button></form></div><div class="verdict" aria-live="polite"></div>`;
   const stageBox = $('.stage', host); if (stageAt) stageAt.append(stageBox);
   const q = s => $(s, host) || $(s, stageBox) || (s === '.stage' ? stageBox : null), pre = q('.term pre'), form = q('.ask'), state = q('.state'), stage = new Stage(q('canvas'));
   if (world) stage.map(world);
   let token = 0, slow;
-  let wait; const say = () => { clearTimeout(wait); if (eng.state === 'loading') wait = setTimeout(() => { state.textContent = `Still starting ${pack.name}. If this lasts, connect to the internet and open the app again.`; }, 15000); state.textContent = eng.state === 'loading' ? `Starting ${pack.name}` : eng.state === 'broken' ? `${pack.name} could not start` : ''; };
-  eng.onstate = () => { if (!q('.stop').hidden || eng.state !== 'ready') say(); else say(); }; say();
+  let wait; const say = () => { clearTimeout(wait); if (!eng) return; if (eng.state === 'loading') wait = setTimeout(() => { state.textContent = `Still starting ${pack.name}. If this lasts, connect to the internet and open the app again.`; }, 15000); state.textContent = eng.state === 'loading' ? `Starting ${pack.name}` : eng.state === 'broken' ? `${pack.name} could not start` : ''; };
+  if (eng) eng.onstate = say; say();
+  q('.runbar').addEventListener('packs', () => { if (eng || missing(pack)) return; eng = engine(pack.id); eng.onstate = say; say(); q('.getbox').hidden = true; q('.runbar').hidden = false; });
   const busy = on => { q('.run').hidden = on; q('.stop').hidden = !on; clearTimeout(slow); if (on) slow = setTimeout(() => { if (eng.state === 'ready') state.textContent = 'Still going. If it looks stuck, press Stop.'; }, 6000); else say(); };
   async function run() {
+    if (!eng) return q('.getbox').scrollIntoView({block: 'center'});
     const my = ++token, seed = Math.floor(Math.random() * 1e9), inputs = [], code = getCode(); let seen = 0;
     host.querySelector('.verdict').innerHTML = ''; pre.textContent = ''; form.hidden = true; ed?.mark(0);
     if (world) stage.map(world); else q('.stage').hidden = true;
@@ -226,9 +292,9 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
     onresult(res, v); v.scrollIntoView({block: 'nearest', behavior: 'smooth'});
   }
   q('.run').onclick = run;
-  q('.stop').onclick = () => eng.stop();
+  q('.stop').onclick = () => eng?.stop();
   q('.skip').onclick = () => stage.finish();
-  leave.push(() => { ed?.close(); token++; eng.stop(); eng.onstate = () => {}; clearTimeout(slow); clearTimeout(wait); stage.close(); });
+  leave.push(() => { ed?.close(); token++; if (eng) { eng.stop(); eng.onstate = () => {}; } clearTimeout(slow); clearTimeout(wait); stage.close(); });
   return {run, clear() { q('.verdict').innerHTML = ''; }};
 }
 
@@ -240,9 +306,10 @@ function work(pack, areas, t, n) {
   const all = topicsOf(areas), after = all.slice(all.findIndex(x => x.id === t.id) + 1).find(x => !finished(p, x)) || all.find(x => x.id !== t.id && !finished(p, x));
   app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>${esc(t.title)}</b>
       <nav aria-label="Pieces">${t.steps.map((x, i) => `<button data-go="${base}${i + 1}" class="${p.done[x.id] ? 'ok' : ''}" ${i === n ? 'aria-current="step"' : ''} aria-label="Piece ${i + 1}: ${esc(x.title)}${p.done[x.id] ? ', done' : ''}">${i + 1}</button>`).join('')}</nav></header>
-    <div class="panes"><article class="read"><h1>${esc(s.title)}</h1>${prose(s.text)}<div class="map"></div><div class="help"></div>
+    <div class="panes"><article class="read">${t.learn ? `<button class="learnbtn" id="learn">${n ? 'Remind me how this works' : 'New to this? Learn it first'}</button>` : ''}<h1>${esc(s.title)}</h1>${prose(s.text)}<div class="map"></div><div class="help"></div>
       ${!final && !finished(p, t) && areas.find(a => a.id === t.area).id !== 'projects' ? `<div class="skipbox"><p>Know this already?</p><button class="quiet" data-go="${base}${t.steps.length}">Jump to the final challenge</button><button class="quiet" id="known">Mark topic as known</button></div>` : ''}</article>
     <section class="do"></section></div></div>`;
+  if ($('#learn')) $('#learn').onclick = () => learn(pack, all, t.id);
   if ($('#known')) $('#known').onclick = () => { p.known[t.id] = 1; save(); go(`#/${pack.id}`); };
   const box = $('.do');
   const nextUp = () => final ? `<b>${esc(t.title)} is finished.</b><div class="row">${after ? `<button class="big" data-go="#/${pack.id}/${after.id}/1">Next: ${esc(after.title)}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}">All topics</button></div>` : `<div class="row"><button class="big" data-go="${base}${n + 2}">Next piece</button></div>`;
