@@ -1,0 +1,67 @@
+Work by others in this folder
+
+miri/ is Miri, rustc and the Rust standard library, from https://github.com/MuTsunTsai/miri-wasm release nightly-2026-11-13, recompressed with gzip, and the memory limit in miri.wasm lowered to 320 MB.
+
+miri-wasm nightly-2026-11-13 (rustc 1.102.0-nightly (8eb778d04 2026-11-12))
+https://github.com/mutsuntsai/miri-wasm
+
+The files in this Release are build artifacts of the Rust project (https://github.com/rust-lang/rust, MIT OR Apache-2.0):
+  - miri.wasm: Miri and the rustc compiler, compiled to wasm32-wasip1 with the miri-wasm patch applied.
+  - All other files: the Rust standard library (x86_64-unknown-linux-gnu, built with cargo miri setup). Only the lib.rmeta member of each rlib is kept.
+Every file is brotli-compressed and has a .bin extension.
+
+These artifacts are distributed under MIT OR Apache-2.0, the same as the Rust project.
+They include third-party crates that Rust depends on; see the license files of each crate in the rust-lang/rust source tree.
+The approach is based on LyonSyonII/rubri (https://github.com/LyonSyonII/rubri, MIT License).
+
+wasi.js is @bjorn3/browser_wasi_shim 0.4.2, MIT or Apache-2.0.
+
+--- MIT licence, miri-wasm
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+--- MIT licence, browser_wasi_shim
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.

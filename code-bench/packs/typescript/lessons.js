@@ -369,6 +369,7 @@
      "L1",
      1,
      2,
+     "L2",
      3,
      4
     ],
@@ -459,6 +460,77 @@
         ],
         "Size: 12\n",
         "This one only prints. Nothing comes back."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "An input you can leave out",
+      "text": "An input can have a normal value to fall back on, like a pizza that comes with cheese unless you ask for something else.\n\nWrite it after the type: `seconds: number = 5`. If you give a number, it's used. If the brackets are empty, it's 5.",
+      "walk": "function pause(seconds: number = 5): string {\n  return `Waiting ${seconds} seconds`;\n}\nconsole.log(pause(2));\nconsole.log(pause());",
+      "short": "`name: type = value` in the brackets means people can leave that input out.",
+      "trace": [
+       [
+        4,
+        [],
+        "",
+        "Call it with 2, so seconds is 2."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "pause"
+         ],
+         [
+          "seconds",
+          "2"
+         ],
+         [
+          "gives back",
+          "\"Waiting 2 seconds\""
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [],
+        "Waiting 2 seconds\n",
+        "Call it with 2, so seconds is 2."
+       ],
+       [
+        5,
+        [],
+        "",
+        "Empty brackets, so seconds is 5."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "pause"
+         ],
+         [
+          "seconds",
+          "5"
+         ],
+         [
+          "gives back",
+          "\"Waiting 5 seconds\""
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [],
+        "Waiting 5 seconds\n",
+        "Empty brackets, so seconds is 5."
        ]
       ]
      }
@@ -1336,8 +1408,8 @@
      }
     ],
     "flow": [
-     "L1",
      1,
+     "L1",
      2,
      3
     ],

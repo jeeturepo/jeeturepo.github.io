@@ -246,6 +246,7 @@ function home(pack, areas) {
         : `${next ? `<button class="big" data-go="#/${pack.id}/${next.id}">${p.last === next.id ? 'Carry on' : 'Start'}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}${tested ? `<button class="big ghost" data-go="#/${pack.id}/quick">Quick check</button>` : ''}`}</div></div>
       <canvas id="demo" aria-hidden="true"></canvas></div></header>
     ${ipad && !standalone && off.s !== 'na' ? `<aside class="tip"><b>Put it on your Home Screen to use it offline.</b> Tap Share, then Add to Home Screen. Open it from the new icon once while you're online, and wait for "Works offline".</aside>` : ''}
+    ${pack.review ? `<aside class="tip"><b>${esc(pack.name)} is new and still being checked.</b> Some lessons will change. If something seems wrong, it may not be you.</aside>` : ''}
     ${needsOf(pack).length && off.s !== 'na' ? `<aside class="tip getbox" data-id="${pack.id}">${getBox(pack)}</aside>` : ''}
     ${areas.map((a, n) => `<section class="area c${n % 6}"><h2>${esc(a.title)}</h2><p>${esc(a.blurb)}</p><div class="tiles">${a.topics.map(t => {
       const k = t.steps.filter(s => p.done[s.id]).length, d = finished(p, t);

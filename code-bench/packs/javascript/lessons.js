@@ -941,7 +941,7 @@
       "kind": "code",
       "title": "Final challenge: light sensor",
       "id": "if-5",
-      "text": "Ask for a light reading from 0 to 100. Print:\n\n- `dark` if it's under 30\n- `normal` from 30 to 70\n- `bright` above 70\n- `broken sensor` if it's below 0 or above 100",
+      "text": "Ask for a light reading from 0 to 100. Print:\n\n- `dark` if it's under 30\n- `normal` from 30 to 70\n- `bright` above 70\n- `broken sensor` if it's below 0 or above 100\n\n`<=` means \"this or less\", and `>=` means \"this or more\".",
       "code": "const light = Number(prompt(\"Light reading: \"));\n",
       "check": "for (const [v, want] of [[\"10\", \"dark\"], [\"30\", \"normal\"], [\"50\", \"normal\"], [\"70\", \"normal\"], [\"71\", \"bright\"], [\"100\", \"bright\"], [\"-5\", \"broken sensor\"], [\"120\", \"broken sensor\"], [\"0\", \"dark\"]]) {\n  const got = last(run(v));\n  need(got.toLowerCase().includes(want), `For ${v} I want ${want}. I got: ${got}`);\n}",
       "solution": "const light = Number(prompt(\"Light reading: \"));\nif (light < 0 || light > 100) {\n  console.log(\"broken sensor\");\n} else if (light < 30) {\n  console.log(\"dark\");\n} else if (light <= 70) {\n  console.log(\"normal\");\n} else {\n  console.log(\"bright\");\n}",
@@ -1086,15 +1086,15 @@
       "kind": "learn",
       "title": "And, or, not",
       "text": "You can join questions. `&&` means **and**: both must be true. `||` means **or**: one is enough. `!` flips true and false.",
-      "walk": "const battery = 50;\nconst blocked = false;\nconst go = battery > 20 && !blocked;\nconst stop = battery < 5 || blocked;\nconsole.log(go, stop);",
+      "walk": "const age = 11;\nconst raining = false;\nconst swim = age > 7 && raining;\nconst play = age > 7 || raining;\nconsole.log(swim, play, !raining);",
       "short": "`&&` and, `||` or, `!` not.",
       "trace": [
        [
         1,
         [
          [
-          "battery",
-          "50"
+          "age",
+          "11"
          ]
         ],
         "",
@@ -1104,11 +1104,11 @@
         2,
         [
          [
-          "battery",
-          "50"
+          "age",
+          "11"
          ],
          [
-          "blocked",
+          "raining",
           "false"
          ]
         ],
@@ -1119,66 +1119,66 @@
         3,
         [
          [
-          "battery",
-          "50"
+          "age",
+          "11"
          ],
          [
-          "blocked",
+          "raining",
           "false"
          ],
          [
-          "go",
-          "true"
+          "swim",
+          "false"
          ]
         ],
         "",
-        "50 is more than 20, and not blocked is true. Both are true."
+        "11 is more than 7, but it isn't raining. Both must be true, so this is false."
        ],
        [
         4,
         [
          [
-          "battery",
-          "50"
+          "age",
+          "11"
          ],
          [
-          "blocked",
+          "raining",
           "false"
          ],
          [
-          "go",
+          "swim",
+          "false"
+         ],
+         [
+          "play",
           "true"
-         ],
-         [
-          "stop",
-          "false"
          ]
         ],
         "",
-        "Neither one is true."
+        "One of them is true, and that's enough."
        ],
        [
         5,
         [
          [
-          "battery",
-          "50"
+          "age",
+          "11"
          ],
          [
-          "blocked",
+          "raining",
           "false"
          ],
          [
-          "go",
+          "swim",
+          "false"
+         ],
+         [
+          "play",
           "true"
-         ],
-         [
-          "stop",
-          "false"
          ]
         ],
-        "true false\n",
-        ""
+        "false true true\n",
+        "raining is false, so !raining is true."
        ]
       ]
      }
@@ -1240,7 +1240,7 @@
       "kind": "code",
       "title": "Does it divide?",
       "id": "for-5",
-      "text": "`%` gives what's left over. If nothing is left over, the number divides exactly. `6 % 3` is 0, so 6 divides by 3. `7 % 3` is 1, so 7 doesn't.\n\nThis prints the numbers that divide by 3. Change the question so it prints only those that divide by 3 **and** by 2.",
+      "text": "This prints the numbers that divide by 3. Change the question so it prints only those that divide by 3 **and** by 2.",
       "code": "for (let n = 1; n <= 12; n++) {\n  if (n % 3 === 0) {\n    console.log(n);\n  }\n}\n",
       "check": "need(same(lines, [\"6\", \"12\"]), `I want 6 and 12. You printed: ${lines.join(\", \") || \"nothing\"}`);\nneed(loops(), \"Use a loop.\");",
       "solution": "for (let n = 1; n <= 12; n++) {\n  if (n % 3 === 0 && n % 2 === 0) {\n    console.log(n);\n  }\n}",
@@ -1268,6 +1268,7 @@
      2,
      3,
      4,
+     "L2",
      5,
      6
     ],
@@ -1415,6 +1416,137 @@
         ],
         "6\n",
         "Add them all up: 1 + 2 + 3."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A question inside a loop",
+      "text": "You can put an `if` inside a loop. Then the question is asked again in every round.\n\n`%` gives what's left over. If nothing is left over, the number divides exactly. `4 % 2` is 0, so 4 divides by 2. `3 % 2` is 1, so 3 doesn't.",
+      "walk": "for (let n = 1; n <= 4; n++) {\n  if (n % 2 === 0) {\n    console.log(n, \"is even\");\n  }\n}\nconsole.log(\"Done\");",
+      "short": "`n % 3 === 0` asks \"does n divide by 3?\"",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "1 % 2 is 1, not 0. Skip the braces."
+       ],
+       [
+        1,
+        [
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "2 % 2 is 0. Yes."
+       ],
+       [
+        3,
+        [
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "2 is even\n",
+        ""
+       ],
+       [
+        1,
+        [
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "3 % 2 is 1. Skip again."
+       ],
+       [
+        1,
+        [
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        "4 % 2 is 0. Yes."
+       ],
+       [
+        3,
+        [
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "4 is even\n",
+        ""
+       ],
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        6,
+        [],
+        "Done\n",
+        ""
        ]
       ]
      }
@@ -2035,28 +2167,28 @@
       "kind": "learn",
       "title": "Teach it a new word",
       "text": "A function is a recipe with a name. Writing the recipe doesn't cook anything. It runs only when you **call** it, with its name and brackets.\n\nWhat you put in the brackets goes into boxes that belong to the function. When the function ends, those boxes are gone.\n\n`return` hands an answer back to the line that called it.",
-      "walk": "function area(width, height) {\n  const answer = width * height;\n  return answer;\n}\nconst floor = area(3, 4);\nconsole.log(floor);",
+      "walk": "function cost(parts, price) {\n  const answer = parts * price;\n  return answer;\n}\nconst bill = cost(3, 4);\nconsole.log(bill);",
       "short": "Define it with `function name(inputs) { }`, call it with `name(values)`, and use `return` to give an answer back.",
       "trace": [
        [
         5,
         [],
         "",
-        "Start here. Lines 1 to 4 only taught it the recipe. Now call area with 3 and 4."
+        "Start here. Lines 1 to 4 only taught it the recipe. Now call cost with 3 and 4."
        ],
        [
         2,
         [
          [
           "in",
-          "area"
+          "cost"
          ],
          [
-          "width",
+          "parts",
           "3"
          ],
          [
-          "height",
+          "price",
           "4"
          ],
          [
@@ -2065,21 +2197,21 @@
          ]
         ],
         "",
-        "We're inside the function now. 3 went into width and 4 into height."
+        "We're inside the function now. 3 went into parts and 4 into price."
        ],
        [
         3,
         [
          [
           "in",
-          "area"
+          "cost"
          ],
          [
-          "width",
+          "parts",
           "3"
          ],
          [
-          "height",
+          "price",
           "4"
          ],
          [
@@ -2098,18 +2230,18 @@
         5,
         [
          [
-          "floor",
+          "bill",
           "12"
          ]
         ],
         "",
-        "The 12 lands in floor. The boxes inside the function are gone."
+        "The 12 lands in bill. The boxes inside the function are gone."
        ],
        [
         6,
         [
          [
-          "floor",
+          "bill",
           "12"
          ]
         ],
@@ -2311,6 +2443,7 @@
     ],
     "flow": [
      "L1",
+     "L2",
      1,
      2,
      3,
@@ -2335,8 +2468,8 @@
       "kind": "learn",
       "title": "Many things in one box",
       "text": "An **array** is JavaScript's name for a list: one box with many places inside. The places are numbered, and the count starts at **0**. So the first thing is number 0.\n\n`push` puts something on the end. `length` says how many there are. The last thing is always at `length - 1`. If you ask for a place that isn't there, you don't get an error. You get `undefined`, which means \"nothing here\".\n\n`const` means the name always stays with this same list. You can still change what's inside it.",
-      "walk": "const bag = [\"bolt\", \"gear\"];\nbag.push(\"wire\");\nconst first = bag[0];\nconst last = bag[bag.length - 1];\nfor (const part of bag) {\n  console.log(part);\n}",
-      "short": "`list[0]` is the first, `list.push(x)` adds one, `list.length` counts them, and `for (const x of list)` visits each one.",
+      "walk": "const bag = [\"bolt\", \"gear\"];\nbag.push(\"wire\");\nconst first = bag[0];\nconst last = bag[bag.length - 1];\nconsole.log(first, last, bag.length);",
+      "short": "`list[0]` is the first, `list.push(x)` adds one, and `list.length` counts them.",
       "trace": [
        [
         1,
@@ -2408,148 +2541,189 @@
          [
           "last",
           "\"wire\""
-         ],
-         [
-          "part",
-          "\"bolt\""
          ]
         ],
-        "",
-        "Take the things out one by one. This is the first."
-       ],
+        "bolt wire 3\n",
+        ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "One at a time",
+      "text": "`for (const x of list)` takes the things out of a list one by one. Each round, the next thing goes into the box `x`. When there's nothing left, the loop ends.\n\nYou don't need to count places.",
+      "walk": "const prices = [5, 2, 8];\nlet total = 0;\nfor (const price of prices) {\n  total += price;\n}\nconsole.log(total);",
+      "short": "`for (const x of list) { }` runs once for each thing in the list.",
+      "trace": [
        [
-        6,
+        1,
         [
          [
-          "bag",
-          "[\"bolt\", \"gear\", \"wire\"]"
-         ],
-         [
-          "first",
-          "\"bolt\""
-         ],
-         [
-          "last",
-          "\"wire\""
-         ],
-         [
-          "part",
-          "\"bolt\""
-         ]
-        ],
-        "bolt\n",
-        "Show the one we have now."
-       ],
-       [
-        5,
-        [
-         [
-          "bag",
-          "[\"bolt\", \"gear\", \"wire\"]"
-         ],
-         [
-          "first",
-          "\"bolt\""
-         ],
-         [
-          "last",
-          "\"wire\""
-         ],
-         [
-          "part",
-          "\"gear\""
+          "prices",
+          "[5, 2, 8]"
          ]
         ],
         "",
         ""
        ],
        [
-        6,
+        2,
         [
          [
-          "bag",
-          "[\"bolt\", \"gear\", \"wire\"]"
+          "prices",
+          "[5, 2, 8]"
          ],
          [
-          "first",
-          "\"bolt\""
-         ],
-         [
-          "last",
-          "\"wire\""
-         ],
-         [
-          "part",
-          "\"gear\""
-         ]
-        ],
-        "gear\n",
-        "Show the one we have now."
-       ],
-       [
-        5,
-        [
-         [
-          "bag",
-          "[\"bolt\", \"gear\", \"wire\"]"
-         ],
-         [
-          "first",
-          "\"bolt\""
-         ],
-         [
-          "last",
-          "\"wire\""
-         ],
-         [
-          "part",
-          "\"wire\""
+          "total",
+          "0"
          ]
         ],
         "",
         ""
        ],
        [
-        6,
+        3,
         [
          [
-          "bag",
-          "[\"bolt\", \"gear\", \"wire\"]"
+          "prices",
+          "[5, 2, 8]"
          ],
          [
-          "first",
-          "\"bolt\""
+          "total",
+          "0"
          ],
          [
-          "last",
-          "\"wire\""
-         ],
-         [
-          "part",
-          "\"wire\""
+          "price",
+          "5"
          ]
         ],
-        "wire\n",
-        "Show the one we have now."
+        "",
+        "Take out the first price."
        ],
        [
-        5,
+        4,
         [
          [
-          "bag",
-          "[\"bolt\", \"gear\", \"wire\"]"
+          "prices",
+          "[5, 2, 8]"
          ],
          [
-          "first",
-          "\"bolt\""
+          "total",
+          "5"
          ],
          [
-          "last",
-          "\"wire\""
+          "price",
+          "5"
+         ]
+        ],
+        "",
+        "Add this price to the total."
+       ],
+       [
+        3,
+        [
+         [
+          "prices",
+          "[5, 2, 8]"
+         ],
+         [
+          "total",
+          "5"
+         ],
+         [
+          "price",
+          "2"
+         ]
+        ],
+        "",
+        "Now the next one."
+       ],
+       [
+        4,
+        [
+         [
+          "prices",
+          "[5, 2, 8]"
+         ],
+         [
+          "total",
+          "7"
+         ],
+         [
+          "price",
+          "2"
+         ]
+        ],
+        "",
+        "Add this price to the total."
+       ],
+       [
+        3,
+        [
+         [
+          "prices",
+          "[5, 2, 8]"
+         ],
+         [
+          "total",
+          "7"
+         ],
+         [
+          "price",
+          "8"
+         ]
+        ],
+        "",
+        "And the last one."
+       ],
+       [
+        4,
+        [
+         [
+          "prices",
+          "[5, 2, 8]"
+         ],
+         [
+          "total",
+          "15"
+         ],
+         [
+          "price",
+          "8"
+         ]
+        ],
+        "",
+        "Add this price to the total."
+       ],
+       [
+        3,
+        [
+         [
+          "prices",
+          "[5, 2, 8]"
+         ],
+         [
+          "total",
+          "15"
          ]
         ],
         "",
         "Nothing left, so the loop ends."
+       ],
+       [
+        6,
+        [
+         [
+          "prices",
+          "[5, 2, 8]"
+         ],
+         [
+          "total",
+          "15"
+         ]
+        ],
+        "15\n",
+        ""
        ]
       ]
      }
@@ -2585,14 +2759,14 @@
       "title": "Sorting surprise",
       "id": "arrows-3",
       "text": "`sort()` compares everything as text, letter by letter, like words in a dictionary.",
-      "code": "const nums = [10, 9, 1];\nnums.sort();\nconsole.log(nums);\n",
+      "code": "const nums = [5, 40, 100];\nnums.sort();\nconsole.log(nums);\n",
       "options": [
-       "[1, 9, 10]",
-       "[1, 10, 9]",
-       "[10, 9, 1]",
+       "[5, 40, 100]",
+       "[100, 40, 5]",
+       "[40, 100, 5]",
        "Error"
       ],
-      "why": "Without help, `sort()` compares things as text, and \"10\" comes before \"9\". To sort numbers, write `nums.sort((a, b) => a - b)`. The `a - b` tells it which number goes first.",
+      "why": "Without help, `sort()` compares things as text, and `\"1\"` comes before `\"4\"`, which comes before `\"5\"`. To sort numbers, write `nums.sort((a, b) => a - b)`. The `a - b` tells it which number goes first.",
       "answer": 1
      },
      {
@@ -2940,15 +3114,15 @@
       "kind": "learn",
       "title": "Dot or square brackets?",
       "text": "With a dot, you write the name of the fact yourself: `speeds.left`.\n\nSometimes the name is in a variable. Then use square brackets: `speeds[motor]`. JavaScript looks in the box called motor first, and then uses the name it finds there.\n\nYou can store a value that way too: `speeds[motor] = 0`. If the name isn't there yet, it gets added.",
-      "walk": "const speeds = { left: 40, arm: 15 };\nfor (const motor of Object.keys(speeds)) {\n  console.log(motor, speeds[motor]);\n}",
+      "walk": "const prices = { wheel: 12, laser: 99 };\nconst wanted = \"laser\";\nconsole.log(prices.wheel);\nconsole.log(prices[wanted]);\nfor (const part of Object.keys(prices)) {\n  console.log(part);\n}",
       "short": "Use `thing.name` when you know the name, and `thing[box]` when the name is in a variable.",
       "trace": [
        [
         1,
         [
          [
-          "speeds",
-          "{left: 40, arm: 15}"
+          "prices",
+          "{wheel: 12, laser: 99}"
          ]
         ],
         "",
@@ -2958,68 +3132,133 @@
         2,
         [
          [
-          "speeds",
-          "{left: 40, arm: 15}"
+          "prices",
+          "{wheel: 12, laser: 99}"
          ],
          [
-          "motor",
-          "\"left\""
+          "wanted",
+          "\"laser\""
          ]
         ],
         "",
-        "Object.keys gives a list of the names: left and arm. Start with left."
+        ""
        ],
        [
         3,
         [
          [
-          "speeds",
-          "{left: 40, arm: 15}"
+          "prices",
+          "{wheel: 12, laser: 99}"
          ],
          [
-          "motor",
-          "\"left\""
+          "wanted",
+          "\"laser\""
          ]
         ],
-        "left 40\n",
-        "Look up the fact with this name."
+        "12\n",
+        "You know the name, so use a dot."
        ],
        [
-        2,
+        4,
         [
          [
-          "speeds",
-          "{left: 40, arm: 15}"
+          "prices",
+          "{wheel: 12, laser: 99}"
          ],
          [
-          "motor",
-          "\"arm\""
+          "wanted",
+          "\"laser\""
+         ]
+        ],
+        "99\n",
+        "Look in the box wanted first. It says laser, so this is the price of the laser."
+       ],
+       [
+        5,
+        [
+         [
+          "prices",
+          "{wheel: 12, laser: 99}"
+         ],
+         [
+          "wanted",
+          "\"laser\""
+         ],
+         [
+          "part",
+          "\"wheel\""
          ]
         ],
         "",
-        "Now motor is arm."
+        "Object.keys gives a list of the names: wheel and laser. Start with wheel."
        ],
        [
-        3,
+        6,
         [
          [
-          "speeds",
-          "{left: 40, arm: 15}"
+          "prices",
+          "{wheel: 12, laser: 99}"
          ],
          [
-          "motor",
-          "\"arm\""
+          "wanted",
+          "\"laser\""
+         ],
+         [
+          "part",
+          "\"wheel\""
          ]
         ],
-        "arm 15\n",
-        "Look up the fact with this name."
+        "wheel\n",
+        ""
        ],
        [
-        2,
+        5,
         [
          [
-          "speeds",
-          "{left: 40, arm: 15}"
+          "prices",
+          "{wheel: 12, laser: 99}"
+         ],
+         [
+          "wanted",
+          "\"laser\""
+         ],
+         [
+          "part",
+          "\"laser\""
+         ]
+        ],
+        "",
+        "Now part is laser."
+       ],
+       [
+        6,
+        [
+         [
+          "prices",
+          "{wheel: 12, laser: 99}"
+         ],
+         [
+          "wanted",
+          "\"laser\""
+         ],
+         [
+          "part",
+          "\"laser\""
+         ]
+        ],
+        "laser\n",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "prices",
+          "{wheel: 12, laser: 99}"
+         ],
+         [
+          "wanted",
+          "\"laser\""
          ]
         ],
         "",
@@ -3031,7 +3270,7 @@
       "kind": "learn",
       "title": "A list of objects",
       "text": "Put several objects in a list and you have a stack of cards, one for each robot. Take the cards one at a time, and use the dot to read a fact from the one you're holding.",
-      "walk": "const bots = [\n  { name: \"Bolt\", battery: 80 },\n  { name: \"Zip\", battery: 12 },\n];\nconst low = [];\nfor (const bot of bots) {\n  if (bot.battery < 20) {\n    low.push(bot.name);\n  }\n}\nconsole.log(low);",
+      "walk": "const bots = [\n  { name: \"Bolt\", wheels: 4 },\n  { name: \"Zip\", wheels: 2 },\n];\nconst twos = [];\nfor (const bot of bots) {\n  if (bot.wheels === 2) {\n    twos.push(bot.name);\n  }\n}\nconsole.log(twos);",
       "short": "`for (const bot of bots)` takes one object at a time. Then `bot.name` reads its name.",
       "trace": [
        [
@@ -3039,7 +3278,7 @@
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ]
         ],
         "",
@@ -3050,10 +3289,10 @@
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ],
          [
-          "low",
+          "twos",
           "[]"
          ]
         ],
@@ -3065,15 +3304,15 @@
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ],
          [
-          "low",
+          "twos",
           "[]"
          ],
          [
           "bot",
-          "{name: \"Bolt\", battery: 80}"
+          "{name: \"Bolt\", wheels: 4}"
          ]
         ],
         "",
@@ -3084,34 +3323,34 @@
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ],
          [
-          "low",
+          "twos",
           "[]"
          ],
          [
           "bot",
-          "{name: \"Bolt\", battery: 80}"
+          "{name: \"Bolt\", wheels: 4}"
          ]
         ],
         "",
-        "Is 80 under 20? No, so skip it."
+        "Is 4 the same as 2? No, so skip it."
        ],
        [
         6,
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ],
          [
-          "low",
+          "twos",
           "[]"
          ],
          [
           "bot",
-          "{name: \"Zip\", battery: 12}"
+          "{name: \"Zip\", wheels: 2}"
          ]
         ],
         "",
@@ -3122,34 +3361,34 @@
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ],
          [
-          "low",
+          "twos",
           "[]"
          ],
          [
           "bot",
-          "{name: \"Zip\", battery: 12}"
+          "{name: \"Zip\", wheels: 2}"
          ]
         ],
         "",
-        "Is 12 under 20? Yes."
+        "Is 2 the same as 2? Yes."
        ],
        [
         8,
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ],
          [
-          "low",
+          "twos",
           "[\"Zip\"]"
          ],
          [
           "bot",
-          "{name: \"Zip\", battery: 12}"
+          "{name: \"Zip\", wheels: 2}"
          ]
         ],
         "",
@@ -3160,10 +3399,10 @@
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ],
          [
-          "low",
+          "twos",
           "[\"Zip\"]"
          ]
         ],
@@ -3175,10 +3414,10 @@
         [
          [
           "bots",
-          "[{name: \"Bolt\", battery: 80}, {name: \"Zip\", battery: 12}]"
+          "[{name: \"Bolt\", wheels: 4}, {name: \"Zip\", wheels: 2}]"
          ],
          [
-          "low",
+          "twos",
           "[\"Zip\"]"
          ]
         ],
@@ -3343,8 +3582,8 @@
       "kind": "learn",
       "title": "Look, then move",
       "text": "A robot can't see the map, but it can measure. `robot.distance()` gives back the number of free squares ahead.\n\nIt measures only at that moment. After the robot moves, you have to ask again. That's why the question goes inside the loop's brackets: a `while` loop asks it again before each round.",
-      "walk": "let free = robot.distance();\nrobot.forward(7);\nfree = robot.distance();\nwhile (robot.distance() > 0) {\n  robot.forward(1);\n}\nconsole.log(\"Wall!\", free);",
-      "short": "`while (robot.distance() > 0) { robot.forward(1); }` drives up to any wall.",
+      "walk": "let free = robot.distance();\nrobot.forward(5);\nfree = robot.distance();\nwhile (robot.distance() > 2) {\n  robot.forward(1);\n}\nconsole.log(\"Close enough\", free);",
+      "short": "`robot.distance()` is right only at that moment. In a `while` question, it's asked again before each round.",
       "trace": [
        [
         1,
@@ -3366,36 +3605,36 @@
          ]
         ],
         "",
-        "Drive 7. The box still says 9, because nobody asked again."
+        "Drive 5. The box still says 9, because nobody asked again."
        ],
        [
         3,
         [
          [
           "free",
-          "2"
+          "4"
          ]
         ],
         "",
-        "Ask again. Now it's 2."
+        "Ask again. Now it's 4."
        ],
        [
         4,
         [
          [
           "free",
-          "2"
+          "4"
          ]
         ],
         "",
-        "Is there space? Yes, 2."
+        "Is there more than 2? Yes, 4."
        ],
        [
         5,
         [
          [
           "free",
-          "2"
+          "4"
          ]
         ],
         "",
@@ -3406,18 +3645,18 @@
         [
          [
           "free",
-          "2"
+          "4"
          ]
         ],
         "",
-        "Is there space? Yes, 1."
+        "More than 2? Yes, 3."
        ],
        [
         5,
         [
          [
           "free",
-          "2"
+          "4"
          ]
         ],
         "",
@@ -3428,21 +3667,21 @@
         [
          [
           "free",
-          "2"
+          "4"
          ]
         ],
         "",
-        "No space left. Leave the loop."
+        "It's 2 now, so no. Leave the loop."
        ],
        [
         7,
         [
          [
           "free",
-          "2"
+          "4"
          ]
         ],
-        "Wall! 2\n",
+        "Close enough 4\n",
         ""
        ]
       ]
@@ -4111,7 +4350,7 @@
       "kind": "code",
       "title": "Read the message",
       "id": "errors-1",
-      "text": "This program has three mistakes. Run it, read the message, fix that line, and run it again.",
+      "text": "When JavaScript can't go on, it stops and shows a message with the line number. Two you'll see often:\n\n- `Can't find variable: x` means there's no box called x. Check the spelling. Some computers say `x is not defined` instead\n- `x.y is not a function` means x can't do a job called y. Text can do `toUpperCase()`, but a number can't\n\nThis program has three mistakes. Run it, read the message, fix that line, and run it again.\n\nWhen it's right, it prints the robot's name and then `50`.",
       "code": "const name = \"Bolt\";\nlet battery = 50;\n\nconsole.log(nmae);\nname = \"Zip\";\nconsole.log(battery.toUppercase());\n",
       "check": "need(lines.length === 2, \"I want two lines: the name, then the battery.\");\nneed(lines[0] === \"Zip\" || lines[0] === \"Bolt\", `The first line should be the name. I got ${lines[0]}.`);\nneed(lines[1] === \"50\", `The second line should be 50. I got ${lines[1]}.`);",
       "solution": "let name = \"Bolt\";\nlet battery = 50;\n\nconsole.log(name);\nname = \"Zip\";\nconsole.log(battery);",
@@ -4157,9 +4396,9 @@
      }
     ],
     "flow": [
-     "L1",
      1,
      2,
+     "L1",
      3,
      4
     ],
