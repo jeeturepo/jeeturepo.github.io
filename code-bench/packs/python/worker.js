@@ -26,9 +26,22 @@ const clock = {
   },
   set 0(v) {},
 };
-let run;
+let run, py;
+// numpy is only started for a program that uses it. It takes a moment and some memory.
+const wantsNumpy = /^[ \t]*(import|from)\b.*\b(numpy|digits)\b/m;
+let numpyReady = false;
+async function numpy() {
+  if (numpyReady) return;
+  await py.loadPackage('numpy', {messageCallback() {}, errorCallback() {}});
+  if (!py.loadedPackages.numpy) return; // the import then explains it
+  py.runPython('kit_numpy()');
+  const file = await fetch('digits.bin');
+  if (!file.ok) return; // try again at the next run
+  py.FS.writeFile('/digits.bin', new Uint8Array(await file.arrayBuffer()));
+  numpyReady = true;
+}
 const ready = (async () => {
-  const py = await loadPyodide({indexURL: new URL('pyodide/', self.location).href});
+  py = await loadPyodide({indexURL: new URL('pyodide/', self.location).href});
   const src = await (await fetch('runner.py')).text();
   py.runPython(src);
   heap = () => py._module.HEAPU8.length;
@@ -39,6 +52,7 @@ const ready = (async () => {
 onmessage = async ({data}) => {
   await ready;
   if (!run) return;
+  try { if (wantsNumpy.test(data.code + (data.check || ''))) await numpy(); } catch {}
   try { postMessage({t: 'done', id: data.id, res: JSON.parse(run(JSON.stringify(data)))}); }
   catch (e) { postMessage({t: 'broken', text: String(e && e.message || e)}); }
 };

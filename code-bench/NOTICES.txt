@@ -1,6 +1,8 @@
 Work by others in Code Bench
 
 Pyodide 0.27.8, Python 3.12 for the browser. Mozilla Public License 2.0. Source: https://github.com/pyodide/pyodide
+NumPy 2.0.2. BSD, text inside its package in packs/python/pyodide/.
+Optical Recognition of Handwritten Digits, test set, by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://archive.ics.uci.edu/dataset/80. CC BY 4.0. Stored in packs/python/digits.bin as plain bytes.
 Lexend and JetBrains Mono. SIL Open Font License, texts in fonts/.
 Acorn. MIT, text in packs/javascript/ and packs/typescript/.
 TypeScript 5.9.3. Apache-2.0, texts in packs/typescript/.

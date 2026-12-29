@@ -37,6 +37,8 @@ class Run:
         self.pens = 0
         self.segs, self.starts, self.first, self.end = 0, set(), None, (0.0, 0.0)
         self.error, self.ns, self.files = None, {}, {}
+        self.chart, self.charts = None, []
+        self.rngs = 0
 
     # output
     def write(self, s):
@@ -495,6 +497,396 @@ def make_turtle():
     return m
 
 
+# ---------------------------------------------------------------- charts and data
+
+INKS = ["#2f6bff", "#f0503c", "#1c9a5b", "#c98a00", "#8a4fd0", "#13235a"]
+LETTERS = dict(r="#f0503c", b="#2f6bff", g="#1c9a5b", k="black", y="#c98a00", m="#8a4fd0", c="#0aa5b5", w="white")
+
+
+def nice(low, high, most=6):
+    """Round numbers for an axis."""
+    raw = (high - low) / most or 1
+    size = 10 ** math.floor(math.log10(raw))
+    step = next(k * size for k in (1, 2, 2.5, 5, 10) if k * size >= raw * 0.999)
+    first = math.ceil(low / step - 1e-9)
+    return [i * step for i in range(first, int(high / step + 1e-9) + 1)] or [low]
+
+
+class Chart:
+    """One picture. The parts are kept, so that a check can look at them, and drawn by show()."""
+    def __init__(self):
+        self.parts, self.title, self.xlabel, self.ylabel = [], "", "", ""
+        self.legend, self.xlim, self.ylim, self.grid = False, None, None, False
+        self.names, self.ticks = [], None  # words along the bottom: from the data, or from xticks
+
+    def places(self, x):
+        """Words along the bottom get the places 0, 1, 2... The same word is always at the same place."""
+        words = [str(v) for v in x]
+        self.names += [w for w in dict.fromkeys(words) if w not in self.names]
+        return words, [float(self.names.index(w)) for w in words]
+
+    def ink(self, colour):
+        if colour is None:
+            return INKS[sum(p["kind"] != "text" for p in self.parts) % len(INKS)]
+        if isinstance(colour, str):
+            if re.fullmatch(r"C\d", colour):
+                return INKS[int(colour[1]) % len(INKS)]
+            return LETTERS.get(colour, colour.replace("tab:", ""))
+        return css(*colour)
+
+    def inks(self, colour, n, values=False):
+        """One colour for each of n things. values: a list of numbers means groups, not red, green and blue."""
+        if colour is None or isinstance(colour, str):
+            return [self.ink(colour)] * max(1, n)
+        many = list(colour)
+        if any(hasattr(v, "__iter__") for v in many):  # names, or (r, g, b)s
+            many = [self.ink(v) for v in many]
+            return [many[i % len(many)] for i in range(max(1, n))]
+        if values and len(many) == n:
+            return [INKS[int(v) % len(INKS)] if math.isfinite(v) else INKS[0] for v in many]
+        if len(many) in (3, 4):
+            return [css(*many[:3])] * max(1, n)
+        raise ValueError(f"there should be one colour for each, so {n}, not {len(many)}")
+
+    def draw(self):
+        if len(NOW.events) + sum(len(p["x"]) for p in self.parts) > MAX_EVENTS - 300:
+            raise StopRun("That's too many points to draw here. Try fewer than 10,000 in all.")
+        L, R, B, T = -138, 148, -118, 122  # the frame, on the drawing sheet
+        e = NOW.event
+        e("bg", "#fff")
+        e("clear")
+        text = lambda x, y, s, align="center", size=11, colour="#13235a": e("text", x, y, str(s)[:60], colour, align, size)
+        pictures = [p for p in self.parts if p["kind"] == "image"]
+        if pictures:
+            self.picture(pictures[-1], L, R, B, T)
+            text(5, 132, self.title, size=14)
+            return
+        ticks = self.ticks or list(enumerate(self.names))
+        bars = [p for p in self.parts if p["kind"] == "bar"]
+        xs = [x for p in self.parts for x in p["x"]]
+        ys = [y for p in self.parts if p["kind"] != "bar" for y in p["y"]] + [v for p in bars for y, b in zip(p["y"], p["base"]) for v in (b, b + y)]
+        def span(values, limit, pad):
+            values = [v for v in values if math.isfinite(v)]
+            a, b = (min(values), max(values)) if values else (0, 1)
+            if a == b:
+                a, b = a - 1, b + 1
+            a, b = a - (b - a) * pad, b + (b - a) * pad
+            low, high = limit or (None, None)
+            if low is not None:
+                a, b = low, b if b > low else low + 1
+            if high is not None:
+                a, b = a if a < high or low is not None else high - 1, high
+            return a, b
+        x0, x1 = span(xs + [x + s * p["width"] / 2 for p in bars for x in p["x"] for s in (-1, 1)], self.xlim, 0.05)
+        y0, y1 = span(ys, self.ylim, 0.06)
+        if not self.ylim and bars and min([v for v in ys if math.isfinite(v)] or [0]) == 0:
+            y0 = 0
+        X = lambda x: L + (x - x0) / (x1 - x0) * (R - L)
+        Y = lambda y: B + (y - y0) / (y1 - y0) * (T - B)
+        inside = lambda x, y: math.isfinite(x + y) and L - 0.5 <= x <= R + 0.5 and B - 0.5 <= y <= T + 0.5
+        line = lambda a, b, c, d, colour, size: e("line", a, b, c, d, colour, size, 0, 0)
+        for y in nice(y0, y1):
+            line(L, Y(y), R, Y(y), "#e3e8f5", 1)
+            text(L - 6, Y(y) - 4, f"{y:g}", "right")
+        if ticks:
+            gap = min([abs(X(b[0]) - X(a[0])) for a, b in zip(ticks, ticks[1:])] or [R - L]) or 1
+            longest = max(1, max(len(str(n)) for _, n in ticks))
+            size = max(7.5, min(11, gap / (0.58 * longest)))
+            letter = 0.58 * size
+            every = 1 if gap / letter >= min(4, longest) else math.ceil(min(longest, 8) * letter / gap)  # too tight: leave some out
+            def short(n):
+                room = int(gap * every / letter)
+                return n if len(n) <= room else n[:max(1, room - 1)] + "."
+            while every < len(ticks) and len({short(str(n)) for _, n in ticks[::every]}) < len({str(n) for _, n in ticks[::every]}):
+                every += 1  # two different names would look the same, so leave out more of them
+            for x, n in ticks[::every]:
+                if L - 1 <= X(x) <= R + 1:
+                    text(X(x), B - 15, short(str(n)), size=size)
+        else:
+            for x in nice(x0, x1):
+                if self.grid:
+                    line(X(x), B, X(x), T, "#e3e8f5", 1)
+                text(X(x), B - 15, f"{x:g}")
+        for p in self.parts:
+            pts = [(X(x), Y(y)) for x, y in zip(p["x"], p["y"])]
+            if p["kind"] == "bar":
+                half = p["width"] / 2 * (R - L) / (x1 - x0)
+                for (x, _), y, base, c in zip(pts, p["y"], p["base"], p["colours"]):
+                    if math.isfinite(x + y + base):
+                        a, b = (Y(min(y1, max(y0, v))) for v in (base, base + y))
+                        l, r = (min(R, max(L, v)) for v in (x - half, x + half))
+                        if r > l:
+                            e("fill", [[l, a], [l, b], [r, b], [r, a]], c)
+            elif p["kind"] == "text":
+                text(*pts[0], p["text"], "left", 11, p["colours"][0])
+            else:
+                if p["line"]:
+                    for a, b in zip(pts, pts[1:]):
+                        cut = math.isfinite(sum(a + b)) and clip(a, b, L, R, B, T)
+                        if cut:
+                            line(*cut, p["colours"][0], p["size"])
+                if p["dots"]:
+                    for (x, y), c in zip(pts, p["colours"]):
+                        if inside(x, y):
+                            e("dot", x, y, p["dot"], c)
+        line(L, B, R, B, "#13235a", 1.5)
+        line(L, B, L, T, "#13235a", 1.5)
+        text(5, 132, self.title, size=14)
+        text(5, B - 31, self.xlabel)
+        text(L, T + 6, self.ylabel, "left")
+        if self.legend:
+            for i, p in enumerate(q for q in self.parts if q["label"]):
+                e("dot", R + 8, T - 8 - i * 16, 8, p["colours"][0] if p["colours"] else "black")
+                text(R + 15, T - 12 - i * 16, p["label"], "left")
+
+    def picture(self, p, L, R, B, T):
+        rows = p["rows"]
+        h, w = len(rows), len(rows[0])
+        s = min((R - L) / w, (T - B) / h)
+        left, top = 5 - s * w / 2, (T + B) / 2 + s * h / 2
+        flat = [v for r in rows for v in r if math.isfinite(v)] or [0]
+        low, high = min(flat) if p["low"] is None else p["low"], max(flat) if p["high"] is None else p["high"]
+        for y, row in enumerate(rows):
+            for x, v in enumerate(row):
+                k = min(1, max(0, (v - low) / (high - low))) if high > low and v == v else 0
+                a, b = left + x * s, top - y * s
+                e = p["paint"](k)
+                NOW.event("fill", [[a, b], [a + s, b], [a + s, b - s], [a, b - s]], "rgb(%d,%d,%d)" % e)
+        for a, b, c, d in ((left, top, left + w * s, top), (left, top - h * s, left + w * s, top - h * s), (left, top, left, top - h * s), (left + w * s, top, left + w * s, top - h * s)):
+            NOW.event("line", a, b, c, d, "#13235a", 1.5, 0, 0)
+
+
+def clip(a, b, L, R, B, T):
+    """The part of a line that's inside the frame."""
+    t0, t1, dx, dy = 0, 1, b[0] - a[0], b[1] - a[1]
+    for p, q in ((-dx, a[0] - L), (dx, R - a[0]), (-dy, a[1] - B), (dy, T - a[1])):
+        if p == 0:
+            if q < 0:
+                return None
+        elif p < 0:
+            t0 = max(t0, q / p)
+        else:
+            t1 = min(t1, q / p)
+    return None if t0 > t1 else (a[0] + t0 * dx, a[1] + t0 * dy, a[0] + t1 * dx, a[1] + t1 * dy)
+
+
+def mix(a, b, k):
+    return tuple(round(x + (y - x) * k) for x, y in zip(a, b))
+
+
+PAINTS = {
+    "gray": lambda k: mix((0, 0, 0), (255, 255, 255), k), "gray_r": lambda k: mix((255, 255, 255), (0, 0, 0), k),
+    "Blues": lambda k: mix((240, 245, 255), (20, 50, 140), k),
+    "bwr": lambda k: mix((47, 107, 255), (255, 255, 255), k * 2) if k < 0.5 else mix((255, 255, 255), (240, 80, 60), k * 2 - 1),
+}
+
+
+def make_pyplot():
+    """A small matplotlib.pyplot with the usual commands. The same programs work with the real one."""
+    m = types.ModuleType("matplotlib.pyplot")
+
+    def chart():
+        NOW.chart = NOW.chart or Chart()
+        return NOW.chart
+
+    # options that only change small details, so leaving them out does no harm
+    quiet = set("alpha edgecolor edgecolors ec linewidths markersize ms markeredgecolor zorder align fontsize size weight fontweight family "
+                "fontfamily style ha va loc rotation figsize dpi aspect interpolation capsize pad labelpad frameon title block axis which bbox ncol".split())
+
+    def known(name, options):
+        for k in options:
+            if k not in quiet:
+                raise TypeError(f"plt.{name} in this kit doesn't know {k}")
+
+    def floats(values, what):
+        if isinstance(values, str):
+            raise TypeError(f"{what} should be a list of numbers, not {values!r}")
+        try:
+            values = list(values)
+        except TypeError:
+            values = [values]
+        try:
+            return [float(v) for v in values]
+        except (TypeError, ValueError):
+            raise TypeError(f"{what} should be a list of numbers, not {values!r}"[:200]) from None
+
+    def pair(x, y):
+        """Returns the names (or None), and both as numbers."""
+        x = [x] if isinstance(x, str) or not hasattr(x, "__iter__") else list(x)
+        names, y = None, floats(y, "y")
+        if any(isinstance(v, str) for v in x):
+            names, x = chart().places(x)
+        else:
+            x = floats(x, "x")
+        if len(x) != len(y):
+            raise ValueError(f"x and y must have the same length, but x has {len(x)} and y has {len(y)}")
+        return names, x, y
+
+    def add(kind, x, y, colours, label="", **more):
+        chart().parts.append(dict(kind=kind, x=x, y=y, colours=colours, label=label or "", **more))
+
+    def plot(*data, color=None, label="", linewidth=2.5, marker="", linestyle="-", c=None, lw=None, ls=None, **options):
+        known("plot", options)
+        data = list(data)
+        if not data:
+            raise TypeError("plt.plot needs some numbers to draw")
+        while data:  # plot(x, y) or plot(y), each with a style like "o" after it, and more of them if you like
+            x, y, fmt = data.pop(0), None, ""
+            if data and not isinstance(data[0], str):
+                y = data.pop(0)
+            if data and isinstance(data[0], str):
+                fmt = data.pop(0)
+            if y is None:
+                y = floats(x, "y")
+                x = range(len(y))
+            names, x, y = pair(x, y)
+            word = fmt if len(fmt) > 2 and fmt.isalpha() else None  # a whole colour name, like "orange"
+            letter = word or next((ch for ch in fmt if ch in LETTERS), None)
+            fmt = "" if word else fmt
+            mark = marker or any(ch in "o.x+s^*" for ch in fmt)
+            joined = "-" in fmt or not fmt or not mark
+            add("line", x, y, [chart().ink(color or c or letter)] * max(1, len(x)), label, names=names, line=joined and (ls or linestyle) not in ("", " ", "None", "none"), dots=bool(mark), size=lw or linewidth, dot=7)
+
+    def scatter(x, y, s=36, c=None, color=None, label="", marker="o", cmap=None, **options):
+        known("scatter", options)
+        names, x, y = pair(x, y)
+        s = s if isinstance(s, (int, float)) else (floats(s, "s") or [36])[0]
+        add("scatter", x, y, chart().inks(c if c is not None else color, len(x), values=True), label, names=names, line=False, dots=True, size=0, dot=max(2, float(s) ** 0.5 * 1.3))
+
+    def bar(x, height, width=0.8, bottom=0, color=None, label="", tick_label=None, **options):
+        known("bar", options)
+        names, xs, ys = pair(x, height)
+        base = floats(bottom, "bottom")
+        base = base * len(xs) if len(base) == 1 else base
+        if len(base) != len(xs):
+            raise ValueError(f"bottom needs one number for each bar, so {len(xs)}, not {len(base)}")
+        if tick_label is not None:
+            chart().ticks = list(zip(xs, tick_label))
+        add("bar", xs, ys, chart().inks(color, len(xs)), label, names=names, width=width, base=base)
+
+    def hist(x, bins=10, color=None, label="", **options):
+        known("hist", options)
+        x = [v for v in floats(x, "hist's data") if math.isfinite(v)]
+        if isinstance(bins, int):
+            if bins < 1:
+                raise ValueError("bins should be 1 or more")
+            a, b = (min(x), max(x)) if x else (0, 1)
+            if a == b:
+                a, b = a - 0.5, b + 0.5
+            edges = [a + (b - a) * i / bins for i in range(bins + 1)]
+        else:
+            edges = floats(bins, "bins")
+            if len(edges) < 2:
+                raise ValueError("a list of bins needs at least two edges")
+        counts = [0] * (len(edges) - 1)
+        for v in x:
+            for i in range(len(counts)):
+                if edges[i] <= v < edges[i + 1] or i == len(counts) - 1 and v == edges[-1]:
+                    counts[i] += 1
+                    break
+        gap = edges[1] - edges[0]
+        add("bar", [(p + q) / 2 for p, q in zip(edges, edges[1:])], [float(n) for n in counts], [chart().ink(color)] * len(counts), label, names=None, width=gap * 0.94, base=[0.0] * len(counts))
+
+    def imshow(grid, cmap="Blues", vmin=None, vmax=None, **options):
+        known("imshow", options)
+        rows = [floats(r, "each row") for r in grid]
+        if not rows or not rows[0] or any(len(r) != len(rows[0]) for r in rows):
+            raise ValueError("imshow needs a grid: a list of rows that are all equally long")
+        if len(rows) * len(rows[0]) > 5000:
+            raise ValueError("that picture is too big to draw here. Keep it under 5000 squares")
+        add("image", [], [], [], rows=rows, paint=PAINTS.get(cmap, PAINTS["Blues"]), low=vmin, high=vmax)
+
+    def axhline(y=0, color="gray", linewidth=1.5, **_):
+        c = chart()
+        xs = [v for p in c.parts for v in p["x"]] or [0, 1]
+        add("line", [min(xs), max(xs)], [float(y)] * 2, [c.ink(color)] * 2, line=True, dots=False, size=linewidth, dot=0)
+
+    def axvline(x=0, color="gray", linewidth=1.5, **_):
+        c = chart()
+        ys = [v for p in c.parts for v in p["y"]] or [0, 1]
+        add("line", [float(x)] * 2, [min(ys), max(ys)], [c.ink(color)] * 2, line=True, dots=False, size=linewidth, dot=0)
+
+    def text(x, y, s, color="black", **_):
+        add("text", [float(x)], [float(y)], [chart().ink(color)], text=str(s))
+
+    def title(s, **_): chart().title = str(s)
+    def xlabel(s, **_): chart().xlabel = str(s)
+    def ylabel(s, **_): chart().ylabel = str(s)
+    def legend(labels=None, *_, **__):
+        c = chart()
+        c.legend = True
+        if labels is not None and all(isinstance(v, str) for v in labels):
+            for p, name in zip([p for p in c.parts if p["kind"] in ("line", "scatter", "bar")], labels):
+                p["label"] = name
+
+    def grid(on=True, **_): chart().grid = bool(on)
+
+    def xticks(ticks=None, labels=None, **_):
+        if ticks is not None:
+            ticks = floats(ticks, "ticks")
+            chart().ticks = list(zip(ticks, labels if labels is not None else [f"{t:g}" for t in ticks])) or None
+
+    def limits(name):
+        def f(low=None, high=None, left=None, right=None, bottom=None, top=None):
+            low = next((v for v in (low, left, bottom) if v is not None), None)
+            high = next((v for v in (high, right, top) if v is not None), None)
+            if hasattr(low, "__iter__"):
+                low, high = low
+            low, high = (None if v is None else float(v) for v in (low, high))
+            if low is not None and high is not None and low >= high:
+                raise ValueError(f"{name} needs a small number first and then a bigger one")
+            setattr(chart(), name, (low, high))
+        f.__name__ = name
+        return f
+
+    def show(*_, **__):
+        c, NOW.chart = NOW.chart, None
+        if c and (c.parts or c.title):
+            NOW.charts.append(c)
+            c.draw()
+
+    for f in (plot, scatter, bar, hist, imshow, axhline, axvline, text, title, xlabel, ylabel, legend, grid, xticks, limits("xlim"), limits("ylim"), show):
+        f.__qualname__ = "plt." + f.__name__  # for Python's own error messages
+        setattr(m, f.__name__, f)
+    m.figure = m.tight_layout = m.colorbar = m.pause = lambda *a, **k: None
+
+    def missing(name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        raise AttributeError(f"plt.{name} isn't in this kit's small matplotlib. plot, scatter, bar, hist and imshow are.")
+    m.__getattr__ = missing
+    return m
+
+
+def make_digits():
+    """1,797 pictures of handwritten digits, 8 by 8, by 13 people."""
+    m = types.ModuleType("digits")
+
+    def load():
+        """Returns the pictures and their labels."""
+        import numpy as np
+        raw = np.fromfile("/digits.bin", dtype=np.uint8).reshape(-1, 65)
+        return raw[:, :64].reshape(-1, 8, 8).astype(float), raw[:, 64].astype(int)
+
+    m.load = load
+    return m
+
+
+def kit_numpy():
+    """Called once, when numpy is loaded for the first time."""
+    import numpy as np
+    np.set_printoptions(legacy="1.25", suppress=True)  # a number from an array prints as 3.5, not np.float64(3.5)
+    fresh = np.random.default_rng
+
+    def default_rng(seed=None):
+        """A program that asks for input is run again from the top, so its luck must be the same."""
+        if seed is None and NOW and NOW.seed is not None:
+            NOW.rngs += 1
+            seed = NOW.seed % 2 ** 32 + NOW.rngs
+        return fresh(seed)
+    np.random.default_rng = default_rng
+
+
 # ---------------------------------------------------------------- running
 
 HOME = os.path.join(tempfile.gettempdir(), "my-files")  # the learner's files, kept between runs
@@ -562,15 +954,21 @@ def execute_here(src, r):
     global NOW
     before = NOW
     NOW = r
-    sys.modules["robot"], sys.modules["turtle"] = make_robot(), make_turtle()
+    sys.modules["robot"], sys.modules["turtle"], sys.modules["digits"] = make_robot(), make_turtle(), make_digits()
+    pyplot, matplotlib = make_pyplot(), types.ModuleType("matplotlib")
+    matplotlib.pyplot, matplotlib.__path__ = pyplot, []
+    sys.modules["matplotlib"], sys.modules["matplotlib.pyplot"] = matplotlib, pyplot
     if r.seed is not None:
         random.seed(r.seed)
+        if "numpy" in sys.modules:
+            sys.modules["numpy"].random.seed(r.seed % 2 ** 32)
     keep = {k: getattr(random, k) for k in ("randint", "choice", "shuffle", "random")}
     r.ns = {"__name__": "__main__", "__builtins__": builtins}
     try:
         code = compile(stoppable(src + ("\n" + r.tail if r.tail else "")), FILE, "exec")
         js.kit_limit(MAX_SECONDS)
         exec(code, r.ns)
+        pyplot.show()  # in case the program forgot
     except NeedInput:
         pass
     except SystemExit:
@@ -606,7 +1004,7 @@ def explain(e, src):
                 line = n
     raw = f"{kind}: {msg}" if msg else kind
     if isinstance(e, KeyboardInterrupt):
-        return dict(line=line, raw="", help="This went on and on, so I stopped it. Is there a loop or a list that never ends?")
+        return dict(line=line, raw="", help="This went on and on, so I stopped it. Is there a loop that never ends, or a function that calls itself far too often?")
     if isinstance(e, StopRun):
         return dict(line=None, raw="", help=msg)
     if isinstance(e, RobotCrash):
@@ -667,9 +1065,14 @@ def explain(e, src):
     elif isinstance(e, KeyError):
         h = f"The dictionary has no key {msg}. Check the spelling, or use .get()."
     elif isinstance(e, ModuleNotFoundError):
-        h = "That module isn't in this kit. Python's own modules, plus robot and turtle, work."
+        h = ("numpy didn't load. Connect to the internet, then close the app and open it again." if e.name == "numpy" else
+             "That module isn't in this kit. Python's own modules work, and so do numpy, matplotlib.pyplot, robot, turtle and digits.")
+    elif isinstance(e, OverflowError):
+        h = "A number got far too big for Python to work with."
     elif isinstance(e, TypeError):
-        if "concatenate" in low or "unsupported operand" in low:
+        if "in this kit doesn't know" in low:
+            h = "The real matplotlib has that option, but this small one doesn't. Leave it out."
+        elif "concatenate" in low or "unsupported operand" in low:
             h = "You're mixing types that don't go together, like text and a number. Use int() or str(), or an f-string."
         elif "positional argument" in low:
             h = "The number of inputs in the brackets doesn't match what the function asks for."
@@ -679,6 +1082,12 @@ def explain(e, src):
             h = "One of these is None. Often that means a function forgot to return something."
         else:
             h = "Something here is the wrong type for the job."
+    elif isinstance(e, ValueError) and ("broadcast" in low or "matmul" in low or "not aligned" in low):
+        h = "The shapes of these two arrays don't fit together. Print .shape of each one to see why."
+    elif isinstance(e, ValueError) and "truth value of an array" in low:
+        h = "This compares every number in an array, so there are many answers. Use .all() or .any() to make it one."
+    elif isinstance(e, ValueError) and "inhomogeneous" in low:
+        h = "To make an array, all the rows must have the same length."
     elif isinstance(e, ValueError):
         h = ("That text can't be turned into a number." if "invalid literal" in low or "could not convert" in low
              else "The type is right, but the value doesn't work here.")
@@ -835,13 +1244,19 @@ def check_step(src, r, check, world):
                 return ast.unparse(n)
         raise CheckFail(f"I can't find a function called {name}.")
 
+    def loops_in(name):
+        """Is there a loop in this function?"""
+        return any(isinstance(n, (ast.For, ast.While, ast.ListComp, ast.GeneratorExp, ast.SetComp, ast.DictComp))
+                   for d in ast.walk(tree) if isinstance(d, ast.FunctionDef) and d.name == name for n in ast.walk(d))
+
     env = dict(
+        loops_in=loops_in,
         need=need, re=re, fast=fast, parts=parts, take=take, run=run, run_src=run_src, run_world=run_world, fn=fn, def_src=def_src,
         call=lambda f, *a: guarded(f, a)[0], shown=lambda f, *a: guarded(f, a)[1],
         has=lambda *k: any(type(n).__name__ in k for n in ast.walk(tree)),
         calls=lambda *k: any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) in k or getattr(n.func, "attr", None) in k)
                              for n in ast.walk(tree)),
-        code=code, numbers=numbers, with_values=with_values, out=r.out, lines=r.lines, ns=r.ns, src=src, world=r.world, segments=r.segs, closed=r.closed, headings=r.starts,
+        code=code, numbers=numbers, with_values=with_values, out=r.out, charts=r.charts, lines=r.lines, ns=r.ns, src=src, world=r.world, segments=r.segs, closed=r.closed, headings=r.starts,
     )
     try:
         exec(compile(check, "check", "exec"), env)

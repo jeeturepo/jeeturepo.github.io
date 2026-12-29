@@ -27781,6 +27781,8174 @@
   ]
  },
  {
+  "id": "data",
+  "title": "Data and maths",
+  "blurb": "Find out what a pile of numbers is telling you. Machine learning is built on these ideas, so do this area first.",
+  "topics": [
+   {
+    "id": "stats",
+    "title": "What's typical?",
+    "glyph": "middle, spread",
+    "blurb": "Sum up a thousand readings in two numbers",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "The middle one",
+      "id": "stats-1",
+      "text": "Write `median(nums)` for a list with at least one number. With an **even** number of values there are two in the middle. Then the median is halfway between them, so `median([1, 2, 4, 9])` is 3.",
+      "code": "def median(nums):\n    return sum(nums) / len(nums)\n\nprint(median([5, 80, 4, 6, 5]))\nprint(median([1, 2, 4, 9]))\n",
+      "check": "f = fn(\"median\")\nfor a, w in [([5,80,4,6,5],5),([1,2,4,9],3),([7],7),([3,1],2),([9,1,8,2],5),([-1,-5,-3],-3)]:\n    got = call(f, a)\n    need(got is not None and abs(got - w) < 1e-9, f\"median({a}) should be {w}, not {got}.\")\nmine = [3, 1, 2]; f(mine)\nneed(mine == [3, 1, 2], \"The list you were given got changed. Use sorted() to make a new one.\")\nneed(\"statistics\" not in code, \"It works. Now do it yourself, without the statistics module.\")",
+      "solution": "def median(nums):\n    order = sorted(nums)\n    m = len(order) // 2\n    if len(order) % 2 == 1:\n        return order[m]\n    return (order[m - 1] + order[m]) / 2\n\nprint(median([5, 80, 4, 6, 5]))\nprint(median([1, 2, 4, 9]))",
+      "hints": [
+       "With `m = len(order) // 2`, the two middle ones of an even list are at `m - 1` and `m`."
+      ]
+     },
+     {
+      "kind": "predict",
+      "title": "Same mean",
+      "id": "stats-2",
+      "text": "Both lists have the mean 10. What does this print?",
+      "code": "def spread(nums):\n    mean = sum(nums) / len(nums)\n    squares = [(n - mean) ** 2 for n in nums]\n    return (sum(squares) / len(squares)) ** 0.5\n\nprint(spread([10, 10, 10]), spread([7, 13]))\n",
+      "options": [
+       "10.0 10.0",
+       "0.0 3.0",
+       "0.0 6.0",
+       "3.0 0.0"
+      ],
+      "why": "In the first list nothing is off at all. In the second, both are 3 away from the mean.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: throw out the rubbish",
+      "id": "stats-3",
+      "text": "A distance sensor sometimes gives nonsense. Write `clean(readings)`: a new list **without** the readings that are more than **2 standard deviations** away from the mean. Keep the order.\n\nIf all the readings are the same, keep them all. An empty list stays empty.\n\nWhen it works, try it on the pocket money: `[5, 80, 4, 6, 5]`. The 80 stays! With only five values, one crazy one makes the spread so big that it hides itself. This needs more than a handful of readings.",
+      "code": "def clean(readings):\n    return readings\n\nprint(clean([50, 52, 49, 51, 50, 48, 400, 51]))\n",
+      "check": "f = fn(\"clean\")\nfor a, w in [([50,52,49,51,50,48,400,51],[50,52,49,51,50,48,51]),([5,5,5],[5,5,5]),([],[]),([1,2,3],[1,2,3]),([10,11,9,10,-90,10,11],[10,11,9,10,10,11]),([7],[7]),([10,11,9,10,90,92,10,11,9,10,10,11],[10,11,9,10,10,11,9,10,10,11])]:\n    got = call(f, a)\n    need(got is not None, \"clean gave nothing back. Did you forget return?\")\n    need(isinstance(got, (list, tuple)), f\"clean({a}) should give a normal list, not {got}.\")\n    need(list(got) == w, f\"clean({a}) should be {w}, not {got}.\")\nfor a in ([10,11,9,10,6,90,10,11,9,10], [10,11,9,10,14,-70,10,11,9,10]):\n    need(list(call(f, a)) == [v for v in a if v not in (90, -70)], f\"clean({a}) should throw out one reading. Work out the mean and the spread once, from all the readings.\")\nmine = [50, 52, 49, 51, 50, 48, 400, 51]; f(mine)\nneed(len(mine) == 8, \"The list you were given got changed. Make a new one.\")",
+      "solution": "def clean(readings):\n    if not readings:\n        return []\n    mean = sum(readings) / len(readings)\n    squares = [(r - mean) ** 2 for r in readings]\n    spread = (sum(squares) / len(squares)) ** 0.5\n    return [r for r in readings if abs(r - mean) <= 2 * spread]\n\nprint(clean([50, 52, 49, 51, 50, 48, 400, 51]))",
+      "hints": [
+       "Work out the mean and the standard deviation first. Then a one-line list with an `if` keeps the good ones.",
+       "`abs(r - mean)` is how far off a reading is, without the minus sign.",
+       "An empty list has no mean, because you can't divide by 0. Return early."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "The average can fool you",
+      "text": "Five kids get pocket money: 4, 5, 5, 6 and 80. The average is 20. But nobody gets anything like 20! One strange value pulled it up.\n\nThe **median** is the one in the middle when you put them in order: 5. One strange value hardly moves it. Robots use it to ignore a sensor that goes wrong for a moment. (The usual average is called the **mean**.)\n\n**Do these topics first:** Functions, Lists, and Loop power-ups.",
+      "walk": "money = [5, 80, 4, 6, 5]\nmean = sum(money) / len(money)\nprint(mean)\norder = sorted(money)\nmiddle = len(order) // 2\nprint(order[middle])",
+      "short": "Mean: add up and divide. Median: sort and take the middle one. Strange values pull the mean, not the median.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "money",
+          "[5, 80, 4, 6, 5]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "money",
+          "[5, 80, 4, 6, 5]"
+         ],
+         [
+          "mean",
+          "20.0"
+         ]
+        ],
+        "",
+        "Add them all up and share them out equally."
+       ],
+       [
+        3,
+        [
+         [
+          "money",
+          "[5, 80, 4, 6, 5]"
+         ],
+         [
+          "mean",
+          "20.0"
+         ]
+        ],
+        "20.0\n",
+        "20 each. That tells you little about these five."
+       ],
+       [
+        4,
+        [
+         [
+          "money",
+          "[5, 80, 4, 6, 5]"
+         ],
+         [
+          "mean",
+          "20.0"
+         ],
+         [
+          "order",
+          "[4, 5, 5, 6, 80]"
+         ]
+        ],
+        "",
+        "In order, smallest first."
+       ],
+       [
+        5,
+        [
+         [
+          "money",
+          "[5, 80, 4, 6, 5]"
+         ],
+         [
+          "mean",
+          "20.0"
+         ],
+         [
+          "order",
+          "[4, 5, 5, 6, 80]"
+         ],
+         [
+          "middle",
+          "2"
+         ]
+        ],
+        "",
+        "5 // 2 is 2, and counting starts at 0. So this is the middle place."
+       ],
+       [
+        6,
+        [
+         [
+          "money",
+          "[5, 80, 4, 6, 5]"
+         ],
+         [
+          "mean",
+          "20.0"
+         ],
+         [
+          "order",
+          "[4, 5, 5, 6, 80]"
+         ],
+         [
+          "middle",
+          "2"
+         ]
+        ],
+        "5\n",
+        "The median. The 80 made no difference."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "How spread out?",
+      "text": "Two robots both drive 100 cm on average. One does 99, 100, 101. The other does 50, 100, 150. The mean is the same, and you'd only trust the first one!\n\nThe **standard deviation** says how far values usually are from the mean. For each value: how far off is it? Square that, so minus signs vanish and big misses count more. Take the mean of the squares. Then `** 0.5`, the square root, undoes the squaring.\n\nIf you only want to know how far off one value is, `abs(r - mean)` gives it without the minus sign: `abs(-3)` is 3.",
+      "walk": "runs = [98, 100, 102, 104]\nmean = sum(runs) / len(runs)\nsquares = [(r - mean) ** 2 for r in runs]\nprint(squares)\naverage = sum(squares) / len(squares)\nprint(round(average ** 0.5, 2))",
+      "short": "Off by how much? Square, mean, square root. A small answer means you can rely on it.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "runs",
+          "[98, 100, 102, 104]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "runs",
+          "[98, 100, 102, 104]"
+         ],
+         [
+          "mean",
+          "101.0"
+         ]
+        ],
+        "",
+        "The typical run is 101 cm."
+       ],
+       [
+        3,
+        [
+         [
+          "runs",
+          "[98, 100, 102, 104]"
+         ],
+         [
+          "mean",
+          "101.0"
+         ],
+         [
+          "squares",
+          "[9.0, 1.0, 1.0, 9.0]"
+         ]
+        ],
+        "",
+        "How far off is each one, squared?"
+       ],
+       [
+        4,
+        [
+         [
+          "runs",
+          "[98, 100, 102, 104]"
+         ],
+         [
+          "mean",
+          "101.0"
+         ],
+         [
+          "squares",
+          "[9.0, 1.0, 1.0, 9.0]"
+         ]
+        ],
+        "[9.0, 1.0, 1.0, 9.0]\n",
+        "98 is 3 off, and 3 × 3 is 9."
+       ],
+       [
+        5,
+        [
+         [
+          "runs",
+          "[98, 100, 102, 104]"
+         ],
+         [
+          "mean",
+          "101.0"
+         ],
+         [
+          "squares",
+          "[9.0, 1.0, 1.0, 9.0]"
+         ],
+         [
+          "average",
+          "5.0"
+         ]
+        ],
+        "",
+        "The mean of the squares."
+       ],
+       [
+        6,
+        [
+         [
+          "runs",
+          "[98, 100, 102, 104]"
+         ],
+         [
+          "mean",
+          "101.0"
+         ],
+         [
+          "squares",
+          "[9.0, 1.0, 1.0, 9.0]"
+         ],
+         [
+          "average",
+          "5.0"
+         ]
+        ],
+        "2.24\n",
+        "The square root brings it back to centimetres. Runs are usually about 2 cm off."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "charts",
+    "title": "Charts",
+    "glyph": "plt.plot(x, y)",
+    "blurb": "Let your eyes do the work",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Your first chart",
+      "id": "charts-1",
+      "text": "Run it. Then try things: change `plot` to `scatter`, then to `bar`. Change the colour. Add a point.",
+      "code": "import matplotlib.pyplot as plt\n\nminutes = [0, 1, 2, 3, 4, 5]\nbattery = [100, 91, 80, 72, 55, 41]\n\nplt.plot(minutes, battery, color=\"tomato\")\nplt.title(\"Robot battery\")\nplt.xlabel(\"minutes\")\nplt.ylabel(\"percent\")\nplt.show()\n"
+     },
+     {
+      "kind": "code",
+      "title": "Which robot is best?",
+      "id": "charts-2",
+      "text": "`scores` is a dictionary. Draw a **bar chart** with one bar for each robot, the **highest first**. Give it a title.",
+      "code": "import matplotlib.pyplot as plt\n\nscores = {\"Ash\": 12, \"Bit\": 30, \"Cog\": 7, \"Dot\": 21}\n\nplt.show()\n",
+      "check": "need(charts, \"There's no chart yet. Draw it before plt.show().\")\nneed(charts[-1].parts or len(charts) < 2, \"The title comes after plt.show(), so it's on a new, empty chart. Put plt.title() before plt.show().\")\ndef bars(c): return [(n, y) for p in c.parts if p[\"kind\"] == \"bar\" for n, y in zip(p[\"names\"] or [\"\"] * len(p[\"y\"]), p[\"y\"])]\nb = bars(charts[-1])\nneed(b, \"Use plt.bar(names, values).\")\nneed(all(n for n, y in b), \"The first thing you give plt.bar should be the names.\")\nneed(dict(b) == {\"Ash\": 12, \"Bit\": 30, \"Cog\": 7, \"Dot\": 21}, f\"The bars should match the scores. I see {dict(b)}.\")\nneed([n for n, y in b] == [\"Bit\", \"Dot\", \"Ash\", \"Cog\"], f\"The highest should come first. Your order is {', '.join(n for n, y in b)}.\")\nneed(charts[-1].title, \"Give it a title with plt.title().\")\nr = with_values(scores={\"X\": 1, \"Y\": 5})\nneed(r.charts and bars(r.charts[-1]) == [(\"Y\", 5), (\"X\", 1)], \"With other scores, the bars aren't right. Use the dictionary.\")",
+      "solution": "import matplotlib.pyplot as plt\n\nscores = {\"Ash\": 12, \"Bit\": 30, \"Cog\": 7, \"Dot\": 21}\n\nnames = sorted(scores, key=scores.get, reverse=True)\nvalues = [scores[n] for n in names]\nplt.bar(names, values)\nplt.title(\"Robot scores\")\nplt.show()",
+      "hints": [
+       "`sorted(scores, key=scores.get, reverse=True)` gives the names, best first. `scores.get` is a function that looks up a name.",
+       "Then make the list of values in the same order: `[scores[n] for n in names]`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: calm it down",
+      "id": "charts-3",
+      "text": "`noisy` holds sensor readings. Draw two lines in one chart: the readings themselves, and the **mean of the last 5** (this one and the four before it, or fewer at the start). Give both a label and show the legend.\n\nLook at the chart when you're done. The sensor line is a mess. The smooth line tells the story: the robot drove away from the wall, came back close to it, and drove away again.",
+      "code": "import math\nimport random\nimport matplotlib.pyplot as plt\n\nrandom.seed(4)\nnoisy = [50 + 30 * math.sin(i / 9) + random.randint(-12, 12) for i in range(80)]\n\nplt.plot(range(80), noisy, label=\"sensor\")\nplt.show()\n",
+      "check": "need(charts, \"There's no chart yet.\")\nc = charts[-1]\nL = [p for p in c.parts if p[\"kind\"] == \"line\"]\nneed(len(L) >= 2, \"I see only one line. Call plt.plot twice before plt.show().\")\ndata = [float(v) for v in ns[\"noisy\"]]\nwant = [sum(data[max(0, i - 4):i + 1]) / len(data[max(0, i - 4):i + 1]) for i in range(len(data))]\nnear = lambda a, b: len(a) == len(b) and all(abs(x - y) < 1e-6 for x, y in zip(a, b))\nneed(any(near(p[\"y\"], data) for p in L), \"One line should be the readings themselves.\")\ns = [p for p in L if not near(p[\"y\"], data)]\nneed(s, \"Both lines are the readings themselves. One of them should be the smooth one.\")\nneed(len(s[0][\"y\"]) == len(data), f\"The smooth line should have {len(data)} points too. It has {len(s[0]['y'])}.\")\nneed(any(near(p[\"y\"], want) for p in s), \"The smooth line isn't right yet. Point i is the mean of readings i-4 to i.\")\nneed(all(p[\"label\"] for p in L), \"Give both lines a label.\")\nneed(c.legend, \"Show the labels with plt.legend().\")",
+      "solution": "import math\nimport random\nimport matplotlib.pyplot as plt\n\nrandom.seed(4)\nnoisy = [50 + 30 * math.sin(i / 9) + random.randint(-12, 12) for i in range(80)]\n\nsmooth = []\nfor i in range(80):\n    last = noisy[max(0, i - 4):i + 1]\n    smooth.append(sum(last) / len(last))\n\nplt.plot(range(80), noisy, label=\"sensor\")\nplt.plot(range(80), smooth, label=\"smooth\")\nplt.legend()\nplt.show()",
+      "hints": [
+       "Reading i and the four before it: `noisy[max(0, i - 4):i + 1]`."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     "L2",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Draw your numbers",
+      "text": "Nobody can look at 200 numbers and see what's going on. Draw them, and you see it at once.\n\n`matplotlib` is the module that scientists use for this. The line `import matplotlib.pyplot as plt` borrows it under a short name. This kit has a small version of it, and the same programs work with the big one on a computer.\n\nYou build a chart piece by piece, and nothing appears until `plt.show()`. So the title and the labels go before it. In this kit a new chart takes the place of the one before, so look at one at a time.\n\n- `plt.plot(x, y)` joins the points with a line. Good for something that changes over **time**.\n- `plt.bar(names, values)` draws bars. Good for **comparing** things.\n- `plt.scatter(x, y)` draws only dots. Good to see if two things **belong together**.\n\nSay what the numbers are: `plt.title(...)`, `plt.xlabel(...)` for the bottom and `plt.ylabel(...)` for the side.\n\n**Do these topics first:** What's typical? and Dictionaries.",
+      "short": "Line for time, bars for comparing, dots for two things together. Then a title, labels and `plt.show()`."
+     },
+     {
+      "kind": "learn",
+      "title": "Two lines in one chart",
+      "text": "Call `plt.plot` twice before `plt.show()`, and both lines land in the same chart. Give each one a `label`, and `plt.legend()` shows which is which.\n\nA noisy sensor jumps up and down. To see what's really happening, draw a **smooth** line too: each point is the mean of the last few readings.",
+      "walk": "readings = [10, 16, 10, 22]\nsmooth = []\nfor i in range(len(readings)):\n    last = readings[max(0, i - 1):i + 1]\n    smooth.append(sum(last) / len(last))\nprint(smooth)",
+      "short": "`plt.plot(x, y, label=\"...\")` for each line, then `plt.legend()`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[]"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "Go through the positions."
+       ],
+       [
+        4,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[]"
+         ],
+         [
+          "i",
+          "0"
+         ],
+         [
+          "last",
+          "[10]"
+         ]
+        ],
+        "",
+        "This reading and the one before. `max(0, ...)` stops at the start of the list."
+       ],
+       [
+        5,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0]"
+         ],
+         [
+          "i",
+          "0"
+         ],
+         [
+          "last",
+          "[10]"
+         ]
+        ],
+        "",
+        "Their mean."
+       ],
+       [
+        3,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0]"
+         ],
+         [
+          "i",
+          "1"
+         ],
+         [
+          "last",
+          "[10]"
+         ]
+        ],
+        "",
+        "Go through the positions."
+       ],
+       [
+        4,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0]"
+         ],
+         [
+          "i",
+          "1"
+         ],
+         [
+          "last",
+          "[10, 16]"
+         ]
+        ],
+        "",
+        "This reading and the one before. `max(0, ...)` stops at the start of the list."
+       ],
+       [
+        5,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0]"
+         ],
+         [
+          "i",
+          "1"
+         ],
+         [
+          "last",
+          "[10, 16]"
+         ]
+        ],
+        "",
+        "Their mean."
+       ],
+       [
+        3,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0]"
+         ],
+         [
+          "i",
+          "2"
+         ],
+         [
+          "last",
+          "[10, 16]"
+         ]
+        ],
+        "",
+        "Go through the positions."
+       ],
+       [
+        4,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0]"
+         ],
+         [
+          "i",
+          "2"
+         ],
+         [
+          "last",
+          "[16, 10]"
+         ]
+        ],
+        "",
+        "This reading and the one before. `max(0, ...)` stops at the start of the list."
+       ],
+       [
+        5,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0, 13.0]"
+         ],
+         [
+          "i",
+          "2"
+         ],
+         [
+          "last",
+          "[16, 10]"
+         ]
+        ],
+        "",
+        "Their mean."
+       ],
+       [
+        3,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0, 13.0]"
+         ],
+         [
+          "i",
+          "3"
+         ],
+         [
+          "last",
+          "[16, 10]"
+         ]
+        ],
+        "",
+        "Go through the positions."
+       ],
+       [
+        4,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0, 13.0]"
+         ],
+         [
+          "i",
+          "3"
+         ],
+         [
+          "last",
+          "[10, 22]"
+         ]
+        ],
+        "",
+        "This reading and the one before. `max(0, ...)` stops at the start of the list."
+       ],
+       [
+        5,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0, 13.0, 16.0]"
+         ],
+         [
+          "i",
+          "3"
+         ],
+         [
+          "last",
+          "[10, 22]"
+         ]
+        ],
+        "",
+        "Their mean."
+       ],
+       [
+        3,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0, 13.0, 16.0]"
+         ],
+         [
+          "i",
+          "3"
+         ],
+         [
+          "last",
+          "[10, 22]"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        6,
+        [
+         [
+          "readings",
+          "[10, 16, 10, 22]"
+         ],
+         [
+          "smooth",
+          "[10.0, 13.0, 13.0, 16.0]"
+         ],
+         [
+          "i",
+          "3"
+         ],
+         [
+          "last",
+          "[10, 22]"
+         ]
+        ],
+        "[10.0, 13.0, 13.0, 16.0]\n",
+        "The same length as readings, but calmer."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chance",
+    "title": "Try it 10,000 times",
+    "glyph": "random.random()",
+    "blurb": "Answer hard questions about luck",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Lucky seven",
+      "id": "chance-1",
+      "text": "Write `chance(total, tries)`: throw two dice `tries` times and return how often their sum is `total`, as a number from 0 to 1.\n\nThen try every total from 2 to 12. Which one would you bet on?",
+      "code": "import random\n\ndef chance(total, tries):\n    return 0\n\nprint(chance(7, 10000))\n",
+      "check": "f = fn(\"chance\")\nfor t, w in [(7, 6/36), (2, 1/36), (10, 3/36), (13, 0)]:\n    got = call(f, t, 20000)\n    need(isinstance(got, (int, float)) and 0 <= got <= 1, f\"chance({t}, 20000) should be a number from 0 to 1, not {got}.\")\n    need(abs(got - w) < 0.015, f\"chance({t}, 20000) should come out near {w:.3f}. I got {got:.3f}.\")\ngot = call(f, 7, 3)\nneed(any(abs(got - k / 3) < 0.01 for k in range(4)), \"With 3 tries, the answer should be 0, 1/3, 2/3 or 1. Do you use tries?\")",
+      "solution": "import random\n\ndef chance(total, tries):\n    hits = 0\n    for i in range(tries):\n        if random.randint(1, 6) + random.randint(1, 6) == total:\n            hits += 1\n    return hits / tries\n\nfor total in range(2, 13):\n    print(total, chance(total, 10000))",
+      "hints": [
+       "Throw two **separate** dice with `random.randint(1, 6)` and add them. One number from 2 to 12 isn't the same: then every total would be equally likely."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Pi from rain",
+      "id": "chance-2",
+      "text": "Write `pi(drops)`, which works out pi with that many random drops. Print it for 100, 1,000 and 100,000 drops.",
+      "code": "import random\n\ndef pi(drops):\n    return 0\n\nprint(pi(1000))\n",
+      "check": "f = fn(\"pi\")\ngot = [call(f, 40000) for i in range(3)]\nneed(all(isinstance(g, (int, float)) for g in got), f\"pi(40000) should give a number, not {got[0]}.\")\nneed(all(abs(g - 3.14159) < 0.05 for g in got), f\"With 40,000 drops it should come out near 3.14. I got {got[0]}.\")\nneed(len(set(got)) > 1, \"It gives exactly the same every time. Use random drops.\")",
+      "solution": "import random\n\ndef pi(drops):\n    inside = 0\n    for i in range(drops):\n        x = random.random()\n        y = random.random()\n        if x * x + y * y <= 1:\n            inside += 1\n    return 4 * inside / drops\n\nfor n in [100, 1000, 100000]:\n    print(n, pi(n))",
+      "hints": [
+       "For each drop, make `x = random.random()` and `y = random.random()`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: same birthday",
+      "id": "chance-3",
+      "text": "How many people must be in a room before two of them probably have the same birthday? Guess first. Most people say something like 180.\n\nWrite `shared(people)`: the chance, from 0 to 1, that in a random group of this size at least two have the same birthday. Use 365 days, and at least 1,000 random groups. Then find the smallest group where it's more than one half, and put that number in `answer`.",
+      "code": "import random\n\ndef shared(people):\n    return 0\n\nanswer = 180\nprint(shared(answer))\n",
+      "check": "f = fn(\"shared\")\nfor n, w in [(1, 0), (10, .117), (23, .507), (40, .891), (366, 1)]:\n    got = call(f, n)\n    need(isinstance(got, (int, float)) and abs(got - w) < 0.06, f\"shared({n}) should come out near {w:.2f}. I got {got}.\")\nneed(ns.get(\"answer\") in (22, 23, 24), f\"Your function works! Now find where it goes over 0.5. It isn't {ns.get('answer')}.\")",
+      "solution": "import random\n\ndef shared(people):\n    hits = 0\n    for i in range(2000):\n        days = [random.randint(1, 365) for p in range(people)]\n        if len(set(days)) < people:\n            hits += 1\n    return hits / 2000\n\nfor n in range(18, 28):\n    print(n, shared(n))\nanswer = 23",
+      "hints": [
+       "A group is a list of random numbers from 1 to 365. A **set** of it tells you if there's a repeat, like in the lesson.",
+       "Print `shared(n)` for n from 10 to 40 and look for the place where it passes 0.5."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     "L3",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Let the computer play",
+      "text": "How likely is it to throw at least one six with two dice? You could work it out with maths. Or you could throw the dice 10,000 times and count. A computer does that before you've blinked.\n\nThe **chance** of something is a number from 0 (never) to 1 (always): the times it happened, divided by the tries. More tries give a better answer. Scientists do this all the time, and call it a **simulation**.\n\n**Do these topics first:** Modules, Functions, and Loop power-ups.",
+      "walk": "throws = [(3, 6), (1, 2), (6, 6), (5, 4)]\nwins = 0\nfor a, b in throws:\n    if a == 6 or b == 6:\n        wins += 1\nprint(wins / len(throws))",
+      "short": "Do it many times, count how often it happens, divide by the number of tries.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ]
+        ],
+        "",
+        "Four throws of two dice, written down so that you can follow."
+       ],
+       [
+        2,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "0"
+         ],
+         [
+          "a",
+          "3"
+         ],
+         [
+          "b",
+          "6"
+         ]
+        ],
+        "",
+        "The next throw."
+       ],
+       [
+        4,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "0"
+         ],
+         [
+          "a",
+          "3"
+         ],
+         [
+          "b",
+          "6"
+         ]
+        ],
+        "",
+        "Is there at least one six?"
+       ],
+       [
+        5,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "1"
+         ],
+         [
+          "a",
+          "3"
+         ],
+         [
+          "b",
+          "6"
+         ]
+        ],
+        "",
+        "Count it once, even when both are sixes."
+       ],
+       [
+        3,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "1"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "The next throw."
+       ],
+       [
+        4,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "1"
+         ],
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "2"
+         ]
+        ],
+        "",
+        "Is there at least one six?"
+       ],
+       [
+        3,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "1"
+         ],
+         [
+          "a",
+          "6"
+         ],
+         [
+          "b",
+          "6"
+         ]
+        ],
+        "",
+        "The next throw."
+       ],
+       [
+        4,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "1"
+         ],
+         [
+          "a",
+          "6"
+         ],
+         [
+          "b",
+          "6"
+         ]
+        ],
+        "",
+        "Is there at least one six?"
+       ],
+       [
+        5,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "2"
+         ],
+         [
+          "a",
+          "6"
+         ],
+         [
+          "b",
+          "6"
+         ]
+        ],
+        "",
+        "Count it once, even when both are sixes."
+       ],
+       [
+        3,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "2"
+         ],
+         [
+          "a",
+          "5"
+         ],
+         [
+          "b",
+          "4"
+         ]
+        ],
+        "",
+        "The next throw."
+       ],
+       [
+        4,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "2"
+         ],
+         [
+          "a",
+          "5"
+         ],
+         [
+          "b",
+          "4"
+         ]
+        ],
+        "",
+        "Is there at least one six?"
+       ],
+       [
+        3,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "2"
+         ],
+         [
+          "a",
+          "5"
+         ],
+         [
+          "b",
+          "4"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        6,
+        [
+         [
+          "throws",
+          "[(3, 6), (1, 2), (6, 6), (5, 4)]"
+         ],
+         [
+          "wins",
+          "2"
+         ],
+         [
+          "a",
+          "5"
+         ],
+         [
+          "b",
+          "4"
+         ]
+        ],
+        "0.5\n",
+        "2 of 4 is 0.5. Four tries are far too few to trust this."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Measure a shape with rain",
+      "text": "Here's something strange: you can work out pi by throwing darts.\n\nDraw a square with sides of 1, and a quarter circle in it with radius 1. Let random drops of rain fall on the square. The quarter circle covers `pi / 4` of the square, so that part of the drops lands inside it. Count, times 4, and you have pi.\n\n`random.random()` gives a random decimal from 0 to 1. A drop at x, y is inside the circle if `x * x + y * y` is 1 or less. That's Pythagoras: the distance from the corner.",
+      "walk": "drops = [(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]\ninside = 0\nfor x, y in drops:\n    if x * x + y * y <= 1:\n        inside += 1\nprint(4 * inside / len(drops))",
+      "short": "Part of the drops inside = part of the area. This works for any shape, even when there's no formula.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ]
+        ],
+        "",
+        "Three drops, not random, so that you can follow."
+       ],
+       [
+        2,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "0"
+         ],
+         [
+          "x",
+          "0.2"
+         ],
+         [
+          "y",
+          "0.5"
+         ]
+        ],
+        "",
+        "The next drop."
+       ],
+       [
+        4,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "0"
+         ],
+         [
+          "x",
+          "0.2"
+         ],
+         [
+          "y",
+          "0.5"
+         ]
+        ],
+        "",
+        "Is it less than 1 away from the corner?"
+       ],
+       [
+        5,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "1"
+         ],
+         [
+          "x",
+          "0.2"
+         ],
+         [
+          "y",
+          "0.5"
+         ]
+        ],
+        "",
+        "It's in the quarter circle."
+       ],
+       [
+        3,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "1"
+         ],
+         [
+          "x",
+          "0.9"
+         ],
+         [
+          "y",
+          "0.8"
+         ]
+        ],
+        "",
+        "The next drop."
+       ],
+       [
+        4,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "1"
+         ],
+         [
+          "x",
+          "0.9"
+         ],
+         [
+          "y",
+          "0.8"
+         ]
+        ],
+        "",
+        "Is it less than 1 away from the corner?"
+       ],
+       [
+        3,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "1"
+         ],
+         [
+          "x",
+          "0.6"
+         ],
+         [
+          "y",
+          "0.7"
+         ]
+        ],
+        "",
+        "The next drop."
+       ],
+       [
+        4,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "1"
+         ],
+         [
+          "x",
+          "0.6"
+         ],
+         [
+          "y",
+          "0.7"
+         ]
+        ],
+        "",
+        "Is it less than 1 away from the corner?"
+       ],
+       [
+        5,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "2"
+         ],
+         [
+          "x",
+          "0.6"
+         ],
+         [
+          "y",
+          "0.7"
+         ]
+        ],
+        "",
+        "It's in the quarter circle."
+       ],
+       [
+        3,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "2"
+         ],
+         [
+          "x",
+          "0.6"
+         ],
+         [
+          "y",
+          "0.7"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        6,
+        [
+         [
+          "drops",
+          "[(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]"
+         ],
+         [
+          "inside",
+          "2"
+         ],
+         [
+          "x",
+          "0.6"
+         ],
+         [
+          "y",
+          "0.7"
+         ]
+        ],
+        "2.6666666666666665\n",
+        "With 3 drops it's 2.67. With 100,000 you get close to 3.14."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Is there a repeat?",
+      "text": "You have a list of numbers. Is any of them in it twice? You could compare every pair. There's a much shorter way.\n\nA **set** is like a list that keeps only one of each. Put `[3, 7, 3]` in a set, and the second 3 disappears. So if the set is **shorter** than the list, there was a repeat.",
+      "walk": "days = [3, 7, 3]\nprint(set(days))\nprint(len(days), len(set(days)))\nif len(set(days)) < len(days):\n    print(\"there's a repeat\")",
+      "short": "`len(set(a)) < len(a)` is True when something is in `a` more than once.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "days",
+          "[3, 7, 3]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "days",
+          "[3, 7, 3]"
+         ]
+        ],
+        "{3, 7}\n",
+        "Curly brackets, and only one 3."
+       ],
+       [
+        3,
+        [
+         [
+          "days",
+          "[3, 7, 3]"
+         ]
+        ],
+        "3 2\n",
+        "Three numbers in the list, but only two different ones."
+       ],
+       [
+        4,
+        [
+         [
+          "days",
+          "[3, 7, 3]"
+         ]
+        ],
+        "",
+        "Shorter than the list?"
+       ],
+       [
+        5,
+        [
+         [
+          "days",
+          "[3, 7, 3]"
+         ]
+        ],
+        "there's a repeat\n",
+        "Then something was in it twice."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "numpy",
+    "title": "Numpy",
+    "glyph": "a * 2 + 1",
+    "blurb": "Do sums on a million numbers at once",
+    "steps": [
+     {
+      "kind": "predict",
+      "title": "List or array?",
+      "id": "numpy-1",
+      "text": "",
+      "code": "import numpy as np\na = [1, 2]\nb = np.array([1, 2])\nprint(len(a * 3), len(b * 3))\n",
+      "options": [
+       "2 2",
+       "6 2",
+       "6 6",
+       "3 3"
+      ],
+      "why": "A list gets repeated, so it's three times as long. An array keeps its length, and each number is multiplied.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "No loops allowed",
+      "id": "numpy-2",
+      "text": "Write `convert(f)`. It gets an array of temperatures in Fahrenheit and returns an array in Celsius: take away 32, then times 5, then divided by 9.\n\nNo loops. I'll try a million temperatures.",
+      "code": "import numpy as np\n\ndef convert(f):\n    return f\n\nprint(convert(np.array([32, 212, 50])))\n",
+      "check": "import numpy as np\nf = fn(\"convert\")\ngot = call(f, np.array([32, 212, 50, -40]))\nneed(got is not None and np.shape(got) == (4,) and np.allclose(got, [0, 100, 10, -40]), f\"32, 212, 50 and -40 should become 0, 100, 10 and -40. I got {got}.\")\nneed(not loops_in(\"convert\"), \"It works. Now do it without a loop.\")\nfast(f, np.arange(1000000))",
+      "solution": "import numpy as np\n\ndef convert(f):\n    return (f - 32) * 5 / 9\n\nprint(convert(np.array([32, 212, 50])))",
+      "hints": [
+       "It's one line, and it looks just like the sum for a single number."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Clean it in one line",
+      "id": "numpy-3",
+      "text": "You wrote `clean` with loops in \"What's typical?\". Now write it for an array: return only the readings that are **at most 2 standard deviations** away from the mean. No loops.\n\n`abs()` works on a whole array too.",
+      "code": "import numpy as np\n\ndef clean(a):\n    return a\n\nprint(clean(np.array([50, 52, 49, 51, 50, 48, 400, 51])))\n",
+      "check": "import numpy as np\nf = fn(\"clean\")\nfor a, w in [([50,52,49,51,50,48,400,51],[50,52,49,51,50,48,51]),([5,5,5],[5,5,5]),([10,11,9,10,-90,10,11],[10,11,9,10,10,11])]:\n    got = call(f, np.array(a))\n    need(np.ndim(got) == 1, f\"clean of {a} should give an array, not {got}. Did you forget return?\")\n    need(list(got) == w, f\"clean of {a} should be {w}, not {got}.\")\nfor a in ([10,11,9,10,6,90,10,11,9,10], [10,11,9,10,14,-70,10,11,9,10]):\n    need(list(call(f, np.array(a))) == [v for v in a if v not in (90, -70)], f\"clean of {a} should throw out one reading. Work out the mean and the spread once, from all the readings.\")\nneed(not loops_in(\"clean\"), \"It works. Now do it without a loop.\")",
+      "solution": "import numpy as np\n\ndef clean(a):\n    return a[abs(a - a.mean()) <= 2 * a.std()]\n\nprint(clean(np.array([50, 52, 49, 51, 50, 48, 400, 51])))",
+      "hints": [
+       "Start with the question: `abs(a - a.mean()) <= 2 * a.std()`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Play with a picture",
+      "id": "numpy-4",
+      "text": "`digits` is a module in this kit with 1,797 small pictures of numbers, written by hand by 13 people. `plt.imshow(grid)` draws a grid as a picture, and `cmap=\"gray_r\"` draws big numbers dark.\n\nRun it. Then try these, one at a time, in place of `picture`:\n\n- `16 - picture`\n- `picture[::-1]` (the rows back to front, like the letters of a text)\n- `picture.T` (rows become columns)\n- `picture > 8`",
+      "code": "import digits\nimport matplotlib.pyplot as plt\n\nimages, labels = digits.load()\nprint(images.shape, labels.shape)\n\npicture = images[7]\nplt.imshow(picture, cmap=\"gray_r\")\nplt.title(f\"Somebody wrote a {labels[7]}\")\nplt.show()\n"
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: the average 3",
+      "id": "numpy-5",
+      "text": "What does a typical 3 look like? Take **all** the pictures with the label 3 and work out their mean, square by square. The result is one 8 by 8 picture. Call it `average` and show it.\n\n`images` has the shape (1797, 8, 8), so the pictures are stacked along axis 0. Write a function `typical(n)`, so that you can look at the other numbers too.",
+      "code": "import digits\nimport matplotlib.pyplot as plt\n\nimages, labels = digits.load()\n\ndef typical(n):\n    return images[0]\n\naverage = typical(3)\nplt.imshow(average, cmap=\"gray_r\")\nplt.show()\n",
+      "check": "import numpy as np\nf = fn(\"typical\")\nI, Y = ns[\"images\"], ns[\"labels\"]\nfor n in (3, 0, 8):\n    got = call(f, n)\n    need(np.shape(got) == (8, 8), f\"typical({n}) should be an 8 by 8 picture, and its shape is {np.shape(got)}.\")\n    need(np.allclose(got, I[Y == n].mean(axis=0)), f\"typical({n}) isn't the mean of all the pictures with the label {n}.\")\nneed(charts and any(p[\"kind\"] == \"image\" and np.allclose(p[\"rows\"], I[Y == 3].mean(axis=0)) for c in charts for p in c.parts), \"typical() works. Now show the average 3 with plt.imshow.\")",
+      "solution": "import digits\nimport matplotlib.pyplot as plt\n\nimages, labels = digits.load()\n\ndef typical(n):\n    return images[labels == n].mean(axis=0)\n\naverage = typical(3)\nplt.imshow(average, cmap=\"gray_r\")\nplt.show()",
+      "hints": [
+       "`labels == n` is True for every picture of an n. Use it as a stencil on `images`.",
+       "Then take the mean along the stack: `axis=0`."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     "L2",
+     3,
+     "L3",
+     4,
+     5
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Maths on a whole list",
+      "text": "`[1, 2, 3] * 2` gives `[1, 2, 3, 1, 2, 3]`. That's no help when you want to double your readings.\n\n`numpy` has a better kind of list for numbers, the **array**. Any maths you do with it happens to **every** number in it. No loop. And it's fast, because the loop runs inside numpy, which is written in C. Almost all machine learning in Python uses it.\n\nThe first program that uses numpy takes a few seconds to start.\n\n**Do these topics first:** Loop power-ups, and What's typical?",
+      "walk": "import numpy as np\nmm = np.array([120, 45, 300])\ncm = mm / 10\nprint(cm)\nprint(cm + 1)\nprint(mm + np.array([1, 2, 3]))",
+      "short": "`np.array(list)` makes one. Then `+ - * / **` work on every number at once.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        "Borrow numpy, under its usual short name."
+       ],
+       [
+        2,
+        [
+         [
+          "mm",
+          "[120 45 300]"
+         ]
+        ],
+        "",
+        "Make an array from a list."
+       ],
+       [
+        3,
+        [
+         [
+          "mm",
+          "[120 45 300]"
+         ],
+         [
+          "cm",
+          "[12. 4.5 30.]"
+         ]
+        ],
+        "",
+        "Every number is divided by 10."
+       ],
+       [
+        4,
+        [
+         [
+          "mm",
+          "[120 45 300]"
+         ],
+         [
+          "cm",
+          "[12. 4.5 30.]"
+         ]
+        ],
+        "[12.   4.5 30. ]\n",
+        "An array prints without commas."
+       ],
+       [
+        5,
+        [
+         [
+          "mm",
+          "[120 45 300]"
+         ],
+         [
+          "cm",
+          "[12. 4.5 30.]"
+         ]
+        ],
+        "[13.   5.5 31. ]\n",
+        "1 is added to each."
+       ],
+       [
+        6,
+        [
+         [
+          "mm",
+          "[120 45 300]"
+         ],
+         [
+          "cm",
+          "[12. 4.5 30.]"
+         ]
+        ],
+        "[121  47 303]\n",
+        "Two arrays: first with first, second with second, and so on."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Ask a question of every number",
+      "text": "Compare an array with a number, and you get an array of `True` and `False`, one answer for each number.\n\nPut those answers in square brackets, and you get only the numbers where it's True. It's like a stencil that you lay over the array.\n\nArrays can also sum themselves up: `a.sum()`, `a.mean()`, `a.max()`, `a.std()` (that's the standard deviation). True counts as 1, so the `mean()` of a True and False array is the **part** that's True.",
+      "walk": "import numpy as np\nd = np.array([5, 80, 12, 90])\nfar = d > 50\nprint(far)\nprint(d[far])\nprint(far.mean())",
+      "short": "`a[a > 50]` keeps some of them. `(a > 50).mean()` tells you what part it is.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "d",
+          "[5 80 12 90]"
+         ]
+        ],
+        "",
+        "Four distances."
+       ],
+       [
+        3,
+        [
+         [
+          "d",
+          "[5 80 12 90]"
+         ],
+         [
+          "far",
+          "[False True False True]"
+         ]
+        ],
+        "",
+        "Is each one more than 50?"
+       ],
+       [
+        4,
+        [
+         [
+          "d",
+          "[5 80 12 90]"
+         ],
+         [
+          "far",
+          "[False True False True]"
+         ]
+        ],
+        "[False  True False  True]\n",
+        "Four questions, four answers."
+       ],
+       [
+        5,
+        [
+         [
+          "d",
+          "[5 80 12 90]"
+         ],
+         [
+          "far",
+          "[False True False True]"
+         ]
+        ],
+        "[80 90]\n",
+        "Only the ones where it's True."
+       ],
+       [
+        6,
+        [
+         [
+          "d",
+          "[5 80 12 90]"
+         ],
+         [
+          "far",
+          "[False True False True]"
+         ]
+        ],
+        "0.5\n",
+        "Half of them are far away."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A picture is a grid of numbers",
+      "text": "An array can have rows and columns. `a.shape` tells you how many: `(2, 3)` is 2 rows of 3. For one square, write both in one pair of brackets, row first: `a[1, 2]`. A `:` means \"all of them\", so `a[:, 0]` is the whole first column.\n\nEvery photo is a grid like this: one number for how bright each dot is. So changing a photo is maths.\n\nWith a grid you can also sum up in one direction. `a.mean(axis=0)` goes **down** the rows and gives one mean for each column. `a.mean(axis=1)` goes **across** and gives one for each row.",
+      "walk": "import numpy as np\na = np.array([[1, 2, 3], [5, 6, 7]])\nprint(a.shape)\nprint(a[1, 2])\nprint(a[:, 0])\nprint(a.mean(axis=0))\nprint(a.mean(axis=1))",
+      "short": "`a[row, col]`, `:` for all of them. `axis=0` goes down, `axis=1` goes across.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "a",
+          "[[1 2 3] [5 6 7]]"
+         ]
+        ],
+        "",
+        "Two rows of three."
+       ],
+       [
+        3,
+        [
+         [
+          "a",
+          "[[1 2 3] [5 6 7]]"
+         ]
+        ],
+        "(2, 3)\n",
+        "Rows first, then columns."
+       ],
+       [
+        4,
+        [
+         [
+          "a",
+          "[[1 2 3] [5 6 7]]"
+         ]
+        ],
+        "7\n",
+        "Row 1, column 2, counting from 0."
+       ],
+       [
+        5,
+        [
+         [
+          "a",
+          "[[1 2 3] [5 6 7]]"
+         ]
+        ],
+        "[1 5]\n",
+        "Every row, column 0."
+       ],
+       [
+        6,
+        [
+         [
+          "a",
+          "[[1 2 3] [5 6 7]]"
+         ]
+        ],
+        "[3. 4. 5.]\n",
+        "Down: the mean of 1 and 5, of 2 and 6, of 3 and 7."
+       ],
+       [
+        7,
+        [
+         [
+          "a",
+          "[[1 2 3] [5 6 7]]"
+         ]
+        ],
+        "[2. 6.]\n",
+        "Across: the mean of each row."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "matrix",
+    "title": "Weights and scores",
+    "glyph": "X @ w",
+    "blurb": "The one sum that runs all of machine learning",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Score them all",
+      "id": "matrix-1",
+      "text": "Write `scores(robots, weights)`. `robots` is a list of lists, one for each robot. Return the list of their scores. Use normal lists and loops here, without numpy.",
+      "code": "def scores(robots, weights):\n    return []\n\nprint(scores([[5, 2, 4], [1, 9, 0]], [3, 1, -2]))\n",
+      "check": "f = fn(\"scores\")\nfor a, w in [(([[5,2,4],[1,9,0]],[3,1,-2]),[9,12]),(([[1,1]],[0,0]),[0]),(([],[1]),[]),(([[2],[3],[4]],[10]),[20,30,40])]:\n    got = call(f, *a)\n    need(got is not None, \"scores gave nothing back. Did you forget return?\")\n    need(isinstance(got, (list, tuple)), f\"scores{a} should give a normal list, not {got}.\")\n    need(list(got) == w, f\"scores{a} should be {w}, not {got}.\")",
+      "solution": "def scores(robots, weights):\n    result = []\n    for robot in robots:\n        total = 0\n        for v, w in zip(robot, weights):\n            total += v * w\n        result.append(total)\n    return result\n\nprint(scores([[5, 2, 4], [1, 9, 0]], [3, 1, -2]))",
+      "hints": [
+       "A loop inside a loop: for each robot, start at 0 and add up the pairs."
+      ]
+     },
+     {
+      "kind": "predict",
+      "title": "What shape?",
+      "id": "matrix-2",
+      "text": "`np.ones((50, 4))` makes a grid full of ones, with 50 rows and 4 columns. What does this print?",
+      "code": "import numpy as np\nX = np.ones((50, 4))\nW = np.ones((4, 10))\nprint((X @ W).shape)\n",
+      "options": [
+       "(4, 4)",
+       "(50, 4)",
+       "(50, 10)",
+       "Error"
+      ],
+      "why": "(50, 4) @ (4, 10): the fours in the middle fit and vanish.",
+      "answer": 2
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: who wins what?",
+      "id": "matrix-3",
+      "text": "Each row of `robots` is a robot: speed, grip, heaviness, battery. Each **column** of `races` holds the weights for one race.\n\nWrite `winners(robots, races)`: for each race, the position of the robot with the highest score, as an array. No loops.\n\n`a.argmax(axis=0)` goes down each column and tells you **where** the biggest number is.",
+      "code": "import numpy as np\n\nrobots = np.array([\n    [9, 2, 5, 3],\n    [4, 8, 3, 5],\n    [5, 5, 1, 9],\n])\nraces = np.array([\n    [3, 0, 1],\n    [1, 3, 0],\n    [-1, -1, -2],\n    [0, 0, 3],\n])\n\ndef winners(robots, races):\n    return []\n\nprint(winners(robots, races))\n",
+      "check": "import numpy as np\nf = fn(\"winners\")\nR = np.array([[9,2,5,3],[4,8,3,5],[5,5,1,9]]); C = np.array([[3,0,1],[1,3,0],[-1,-1,-2],[0,0,3]])\ngot = call(f, R, C)\nneed(got is not None and np.shape(got) == (3,), f\"There are three races, so I want three winners. I got {got}.\")\nneed(list(got) == [0, 1, 2], f\"The winners should be 0, 1 and 2. I got {list(got)}.\")\nr = np.random.default_rng(3); A, B = r.integers(0, 99, (6, 5)), r.integers(-9, 9, (5, 4))\ngot = call(f, A, B)\nneed(np.shape(got) == (4,) and list(got) == list((A @ B).argmax(axis=0)), \"With 6 robots and 4 races, some winners are wrong.\")\nneed(not loops_in(\"winners\"), \"It works. Now do it without a loop.\")",
+      "solution": "import numpy as np\n\nrobots = np.array([\n    [9, 2, 5, 3],\n    [4, 8, 3, 5],\n    [5, 5, 1, 9],\n])\nraces = np.array([\n    [3, 0, 1],\n    [1, 3, 0],\n    [-1, -1, -2],\n    [0, 0, 3],\n])\n\ndef winners(robots, races):\n    return (robots @ races).argmax(axis=0)\n\nprint(winners(robots, races))",
+      "hints": [
+       "`robots @ races` gives a grid. What are its rows, and what are its columns?"
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Some things count more",
+      "text": "You choose a robot for a race. Speed matters a lot, grip matters a bit, and weight is bad. So give each one a **weight**, which says how much it counts: 3 for speed, 1 for grip, -2 for heaviness.\n\nThe score of a robot is each value times its weight, all added up. This is called the **dot product**. Remember it well. Every neural network, also the biggest in the world, is made of this sum.\n\n**Do these topics first:** Numpy.",
+      "walk": "values = [5, 2, 4]\nweights = [3, 1, -2]\nscore = 0\nfor v, w in zip(values, weights):\n    score += v * w\nprint(score)",
+      "short": "Dot product: multiply pair by pair, add it all up.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ]
+        ],
+        "",
+        "This robot's speed, grip and heaviness."
+       ],
+       [
+        2,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ]
+        ],
+        "",
+        "How much each one counts. Minus means that more is worse."
+       ],
+       [
+        3,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "0"
+         ],
+         [
+          "v",
+          "5"
+         ],
+         [
+          "w",
+          "3"
+         ]
+        ],
+        "",
+        "Go through both lists together."
+       ],
+       [
+        5,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "15"
+         ],
+         [
+          "v",
+          "5"
+         ],
+         [
+          "w",
+          "3"
+         ]
+        ],
+        "",
+        "The value times how much it counts."
+       ],
+       [
+        4,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "15"
+         ],
+         [
+          "v",
+          "2"
+         ],
+         [
+          "w",
+          "1"
+         ]
+        ],
+        "",
+        "Go through both lists together."
+       ],
+       [
+        5,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "17"
+         ],
+         [
+          "v",
+          "2"
+         ],
+         [
+          "w",
+          "1"
+         ]
+        ],
+        "",
+        "The value times how much it counts."
+       ],
+       [
+        4,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "17"
+         ],
+         [
+          "v",
+          "4"
+         ],
+         [
+          "w",
+          "-2"
+         ]
+        ],
+        "",
+        "Go through both lists together."
+       ],
+       [
+        5,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "9"
+         ],
+         [
+          "v",
+          "4"
+         ],
+         [
+          "w",
+          "-2"
+         ]
+        ],
+        "",
+        "The value times how much it counts."
+       ],
+       [
+        4,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "9"
+         ],
+         [
+          "v",
+          "4"
+         ],
+         [
+          "w",
+          "-2"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        6,
+        [
+         [
+          "values",
+          "[5, 2, 4]"
+         ],
+         [
+          "weights",
+          "[3, 1, -2]"
+         ],
+         [
+          "score",
+          "9"
+         ],
+         [
+          "v",
+          "4"
+         ],
+         [
+          "w",
+          "-2"
+         ]
+        ],
+        "9\n",
+        "15 + 2 - 8 is 9."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "One sign for all of it",
+      "text": "Numpy has a sign for this: `@`. `X @ w` takes every row of the grid X, does the dot product with w, and gives you all the scores at once.\n\nThe shapes have to fit. X is (robots, **features**) and w is (**features**), so a robot with 3 values needs 3 weights. A \"feature\" is just one thing you've measured.\n\nIf w is a grid too, with one **column** for each kind of race, you get a grid of scores: `(2, 3) @ (3, 4)` gives `(2, 4)`. The two numbers in the middle must be the same, and they vanish.",
+      "walk": "import numpy as np\nX = np.array([[5, 2, 4], [1, 9, 0]])\nw = np.array([3, 1, -2])\nprint(X @ w)\nW = np.array([[3, 0], [1, 1], [-2, 0]])\nprint(X @ W)\nprint((X @ W).shape)",
+      "short": "`X @ w`: a dot product for each row. `(a, b) @ (b, c)` gives `(a, c)`.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "X",
+          "[[5 2 4] [1 9 0]]"
+         ]
+        ],
+        "",
+        "Two robots with three features each."
+       ],
+       [
+        3,
+        [
+         [
+          "X",
+          "[[5 2 4] [1 9 0]]"
+         ],
+         [
+          "w",
+          "[3 1 -2]"
+         ]
+        ],
+        "",
+        "Three weights."
+       ],
+       [
+        4,
+        [
+         [
+          "X",
+          "[[5 2 4] [1 9 0]]"
+         ],
+         [
+          "w",
+          "[3 1 -2]"
+         ]
+        ],
+        "[ 9 12]\n",
+        "Two scores, one for each robot."
+       ],
+       [
+        5,
+        [
+         [
+          "X",
+          "[[5 2 4] [1 9 0]]"
+         ],
+         [
+          "w",
+          "[3 1 -2]"
+         ],
+         [
+          "W",
+          "[[3 0] [1 1] [-2 0]]"
+         ]
+        ],
+        "",
+        "Two races now. Each column is one race, and the second race only cares about grip."
+       ],
+       [
+        6,
+        [
+         [
+          "X",
+          "[[5 2 4] [1 9 0]]"
+         ],
+         [
+          "w",
+          "[3 1 -2]"
+         ],
+         [
+          "W",
+          "[[3 0] [1 1] [-2 0]]"
+         ]
+        ],
+        "[[ 9  2]\n [12  9]]\n",
+        "A row for each robot, a column for each race."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[5 2 4] [1 9 0]]"
+         ],
+         [
+          "w",
+          "[3 1 -2]"
+         ],
+         [
+          "W",
+          "[[3 0] [1 1] [-2 0]]"
+         ]
+        ],
+        "(2, 2)\n",
+        "(2, 3) @ (3, 2) is (2, 2)."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ml",
+  "title": "Machine learning",
+  "blurb": "Programs that learn from examples. You build every part yourself, up to a neural network that reads handwriting. Do Data and maths first.",
+  "topics": [
+   {
+    "id": "nearest",
+    "title": "Learn from examples",
+    "glyph": "nearest",
+    "blurb": "The simplest machine that learns",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "How far apart?",
+      "id": "nearest-1",
+      "text": "Write `distance(a, b)` for two lists of numbers with the same length. It has to work for 2 numbers, for 3, and for 64.\n\nSquare the difference of each pair, add them all up, then take the square root.",
+      "code": "def distance(a, b):\n    return 0\n\nprint(distance([6, 9], [7, 4]))\nprint(distance([0, 0], [3, 4]))\n",
+      "check": "f = fn(\"distance\")\nfor a, b, w in [([0,0],[3,4],5),([1,2,3],[1,2,3],0),([1],[-1],2),([0]*4,[1]*4,2),([6,9],[7,4],26**.5)]:\n    got = call(f, a, b)\n    need(got is not None and abs(got - w) < 1e-6, f\"distance({a}, {b}) should be {w:.3g}, not {got}.\")",
+      "solution": "def distance(a, b):\n    total = 0\n    for x, y in zip(a, b):\n        total += (x - y) ** 2\n    return total ** 0.5\n\nprint(distance([6, 9], [7, 4]))\nprint(distance([0, 0], [3, 4]))",
+      "hints": [
+       "`zip(a, b)` gives you the pairs. `** 0.5` is the square root."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Which floor is it?",
+      "id": "nearest-2",
+      "text": "A robot's colour sensor gives three numbers: red, green, blue. You held it above some floors and wrote down what they were. Now write `guess(examples, new, k)`: the label that wins the vote of the `k` closest examples.\n\nEach example is a pair: `(numbers, label)`.",
+      "code": "from collections import Counter\n\nfloors = [\n    ([200, 40, 30], \"red\"), ([180, 60, 50], \"red\"), ([210, 30, 60], \"red\"),\n    ([40, 60, 190], \"blue\"), ([30, 80, 210], \"blue\"), ([60, 50, 170], \"blue\"),\n    ([150, 140, 130], \"grey\"), ([120, 120, 125], \"grey\"), ([135, 130, 140], \"grey\"),\n]\n\ndef distance(a, b):\n    total = 0\n    for x, y in zip(a, b):\n        total += (x - y) ** 2\n    return total ** 0.5\n\ndef guess(examples, new, k):\n    return \"red\"\n\nprint(guess(floors, [190, 70, 40], 3))\nprint(guess(floors, [50, 70, 160], 3))\n",
+      "check": "f = fn(\"guess\"); F = ns[\"floors\"]\nfor new, w in [([190,70,40],\"red\"),([50,70,160],\"blue\"),([130,130,130],\"grey\"),([70,60,150],\"blue\")]:\n    need(call(f, F, new, 3) == w, f\"guess(floors, {new}, 3) should be {w}, not {call(f, F, new, 3)}.\")\nE = [([0], \"odd one\"), ([1], \"a\"), ([2], \"a\"), ([9], \"b\"), ([10], \"b\"), ([11], \"b\")]\nneed(call(f, E, [0], 1) == \"odd one\", \"With k = 1, only the very closest example counts.\")\nneed(call(f, E, [0], 3) == \"a\", \"With k = 3, the three closest should vote.\")",
+      "solution": "from collections import Counter\n\nfloors = [\n    ([200, 40, 30], \"red\"), ([180, 60, 50], \"red\"), ([210, 30, 60], \"red\"),\n    ([40, 60, 190], \"blue\"), ([30, 80, 210], \"blue\"), ([60, 50, 170], \"blue\"),\n    ([150, 140, 130], \"grey\"), ([120, 120, 125], \"grey\"), ([135, 130, 140], \"grey\"),\n]\n\ndef distance(a, b):\n    total = 0\n    for x, y in zip(a, b):\n        total += (x - y) ** 2\n    return total ** 0.5\n\ndef guess(examples, new, k):\n    near = [(distance(numbers, new), label) for numbers, label in examples]\n    first = sorted(near)[:k]\n    votes = Counter([label for d, label in first])\n    return votes.most_common(1)[0][0]\n\nprint(guess(floors, [190, 70, 40], 3))\nprint(guess(floors, [50, 70, 160], 3))",
+      "hints": [
+       "First make a list of pairs: `(distance(numbers, new), label)` for each example.",
+       "Then sort, cut and count, like in the lesson."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: read a number",
+      "id": "nearest-3",
+      "text": "Now for real handwriting. A picture of 8 by 8 squares is a list of 64 numbers, so the same idea works: which training picture is closest?\n\nWrite `read(picture)`, which returns the label of the closest picture in `train_x`. Then set `accuracy` to the part of the test set that it gets right.\n\nWith loops over 64 numbers this takes too long, so let numpy do it: `train_x - picture` takes the picture away from **every** training picture at once. Then square, and `.sum(axis=1)` adds up each row. You don't need the square root to find the smallest. `d.argmin()` gives the position of the smallest number in `d`.",
+      "code": "import digits\nimport numpy as np\n\nimages, labels = digits.load()\nflat = images.reshape(1797, 64)      # each picture as one row of 64 numbers\n\ntrain_x, train_y = flat[:1500], labels[:1500]\ntest_x, test_y = flat[1500:], labels[1500:]\n\ndef read(picture):\n    return 0\n\nprint(read(test_x[0]), test_y[0])\naccuracy = 0\nprint(accuracy)\n",
+      "check": "import numpy as np\nf = fn(\"read\"); A, B, T, L = ns[\"train_x\"], ns[\"train_y\"], ns[\"test_x\"], ns[\"test_y\"]\nneed(len(A) == 1500 and len(T) == 297, \"Keep the 1500 training pictures and the 297 test pictures as they were.\")\nfor i in (0, 5, 77, 200):\n    w = B[((A - T[i]) ** 2).sum(axis=1).argmin()]\n    got = call(f, T[i])\n    need(np.ndim(got) == 0 and got == w, f\"For test picture {i}, the closest training picture is a {w}. I got {got}.\")\nwant = np.mean([B[((A - t) ** 2).sum(axis=1).argmin()] for t in T] == L)\na = ns.get(\"accuracy\")\nneed(np.ndim(a) == 0 and abs(float(a) - want) < 0.001, f\"read() works! Now accuracy should be the part of the 297 test pictures it gets right, a number from 0 to 1. I got {a}.\")",
+      "solution": "import digits\nimport numpy as np\n\nimages, labels = digits.load()\nflat = images.reshape(1797, 64)      # each picture as one row of 64 numbers\n\ntrain_x, train_y = flat[:1500], labels[:1500]\ntest_x, test_y = flat[1500:], labels[1500:]\n\ndef read(picture):\n    d = ((train_x - picture) ** 2).sum(axis=1)\n    return train_y[d.argmin()]\n\nprint(read(test_x[0]), test_y[0])\nright = 0\nfor picture, truth in zip(test_x, test_y):\n    if read(picture) == truth:\n        right += 1\naccuracy = right / len(test_y)\nprint(accuracy)",
+      "hints": [
+       "`d = ((train_x - picture) ** 2).sum(axis=1)` gives 1,500 distances. Where's the smallest, and what's the label there?",
+       "For the accuracy: count how often `read(test_x[i]) == test_y[i]`, and divide by `len(test_y)`."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     "L3",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Rules you never wrote",
+      "text": "How would you write a program that tells an apple from a lemon? With `if`, you'd need a rule for every colour, size and shape, and somebody would still find an apple that breaks it.\n\nMachine learning turns it round. You don't write the rules. You give the computer **examples**, each with the right answer, and it works out an answer for something new. The right answers are called **labels**.\n\nThe simplest way that works is this: find the example that's **most like** the new thing, and copy its label.\n\n\"Like\" has to be a number. If you've measured two things about each fruit, then each fruit is a point on a map, and \"like\" means \"close by\".\n\n**Do these topics first:** Numpy, and Weights and scores.",
+      "walk": "lemon = [6, 9]\napple = [8, 3]\nnew = [7, 4]\nto_lemon = (6 - 7) ** 2 + (9 - 4) ** 2\nto_apple = (8 - 7) ** 2 + (3 - 4) ** 2\nprint(to_lemon ** 0.5)\nprint(to_apple ** 0.5)",
+      "short": "Example + label. For something new, find the closest example and copy its label.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "lemon",
+          "[6, 9]"
+         ]
+        ],
+        "",
+        "A lemon: 6 cm wide, and 9 out of 10 for yellow."
+       ],
+       [
+        2,
+        [
+         [
+          "lemon",
+          "[6, 9]"
+         ],
+         [
+          "apple",
+          "[8, 3]"
+         ]
+        ],
+        "",
+        "An apple: 8 cm wide, not very yellow."
+       ],
+       [
+        3,
+        [
+         [
+          "lemon",
+          "[6, 9]"
+         ],
+         [
+          "apple",
+          "[8, 3]"
+         ],
+         [
+          "new",
+          "[7, 4]"
+         ]
+        ],
+        "",
+        "What's this one?"
+       ],
+       [
+        4,
+        [
+         [
+          "lemon",
+          "[6, 9]"
+         ],
+         [
+          "apple",
+          "[8, 3]"
+         ],
+         [
+          "new",
+          "[7, 4]"
+         ],
+         [
+          "to_lemon",
+          "26"
+         ]
+        ],
+        "",
+        "1 cm apart in width, 5 apart in yellow. Square both and add them up."
+       ],
+       [
+        5,
+        [
+         [
+          "lemon",
+          "[6, 9]"
+         ],
+         [
+          "apple",
+          "[8, 3]"
+         ],
+         [
+          "new",
+          "[7, 4]"
+         ],
+         [
+          "to_lemon",
+          "26"
+         ],
+         [
+          "to_apple",
+          "2"
+         ]
+        ],
+        "",
+        "Only 1 and 1 apart."
+       ],
+       [
+        6,
+        [
+         [
+          "lemon",
+          "[6, 9]"
+         ],
+         [
+          "apple",
+          "[8, 3]"
+         ],
+         [
+          "new",
+          "[7, 4]"
+         ],
+         [
+          "to_lemon",
+          "26"
+         ],
+         [
+          "to_apple",
+          "2"
+         ]
+        ],
+        "5.0990195135927845\n",
+        "The square root gives the distance. That's Pythagoras again."
+       ],
+       [
+        7,
+        [
+         [
+          "lemon",
+          "[6, 9]"
+         ],
+         [
+          "apple",
+          "[8, 3]"
+         ],
+         [
+          "new",
+          "[7, 4]"
+         ],
+         [
+          "to_lemon",
+          "26"
+         ],
+         [
+          "to_apple",
+          "2"
+         ]
+        ],
+        "1.4142135623730951\n",
+        "Much closer to the apple. So we say it's an apple."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Ask more than one neighbour",
+      "text": "What if the closest example is a strange one, or has the wrong label? Then you copy a mistake. So ask the **three** closest, or five, and let them vote. This is called **k nearest neighbours**, where k is how many you ask.\n\nTo count votes, `Counter` from `collections` helps. `most_common(1)` gives a list with one pair in it: the winner and its votes.",
+      "walk": "from collections import Counter\nnear = [(1.2, \"apple\"), (4.0, \"lemon\"), (0.9, \"lemon\"), (1.5, \"apple\")]\nfirst = sorted(near)[:3]\nprint(first)\nvotes = Counter([label for d, label in first])\nprint(votes.most_common(1))\nprint(votes.most_common(1)[0][0])",
+      "short": "Sort by distance, take the first k, count the labels.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "near",
+          "[(1.2, 'apple'), (4.0, 'lemon'), (0.9, 'lemon'), (1.5, 'apple')]"
+         ]
+        ],
+        "",
+        "Distances to four examples, with their labels."
+       ],
+       [
+        3,
+        [
+         [
+          "near",
+          "[(1.2, 'apple'), (4.0, 'lemon'), (0.9, 'lemon'), (1.5, 'apple')]"
+         ],
+         [
+          "first",
+          "[(0.9, 'lemon'), (1.2, 'apple'), (1.5, 'apple')]"
+         ]
+        ],
+        "",
+        "Pairs are sorted by their first part, so the closest comes first. Take three."
+       ],
+       [
+        4,
+        [
+         [
+          "near",
+          "[(1.2, 'apple'), (4.0, 'lemon'), (0.9, 'lemon'), (1.5, 'apple')]"
+         ],
+         [
+          "first",
+          "[(0.9, 'lemon'), (1.2, 'apple'), (1.5, 'apple')]"
+         ]
+        ],
+        "[(0.9, 'lemon'), (1.2, 'apple'), (1.5, 'apple')]\n",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "near",
+          "[(1.2, 'apple'), (4.0, 'lemon'), (0.9, 'lemon'), (1.5, 'apple')]"
+         ],
+         [
+          "first",
+          "[(0.9, 'lemon'), (1.2, 'apple'), (1.5, 'apple')]"
+         ],
+         [
+          "votes",
+          "Counter({'apple': 2, 'lemon': 1})"
+         ]
+        ],
+        "",
+        "Count the labels."
+       ],
+       [
+        6,
+        [
+         [
+          "near",
+          "[(1.2, 'apple'), (4.0, 'lemon'), (0.9, 'lemon'), (1.5, 'apple')]"
+         ],
+         [
+          "first",
+          "[(0.9, 'lemon'), (1.2, 'apple'), (1.5, 'apple')]"
+         ],
+         [
+          "votes",
+          "Counter({'apple': 2, 'lemon': 1})"
+         ]
+        ],
+        "[('apple', 2)]\n",
+        "A list with one pair."
+       ],
+       [
+        7,
+        [
+         [
+          "near",
+          "[(1.2, 'apple'), (4.0, 'lemon'), (0.9, 'lemon'), (1.5, 'apple')]"
+         ],
+         [
+          "first",
+          "[(0.9, 'lemon'), (1.2, 'apple'), (1.5, 'apple')]"
+         ],
+         [
+          "votes",
+          "Counter({'apple': 2, 'lemon': 1})"
+         ]
+        ],
+        "apple\n",
+        "The label out of that pair. The closest was a lemon, but the apples win the vote."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "An honest test",
+      "text": "Is your machine any good? If you test it with the examples it learned from, it gets full marks: the closest example is the thing itself. That's like an exam where you've seen the answers.\n\nSo **split** your examples before you start. Most are for learning, the **training set**. Hide the rest, the **test set**, and use them only to check. The part it gets right is the **accuracy**.\n\nA machine that's perfect on the training set and bad on the test set has learned by heart, and understood nothing. It's called **overfitting**, and it's the most common mistake in machine learning.",
+      "walk": "guesses = [\"red\", \"blue\", \"red\", \"grey\"]\ntruth = [\"red\", \"blue\", \"grey\", \"grey\"]\nright = 0\nfor g, t in zip(guesses, truth):\n    if g == t:\n        right += 1\nprint(right / len(truth))",
+      "short": "Train on some examples, test on others. Accuracy = right answers / all answers.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ]
+        ],
+        "",
+        "What the machine said about four hidden examples."
+       ],
+       [
+        2,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ]
+        ],
+        "",
+        "What they really were."
+       ],
+       [
+        3,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "0"
+         ],
+         [
+          "g",
+          "'red'"
+         ],
+         [
+          "t",
+          "'red'"
+         ]
+        ],
+        "",
+        "Compare them pair by pair."
+       ],
+       [
+        5,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "0"
+         ],
+         [
+          "g",
+          "'red'"
+         ],
+         [
+          "t",
+          "'red'"
+         ]
+        ],
+        "",
+        "Did it get this one?"
+       ],
+       [
+        6,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "1"
+         ],
+         [
+          "g",
+          "'red'"
+         ],
+         [
+          "t",
+          "'red'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "1"
+         ],
+         [
+          "g",
+          "'blue'"
+         ],
+         [
+          "t",
+          "'blue'"
+         ]
+        ],
+        "",
+        "Compare them pair by pair."
+       ],
+       [
+        5,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "1"
+         ],
+         [
+          "g",
+          "'blue'"
+         ],
+         [
+          "t",
+          "'blue'"
+         ]
+        ],
+        "",
+        "Did it get this one?"
+       ],
+       [
+        6,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "2"
+         ],
+         [
+          "g",
+          "'blue'"
+         ],
+         [
+          "t",
+          "'blue'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "2"
+         ],
+         [
+          "g",
+          "'red'"
+         ],
+         [
+          "t",
+          "'grey'"
+         ]
+        ],
+        "",
+        "Compare them pair by pair."
+       ],
+       [
+        5,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "2"
+         ],
+         [
+          "g",
+          "'red'"
+         ],
+         [
+          "t",
+          "'grey'"
+         ]
+        ],
+        "",
+        "Did it get this one?"
+       ],
+       [
+        4,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "2"
+         ],
+         [
+          "g",
+          "'grey'"
+         ],
+         [
+          "t",
+          "'grey'"
+         ]
+        ],
+        "",
+        "Compare them pair by pair."
+       ],
+       [
+        5,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "2"
+         ],
+         [
+          "g",
+          "'grey'"
+         ],
+         [
+          "t",
+          "'grey'"
+         ]
+        ],
+        "",
+        "Did it get this one?"
+       ],
+       [
+        6,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "g",
+          "'grey'"
+         ],
+         [
+          "t",
+          "'grey'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "g",
+          "'grey'"
+         ],
+         [
+          "t",
+          "'grey'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        7,
+        [
+         [
+          "guesses",
+          "['red', 'blue', 'red', 'grey']"
+         ],
+         [
+          "truth",
+          "['red', 'blue', 'grey', 'grey']"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "g",
+          "'grey'"
+         ],
+         [
+          "t",
+          "'grey'"
+         ]
+        ],
+        "0.75\n",
+        "3 of 4: the accuracy is 0.75."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fitline",
+    "title": "Turn the knobs",
+    "glyph": "w -= rate * slope",
+    "blurb": "How a machine gets better on its own",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "How wrong is it?",
+      "id": "fitline-1",
+      "text": "Most lines don't start at 0, so let's use two knobs: `guess = w * x + b`. `w` is how steep the line is, and `b` is how high it starts.\n\nWrite `loss(w, b, xs, ys)`: the mean of the squares of guess minus truth.",
+      "code": "def loss(w, b, xs, ys):\n    return 0\n\nxs = [1, 2, 3]\nys = [5, 7, 9]\nprint(loss(2, 3, xs, ys))\nprint(loss(0, 0, xs, ys))\n",
+      "check": "f = fn(\"loss\")\nfor a, w in [((2,3,[1,2,3],[5,7,9]),0),((0,0,[1,2,3],[5,7,9]),155/3),((1,0,[1,2],[0,0]),2.5),((0,4,[9],[1]),9)]:\n    got = call(f, *a)\n    need(got is not None and abs(got - w) < 1e-6, f\"loss{a} should be {w:.4g}, not {got}.\")",
+      "solution": "def loss(w, b, xs, ys):\n    total = 0\n    for x, y in zip(xs, ys):\n        total += (w * x + b - y) ** 2\n    return total / len(xs)\n\nxs = [1, 2, 3]\nys = [5, 7, 9]\nprint(loss(2, 3, xs, ys))\nprint(loss(0, 0, xs, ys))",
+      "hints": [
+       "For each pair x, y: `(w * x + b - y) ** 2`. Then the mean."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Take the steps",
+      "id": "fitline-2",
+      "text": "Write `learn(xs, ys)`, which finds the best `w` for the formula `guess = w * x`. Start with `w = 0` and take 200 steps with a rate of 0.01.\n\n`loss` is ready. Get the slope by turning w a tiny bit, like in the lesson.",
+      "code": "def loss(w, xs, ys):\n    total = 0\n    for x, y in zip(xs, ys):\n        total += (w * x - y) ** 2\n    return total / len(xs)\n\ndef learn(xs, ys):\n    w = 0\n    return w\n\nprint(learn([1, 2, 3, 4], [3, 6, 9, 12]))\n",
+      "check": "f = fn(\"learn\")\nfor xs, ys, w in [([1,2,3,4],[3,6,9,12],3),([1,2,3],[-2,-4,-6],-2),([2,4],[1,2],.5),([1,2,3],[2.1,3.9,6.2],2.036)]:\n    got = call(f, xs, ys)\n    need(isinstance(got, (int, float)) and abs(got - w) < 0.02, f\"learn({xs}, {ys}) should come out near {w}. I got {got}.\")",
+      "solution": "def loss(w, xs, ys):\n    total = 0\n    for x, y in zip(xs, ys):\n        total += (w * x - y) ** 2\n    return total / len(xs)\n\ndef learn(xs, ys):\n    w = 0\n    for step in range(200):\n        slope = (loss(w + 0.001, xs, ys) - loss(w, xs, ys)) / 0.001\n        w -= 0.01 * slope\n    return w\n\nprint(learn([1, 2, 3, 4], [3, 6, 9, 12]))",
+      "hints": [
+       "In the loop: `slope = (loss(w + 0.001, xs, ys) - loss(w, xs, ys)) / 0.001`"
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Steps that are too big",
+      "id": "fitline-3",
+      "text": "The rate matters a lot. With tiny steps it takes for ever. With giant steps you jump right over the valley and land higher up on the other side.\n\nRun it with the rate at 0.01. Then try 0.001, 0.1, 0.13 and 0.14. What happens to w?",
+      "code": "rate = 0.01\n\ndef loss(w):\n    total = 0\n    for x, y in [(1, 3), (2, 6), (3, 9), (4, 12)]:\n        total += (w * x - y) ** 2\n    return total / 4\n\nw = 0\nfor step in range(20):\n    slope = (loss(w + 0.001) - loss(w)) / 0.001\n    w -= rate * slope\n    print(step, round(w, 3))\n"
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: how much power?",
+      "id": "fitline-4",
+      "text": "You let a robot drive with different powers and measured how far it went. The measurements are a bit noisy, as always.\n\nWrite `train(xs, ys, rate, steps)`, which starts with `w = 0` and `b = 0` and returns the best `(w, b)`. Then draw the measurements as dots and your line through them.\n\nAt the end, work out `power`: how much do you need for exactly 50 cm? Turn the formula round to get it.",
+      "code": "import matplotlib.pyplot as plt\n\npowers = [1, 2, 3, 4, 5, 6, 7, 8]\ncms = [9.8, 14.1, 21.0, 25.2, 31.1, 34.6, 41.2, 45.0]\n\ndef train(xs, ys, rate, steps):\n    w, b = 0, 0\n    return w, b\n\nw, b = train(powers, cms, 0.02, 3000)\nprint(w, b)\nplt.scatter(powers, cms)\nplt.show()\npower = 0\n",
+      "check": "f = fn(\"train\")\nfor xs, ys, r, n, W, B in [([1,2,3],[5,7,9],.05,4000,2,3),([0,1,2,3],[1,0,-1,-2],.05,3000,-1,1),([1,2,3,4,5,6,7,8],[9.8,14.1,21.0,25.2,31.1,34.6,41.2,45.0],.02,3000,5.1024,4.7893)]:\n    got = call(f, xs, ys, r, n)\n    need(got is not None and len(got) == 2, \"train should return w and b.\")\n    need(abs(got[0] - W) < .03 and abs(got[1] - B) < .08, f\"For xs = {xs} and ys = {ys} it should learn a w near {W:.2f} and a b near {B:.2f}. I got {got[0]:.3f} and {got[1]:.3f}.\")\nneed(charts and any(p[\"kind\"] == \"line\" and len(p[\"x\"]) > 1 for p in charts[-1].parts) and any(p[\"kind\"] == \"scatter\" for p in charts[-1].parts), \"It learns! Now draw the dots and your line in one chart.\")\nl = [p for p in charts[-1].parts if p[\"kind\"] == \"line\"][0]\nneed(all(abs(5.1024 * x + 4.7893 - y) < .3 for x, y in zip(l[\"x\"], l[\"y\"])), \"The line in your chart should go through w * x + b.\")\nneed(abs(float(ns.get(\"power\") or 0) - (50 - 4.7893) / 5.1024) < .05, f\"For 50 cm: if 50 = w * power + b, what's power? You have {ns.get('power')}.\")",
+      "solution": "import matplotlib.pyplot as plt\n\npowers = [1, 2, 3, 4, 5, 6, 7, 8]\ncms = [9.8, 14.1, 21.0, 25.2, 31.1, 34.6, 41.2, 45.0]\n\ndef train(xs, ys, rate, steps):\n    w, b = 0, 0\n    for step in range(steps):\n        slope_w = 0\n        slope_b = 0\n        for x, y in zip(xs, ys):\n            off = w * x + b - y\n            slope_w += 2 * off * x / len(xs)\n            slope_b += 2 * off / len(xs)\n        w -= rate * slope_w\n        b -= rate * slope_b\n    return w, b\n\nw, b = train(powers, cms, 0.02, 3000)\nprint(w, b)\nplt.scatter(powers, cms)\nplt.plot(powers, [w * p + b for p in powers], color=\"tomato\")\nplt.show()\npower = (50 - b) / w\nprint(power)",
+      "hints": [
+       "In each step, go through all the examples and add up both slopes. Divide by how many there are. **Then** change w and b.",
+       "Do w and b get enormous? Then your steps are too big. Did you divide by the number of examples?",
+       "For the line: `plt.plot(powers, [w * p + b for p in powers])`.",
+       "50 = w × power + b. Take b away on both sides, then divide by w."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     3,
+     "L3",
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "A guess with a knob",
+      "text": "Nearest neighbour keeps all its examples for ever. Most machine learning works in another way. It has a formula with **knobs**, and learning means turning the knobs until the formula fits the examples. After that you can throw the examples away.\n\nSay a robot drives further when you give it more power. The simplest formula is `cm = w * power`. The knob is `w`. Which w is best?\n\nFirst we need a number for how **wrong** a knob is: the **loss**. For each example: guess, take away the truth, square it. Then the mean. A perfect fit has a loss of 0.\n\n**Do these topics first:** What's typical? and Charts.",
+      "walk": "powers = [1, 2, 3]\ncms = [2, 4, 6]\nfor w in [1, 2]:\n    squares = []\n    for p, cm in zip(powers, cms):\n        squares.append((w * p - cm) ** 2)\n    print(w, sum(squares) / 3)",
+      "short": "Model = formula with knobs. Loss = the mean of (guess - truth) squared. Learning = making the loss small.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ]
+        ],
+        "",
+        "We tried three powers."
+       ],
+       [
+        2,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ]
+        ],
+        "",
+        "This is how far the robot went."
+       ],
+       [
+        3,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ]
+        ],
+        "",
+        "Try a knob setting."
+       ],
+       [
+        4,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[]"
+         ],
+         [
+          "p",
+          "1"
+         ],
+         [
+          "cm",
+          "2"
+         ]
+        ],
+        "",
+        "The next example."
+       ],
+       [
+        6,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[1]"
+         ],
+         [
+          "p",
+          "1"
+         ],
+         [
+          "cm",
+          "2"
+         ]
+        ],
+        "",
+        "How far off is the guess, squared?"
+       ],
+       [
+        5,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[1]"
+         ],
+         [
+          "p",
+          "2"
+         ],
+         [
+          "cm",
+          "4"
+         ]
+        ],
+        "",
+        "The next example."
+       ],
+       [
+        6,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[1, 4]"
+         ],
+         [
+          "p",
+          "2"
+         ],
+         [
+          "cm",
+          "4"
+         ]
+        ],
+        "",
+        "How far off is the guess, squared?"
+       ],
+       [
+        5,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[1, 4]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        "The next example."
+       ],
+       [
+        6,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[1, 4, 9]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        "How far off is the guess, squared?"
+       ],
+       [
+        5,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[1, 4, 9]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        7,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "1"
+         ],
+         [
+          "squares",
+          "[1, 4, 9]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "1 4.666666666666667\n",
+        "With w = 1 the guesses are too short."
+       ],
+       [
+        3,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[1, 4, 9]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        "Try a knob setting."
+       ],
+       [
+        4,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[]"
+         ],
+         [
+          "p",
+          "1"
+         ],
+         [
+          "cm",
+          "2"
+         ]
+        ],
+        "",
+        "The next example."
+       ],
+       [
+        6,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[0]"
+         ],
+         [
+          "p",
+          "1"
+         ],
+         [
+          "cm",
+          "2"
+         ]
+        ],
+        "",
+        "How far off is the guess, squared?"
+       ],
+       [
+        5,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[0]"
+         ],
+         [
+          "p",
+          "2"
+         ],
+         [
+          "cm",
+          "4"
+         ]
+        ],
+        "",
+        "The next example."
+       ],
+       [
+        6,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[0, 0]"
+         ],
+         [
+          "p",
+          "2"
+         ],
+         [
+          "cm",
+          "4"
+         ]
+        ],
+        "",
+        "How far off is the guess, squared?"
+       ],
+       [
+        5,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[0, 0]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        "The next example."
+       ],
+       [
+        6,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[0, 0, 0]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        "How far off is the guess, squared?"
+       ],
+       [
+        5,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[0, 0, 0]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        7,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[0, 0, 0]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "2 0.0\n",
+        "With w = 2 every guess is right, so the loss is 0."
+       ],
+       [
+        3,
+        [
+         [
+          "powers",
+          "[1, 2, 3]"
+         ],
+         [
+          "cms",
+          "[2, 4, 6]"
+         ],
+         [
+          "w",
+          "2"
+         ],
+         [
+          "squares",
+          "[0, 0, 0]"
+         ],
+         [
+          "p",
+          "3"
+         ],
+         [
+          "cm",
+          "6"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Downhill in the fog",
+      "text": "You're on a hill in thick fog and want to get to the valley. You can't see it, but you can feel with your foot which way goes down. Take a small step that way. Feel again. In the end you're at the bottom.\n\nThat's how machines learn. The height is the loss. The place where you stand is the setting of the knobs. The **slope** tells you which way is down: turn the knob a tiny bit, and see how much the loss changes.\n\n- Slope above 0: more w makes it worse, so turn w **down**.\n- Slope below 0: more w makes it better, so turn w **up**.\n\nBoth are the same line: `w -= rate * slope`. The `rate` says how big your steps are. This is called **gradient descent**, and \"gradient\" is another word for slope.",
+      "walk": "def loss(w):\n    return (w * 2 - 6) ** 2\n\nw = 0\nfor step in range(3):\n    slope = (loss(w + 0.001) - loss(w)) / 0.001\n    w -= 0.1 * slope\n    print(round(w, 2), round(loss(w), 2))",
+      "short": "Feel the slope, take a step down: `w -= rate * slope`. Repeat.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        "One example: x is 2 and the truth is 6. So the best w is 3."
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "0"
+         ]
+        ],
+        "",
+        "Start anywhere."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "0"
+         ],
+         [
+          "step",
+          "0"
+         ]
+        ],
+        "",
+        "The first step."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "0"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "slope",
+          "-24.0"
+         ]
+        ],
+        "",
+        "A bit more w makes the loss smaller, so the slope is below 0."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "slope",
+          "-24.0"
+         ]
+        ],
+        "",
+        "Minus a minus is plus, so w goes up."
+       ],
+       [
+        8,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "slope",
+          "-24.0"
+         ]
+        ],
+        "2.4 1.44\n",
+        "Much better already. The loss was 36."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "slope",
+          "-24.0"
+         ]
+        ],
+        "",
+        "Feel again."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "slope",
+          "-4.8"
+         ]
+        ],
+        "",
+        "It's less steep here."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "slope",
+          "-4.8"
+         ]
+        ],
+        "",
+        "So the step is smaller, without us changing anything."
+       ],
+       [
+        8,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "slope",
+          "-4.8"
+         ]
+        ],
+        "2.88 0.06\n",
+        "Nearly there."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "step",
+          "2"
+         ],
+         [
+          "slope",
+          "-4.8"
+         ]
+        ],
+        "",
+        "Once more."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "step",
+          "2"
+         ],
+         [
+          "slope",
+          "-0.96"
+         ]
+        ],
+        "",
+        "Almost flat."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "2.98"
+         ],
+         [
+          "step",
+          "2"
+         ],
+         [
+          "slope",
+          "-0.96"
+         ]
+        ],
+        "",
+        "A tiny step."
+       ],
+       [
+        8,
+        [
+         [
+          "w",
+          "2.98"
+         ],
+         [
+          "step",
+          "2"
+         ],
+         [
+          "slope",
+          "-0.96"
+         ]
+        ],
+        "2.98 0.0\n",
+        "Nobody told it the answer was 3."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "The slope without feeling",
+      "text": "Turning each knob a bit to feel the slope is slow. With a million knobs you'd have to work out the loss a million times for a single step. Luckily, maths can give you the slope straight away.\n\nLook at one example. `off = guess - truth` is how far off you are.\n\n- `b` moves the guess directly, so its slope is `2 * off`.\n- `w` moves the guess **x times as much**, because it's multiplied by x. So its slope is `2 * off * x`.\n\nWith many examples, take the mean. That's all the maths you need for a neural network too.",
+      "walk": "w, b = 0, 0\nx, y = 2, 10\nfor step in range(2):\n    off = w * x + b - y\n    w -= 0.1 * 2 * off * x\n    b -= 0.1 * 2 * off\n    print(w * x + b)",
+      "short": "Slope for b: the mean of `2 * off`. Slope for w: the mean of `2 * off * x`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "w",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ]
+        ],
+        "",
+        "Two knobs, both at 0."
+       ],
+       [
+        2,
+        [
+         [
+          "w",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ]
+        ],
+        "",
+        "One example: for 2, the truth is 10."
+       ],
+       [
+        3,
+        [
+         [
+          "w",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "off",
+          "-10"
+         ]
+        ],
+        "",
+        "The guess is 0, so it's 10 too low."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "off",
+          "-10"
+         ]
+        ],
+        "",
+        "w goes up a lot, because x is 2."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "2.0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "off",
+          "-10"
+         ]
+        ],
+        "",
+        "b goes up too, half as much."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "2.0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "off",
+          "-10"
+         ]
+        ],
+        "10.0\n",
+        "With one example it's easy. With many, each one pulls at the knobs, and you end up in between."
+       ],
+       [
+        3,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "2.0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "off",
+          "-10"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "2.0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "off",
+          "0.0"
+         ]
+        ],
+        "",
+        "Exactly right, so off is 0."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "2.0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "off",
+          "0.0"
+         ]
+        ],
+        "",
+        "Nothing to change."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "2.0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "off",
+          "0.0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "2.0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "off",
+          "0.0"
+         ]
+        ],
+        "10.0\n",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "w",
+          "4.0"
+         ],
+         [
+          "b",
+          "2.0"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "10"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "off",
+          "0.0"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "neuron",
+    "title": "One neuron",
+    "glyph": "sigmoid(x @ w + b)",
+    "blurb": "A tiny brain cell that says yes or no",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "A neuron by hand",
+      "id": "neuron-1",
+      "text": "A robot may start (yes) if the battery is full enough **and** the path is clear. Both are numbers from 0 to 1.\n\nWrite `neuron(values, weights, b)`. Then **find weights and a b by hand**, so that it's more than 0.5 sure only when battery and path are **both** 1. Put them in `weights` and `b`.",
+      "code": "import math\n\ndef sigmoid(score):\n    return 1 / (1 + math.exp(-score))\n\ndef neuron(values, weights, b):\n    return 0\n\nweights = [0, 0]\nb = 0\nfor battery in [0, 1]:\n    for path in [0, 1]:\n        print(battery, path, neuron([battery, path], weights, b))\n",
+      "check": "import math\nf = fn(\"neuron\")\nfor v, w, b_, t in [([1,1],[0,0],0,.5),([2,1],[1,-1],0,1/(1+math.exp(-1))),([1,2,3],[1,1,1],-6,.5),([5],[2],-9,1/(1+math.exp(-1)))]:\n    got = call(f, v, w, b_)\n    need(got is not None and abs(got - t) < 1e-6, f\"neuron({v}, {w}, {b_}) should be {t:.3f}, not {got}.\")\nW, B = ns[\"weights\"], ns[\"b\"]\nfor v in ([0,0],[0,1],[1,0],[1,1]):\n    got = call(f, v, W, B)\n    need((got > .5) == (v == [1,1]), f\"The neuron works. But with your weights, battery {v[0]} and path {v[1]} gives {got:.2f}, and that should be {'above' if v == [1,1] else 'not above'} 0.5.\")",
+      "solution": "import math\n\ndef sigmoid(score):\n    return 1 / (1 + math.exp(-score))\n\ndef neuron(values, weights, b):\n    score = b\n    for v, w in zip(values, weights):\n        score += v * w\n    return sigmoid(score)\n\nweights = [1, 1]\nb = -1.5\nfor battery in [0, 1]:\n    for path in [0, 1]:\n        print(battery, path, neuron([battery, path], weights, b))",
+      "hints": [
+       "The score must be above 0 when both are 1, and below 0 when only one of them is.",
+       "If both weights are 1, the score is 0, 1 or 2 before you add b. Which b puts 0 between 1 and 2?"
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Train it",
+      "id": "neuron-2",
+      "text": "A robot carries a load up a ramp. `runs` holds what happened: how heavy the load was, how steep the ramp was, and whether it tipped over (1) or not (0).\n\nWrite `train(examples, rate, rounds)`, which returns `(weights, b)`. In each round, go through all the examples, and change the weights and b after **each** one. Start with all of them at 0.",
+      "code": "import math\n\nruns = [\n    ([1, 2], 0), ([2, 1], 0), ([3, 2], 0), ([1, 5], 0), ([4, 1], 0),\n    ([5, 5], 1), ([6, 3], 1), ([3, 7], 1), ([7, 4], 1), ([4, 6], 1),\n]\n\ndef neuron(values, weights, b):\n    score = b\n    for v, w in zip(values, weights):\n        score += v * w\n    return 1 / (1 + math.exp(-score))\n\ndef train(examples, rate, rounds):\n    weights = [0, 0]\n    b = 0\n    return weights, b\n\nweights, b = train(runs, 0.1, 500)\nprint(weights, b)\nfor values, tipped in runs:\n    print(values, tipped, round(neuron(values, weights, b), 2))\n",
+      "check": "f, g = fn(\"train\"), fn(\"neuron\")\ndef right(ex, wb): return sum((g(v, *wb) > .5) == bool(t) for v, t in ex)\nR = ns[\"runs\"]\nfor ex, name in [(R, \"runs\"), ([([0,0],1),([1,0],1),([0,1],0),([1,1],0)], \"the opposite of the second value\"), ([([5,1],1),([4,2],1),([1,4],0),([2,5],0)], \"first value bigger than the second\")]:\n    wb = call(f, ex, .1, 500)\n    need(wb is not None and len(wb) == 2 and len(wb[0]) == 2, \"train should return the list of weights, and b.\")\n    need(right(ex, wb) == len(ex), f\"I trained it on {len(ex)} examples ({name}), and afterwards it got only {right(ex, wb)} of them right.\")\nwb = call(f, [([1,0],1)], 1, 1)\nneed(abs(wb[0][0] - .5) < 1e-6 and abs(wb[0][1]) < 1e-6 and abs(wb[1] - .5) < 1e-6, f\"After one round with the example ([1, 0], 1) and a rate of 1, the weights should be [0.5, 0] and b 0.5. I got {wb[0]} and {wb[1]}.\")",
+      "solution": "import math\n\nruns = [\n    ([1, 2], 0), ([2, 1], 0), ([3, 2], 0), ([1, 5], 0), ([4, 1], 0),\n    ([5, 5], 1), ([6, 3], 1), ([3, 7], 1), ([7, 4], 1), ([4, 6], 1),\n]\n\ndef neuron(values, weights, b):\n    score = b\n    for v, w in zip(values, weights):\n        score += v * w\n    return 1 / (1 + math.exp(-score))\n\ndef train(examples, rate, rounds):\n    weights = [0, 0]\n    b = 0\n    for r in range(rounds):\n        for values, truth in examples:\n            off = neuron(values, weights, b) - truth\n            for i in range(len(weights)):\n                weights[i] -= rate * off * values[i]\n            b -= rate * off\n    return weights, b\n\nweights, b = train(runs, 0.1, 500)\nprint(weights, b)\nfor values, tipped in runs:\n    print(values, tipped, round(neuron(values, weights, b), 2))",
+      "hints": [
+       "Two loops: `for r in range(rounds):`, and in it `for values, truth in examples:`.",
+       "Inside: work out `off` once, then change every weight with a third loop, then b."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: 3 or 8?",
+      "id": "neuron-3",
+      "text": "Train one neuron to tell a handwritten 3 (that's 0, or no) from an 8 (that's 1, or yes). It has 64 weights, one for each square of the picture.\n\nWrite the training loop in `train(X, y, rate, steps)`, which returns `(w, b)`. You need at least 95% right on the test pictures.\n\nThen look at your weights. They're a picture too! Blue means \"this square says 3\", and red means \"this square says 8\". Can you see why?",
+      "code": "import digits\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nimages, labels = digits.load()\nnp.random.seed(2)\norder = np.random.permutation(1797)           # shuffle, so that both sets hold all the writers\nimages, labels = images[order], labels[order]\nwanted = (labels == 3) | (labels == 8)        # | means or, for arrays\nX = images[wanted].reshape(-1, 64) / 16       # -1 means: as many rows as you need\ny = (labels[wanted] == 8) * 1                 # 1 for an 8, 0 for a 3\ntrain_x, train_y = X[:250], y[:250]\ntest_x, test_y = X[250:], y[250:]\n\ndef sigmoid(score):\n    return 1 / (1 + np.exp(-score))\n\ndef train(X, y, rate, steps):\n    w = np.zeros(64)\n    b = 0\n    return w, b\n\nw, b = train(train_x, train_y, 0.5, 500)\nguess = sigmoid(test_x @ w + b) > 0.5\nprint(\"right:\", (guess == test_y).mean())\n\nplt.imshow(w.reshape(8, 8), cmap=\"bwr\", vmin=-2, vmax=2)\nplt.title(\"What the neuron looks for\")\nplt.show()\n",
+      "check": "import numpy as np\nf = fn(\"train\"); X, Y, A, B = ns[\"train_x\"], ns[\"train_y\"], ns[\"test_x\"], ns[\"test_y\"]\ngot = call(f, X, Y, .5, 500)\nneed(got is not None and len(got) == 2 and np.shape(got[0]) == (64,), \"train should return w, with 64 weights, and b.\")\nacc = (((A @ got[0] + got[1]) > 0) == B).mean()\nneed(np.any(got[0]), \"The weights are all still 0. Take the steps.\")\nneed(acc >= .95, f\"It gets {acc:.0%} of the test pictures right. You need 95%.\")\none = call(f, X, Y, 1, 1)\noff = .5 - Y\nneed(np.allclose(one[0], -X.T @ off / len(X)) and abs(one[1] + off.mean()) < 1e-6, \"It learns, but a single step isn't right yet. Divide X.T @ off by the number of examples, and take the mean for b.\")\nneed(charts, \"It works. Show the weights as a picture too.\")",
+      "solution": "import digits\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nimages, labels = digits.load()\nnp.random.seed(2)\norder = np.random.permutation(1797)           # shuffle, so that both sets hold all the writers\nimages, labels = images[order], labels[order]\nwanted = (labels == 3) | (labels == 8)        # | means or, for arrays\nX = images[wanted].reshape(-1, 64) / 16       # -1 means: as many rows as you need\ny = (labels[wanted] == 8) * 1                 # 1 for an 8, 0 for a 3\ntrain_x, train_y = X[:250], y[:250]\ntest_x, test_y = X[250:], y[250:]\n\ndef sigmoid(score):\n    return 1 / (1 + np.exp(-score))\n\ndef train(X, y, rate, steps):\n    w = np.zeros(64)\n    b = 0\n    for step in range(steps):\n        off = sigmoid(X @ w + b) - y\n        w = w - rate * X.T @ off / len(X)\n        b = b - rate * off.mean()\n    return w, b\n\nw, b = train(train_x, train_y, 0.5, 500)\nguess = sigmoid(test_x @ w + b) > 0.5\nprint(\"right:\", (guess == test_y).mean())\n\nplt.imshow(w.reshape(8, 8), cmap=\"bwr\", vmin=-2, vmax=2)\nplt.title(\"What the neuron looks for\")\nplt.show()",
+      "hints": [
+       "Each step has four lines: the guess, off, the change to w, and the change to b.",
+       "`off = sigmoid(X @ w + b) - y`. Then use the two lines under \"In short\" in the last lesson. `len(X)` is the number of examples."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     "L3",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Squash it into a yes or no",
+      "text": "A line can guess a number, like how many centimetres. But often you want a yes or no. Will the robot tip over? Is this email spam?\n\nYou know the first half: each value times its weight, all added up, plus b. That gives a score, which can be any number. The second half squashes the score into a number from 0 to 1, and that's how sure it is that the answer is yes. The squashing function is called **sigmoid**, and it looks like a lazy S:\n\n`1 / (1 + 2.718 ** -score)`\n\nA score of 0 gives 0.5: no idea. A big score gives nearly 1, and a very low one nearly 0. (2.718... is a special number called e. In Python, `math.exp(x)` is e to the power x.)\n\nWeights, a sum, b and a squash: that's a **neuron**. It's a very rough copy of a cell in your brain.\n\n**Do these topics first:** Weights and scores, and Turn the knobs.",
+      "walk": "import math\n\ndef sigmoid(score):\n    return 1 / (1 + math.exp(-score))\n\nfor score in [-5, 0, 2, 5]:\n    print(score, round(sigmoid(score), 3))",
+      "short": "Neuron: `sigmoid(sum of value * weight + b)`. Above 0.5 means yes.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        3,
+        [],
+        "",
+        ""
+       ],
+       [
+        6,
+        [
+         [
+          "score",
+          "-5"
+         ]
+        ],
+        "",
+        "Try the next score."
+       ],
+       [
+        7,
+        [
+         [
+          "score",
+          "-5"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "sigmoid"
+         ],
+         [
+          "score",
+          "-5"
+         ],
+         [
+          "gives back",
+          "0.0066928509242848554"
+         ]
+        ],
+        "",
+        "Get the number for a very low score."
+       ],
+       [
+        7,
+        [
+         [
+          "score",
+          "-5"
+         ]
+        ],
+        "-5 0.007\n",
+        "Almost 0: surely no."
+       ],
+       [
+        6,
+        [
+         [
+          "score",
+          "0"
+         ]
+        ],
+        "",
+        "Try the next score."
+       ],
+       [
+        7,
+        [
+         [
+          "score",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "sigmoid"
+         ],
+         [
+          "score",
+          "0"
+         ],
+         [
+          "gives back",
+          "0.5"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "score",
+          "0"
+         ]
+        ],
+        "0 0.5\n",
+        "Right in the middle: it has no idea."
+       ],
+       [
+        6,
+        [
+         [
+          "score",
+          "2"
+         ]
+        ],
+        "",
+        "Try the next score."
+       ],
+       [
+        7,
+        [
+         [
+          "score",
+          "2"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "sigmoid"
+         ],
+         [
+          "score",
+          "2"
+         ],
+         [
+          "gives back",
+          "0.8807970779778823"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "score",
+          "2"
+         ]
+        ],
+        "2 0.881\n",
+        "Rather sure it's a yes."
+       ],
+       [
+        6,
+        [
+         [
+          "score",
+          "5"
+         ]
+        ],
+        "",
+        "Try the next score."
+       ],
+       [
+        7,
+        [
+         [
+          "score",
+          "5"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "sigmoid"
+         ],
+         [
+          "score",
+          "5"
+         ],
+         [
+          "gives back",
+          "0.9933071490757153"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "score",
+          "5"
+         ]
+        ],
+        "5 0.993\n",
+        "Almost 1: surely yes."
+       ],
+       [
+        6,
+        [
+         [
+          "score",
+          "5"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Let it find its own weights",
+      "text": "Finding weights by hand is fun with two of them. With 64 it's hopeless. So use gradient descent again. The truth is now 1 for yes and 0 for no.\n\nFor a neuron with a sigmoid you measure the loss in a slightly different way, and then something lovely happens: the slopes come out almost the same as for the line. With `off = guess - truth`:\n\n- slope for each weight: `off * its value`\n- slope for b: `off`\n\nIt makes sense. If a value was 0, its weight had nothing to do with the mistake, so it doesn't change. The bigger the value, the more its weight is to blame.",
+      "walk": "weights = [0.0, 0.0]\nb = 0.0\nvalues, truth = [1, 0], 1\nguess = 0.5\noff = guess - truth\nfor i in range(2):\n    weights[i] -= 1 * off * values[i]\nb -= 1 * off\nprint(weights, b)",
+      "short": "`off = guess - truth`. Each weight: `-= rate * off * its value`. And `b -= rate * off`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "weights",
+          "[0.0, 0.0]"
+         ]
+        ],
+        "",
+        "It knows nothing yet."
+       ],
+       [
+        2,
+        [
+         [
+          "weights",
+          "[0.0, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "weights",
+          "[0.0, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ]
+        ],
+        "",
+        "One example. The answer should be yes."
+       ],
+       [
+        4,
+        [
+         [
+          "weights",
+          "[0.0, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ]
+        ],
+        "",
+        "The score is 0, and sigmoid(0) is 0.5."
+       ],
+       [
+        5,
+        [
+         [
+          "weights",
+          "[0.0, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ],
+         [
+          "off",
+          "-0.5"
+         ]
+        ],
+        "",
+        "It's half too low."
+       ],
+       [
+        6,
+        [
+         [
+          "weights",
+          "[0.0, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ],
+         [
+          "off",
+          "-0.5"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "Go through the weights."
+       ],
+       [
+        7,
+        [
+         [
+          "weights",
+          "[0.5, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ],
+         [
+          "off",
+          "-0.5"
+         ],
+         [
+          "i",
+          "0"
+         ]
+        ],
+        "",
+        "This value was 1, so its weight goes up."
+       ],
+       [
+        6,
+        [
+         [
+          "weights",
+          "[0.5, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ],
+         [
+          "off",
+          "-0.5"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Go through the weights."
+       ],
+       [
+        7,
+        [
+         [
+          "weights",
+          "[0.5, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ],
+         [
+          "off",
+          "-0.5"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "This value was 0. It can't be blamed, so nothing changes."
+       ],
+       [
+        6,
+        [
+         [
+          "weights",
+          "[0.5, 0.0]"
+         ],
+         [
+          "b",
+          "0.0"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ],
+         [
+          "off",
+          "-0.5"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        8,
+        [
+         [
+          "weights",
+          "[0.5, 0.0]"
+         ],
+         [
+          "b",
+          "0.5"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ],
+         [
+          "off",
+          "-0.5"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "b goes up too. Next time the score is 1, and the guess 0.73."
+       ],
+       [
+        9,
+        [
+         [
+          "weights",
+          "[0.5, 0.0]"
+         ],
+         [
+          "b",
+          "0.5"
+         ],
+         [
+          "values",
+          "[1, 0]"
+         ],
+         [
+          "truth",
+          "1"
+         ],
+         [
+          "guess",
+          "0.5"
+         ],
+         [
+          "off",
+          "-0.5"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "[0.5, 0.0] 0.5\n",
+        ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "All the examples at once",
+      "text": "With numpy, one line does the work of three loops. X is a grid with one **row** for each example. Then:\n\n- `guess = sigmoid(X @ w + b)` gives all the guesses at once.\n- `off = guess - y` gives how far off each one is.\n- `X.T @ off` gives the slope for **every** weight, already added up over all the examples.\n\nWhy `X.T`? `.T` turns rows into columns, so each row is now one **feature** in all the examples. The dot product with `off` is then \"value times off, added up\", which is just what we need. Divide by the number of examples to get the mean.\n\n`np.exp(a)` does `math.exp` for a whole array, and `np.zeros(3)` makes an array of three zeros.",
+      "walk": "import numpy as np\nX = np.array([[1, 0], [1, 1], [0, 2]])\noff = np.array([0.5, -0.5, 1])\nprint(X.T)\nprint(X.T @ off)\nprint(off.mean())",
+      "short": "`w -= rate * X.T @ off / n` and `b -= rate * off.mean()`. All the examples, all the weights, one step.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "X",
+          "[[1 0] [1 1] [0 2]]"
+         ]
+        ],
+        "",
+        "Three examples with two features each."
+       ],
+       [
+        3,
+        [
+         [
+          "X",
+          "[[1 0] [1 1] [0 2]]"
+         ],
+         [
+          "off",
+          "[0.5 -0.5 1.]"
+         ]
+        ],
+        "",
+        "How far off the three guesses are."
+       ],
+       [
+        4,
+        [
+         [
+          "X",
+          "[[1 0] [1 1] [0 2]]"
+         ],
+         [
+          "off",
+          "[0.5 -0.5 1.]"
+         ]
+        ],
+        "[[1 1 0]\n [0 1 2]]\n",
+        "Now each row is one feature."
+       ],
+       [
+        5,
+        [
+         [
+          "X",
+          "[[1 0] [1 1] [0 2]]"
+         ],
+         [
+          "off",
+          "[0.5 -0.5 1.]"
+         ]
+        ],
+        "[0.  1.5]\n",
+        "One slope for each weight: 1×0.5 + 1×-0.5, and 1×-0.5 + 2×1."
+       ],
+       [
+        6,
+        [
+         [
+          "X",
+          "[[1 0] [1 1] [0 2]]"
+         ],
+         [
+          "off",
+          "[0.5 -0.5 1.]"
+         ]
+        ],
+        "0.3333333333333333\n",
+        "The slope for b."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "network",
+    "title": "Neural network",
+    "glyph": "layer, layer",
+    "blurb": "Neurons that work as a team",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Three neurons, by hand",
+      "id": "network-1",
+      "text": "Build it with real neurons. `one` should be near 1 if at least one switch is up. `both` should be near 1 only if both are. Then `light` listens to **those two**.\n\nFind the weights and the b's by hand. To make a neuron very sure, use big numbers, like 10 or 20 (but not above 100).",
+      "code": "import math\n\ndef neuron(values, weights, b):\n    score = b\n    for v, w in zip(values, weights):\n        score += v * w\n    return 1 / (1 + math.exp(-score))\n\ndef light(a, c):\n    one = neuron([a, c], [0, 0], 0)\n    both = neuron([a, c], [0, 0], 0)\n    return neuron([one, both], [0, 0], 0)\n\nfor a in [0, 1]:\n    for c in [0, 1]:\n        print(a, c, round(light(a, c), 2))\n",
+      "check": "f = fn(\"light\")\nfor a, c in [(0,0),(0,1),(1,0),(1,1)]:\n    got = call(f, a, c)\n    w = a != c\n    need(isinstance(got, float) and (got > .9 if w else got < .1), f\"light({a}, {c}) should be {'above 0.9' if w else 'below 0.1'}. I got {got}.\")\nneed(def_src(\"light\").count(\"neuron(\") >= 3 and not has(\"If\", \"IfExp\"), \"Use three neurons, and no if.\")",
+      "solution": "import math\n\ndef neuron(values, weights, b):\n    score = b\n    for v, w in zip(values, weights):\n        score += v * w\n    return 1 / (1 + math.exp(-score))\n\ndef light(a, c):\n    one = neuron([a, c], [20, 20], -10)\n    both = neuron([a, c], [20, 20], -30)\n    return neuron([one, both], [20, -20], -10)\n\nfor a in [0, 1]:\n    for c in [0, 1]:\n        print(a, c, round(light(a, c), 2))",
+      "hints": [
+       "In \"One neuron\" you made an \"and\" with `[1, 1]` and `-1.5`. That's `both`. Make the numbers 20 times bigger, and it's very sure.",
+       "`one` is the same with a smaller step to get over: the score should be above 0 when one switch is up.",
+       "`light` likes `one` and hates `both`: a plus weight and a minus weight."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Send it through",
+      "id": "network-2",
+      "text": "Write `forward(X, W1, b1, W2, b2)`. It returns **two** things: `hidden` and `out`.\n\nData goes from the first layer to the last, so this is called the forward pass. All five are numpy arrays.",
+      "code": "import numpy as np\n\ndef sigmoid(score):\n    return 1 / (1 + np.exp(-score))\n\ndef forward(X, W1, b1, W2, b2):\n    return None, None\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\nW1 = np.array([[1, 1], [1, 1]])\nb1 = np.array([0, -1])\nW2 = np.array([[10], [-20]])\nb2 = np.array([-5])\nhidden, out = forward(X, W1, b1, W2, b2)\nprint(out)\n",
+      "check": "import numpy as np\nf = fn(\"forward\")\ndef test(*a):\n    h = np.maximum(0, a[0] @ a[1] + a[2]); o = 1 / (1 + np.exp(-(h @ a[3] + a[4])))\n    got = call(f, *a)\n    need(got is not None and len(got) == 2 and got[0] is not None, \"forward should return hidden and out.\")\n    need(np.shape(got[0]) == h.shape, f\"hidden should have the shape {h.shape}, and it has {np.shape(got[0])}.\")\n    need(np.allclose(got[0], h), \"hidden isn't right yet. Did you turn everything below 0 into 0?\")\n    need(np.shape(got[1]) == o.shape and np.allclose(got[1], o), \"hidden is right, and out isn't yet. It listens to hidden, not to X.\")\ntest(ns[\"X\"], ns[\"W1\"], ns[\"b1\"], ns[\"W2\"], ns[\"b2\"])\nr = np.random.default_rng(1)\ntest(r.normal(size=(7, 3)), r.normal(size=(3, 5)), r.normal(size=5), r.normal(size=(5, 2)), r.normal(size=2))",
+      "solution": "import numpy as np\n\ndef sigmoid(score):\n    return 1 / (1 + np.exp(-score))\n\ndef forward(X, W1, b1, W2, b2):\n    hidden = np.maximum(0, X @ W1 + b1)\n    out = sigmoid(hidden @ W2 + b2)\n    return hidden, out\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\nW1 = np.array([[1, 1], [1, 1]])\nb1 = np.array([0, -1])\nW2 = np.array([[10], [-20]])\nb2 = np.array([-5])\nhidden, out = forward(X, W1, b1, W2, b2)\nprint(out)",
+      "hints": [
+       "It's the two lines under \"In short\" in the lesson, and a return."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Pass it back once",
+      "id": "network-3",
+      "text": "Write `learn_once(x, want, w1, w2, rate)` for this smallest network. It does everything once: forward, off, blame, and the two changes. It returns the new `(w1, w2)`.\n\nWith the numbers below, the answer is 1 and should be 3. Before you run it, think: should the weights go up or down?",
+      "code": "def learn_once(x, want, w1, w2, rate):\n    return w1, w2\n\nw1, w2 = learn_once(2, 3, 0.5, 1.0, 0.1)\nprint(w1, w2)\nprint(\"answer now:\", 2 * w1 * w2)\n",
+      "check": "f = fn(\"learn_once\")\nfor x, want, w1, w2, r in [(2, 3, .5, 1., .1), (1, 0, 2., -1., .1), (3, 2, 1., 2., .01), (2, 2, 1., 1., .5)]:\n    got = call(f, x, want, w1, w2, r)\n    need(isinstance(got, (tuple, list)) and len(got) == 2, f\"learn_once should return two numbers, w1 and w2. I got {got}.\")\n    h = x * w1; off = h * w2 - want\n    n2 = w2 - r * off * h; n1 = w1 - r * off * w2 * x; late = w1 - r * off * n2 * x\n    what = f\"learn_once({x}, {want}, {w1}, {w2}, {r})\"\n    ok = lambda a, b: abs(a - b) < 1e-9\n    need(ok(got[1], n2), f\"{what} should give a new w2 of {n2:.4g}, not {got[1]:.4g}. It changes by rate * off * hidden, the value that came in.\")\n    need(ok(got[0], n1) or not ok(got[0], late), \"w2 is right. For w1 you used the new w2. Work out the blame before you change w2.\")\n    need(ok(got[0], n1), f\"w2 is right. {what} should give a new w1 of {n1:.4g}, not {got[0]:.4g}. It changes by rate * blame * x, and blame is off * w2.\")",
+      "solution": "def learn_once(x, want, w1, w2, rate):\n    hidden = x * w1\n    out = hidden * w2\n    off = out - want\n    blame = off * w2\n    w2 -= rate * off * hidden\n    w1 -= rate * blame * x\n    return w1, w2\n\nw1, w2 = learn_once(2, 3, 0.5, 1.0, 0.1)\nprint(w1, w2)\nprint(\"answer now:\", 2 * w1 * w2)",
+      "hints": [
+       "It's what happens inside the loop in the lesson. Start with `hidden = x * w1` and `out = hidden * w2`.",
+       "Work out `off` and `blame` first. Change the weights after that."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: inside the circle",
+      "id": "network-4",
+      "text": "A robot vacuum must stay in a round area. `P` holds 300 random places, and `y` is 1 when a place is inside the circle. No straight line can separate those, so one neuron gets stuck.\n\nWrite the training loop: 2,000 steps with a rate of 1. The network has 12 hidden neurons. You need 95% right on **new** places, and the chart shows what your network thinks about 500 of them.",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nnp.random.seed(1)\nP = np.random.rand(300, 2) * 2 - 1                # places from -1 to 1\ny = ((P ** 2).sum(axis=1) < 0.5).reshape(300, 1) * 1\n\ndef sigmoid(score):\n    return 1 / (1 + np.exp(-score))\n\ndef forward(X, W1, b1, W2, b2):\n    hidden = np.maximum(0, X @ W1 + b1)\n    out = sigmoid(hidden @ W2 + b2)\n    return hidden, out\n\ndef train(X, y, rate, steps):\n    W1 = np.random.randn(2, 12)\n    b1 = np.random.randn(12)\n    W2 = np.random.randn(12, 1)\n    b2 = np.zeros(1)\n    return W1, b1, W2, b2\n\nnet = train(P, y, 1, 2000)\n\nnew = np.random.rand(500, 2) * 2 - 1\nhidden, out = forward(new, *net)                  # * hands over all four\nplt.scatter(new[:, 0], new[:, 1], c=(out[:, 0] > 0.5) * 1)\nplt.title(\"Red: the network says inside\")\nplt.show()\n",
+      "check": "import numpy as np\nf, g = fn(\"train\"), fn(\"forward\")\nnp.random.seed(5)\nT = np.random.rand(1000, 2) * 2 - 1; want = (T ** 2).sum(axis=1) < .5\ngot = call(f, ns[\"P\"], ns[\"y\"], 1, 1)\nneed(got is not None and len(got) == 4, \"train should return W1, b1, W2 and b2.\")\nneed([np.shape(a) for a in got] == [(2,12),(12,),(12,1),(1,)], f\"The shapes changed. They should be (2, 12), (12,), (12, 1) and (1,), and they are {[np.shape(a) for a in got]}.\")\ndef check_step(x, t, rate, squash):\n    \"\"\"One step from the same random start, compared part by part.\"\"\"\n    np.random.seed(9); none = call(f, x, t, rate, 0)\n    need(none is not None, \"With 0 steps, train gives nothing back. Is return inside the loop? Line it up with for.\")\n    a = [np.array(v, float) for v in none]\n    np.random.seed(9); b = [np.array(v, float) for v in call(f, x, t, rate, 1)]\n    need(not all(np.allclose(p, q) for p, q in zip(a, b)), \"train gives the same weights for 0 steps and for 1 step. Take the steps in a loop with range(steps).\")\n    W1, b1, W2, b2 = a\n    h = np.maximum(0, x @ W1 + b1); o = squash(h @ W2 + b2); off = (o - t) / len(x); on = h > 0\n    down = [p - q for p, q in zip(a, b)]\n    want = [rate * x.T @ (off @ W2.T * on), rate * (off @ W2.T * on).sum(axis=0), rate * h.T @ off, rate * off.sum(axis=0)]\n    ok = lambda p, q: np.allclose(p, q, atol=1e-9)\n    need(not ok(down[2], want[2] * len(x)), \"One step is far too big. off should be (out - y) / len(X).\")\n    need(not ok(down[2], -want[2]), \"The steps go the wrong way, up the hill. Is it out - y, and -= for the changes?\")\n    need(not ok(down[2], want[2] / rate), \"The steps don't use rate. Each change is rate * something.\")\n    need(ok(down[2], want[2]), \"After one step, W2 isn't right. W2 -= rate * hidden.T @ off, with off = (out - y) / len(X).\")\n    need(ok(down[3], want[3]), \"W2 is right, but b2 isn't. Take away rate * off.sum(axis=0).\")\n    late = off @ (W2 - want[2]).T\n    need(not ok(down[0], rate * x.T @ (late * on)), \"W2 is right, but blame comes too late. Work it out before you change W2.\")\n    need(not ok(down[0], rate * x.T @ (off @ W2.T)), \"W2 is right, but silent neurons get blame too. Multiply blame by (hidden > 0).\")\n    need(ok(down[0], want[0]), \"W2 is right, but W1 isn't. blame = off @ W2.T * (hidden > 0), and then W1 -= rate * X.T @ blame.\")\n    need(ok(down[1], want[1]), \"The weights are right, but b1 isn't. Take away rate * blame.sum(axis=0).\")\ncheck_step(ns[\"P\"], ns[\"y\"], .5, lambda s: 1 / (1 + np.exp(-s)))\nbest = 0\nfor seed in (1, 2, 3):\n    np.random.seed(seed)\n    got = call(f, ns[\"P\"], ns[\"y\"], 1, 2000)\n    best = max(best, ((g(T, *got)[1][:, 0] > .5) == want).mean())\n    if best >= .95: break\nneed(best >= .95, f\"On 1,000 new places your network gets {best:.0%} right. You need 95%.\")",
+      "solution": "import numpy as np\nimport matplotlib.pyplot as plt\n\nnp.random.seed(1)\nP = np.random.rand(300, 2) * 2 - 1                # places from -1 to 1\ny = ((P ** 2).sum(axis=1) < 0.5).reshape(300, 1) * 1\n\ndef sigmoid(score):\n    return 1 / (1 + np.exp(-score))\n\ndef forward(X, W1, b1, W2, b2):\n    hidden = np.maximum(0, X @ W1 + b1)\n    out = sigmoid(hidden @ W2 + b2)\n    return hidden, out\n\ndef train(X, y, rate, steps):\n    W1 = np.random.randn(2, 12)\n    b1 = np.random.randn(12)\n    W2 = np.random.randn(12, 1)\n    b2 = np.zeros(1)\n    for step in range(steps):\n        hidden, out = forward(X, W1, b1, W2, b2)\n        off = (out - y) / len(X)\n        blame = off @ W2.T * (hidden > 0)\n        W2 -= rate * hidden.T @ off\n        b2 -= rate * off.sum(axis=0)\n        W1 -= rate * X.T @ blame\n        b1 -= rate * blame.sum(axis=0)\n    return W1, b1, W2, b2\n\nnet = train(P, y, 1, 2000)\n\nnew = np.random.rand(500, 2) * 2 - 1\nhidden, out = forward(new, *net)                  # * hands over all four\nplt.scatter(new[:, 0], new[:, 1], c=(out[:, 0] > 0.5) * 1)\nplt.title(\"Red: the network says inside\")\nplt.show()",
+      "hints": [
+       "Each step: `hidden, out = forward(X, W1, b1, W2, b2)`, then off, then blame, then the four changes.",
+       "`n` is `len(X)`. If it learns nothing, check that you divide by it, and that it's `out - y` and not the other way round."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     "L3",
+     3,
+     "L4",
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "What one neuron can't do",
+      "text": "There are two light switches on the stairs. The light is on when **exactly one** of them is up. This is called XOR.\n\nOne neuron can't learn that, however long you train it. It can only draw **one straight line**, with yes on one side and no on the other. For XOR, no such line exists.\n\nIn 1969 two scientists proved this, and many people gave up on neural networks for years. But there's a way out: use **more** neurons, and let one listen to the others.\n\n**Do these topics first:** One neuron.",
+      "walk": "for a in [0, 1]:\n    for b in [0, 1]:\n        one = a + b >= 1\n        both = a + b >= 2\n        light = one and not both\n        print(a, b, light)",
+      "short": "One neuron draws one line. Neurons that listen to other neurons can make any shape.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "a",
+          "0"
+         ]
+        ],
+        "",
+        "The first switch."
+       ],
+       [
+        2,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ]
+        ],
+        "",
+        "The second switch."
+       ],
+       [
+        3,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "False"
+         ]
+        ],
+        "",
+        "Neuron 1 asks: is at least one up?"
+       ],
+       [
+        4,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "False"
+         ],
+         [
+          "both",
+          "False"
+         ]
+        ],
+        "",
+        "Neuron 2 asks: are both up?"
+       ],
+       [
+        5,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "False"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "",
+        "Neuron 3 listens to the other two, not to the switches."
+       ],
+       [
+        6,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "False"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "0 0 False\n",
+        "Each question is easy. Together they solve the hard one."
+       ],
+       [
+        2,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "False"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "",
+        "The second switch."
+       ],
+       [
+        3,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "",
+        "Neuron 1 asks: is at least one up?"
+       ],
+       [
+        4,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "",
+        "Neuron 2 asks: are both up?"
+       ],
+       [
+        5,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "Neuron 3 listens to the other two, not to the switches."
+       ],
+       [
+        6,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "0 1 True\n",
+        "Each question is easy. Together they solve the hard one."
+       ],
+       [
+        2,
+        [
+         [
+          "a",
+          "0"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        1,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "The first switch."
+       ],
+       [
+        2,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "The second switch."
+       ],
+       [
+        3,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "Neuron 1 asks: is at least one up?"
+       ],
+       [
+        4,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "Neuron 2 asks: are both up?"
+       ],
+       [
+        5,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "Neuron 3 listens to the other two, not to the switches."
+       ],
+       [
+        6,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "0"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "1 0 True\n",
+        "Each question is easy. Together they solve the hard one."
+       ],
+       [
+        2,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "The second switch."
+       ],
+       [
+        3,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "False"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "Neuron 1 asks: is at least one up?"
+       ],
+       [
+        4,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "True"
+         ],
+         [
+          "light",
+          "True"
+         ]
+        ],
+        "",
+        "Neuron 2 asks: are both up?"
+       ],
+       [
+        5,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "True"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "",
+        "Neuron 3 listens to the other two, not to the switches."
+       ],
+       [
+        6,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "True"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "1 1 False\n",
+        "Each question is easy. Together they solve the hard one."
+       ],
+       [
+        2,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "True"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        1,
+        [
+         [
+          "a",
+          "1"
+         ],
+         [
+          "b",
+          "1"
+         ],
+         [
+          "one",
+          "True"
+         ],
+         [
+          "both",
+          "True"
+         ],
+         [
+          "light",
+          "False"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Layers are grids",
+      "text": "A row of neurons that all look at the same values is called a **layer**. The first layer is **hidden**, because you never see its answers. The last one gives the answer.\n\nA layer of 3 neurons for 2 features needs 2 × 3 weights. That's a grid with one **column** for each neuron. So `X @ W1 + b1` works out the whole layer, for all the examples, in one go. You've done this with robots and races.\n\nHidden neurons use an even simpler squash: below 0 becomes 0, and the rest stays as it is. It's called **relu**, and in numpy it's `np.maximum(0, scores)`. A neuron that gives 0 is **silent**.",
+      "walk": "import numpy as np\nX = np.array([[1, 2], [3, 0]])\nW1 = np.array([[1, -1, 0], [0, 1, 2]])\nb1 = np.array([0, 0, -1])\nprint(X @ W1 + b1)\nhidden = np.maximum(0, X @ W1 + b1)\nprint(hidden)",
+      "short": "`hidden = np.maximum(0, X @ W1 + b1)`, then `out = sigmoid(hidden @ W2 + b2)`. That's a whole neural network.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "X",
+          "[[1 2] [3 0]]"
+         ]
+        ],
+        "",
+        "Two examples, two features."
+       ],
+       [
+        3,
+        [
+         [
+          "X",
+          "[[1 2] [3 0]]"
+         ],
+         [
+          "W1",
+          "[[1 -1 0] [0 1 2]]"
+         ]
+        ],
+        "",
+        "Three neurons, one in each column."
+       ],
+       [
+        4,
+        [
+         [
+          "X",
+          "[[1 2] [3 0]]"
+         ],
+         [
+          "W1",
+          "[[1 -1 0] [0 1 2]]"
+         ],
+         [
+          "b1",
+          "[0 0 -1]"
+         ]
+        ],
+        "",
+        "One b for each neuron."
+       ],
+       [
+        5,
+        [
+         [
+          "X",
+          "[[1 2] [3 0]]"
+         ],
+         [
+          "W1",
+          "[[1 -1 0] [0 1 2]]"
+         ],
+         [
+          "b1",
+          "[0 0 -1]"
+         ]
+        ],
+        "[[ 1  1  3]\n [ 3 -3 -1]]\n",
+        "A row for each example, a column for each neuron."
+       ],
+       [
+        6,
+        [
+         [
+          "hidden",
+          "[[1 1 3] [3 0 0]]"
+         ]
+        ],
+        "",
+        "Below 0 becomes 0."
+       ],
+       [
+        7,
+        [
+         [
+          "hidden",
+          "[[1 1 3] [3 0 0]]"
+         ]
+        ],
+        "[[1 1 3]\n [3 0 0]]\n",
+        "For the second example, two neurons are silent."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Pass the blame back",
+      "text": "How do the **hidden** weights learn? You know how far off the answer is, but nobody tells a hidden neuron what it should have said.\n\nThink of a chain of whispers. The last person says something wrong. They ask: how much of my mistake came from what **you** told me? A person I listened to a lot gets a lot of the blame, and one I ignored gets none. Then that person does the same with the one before.\n\nSo a hidden neuron's blame is the mistake at the end, times the **weight** the last neuron gave it. After that, everything is as before: each weight changes by its blame times the value that came in. This is called **backpropagation**, and it trains almost every neural network there is.\n\nHere's the smallest network possible, without a squash: one hidden neuron and one output.",
+      "walk": "x, want = 2, 3\nw1, w2 = 0.5, 1.0\nfor step in range(2):\n    hidden = x * w1\n    out = hidden * w2\n    off = out - want\n    blame = off * w2\n    w2 -= 0.1 * off * hidden\n    w1 -= 0.1 * blame * x\n    print(round(out, 2), \"->\", round(x * w1 * w2, 2))",
+      "short": "`blame = off passed back through the weights`. Then each weight: `-= rate * blame * what came in`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ]
+        ],
+        "",
+        "For a 2 we want a 3."
+       ],
+       [
+        2,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.5"
+         ],
+         [
+          "w2",
+          "1.0"
+         ]
+        ],
+        "",
+        "One weight in each layer."
+       ],
+       [
+        3,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.5"
+         ],
+         [
+          "w2",
+          "1.0"
+         ],
+         [
+          "step",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.5"
+         ],
+         [
+          "w2",
+          "1.0"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "hidden",
+          "1.0"
+         ]
+        ],
+        "",
+        "The hidden neuron."
+       ],
+       [
+        5,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.5"
+         ],
+         [
+          "w2",
+          "1.0"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "hidden",
+          "1.0"
+         ],
+         [
+          "out",
+          "1.0"
+         ]
+        ],
+        "",
+        "The output listens to it."
+       ],
+       [
+        6,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.5"
+         ],
+         [
+          "w2",
+          "1.0"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "hidden",
+          "1.0"
+         ],
+         [
+          "out",
+          "1.0"
+         ],
+         [
+          "off",
+          "-2.0"
+         ]
+        ],
+        "",
+        "How far off?"
+       ],
+       [
+        7,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.5"
+         ],
+         [
+          "w2",
+          "1.0"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "hidden",
+          "1.0"
+         ],
+         [
+          "out",
+          "1.0"
+         ],
+         [
+          "off",
+          "-2.0"
+         ],
+         [
+          "blame",
+          "-2.0"
+         ]
+        ],
+        "",
+        "The hidden neuron's part of the blame. Use the **old** w2, so do this before you change it."
+       ],
+       [
+        8,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.5"
+         ],
+         [
+          "w2",
+          "1.2"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "hidden",
+          "1.0"
+         ],
+         [
+          "out",
+          "1.0"
+         ],
+         [
+          "off",
+          "-2.0"
+         ],
+         [
+          "blame",
+          "-2.0"
+         ]
+        ],
+        "",
+        "Change the last weight, as always: off times what came in."
+       ],
+       [
+        9,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.9"
+         ],
+         [
+          "w2",
+          "1.2"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "hidden",
+          "1.0"
+         ],
+         [
+          "out",
+          "1.0"
+         ],
+         [
+          "off",
+          "-2.0"
+         ],
+         [
+          "blame",
+          "-2.0"
+         ]
+        ],
+        "",
+        "Change the first weight: blame times what came in."
+       ],
+       [
+        10,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.9"
+         ],
+         [
+          "w2",
+          "1.2"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "hidden",
+          "1.0"
+         ],
+         [
+          "out",
+          "1.0"
+         ],
+         [
+          "off",
+          "-2.0"
+         ],
+         [
+          "blame",
+          "-2.0"
+         ]
+        ],
+        "1.0 -> 2.16\n",
+        "From 1 to 2.16. It wants 3."
+       ],
+       [
+        3,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.9"
+         ],
+         [
+          "w2",
+          "1.2"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.0"
+         ],
+         [
+          "out",
+          "1.0"
+         ],
+         [
+          "off",
+          "-2.0"
+         ],
+         [
+          "blame",
+          "-2.0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.9"
+         ],
+         [
+          "w2",
+          "1.2"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.8"
+         ],
+         [
+          "out",
+          "1.0"
+         ],
+         [
+          "off",
+          "-2.0"
+         ],
+         [
+          "blame",
+          "-2.0"
+         ]
+        ],
+        "",
+        "The hidden neuron."
+       ],
+       [
+        5,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.9"
+         ],
+         [
+          "w2",
+          "1.2"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.8"
+         ],
+         [
+          "out",
+          "2.16"
+         ],
+         [
+          "off",
+          "-2.0"
+         ],
+         [
+          "blame",
+          "-2.0"
+         ]
+        ],
+        "",
+        "The output listens to it."
+       ],
+       [
+        6,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.9"
+         ],
+         [
+          "w2",
+          "1.2"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.8"
+         ],
+         [
+          "out",
+          "2.16"
+         ],
+         [
+          "off",
+          "-0.8399999999999999"
+         ],
+         [
+          "blame",
+          "-2.0"
+         ]
+        ],
+        "",
+        "How far off?"
+       ],
+       [
+        7,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.9"
+         ],
+         [
+          "w2",
+          "1.2"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.8"
+         ],
+         [
+          "out",
+          "2.16"
+         ],
+         [
+          "off",
+          "-0.8399999999999999"
+         ],
+         [
+          "blame",
+          "-1.0079999999999998"
+         ]
+        ],
+        "",
+        "The hidden neuron's part of the blame. Use the **old** w2, so do this before you change it."
+       ],
+       [
+        8,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "0.9"
+         ],
+         [
+          "w2",
+          "1.3512"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.8"
+         ],
+         [
+          "out",
+          "2.16"
+         ],
+         [
+          "off",
+          "-0.8399999999999999"
+         ],
+         [
+          "blame",
+          "-1.0079999999999998"
+         ]
+        ],
+        "",
+        "Change the last weight, as always: off times what came in."
+       ],
+       [
+        9,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "1.1016"
+         ],
+         [
+          "w2",
+          "1.3512"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.8"
+         ],
+         [
+          "out",
+          "2.16"
+         ],
+         [
+          "off",
+          "-0.8399999999999999"
+         ],
+         [
+          "blame",
+          "-1.0079999999999998"
+         ]
+        ],
+        "",
+        "Change the first weight: blame times what came in."
+       ],
+       [
+        10,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "1.1016"
+         ],
+         [
+          "w2",
+          "1.3512"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.8"
+         ],
+         [
+          "out",
+          "2.16"
+         ],
+         [
+          "off",
+          "-0.8399999999999999"
+         ],
+         [
+          "blame",
+          "-1.0079999999999998"
+         ]
+        ],
+        "2.16 -> 2.98\n",
+        "And even closer."
+       ],
+       [
+        3,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "want",
+          "3"
+         ],
+         [
+          "w1",
+          "1.1016"
+         ],
+         [
+          "w2",
+          "1.3512"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "hidden",
+          "1.8"
+         ],
+         [
+          "out",
+          "2.16"
+         ],
+         [
+          "off",
+          "-0.8399999999999999"
+         ],
+         [
+          "blame",
+          "-1.0079999999999998"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "The whole thing in numpy",
+      "text": "You've just done it with one number for each thing. With layers, each thing is a grid, and the lines stay the same:\n\n`off = (out - y) / n`\n`blame = off @ W2.T * (hidden > 0)`\n\n`W2.T` sends the blame back the way it came. And `hidden > 0` is 1 for neurons that said something, and 0 for the silent ones: those are not to blame.\n\nThen change all four: weights by \"what came in, turned round, `@` blame\", and each b by the sum of the blame.\n\n`W2 -= rate * hidden.T @ off`\n`b2 -= rate * off.sum(axis=0)`\n`W1 -= rate * X.T @ blame`\n`b1 -= rate * blame.sum(axis=0)`\n\nOne more thing: the weights can't all start at 0, because then every hidden neuron would do the same for ever. Start with small **random** numbers. `np.random.randn(2, 8)` makes a grid of them.",
+      "walk": "import numpy as np\noff = np.array([[0.5], [-1.0]])\nW2 = np.array([[2.0], [0.0], [1.0]])\nhidden = np.array([[1, 4, 0], [3, 1, 2]])\nprint(off @ W2.T)\nprint(off @ W2.T * (hidden > 0))",
+      "short": "Forward, off, blame, then four changes. Work out the blame **before** you change W2.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "off",
+          "[[0.5] [-1.]]"
+         ]
+        ],
+        "",
+        "Two examples: the first guess was too high, the second too low."
+       ],
+       [
+        3,
+        [
+         [
+          "off",
+          "[[0.5] [-1.]]"
+         ],
+         [
+          "W2",
+          "[[2.] [0.] [1.]]"
+         ]
+        ],
+        "",
+        "The output listens a lot to neuron 1, and not at all to neuron 2."
+       ],
+       [
+        4,
+        [
+         [
+          "off",
+          "[[0.5] [-1.]]"
+         ],
+         [
+          "W2",
+          "[[2.] [0.] [1.]]"
+         ],
+         [
+          "hidden",
+          "[[1 4 0] [3 1 2]]"
+         ]
+        ],
+        "",
+        "What the three hidden neurons said."
+       ],
+       [
+        5,
+        [
+         [
+          "off",
+          "[[0.5] [-1.]]"
+         ],
+         [
+          "W2",
+          "[[2.] [0.] [1.]]"
+         ],
+         [
+          "hidden",
+          "[[1 4 0] [3 1 2]]"
+         ]
+        ],
+        "[[ 1.   0.   0.5]\n [-2.   0.  -1. ]]\n",
+        "Neuron 2 gets no blame. Nobody listened to it."
+       ],
+       [
+        6,
+        [
+         [
+          "off",
+          "[[0.5] [-1.]]"
+         ],
+         [
+          "W2",
+          "[[2.] [0.] [1.]]"
+         ],
+         [
+          "hidden",
+          "[[1 4 0] [3 1 2]]"
+         ]
+        ],
+        "[[ 1.  0.  0.]\n [-2.  0. -1.]]\n",
+        "In the first example neuron 3 was silent, so it gets none either."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "handwriting",
+    "title": "Read handwriting",
+    "glyph": "net(picture)",
+    "blurb": "Train a network on real handwriting, then test it on your own",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Piece 1: get ready",
+      "id": "handwriting-1",
+      "text": "Write two functions with numpy:\n\n- `one_hot(labels)`: a grid with one row for each label and 10 columns\n- `softmax(scores)`: works on each **row** of a grid\n\nFor one-hot there's a neat trick. `np.eye(10)` is a 10 by 10 grid with 1s on the diagonal, so row 3 is the one-hot for a 3. And `grid[labels]` picks one row for each label.\n\nFor softmax, `.sum(axis=1, keepdims=True)` keeps the sums in a column, so that you can divide each row by its own sum.",
+      "code": "import numpy as np\n\ndef one_hot(labels):\n    return labels\n\ndef softmax(scores):\n    return scores\n\nprint(one_hot(np.array([3, 0])))\nprint(softmax(np.array([[2, 1, -1], [0, 0, 0]])))\n",
+      "check": "import numpy as np\ngot = call(fn(\"one_hot\"), np.array([3, 0, 9]))\nneed(np.shape(got) == (3, 10), f\"one_hot of 3 labels should have the shape (3, 10), not {np.shape(got)}.\")\nneed(np.array_equal(got, np.eye(10)[[3, 0, 9]]), \"Each row should have a single 1, at the place of the label.\")\ns = np.array([[2., 1, -1], [0, 0, 0], [5, 0, 0]])\ngot = call(fn(\"softmax\"), s)\nneed(np.shape(got) == (3, 3), f\"softmax should keep the shape (3, 3), and I got {np.shape(got)}.\")\nneed(np.allclose(np.sum(got, axis=1), 1), \"Each row of softmax should add up to 1.\")\ne = np.exp(s); need(np.allclose(got, e / e.sum(axis=1, keepdims=True)), \"The rows add up to 1, but the chances aren't right. Did you use np.exp?\")",
+      "solution": "import numpy as np\n\ndef one_hot(labels):\n    return np.eye(10)[labels]\n\ndef softmax(scores):\n    powers = np.exp(scores)\n    return powers / powers.sum(axis=1, keepdims=True)\n\nprint(one_hot(np.array([3, 0])))\nprint(softmax(np.array([[2, 1, -1], [0, 0, 0]])))",
+      "hints": [
+       "`one_hot` is one short line: `np.eye(10)[labels]`.",
+       "`softmax`: first `powers = np.exp(scores)`, then divide by the sums."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Piece 2: train it",
+      "id": "handwriting-2",
+      "text": "Build the network: 64 inputs, 32 hidden neurons and 10 outputs. That's 2,410 knobs, and it will turn them all by itself.\n\nIt's the loop from the circle, with softmax in place of sigmoid. `off = (out - y) / len(X)` stays the same: with softmax the maths comes out just as nicely. Write `forward` and `train`.\n\nYou need 92% right on the test pictures. Training takes a few seconds.",
+      "code": "import digits\nimport numpy as np\n\ndef one_hot(labels):\n    return np.eye(10)[labels]\n\ndef softmax(scores):\n    powers = np.exp(scores)\n    return powers / powers.sum(axis=1, keepdims=True)\n\nimages, labels = digits.load()\nX = images.reshape(1797, 64) / 16            # from 0 to 1 works best\nnp.random.seed(1)\norder = np.random.permutation(1797)          # shuffle, so that both sets hold all the writers\ntrain_x, train_y = X[order[:1500]], labels[order[:1500]]\ntest_x, test_y = X[order[1500:]], labels[order[1500:]]\n\ndef forward(X, W1, b1, W2, b2):\n    return None, None\n\ndef train(X, y, rate, steps):\n    W1 = np.random.randn(64, 32) * 0.1\n    b1 = np.zeros(32)\n    W2 = np.random.randn(32, 10) * 0.1\n    b2 = np.zeros(10)\n    return W1, b1, W2, b2\n\nnet = train(train_x, one_hot(train_y), 1, 200)\nhidden, out = forward(test_x, *net)\naccuracy = (out.argmax(axis=1) == test_y).mean()\nprint(\"right on the test set:\", accuracy)\n",
+      "check": "import numpy as np\nnet = ns[\"net\"]; g = fn(\"forward\")\nneed(len(net) == 4 and [np.shape(a) for a in net] == [(64,32),(32,),(32,10),(10,)], \"The shapes of the weights changed. Keep them as they were.\")\nr = np.random.default_rng(4); W = [r.normal(size=(64, 32)) * .1, r.normal(size=32), r.normal(size=(32, 10)) * .1, r.normal(size=10)]\nx = r.random((5, 64)); got = call(g, x, *W)\nneed(got is not None and len(got) == 2 and got[0] is not None, \"forward should return hidden and out.\")\nneed(np.shape(got[0]) == (5, 32) and np.allclose(got[0], np.maximum(0, x @ W[0] + W[1])), \"hidden isn't right yet. It's the same as in the circle: np.maximum(0, X @ W1 + b1).\")\nneed(np.shape(got[1]) == (5, 10) and np.allclose(np.sum(got[1], axis=1), 1), \"Each row of out should add up to 1. Use softmax.\")\ndef soft(s): e = np.exp(s - s.max(axis=1, keepdims=True)); return e / e.sum(axis=1, keepdims=True)\nneed(np.allclose(got[1], soft(got[0] @ W[2] + W[3])), \"hidden is right, and out isn't yet. It's softmax(hidden @ W2 + b2).\")\nf = fn(\"train\")\ndef check_step(x, t, rate, squash):\n    \"\"\"One step from the same random start, compared part by part.\"\"\"\n    np.random.seed(9); none = call(f, x, t, rate, 0)\n    need(none is not None, \"With 0 steps, train gives nothing back. Is return inside the loop? Line it up with for.\")\n    a = [np.array(v, float) for v in none]\n    np.random.seed(9); b = [np.array(v, float) for v in call(f, x, t, rate, 1)]\n    need(not all(np.allclose(p, q) for p, q in zip(a, b)), \"train gives the same weights for 0 steps and for 1 step. Take the steps in a loop with range(steps).\")\n    W1, b1, W2, b2 = a\n    h = np.maximum(0, x @ W1 + b1); o = squash(h @ W2 + b2); off = (o - t) / len(x); on = h > 0\n    down = [p - q for p, q in zip(a, b)]\n    want = [rate * x.T @ (off @ W2.T * on), rate * (off @ W2.T * on).sum(axis=0), rate * h.T @ off, rate * off.sum(axis=0)]\n    ok = lambda p, q: np.allclose(p, q, atol=1e-9)\n    need(not ok(down[2], want[2] * len(x)), \"One step is far too big. off should be (out - y) / len(X).\")\n    need(not ok(down[2], -want[2]), \"The steps go the wrong way, up the hill. Is it out - y, and -= for the changes?\")\n    need(not ok(down[2], want[2] / rate), \"The steps don't use rate. Each change is rate * something.\")\n    need(ok(down[2], want[2]), \"After one step, W2 isn't right. W2 -= rate * hidden.T @ off, with off = (out - y) / len(X).\")\n    need(ok(down[3], want[3]), \"W2 is right, but b2 isn't. Take away rate * off.sum(axis=0).\")\n    late = off @ (W2 - want[2]).T\n    need(not ok(down[0], rate * x.T @ (late * on)), \"W2 is right, but blame comes too late. Work it out before you change W2.\")\n    need(not ok(down[0], rate * x.T @ (off @ W2.T)), \"W2 is right, but silent neurons get blame too. Multiply blame by (hidden > 0).\")\n    need(ok(down[0], want[0]), \"W2 is right, but W1 isn't. blame = off @ W2.T * (hidden > 0), and then W1 -= rate * X.T @ blame.\")\n    need(ok(down[1], want[1]), \"The weights are right, but b1 isn't. Take away rate * blame.sum(axis=0).\")\ncheck_step(r.random((40, 64)), np.eye(10)[np.arange(40) % 10], .5, soft)\nneed(all(np.all(np.isfinite(a)) for a in net), \"One step is right, but in the end the weights blew up. (nan means: not a number.) Is X still divided by 16, and is the rate 1?\")\nh, o = call(g, ns[\"test_x\"], *net)\nacc = (np.argmax(o, axis=1) == ns[\"test_y\"]).mean()\nneed(acc >= .92, f\"It gets {acc:.0%} of the test pictures right. You need 92%.\")",
+      "solution": "import digits\nimport numpy as np\n\ndef one_hot(labels):\n    return np.eye(10)[labels]\n\ndef softmax(scores):\n    powers = np.exp(scores)\n    return powers / powers.sum(axis=1, keepdims=True)\n\nimages, labels = digits.load()\nX = images.reshape(1797, 64) / 16            # from 0 to 1 works best\nnp.random.seed(1)\norder = np.random.permutation(1797)          # shuffle, so that both sets hold all the writers\ntrain_x, train_y = X[order[:1500]], labels[order[:1500]]\ntest_x, test_y = X[order[1500:]], labels[order[1500:]]\n\ndef forward(X, W1, b1, W2, b2):\n    hidden = np.maximum(0, X @ W1 + b1)\n    out = softmax(hidden @ W2 + b2)\n    return hidden, out\n\ndef train(X, y, rate, steps):\n    W1 = np.random.randn(64, 32) * 0.1\n    b1 = np.zeros(32)\n    W2 = np.random.randn(32, 10) * 0.1\n    b2 = np.zeros(10)\n    for step in range(steps):\n        hidden, out = forward(X, W1, b1, W2, b2)\n        off = (out - y) / len(X)\n        blame = off @ W2.T * (hidden > 0)\n        W2 -= rate * hidden.T @ off\n        b2 -= rate * off.sum(axis=0)\n        W1 -= rate * X.T @ blame\n        b1 -= rate * blame.sum(axis=0)\n    return W1, b1, W2, b2\n\nnet = train(train_x, one_hot(train_y), 1, 200)\nhidden, out = forward(test_x, *net)\naccuracy = (out.argmax(axis=1) == test_y).mean()\nprint(\"right on the test set:\", accuracy)",
+      "hints": [
+       "`forward` differs from the circle's in one word: softmax for sigmoid.",
+       "The training loop is exactly the same: forward, off, blame, four changes."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Piece 3: where does it go wrong?",
+      "id": "handwriting-3",
+      "text": "Make `wrong`, an array with the positions of all the mistakes in the test set. Print each one, with the true label and the guess. Then show the picture of the **first** mistake.\n\nWould you have read it right?",
+      "carry": true,
+      "check": "import numpy as np\nh, o = call(fn(\"forward\"), ns[\"test_x\"], *ns[\"net\"])\nwant = np.where(np.argmax(o, axis=1) != ns[\"test_y\"])[0]\ngot = ns.get(\"wrong\")\nneed(got is not None, \"I can't find wrong. Check the name is exactly right.\")\nneed(sorted(int(i) for i in np.ravel(got)) == list(want), f\"There are {len(want)} mistakes in the test set, and wrong doesn't hold exactly their positions.\")\nneed(len(lines) >= len(want), \"Print a line for each mistake.\")\npics = [p for c in charts for p in c.parts if p[\"kind\"] == \"image\"]\nneed(pics, \"Show the first mistake with plt.imshow.\")\nneed(any(np.allclose(np.ravel(p[\"rows\"]) / (np.max(p[\"rows\"]) or 1), ns[\"test_x\"][want[0]] / ns[\"test_x\"][want[0]].max()) for p in pics), \"The picture should be the first mistake, test_x[wrong[0]], as 8 rows of 8.\")",
+      "solution": "import digits\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef one_hot(labels):\n    return np.eye(10)[labels]\n\ndef softmax(scores):\n    powers = np.exp(scores)\n    return powers / powers.sum(axis=1, keepdims=True)\n\nimages, labels = digits.load()\nX = images.reshape(1797, 64) / 16            # from 0 to 1 works best\nnp.random.seed(1)\norder = np.random.permutation(1797)          # shuffle, so that both sets hold all the writers\ntrain_x, train_y = X[order[:1500]], labels[order[:1500]]\ntest_x, test_y = X[order[1500:]], labels[order[1500:]]\n\ndef forward(X, W1, b1, W2, b2):\n    hidden = np.maximum(0, X @ W1 + b1)\n    out = softmax(hidden @ W2 + b2)\n    return hidden, out\n\ndef train(X, y, rate, steps):\n    W1 = np.random.randn(64, 32) * 0.1\n    b1 = np.zeros(32)\n    W2 = np.random.randn(32, 10) * 0.1\n    b2 = np.zeros(10)\n    for step in range(steps):\n        hidden, out = forward(X, W1, b1, W2, b2)\n        off = (out - y) / len(X)\n        blame = off @ W2.T * (hidden > 0)\n        W2 -= rate * hidden.T @ off\n        b2 -= rate * off.sum(axis=0)\n        W1 -= rate * X.T @ blame\n        b1 -= rate * blame.sum(axis=0)\n    return W1, b1, W2, b2\n\nnet = train(train_x, one_hot(train_y), 1, 200)\nhidden, out = forward(test_x, *net)\nguess = out.argmax(axis=1)\nprint(\"right on the test set:\", (guess == test_y).mean())\n\nwrong = np.where(guess != test_y)[0]\nfor i in wrong:\n    print(\"a\", test_y[i], \"read as\", guess[i])\nplt.imshow(test_x[wrong[0]].reshape(8, 8), cmap=\"gray_r\")\nplt.show()",
+      "hints": [
+       "Compare `out.argmax(axis=1)` with `test_y`, and use `np.where`.",
+       "A picture is 64 numbers in a row, so use `.reshape(8, 8)` before you show it. And import matplotlib."
+      ],
+      "code": "import digits\nimport numpy as np\n\ndef one_hot(labels):\n    return np.eye(10)[labels]\n\ndef softmax(scores):\n    powers = np.exp(scores)\n    return powers / powers.sum(axis=1, keepdims=True)\n\nimages, labels = digits.load()\nX = images.reshape(1797, 64) / 16            # from 0 to 1 works best\nnp.random.seed(1)\norder = np.random.permutation(1797)          # shuffle, so that both sets hold all the writers\ntrain_x, train_y = X[order[:1500]], labels[order[:1500]]\ntest_x, test_y = X[order[1500:]], labels[order[1500:]]\n\ndef forward(X, W1, b1, W2, b2):\n    hidden = np.maximum(0, X @ W1 + b1)\n    out = softmax(hidden @ W2 + b2)\n    return hidden, out\n\ndef train(X, y, rate, steps):\n    W1 = np.random.randn(64, 32) * 0.1\n    b1 = np.zeros(32)\n    W2 = np.random.randn(32, 10) * 0.1\n    b2 = np.zeros(10)\n    for step in range(steps):\n        hidden, out = forward(X, W1, b1, W2, b2)\n        off = (out - y) / len(X)\n        blame = off @ W2.T * (hidden > 0)\n        W2 -= rate * hidden.T @ off\n        b2 -= rate * off.sum(axis=0)\n        W1 -= rate * X.T @ blame\n        b1 -= rate * blame.sum(axis=0)\n    return W1, b1, W2, b2\n\nnet = train(train_x, one_hot(train_y), 1, 200)\nhidden, out = forward(test_x, *net)\naccuracy = (out.argmax(axis=1) == test_y).mean()\nprint(\"right on the test set:\", accuracy)\n"
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: your own handwriting",
+      "id": "handwriting-4",
+      "text": "Draw a number in `drawing`: 8 rows of 8, with `#` for ink, `+` for a bit of ink, and `.` for paper.\n\nTo see how the people in the set wrote, `show(X[labels == 6][0])` prints the first 6. Draw in the same style: **4 or 5 squares wide**, in the middle, touching the top and the bottom, with `+` at the soft edges.\n\nWrite `to_numbers(drawing)`, which turns the rows into one array of 64 numbers: 1 for `#`, 0.5 for `+` and 0 for `.`. Then write `read(drawing)`, which returns the number your network sees, and print how sure it is.\n\nTry all ten numbers. Then draw one as wide as the paper. Does it still work? Your network has hardly seen wide ones. Then draw a heart.",
+      "code": "import digits\nimport numpy as np\n\ndef one_hot(labels):\n    return np.eye(10)[labels]\n\ndef softmax(scores):\n    powers = np.exp(scores)\n    return powers / powers.sum(axis=1, keepdims=True)\n\nimages, labels = digits.load()\nX = images.reshape(1797, 64) / 16\n\ndef forward(X, W1, b1, W2, b2):\n    hidden = np.maximum(0, X @ W1 + b1)\n    out = softmax(hidden @ W2 + b2)\n    return hidden, out\n\ndef train(X, y, rate, steps):\n    W1 = np.random.randn(64, 32) * 0.1\n    b1 = np.zeros(32)\n    W2 = np.random.randn(32, 10) * 0.1\n    b2 = np.zeros(10)\n    for step in range(steps):\n        hidden, out = forward(X, W1, b1, W2, b2)\n        off = (out - y) / len(X)\n        blame = off @ W2.T * (hidden > 0)\n        W2 -= rate * hidden.T @ off\n        b2 -= rate * off.sum(axis=0)\n        W1 -= rate * X.T @ blame\n        b1 -= rate * blame.sum(axis=0)\n    return W1, b1, W2, b2\n\nnp.random.seed(1)\nnet = train(X, one_hot(labels), 1, 200)      # all the pictures this time: no test set needed\n\ndef show(picture):\n    for row in picture.reshape(8, 8):\n        print(\"\".join([\"#\" if v > 0.6 else \"+\" if v > 0.2 else \".\" for v in row]))\n\nshow(X[labels == 6][0])                      # how somebody wrote a 6\n\ndrawing = [\n    \"..+##+..\",\n    \"..#++#..\",\n    \".+#..#+.\",\n    \".+#..#+.\",\n    \".+#..#+.\",\n    \".+#..#+.\",\n    \"..#++#..\",\n    \"..+##+..\",\n]\n\ndef to_numbers(drawing):\n    return np.zeros(64)\n\ndef read(drawing):\n    return 0\n\nprint(read(drawing))\n",
+      "check": "import numpy as np\nf, g = fn(\"to_numbers\"), fn(\"read\")\nD = [\"#+......\"] + [\"........\"] * 6 + [\".......#\"]\ngot = call(f, D)\nneed(np.size(got) == 64, f\"to_numbers should give 64 numbers. I got {np.size(got)}.\")\nwant = np.zeros(64); want[0], want[1], want[63] = 1, .5, 1\nneed(np.allclose(np.ravel(got), want), \"to_numbers isn't right yet. It goes row by row, with # as 1, + as 0.5 and . as 0.\")\nZ = [\"..+##+..\",\"..#++#..\",\".+#..#+.\",\".+#..#+.\",\".+#..#+.\",\".+#..#+.\",\"..#++#..\",\"..+##+..\"]\nO = [\"...##...\",\"..+##...\",\"..###...\",\"...##...\",\"...##...\",\"...##...\",\"...##...\",\"...##+..\"]\nfor d in (Z, O):\n    p = call(fn(\"forward\"), np.array([[{\"#\": 1, \"+\": .5}.get(c, 0) for r in d for c in r]]), *ns[\"net\"])[1]\n    got = call(g, d)\n    need(np.size(got) == 1 and int(np.ravel(got)[0]) == int(np.argmax(p)), f\"For one of my drawings your network says {int(np.argmax(p))}, but read gave {got}.\")\nsaid = [n for l in lines if not re.fullmatch(r\"[#+.]{8}\", l) for n in numbers(l)]\nneed(said, \"Print what it reads, and how sure it is.\")\nneed(len(said) >= 2, \"Print how sure it is too: the biggest of the ten chances.\")",
+      "solution": "import digits\nimport numpy as np\n\ndef one_hot(labels):\n    return np.eye(10)[labels]\n\ndef softmax(scores):\n    powers = np.exp(scores)\n    return powers / powers.sum(axis=1, keepdims=True)\n\nimages, labels = digits.load()\nX = images.reshape(1797, 64) / 16\n\ndef forward(X, W1, b1, W2, b2):\n    hidden = np.maximum(0, X @ W1 + b1)\n    out = softmax(hidden @ W2 + b2)\n    return hidden, out\n\ndef train(X, y, rate, steps):\n    W1 = np.random.randn(64, 32) * 0.1\n    b1 = np.zeros(32)\n    W2 = np.random.randn(32, 10) * 0.1\n    b2 = np.zeros(10)\n    for step in range(steps):\n        hidden, out = forward(X, W1, b1, W2, b2)\n        off = (out - y) / len(X)\n        blame = off @ W2.T * (hidden > 0)\n        W2 -= rate * hidden.T @ off\n        b2 -= rate * off.sum(axis=0)\n        W1 -= rate * X.T @ blame\n        b1 -= rate * blame.sum(axis=0)\n    return W1, b1, W2, b2\n\nnp.random.seed(1)\nnet = train(X, one_hot(labels), 1, 200)      # all the pictures this time: no test set needed\n\ndef show(picture):\n    for row in picture.reshape(8, 8):\n        print(\"\".join([\"#\" if v > 0.6 else \"+\" if v > 0.2 else \".\" for v in row]))\n\nshow(X[labels == 6][0])                      # how somebody wrote a 6\n\ndrawing = [\n    \"..+##+..\",\n    \"..#++#..\",\n    \".+#..#+.\",\n    \".+#..#+.\",\n    \".+#..#+.\",\n    \".+#..#+.\",\n    \"..#++#..\",\n    \"..+##+..\",\n]\n\ndef to_numbers(drawing):\n    ink = {\"#\": 1, \"+\": 0.5, \".\": 0}\n    result = []\n    for row in drawing:\n        for c in row:\n            result.append(ink[c])\n    return np.array(result)\n\ndef read(drawing):\n    hidden, out = forward(to_numbers(drawing).reshape(1, 64), *net)\n    print(\"sure:\", round(out[0].max(), 2))\n    return out[0].argmax()\n\nprint(read(drawing))",
+      "hints": [
+       "`to_numbers`: two loops, over the rows and over the letters in a row. A dictionary can turn a letter into its number.",
+       "`forward` wants a grid with one row for each picture. `x.reshape(1, 64)` makes a grid with a single row.",
+       "`out[0]` then holds the ten chances. `argmax()` says which one is biggest, and `max()` says how big it is."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     "L2",
+     3,
+     "L3",
+     4
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Ten answers instead of one",
+      "text": "A yes or no needs one output. For the numbers 0 to 9 we use **ten** outputs, one for each. The highest one wins.\n\nIt would be nice if the ten were chances that add up to 1, like \"80% a 3, 15% an 8\". The function that does it is called **softmax**: take e to the power of each score, so that everything is above 0, then divide each by the sum.\n\nThe truth needs the same shape. For a 3 it's `0 0 0 1 0 0 0 0 0 0`. This is called **one-hot**, because only one is \"hot\".\n\n**Do these topics first:** Neural network.",
+      "walk": "import math\nscores = [2, 1, -1]\npowers = [math.exp(s) for s in scores]\ntotal = sum(powers)\nchances = [round(p / total, 2) for p in powers]\nprint(chances)\nprint(chances.index(max(chances)))",
+      "short": "Softmax turns scores into chances that add up to 1. One-hot turns a label into 0s and a single 1.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "scores",
+          "[2, 1, -1]"
+         ]
+        ],
+        "",
+        "The scores for three possible answers."
+       ],
+       [
+        3,
+        [
+         [
+          "scores",
+          "[2, 1, -1]"
+         ],
+         [
+          "powers",
+          "[7.38905609893065, 2.718281828459045, 0.36787944117144233]"
+         ]
+        ],
+        "",
+        "All above 0 now. A higher score gets a **much** bigger share."
+       ],
+       [
+        4,
+        [
+         [
+          "scores",
+          "[2, 1, -1]"
+         ],
+         [
+          "powers",
+          "[7.38905609893065, 2.718281828459045, 0.36787944117144233]"
+         ],
+         [
+          "total",
+          "10.475217368561138"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "scores",
+          "[2, 1, -1]"
+         ],
+         [
+          "powers",
+          "[7.38905609893065, 2.718281828459045, 0.36787944117144233]"
+         ],
+         [
+          "total",
+          "10.475217368561138"
+         ],
+         [
+          "chances",
+          "[0.71, 0.26, 0.04]"
+         ]
+        ],
+        "",
+        "Divide by the total, so that they add up to 1."
+       ],
+       [
+        6,
+        [
+         [
+          "scores",
+          "[2, 1, -1]"
+         ],
+         [
+          "powers",
+          "[7.38905609893065, 2.718281828459045, 0.36787944117144233]"
+         ],
+         [
+          "total",
+          "10.475217368561138"
+         ],
+         [
+          "chances",
+          "[0.71, 0.26, 0.04]"
+         ]
+        ],
+        "[0.71, 0.26, 0.04]\n",
+        "71%, 26% and 4%. (They're rounded, so here they make 1.01.)"
+       ],
+       [
+        7,
+        [
+         [
+          "scores",
+          "[2, 1, -1]"
+         ],
+         [
+          "powers",
+          "[7.38905609893065, 2.718281828459045, 0.36787944117144233]"
+         ],
+         [
+          "total",
+          "10.475217368561138"
+         ],
+         [
+          "chances",
+          "[0.71, 0.26, 0.04]"
+         ]
+        ],
+        "0\n",
+        "Answer 0 wins."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Look at the mistakes",
+      "text": "95% sounds great. But what about the other 5%? Good engineers always look at what went **wrong**, because one number can hide a lot. Maybe it never gets an 8 right, and the other numbers make up for it.\n\n`np.where(a)[0]` gives the positions where an array is True.",
+      "walk": "import numpy as np\nguess = np.array([3, 8, 1, 8])\ntruth = np.array([3, 3, 1, 8])\nwrong = np.where(guess != truth)[0]\nprint(wrong)\nfor i in wrong:\n    print(\"a\", truth[i], \"read as\", guess[i])",
+      "short": "Accuracy tells you how many. Only the mistakes themselves tell you **why**.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "guess",
+          "[3 8 1 8]"
+         ]
+        ],
+        "",
+        "What the network said."
+       ],
+       [
+        3,
+        [
+         [
+          "guess",
+          "[3 8 1 8]"
+         ],
+         [
+          "truth",
+          "[3 3 1 8]"
+         ]
+        ],
+        "",
+        "What people had written."
+       ],
+       [
+        4,
+        [
+         [
+          "guess",
+          "[3 8 1 8]"
+         ],
+         [
+          "truth",
+          "[3 3 1 8]"
+         ],
+         [
+          "wrong",
+          "[1]"
+         ]
+        ],
+        "",
+        "Where are they different?"
+       ],
+       [
+        5,
+        [
+         [
+          "guess",
+          "[3 8 1 8]"
+         ],
+         [
+          "truth",
+          "[3 3 1 8]"
+         ],
+         [
+          "wrong",
+          "[1]"
+         ]
+        ],
+        "[1]\n",
+        "Only at position 1."
+       ],
+       [
+        6,
+        [
+         [
+          "guess",
+          "[3 8 1 8]"
+         ],
+         [
+          "truth",
+          "[3 3 1 8]"
+         ],
+         [
+          "wrong",
+          "[1]"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "Go through the mistakes."
+       ],
+       [
+        7,
+        [
+         [
+          "guess",
+          "[3 8 1 8]"
+         ],
+         [
+          "truth",
+          "[3 3 1 8]"
+         ],
+         [
+          "wrong",
+          "[1]"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "a 3 read as 8\n",
+        "Now you can look at that picture yourself."
+       ],
+       [
+        6,
+        [
+         [
+          "guess",
+          "[3 8 1 8]"
+         ],
+         [
+          "truth",
+          "[3 3 1 8]"
+         ],
+         [
+          "wrong",
+          "[1]"
+         ],
+         [
+          "i",
+          "1"
+         ]
+        ],
+        "",
+        "No more mistakes."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "What it doesn't know",
+      "text": "Your network has seen the numbers 0 to 9, written by 13 people, and nothing else in the world. Show it a drawing of a cat, and it will still say a number. It may even be 99% sure! It has no way to say \"that's not a number\".\n\nIt also learned **how** those people write. If nobody in the examples puts a line through their 7, it may get yours wrong. That's not your mistake. It's a hole in the examples.\n\nThe same goes for big AI systems. If they learned mostly from one kind of people, they work worse for everyone else. So always ask: **who is in the examples, and who is missing?**",
+      "short": "A model only knows its examples. It always answers, even when it has no idea."
+     }
+    ]
+   },
+   {
+    "id": "rewards",
+    "title": "A robot that teaches itself",
+    "glyph": "reward + 0.9 * best",
+    "blurb": "Learning by trying, with no examples at all",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Pick a move",
+      "id": "rewards-1",
+      "text": "Write `choose(Q, place, curious)`. With a chance of `curious` it returns a random move. Otherwise it returns the move with the highest number in `Q`.\n\nMoves are `(dx, dy)` pairs. A place that isn't in `Q` yet counts as 0, so use `Q.get((place, move), 0)`.",
+      "code": "import random\n\nmoves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n\ndef choose(Q, place, curious):\n    return moves[0]\n\nQ = {((1, 1), (0, 1)): 5, ((1, 1), (1, 0)): 2}\nprint(choose(Q, (1, 1), 0))\n",
+      "check": "f = fn(\"choose\"); M = [(1,0),(0,1),(-1,0),(0,-1)]\nQ = {((1,1),(0,1)):5, ((1,1),(1,0)):2, ((2,2),(1,0)):-1, ((2,2),(0,1)):-1, ((2,2),(-1,0)):-1}\nneed(all(call(f, Q, (1,1), 0) == (0,1) for i in range(20)), f\"With curious = 0 it should always pick the best move, (0, 1). I got {call(f, Q, (1,1), 0)}.\")\nneed(call(f, Q, (2,2), 0) == (0,-1), \"Three moves have -1, and the fourth isn't in Q yet, so it counts as 0. That's the best one.\")\ngot = [call(f, Q, (1,1), 1) for i in range(200)]\nneed(set(got) == set(M), \"With curious = 1 every move should come up now and then.\")\nn = sum(call(f, Q, (1,1), .4) != (0,1) for i in range(1000))\nneed(200 < n < 400, f\"With curious = 0.4, about 300 of 1,000 moves should be something other than the best (a random pick can also be the best one). I counted {n}.\")",
+      "solution": "import random\n\nmoves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n\ndef choose(Q, place, curious):\n    if random.random() < curious:\n        return random.choice(moves)\n\n    def how_good(move):\n        return Q.get((place, move), 0)\n\n    return max(moves, key=how_good)\n\nQ = {((1, 1), (0, 1)): 5, ((1, 1), (1, 0)): 2}\nprint(choose(Q, (1, 1), 0))",
+      "hints": [
+       "Start with `if random.random() < curious:` and return `random.choice(moves)`.",
+       "For the best one, go through the moves like in the first lesson. Or write a small function inside, and use `max` with `key`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Learn from one move",
+      "id": "rewards-2",
+      "text": "Write `update(Q, place, move, reward, new_place, finished)`. It changes `Q` after one move:\n\n- If `finished` is True, the target is just the reward.\n- Otherwise it's `reward + 0.9 *` the highest number of the four moves at `new_place`.\n\nThen move `Q[(place, move)]` half the way to the target. What isn't in Q yet counts as 0.",
+      "code": "moves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n\ndef update(Q, place, move, reward, new_place, finished):\n    pass\n\nQ = {}\nupdate(Q, (2, 1), (1, 0), 10, (3, 1), True)\nupdate(Q, (1, 1), (1, 0), -1, (2, 1), False)\nprint(Q)\n",
+      "check": "r = run_src(parts(\"update\"), tail=\"\"\"\nQ = {}\nupdate(Q, (2, 1), (1, 0), 10, (3, 1), True); a = Q.get(((2, 1), (1, 0)))\nupdate(Q, (1, 1), (1, 0), -1, (2, 1), False); b = Q.get(((1, 1), (1, 0)))\nupdate(Q, (2, 1), (1, 0), 10, (3, 1), True); c = Q.get(((2, 1), (1, 0)))\nP = {((5, 5), m): v for m, v in zip([(1, 0), (0, 1), (-1, 0), (0, -1)], [-4, -2, -8, -6])}\nupdate(P, (4, 5), (1, 0), -1, (5, 5), False); d = P.get(((4, 5), (1, 0)))\nupdate(P, (5, 5), (1, 0), 10, (5, 5), True); e = P.get(((5, 5), (1, 0)))\n\"\"\")\nneed(r.error is None, f\"update crashed. {r.error and r.error['raw']}\")\nfor k, w, m in [(\"a\", 5, \"From 0, half the way to a target of 10 should be 5.\"), (\"b\", 1.75, \"The next place has a 5 in it, so the target is -1 + 0.9 * 5 = 3.5. Half of that is 1.75.\"), (\"c\", 7.5, \"From 5, half the way to 10 should be 7.5.\"), (\"d\", -1.4, \"When all four moves at the next place are below 0, the highest is still one of them, here -2. The target is -1 + 0.9 * -2.\"), (\"e\", 3, \"When finished is True, the target is just the reward: from -4, half the way to 10 is 3.\")]:\n    got = r.ns.get(k)\n    need(got is not None, \"Q hasn't changed. Store the new number in Q[(place, move)].\")\n    need(abs(got - w) < 1e-6, f\"{m} I got {got}.\")",
+      "solution": "moves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n\ndef update(Q, place, move, reward, new_place, finished):\n    target = reward\n    if not finished:\n        target += 0.9 * max([Q.get((new_place, m), 0) for m in moves])\n    old = Q.get((place, move), 0)\n    Q[(place, move)] = old + 0.5 * (target - old)\n\nQ = {}\nupdate(Q, (2, 1), (1, 0), 10, (3, 1), True)\nupdate(Q, (1, 1), (1, 0), -1, (2, 1), False)\nprint(Q)",
+      "hints": [
+       "`old = Q.get((place, move), 0)`. The new number is `old + 0.5 * (target - old)`.",
+       "The best at the next place: `max([Q.get((new_place, m), 0) for m in moves])`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: out of the maze",
+      "id": "rewards-3",
+      "text": "Put it all together. The robot gets no map and no search, only points.\n\nWrite `practise(trips)`. It starts with an empty `Q`, and makes that many trips in the simulator, each one from `start`. In a trip: choose a move, take a step, update Q, and go on until it's finished. Stop a trip after 200 moves, in case it gets lost. Return `Q`.\n\nPress Run with only `practise` written, and see what the check says about it.\n\nThen drive the real robot with what it learned: always the best move, with `curious` at 0. The shortest way is 10 moves, and it should find it.\n\nWhen it works, try `practise` with curious at 0. It still learns! Every bump costs a point, so a move it hasn't tried yet, with its 0, looks better. That makes it curious all by itself.",
+      "world": "#########\n#>......#\n#.#####.#\n#.#...#.#\n#.#.#.#.#\n#...#..G#\n#########",
+      "code": "import random\nimport robot\n\ngrid = [\n    \"#########\",\n    \"#.......#\",\n    \"#.#####.#\",\n    \"#.#...#.#\",\n    \"#.#.#.#.#\",\n    \"#...#..G#\",\n    \"#########\",\n]\nstart = (1, 1)\nmoves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n\ndef step(place, move):\n    x, y = place[0] + move[0], place[1] + move[1]\n    if grid[y][x] == \"#\":\n        return place, -1, False\n    if grid[y][x] == \"G\":\n        return (x, y), 10, True\n    return (x, y), -1, False\n\ndef choose(Q, place, curious):\n    if random.random() < curious:\n        return random.choice(moves)\n\n    def how_good(move):\n        return Q.get((place, move), 0)\n\n    return max(moves, key=how_good)\n\ndef update(Q, place, move, reward, new_place, finished):\n    target = reward\n    if not finished:\n        target += 0.9 * max([Q.get((new_place, m), 0) for m in moves])\n    old = Q.get((place, move), 0)\n    Q[(place, move)] = old + 0.5 * (target - old)\n\ndef practise(trips):\n    Q = {}\n    return Q\n\nQ = practise(300)\nprint(len(Q), \"numbers learned\")\n\n# now drive the real robot: robot.face(dx, dy), then robot.forward(1)\n",
+      "check": "f = fn(\"practise\")\nQ = call(f, 300)\nneed(isinstance(Q, dict) and Q, \"practise should return Q, with numbers in it.\")\ndef drive(Q, step, start):\n    place, n = start, 0\n    while n < 60:\n        m = max([(1,0),(0,1),(-1,0),(0,-1)], key=lambda m: Q.get((place, m), 0))\n        place, r, end = step(place, m); n += 1\n        if end: return n\n    return None\nn = drive(Q, ns[\"step\"], (1, 1))\nneed(n is not None, \"After 300 trips, the best moves in Q don't lead to the flag. Does it update Q after every move, and go on from the new place?\")\nneed(n == 10, f\"After 300 trips it gets to the flag in {n} moves, and the shortest way is 10. Is every move a step from the new place, and does update get the reward from step?\")\nneed(world.at_goal, \"It learned the way! Now drive the real robot to the flag.\")\nneed(world.moves == 10, f\"The robot needed {world.moves} moves. The shortest way is 10.\")\nr = run_src(parts(\"practise\", \"step\", \"choose\", \"update\"), tail=\"grid = ['######', '#..#G#', '#.##.#', '#....#', '######']\\nQ = practise(300)\")\nneed(r.error is None, f\"In another maze, practise crashed. {r.error and r.error['raw']}\")\nneed(drive(r.ns[\"Q\"], r.ns[\"step\"], (1, 1)) == 7, \"In another maze it doesn't find the shortest way. Learn it from the simulator, not from this map.\")",
+      "solution": "import random\nimport robot\n\ngrid = [\n    \"#########\",\n    \"#.......#\",\n    \"#.#####.#\",\n    \"#.#...#.#\",\n    \"#.#.#.#.#\",\n    \"#...#..G#\",\n    \"#########\",\n]\nstart = (1, 1)\nmoves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n\ndef step(place, move):\n    x, y = place[0] + move[0], place[1] + move[1]\n    if grid[y][x] == \"#\":\n        return place, -1, False\n    if grid[y][x] == \"G\":\n        return (x, y), 10, True\n    return (x, y), -1, False\n\ndef choose(Q, place, curious):\n    if random.random() < curious:\n        return random.choice(moves)\n\n    def how_good(move):\n        return Q.get((place, move), 0)\n\n    return max(moves, key=how_good)\n\ndef update(Q, place, move, reward, new_place, finished):\n    target = reward\n    if not finished:\n        target += 0.9 * max([Q.get((new_place, m), 0) for m in moves])\n    old = Q.get((place, move), 0)\n    Q[(place, move)] = old + 0.5 * (target - old)\n\ndef practise(trips):\n    Q = {}\n    for trip in range(trips):\n        place = start\n        for i in range(200):\n            move = choose(Q, place, 0.2)\n            new_place, reward, finished = step(place, move)\n            update(Q, place, move, reward, new_place, finished)\n            place = new_place\n            if finished:\n                break\n    return Q\n\nQ = practise(300)\nprint(len(Q), \"numbers learned\")\n\nplace = start\nwhile not robot.at_goal():\n    move = choose(Q, place, 0)\n    robot.face(move[0], move[1])\n    robot.forward(1)\n    place, reward, finished = step(place, move)",
+      "hints": [
+       "One trip: `place = start`, then `for i in range(200):`. Choose with curious at 0.2, call `step`, call `update`, and set `place = new_place`. If it's finished, `break`.",
+       "If the robot bumps into a wall when it drives, the mistake is in `practise`: the numbers in Q are wrong. Take the driving out for now, and let the check look at `practise` alone.",
+       "To drive: loop until `robot.at_goal()`. Choose with curious at 0, face that way, go forward 1, and keep track of your place with `step`."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     "L2",
+     1,
+     "L3",
+     2,
+     "L4",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Points for good moves",
+      "text": "A puppy doesn't learn from a list of right answers. It tries things. Sit, and it gets a treat. Bite the shoe, and it doesn't. After a while it sits a lot.\n\nThis is called **reinforcement learning**. Programs learned chess and Go like this, by playing millions of games against themselves, and real robots learn to walk with it.\n\nThe robot keeps a table, and calls it `Q`. For each place and each move, it holds how good that move seems to be, as a number. At the start they're all 0, so it knows nothing. When it has to move, it picks the move with the highest number.\n\n**Do these topics first:** Dictionaries, Route finding, and Turn the knobs.",
+      "walk": "Q = {(\"hall\", \"left\"): 0, (\"hall\", \"right\"): 4, (\"hall\", \"up\"): -1}\nplace = \"hall\"\nbest = None\nfor move in [\"left\", \"right\", \"up\"]:\n    if best is None or Q[(place, move)] > Q[(place, best)]:\n        best = move\nprint(best)",
+      "short": "`Q[(place, move)]` = how good that move seems there. Pick the biggest.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ]
+        ],
+        "",
+        "What the robot thinks about three moves in the hall. The key is a pair: place and move."
+       ],
+       [
+        2,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "None"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "None"
+         ],
+         [
+          "move",
+          "'left'"
+         ]
+        ],
+        "",
+        "Look at each move."
+       ],
+       [
+        5,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "None"
+         ],
+         [
+          "move",
+          "'left'"
+         ]
+        ],
+        "",
+        "Is it better than the best so far?"
+       ],
+       [
+        6,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "'left'"
+         ],
+         [
+          "move",
+          "'left'"
+         ]
+        ],
+        "",
+        "Then it's the new best."
+       ],
+       [
+        4,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "'left'"
+         ],
+         [
+          "move",
+          "'right'"
+         ]
+        ],
+        "",
+        "Look at each move."
+       ],
+       [
+        5,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "'left'"
+         ],
+         [
+          "move",
+          "'right'"
+         ]
+        ],
+        "",
+        "Is it better than the best so far?"
+       ],
+       [
+        6,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "'right'"
+         ],
+         [
+          "move",
+          "'right'"
+         ]
+        ],
+        "",
+        "Then it's the new best."
+       ],
+       [
+        4,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "'right'"
+         ],
+         [
+          "move",
+          "'up'"
+         ]
+        ],
+        "",
+        "Look at each move."
+       ],
+       [
+        5,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "'right'"
+         ],
+         [
+          "move",
+          "'up'"
+         ]
+        ],
+        "",
+        "Is it better than the best so far?"
+       ],
+       [
+        4,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "'right'"
+         ],
+         [
+          "move",
+          "'up'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        7,
+        [
+         [
+          "Q",
+          "{('hall', 'left'): 0, ('hall', 'right'): 4, ('hall', 'up'): -1}"
+         ],
+         [
+          "place",
+          "'hall'"
+         ],
+         [
+          "best",
+          "'right'"
+         ],
+         [
+          "move",
+          "'up'"
+         ]
+        ],
+        "right\n",
+        "Right has the most points."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Curious or clever?",
+      "text": "Always picking the best has a problem. Say the robot once found a small treat on the left. It will go left for ever, and never find out that there's a feast on the right.\n\nSo now and then it must try something **random**, just to see. With a chance of 0.2, say, it's curious. The rest of the time it's clever and picks the best. You do that too: usually your favourite ice cream, and sometimes a new one.\n\n`random.random() < 0.2` is True about 1 time in 5. And with `max(moves, key=...)` you can find the best move in one line: `key` is a function that says how good each one is.\n\nYou can write a function **inside** another one. The inner one can use everything the outer one knows. So here `how_good` can see `scores`, though max only gives it a move.",
+      "walk": "def best_of(moves, scores):\n    def how_good(move):\n        return scores[move]\n    return max(moves, key=how_good)\n\npoints = {\"left\": 1, \"right\": 7, \"up\": 3}\nprint(best_of([\"left\", \"right\", \"up\"], points))",
+      "short": "Usually the best move, sometimes a random one. `max(moves, key=function)` finds the best.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        6,
+        [
+         [
+          "points",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ]
+        ],
+        "",
+        "What we know about each move."
+       ],
+       [
+        7,
+        [
+         [
+          "points",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ]
+        ],
+        "",
+        "Not the biggest word, but the move with the biggest score."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "best_of"
+         ],
+         [
+          "moves",
+          "['left', 'right', 'up']"
+         ],
+         [
+          "scores",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ]
+        ],
+        "",
+        "A small helper that only exists in here."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "best_of"
+         ],
+         [
+          "moves",
+          "['left', 'right', 'up']"
+         ],
+         [
+          "scores",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ]
+        ],
+        "",
+        "Which move gives the biggest answer?"
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "how_good"
+         ],
+         [
+          "move",
+          "'left'"
+         ],
+         [
+          "scores",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        "max asks this for each move. `scores` comes from the outer function."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "how_good"
+         ],
+         [
+          "move",
+          "'right'"
+         ],
+         [
+          "scores",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ],
+         [
+          "gives back",
+          "7"
+         ]
+        ],
+        "",
+        "max asks this for each move. `scores` comes from the outer function."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "how_good"
+         ],
+         [
+          "move",
+          "'up'"
+         ],
+         [
+          "scores",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ],
+         [
+          "gives back",
+          "3"
+         ]
+        ],
+        "",
+        "max asks this for each move. `scores` comes from the outer function."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "best_of"
+         ],
+         [
+          "moves",
+          "['left', 'right', 'up']"
+         ],
+         [
+          "scores",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ],
+         [
+          "gives back",
+          "'right'"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        7,
+        [
+         [
+          "points",
+          "{'left': 1, 'right': 7, 'up': 3}"
+         ]
+        ],
+        "right\n",
+        "Back on this line, now that the function has finished."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Good news travels back",
+      "text": "The robot gets 10 points when it reaches the flag, and loses 1 for every other move, so that it hurries. But the first moves don't lead straight to the flag. How can it know that they were good?\n\nA move is good if you get points for it **now**, or if it brings you to a place where good moves are waiting. So the target is:\n\n`target = reward + 0.9 * the best number at the next place`\n\nThe 0.9 makes points that are far away count a bit less. Then move the number in the table a part of the way to the target: here half of it.\n\nAt first only the last move before the flag gets a good number. On the next try, the move before that. The good news travels back to the start, one step at a time.",
+      "walk": "Q = {\"A\": 0, \"B\": 0}\nfor trip in range(3):\n    target = -1 + 0.9 * Q[\"B\"]\n    Q[\"A\"] += 0.5 * (target - Q[\"A\"])\n    target = 10\n    Q[\"B\"] += 0.5 * (target - Q[\"B\"])\n    print(Q[\"A\"], Q[\"B\"])",
+      "short": "`target = reward + 0.9 * best next`, then `Q += 0.5 * (target - Q)`. At the flag, the target is just the reward.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "Q",
+          "{'A': 0, 'B': 0}"
+         ]
+        ],
+        "",
+        "Two places in a row, A and then B. The only move is forward, so one number each will do."
+       ],
+       [
+        2,
+        [
+         [
+          "Q",
+          "{'A': 0, 'B': 0}"
+         ],
+         [
+          "trip",
+          "0"
+         ]
+        ],
+        "",
+        "The first trip."
+       ],
+       [
+        3,
+        [
+         [
+          "Q",
+          "{'A': 0, 'B': 0}"
+         ],
+         [
+          "trip",
+          "0"
+         ],
+         [
+          "target",
+          "-1.0"
+         ]
+        ],
+        "",
+        "From A to B: it costs 1, and B looks like nothing special."
+       ],
+       [
+        4,
+        [
+         [
+          "Q",
+          "{'A': -0.5, 'B': 0}"
+         ],
+         [
+          "trip",
+          "0"
+         ],
+         [
+          "target",
+          "-1.0"
+         ]
+        ],
+        "",
+        "Go half the way to the target. A looks bad!"
+       ],
+       [
+        5,
+        [
+         [
+          "Q",
+          "{'A': -0.5, 'B': 0}"
+         ],
+         [
+          "trip",
+          "0"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "",
+        "From B to the flag: 10 points. The trip ends there."
+       ],
+       [
+        6,
+        [
+         [
+          "Q",
+          "{'A': -0.5, 'B': 5.0}"
+         ],
+         [
+          "trip",
+          "0"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "",
+        "B looks good now."
+       ],
+       [
+        7,
+        [
+         [
+          "Q",
+          "{'A': -0.5, 'B': 5.0}"
+         ],
+         [
+          "trip",
+          "0"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "-0.5 5.0\n",
+        "After one trip, only B knows about the flag."
+       ],
+       [
+        2,
+        [
+         [
+          "Q",
+          "{'A': -0.5, 'B': 5.0}"
+         ],
+         [
+          "trip",
+          "1"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "",
+        "The second trip."
+       ],
+       [
+        3,
+        [
+         [
+          "Q",
+          "{'A': -0.5, 'B': 5.0}"
+         ],
+         [
+          "trip",
+          "1"
+         ],
+         [
+          "target",
+          "3.5"
+         ]
+        ],
+        "",
+        "A leads to B, and B is good. So A is good too."
+       ],
+       [
+        4,
+        [
+         [
+          "Q",
+          "{'A': 1.5, 'B': 5.0}"
+         ],
+         [
+          "trip",
+          "1"
+         ],
+         [
+          "target",
+          "3.5"
+         ]
+        ],
+        "",
+        "The news has reached A."
+       ],
+       [
+        5,
+        [
+         [
+          "Q",
+          "{'A': 1.5, 'B': 5.0}"
+         ],
+         [
+          "trip",
+          "1"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "",
+        "The flag again."
+       ],
+       [
+        6,
+        [
+         [
+          "Q",
+          "{'A': 1.5, 'B': 7.5}"
+         ],
+         [
+          "trip",
+          "1"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "",
+        "B gets closer to 10."
+       ],
+       [
+        7,
+        [
+         [
+          "Q",
+          "{'A': 1.5, 'B': 7.5}"
+         ],
+         [
+          "trip",
+          "1"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "1.5 7.5\n",
+        "Both look good now."
+       ],
+       [
+        2,
+        [
+         [
+          "Q",
+          "{'A': 1.5, 'B': 7.5}"
+         ],
+         [
+          "trip",
+          "2"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "",
+        "The third trip."
+       ],
+       [
+        3,
+        [
+         [
+          "Q",
+          "{'A': 1.5, 'B': 7.5}"
+         ],
+         [
+          "trip",
+          "2"
+         ],
+         [
+          "target",
+          "5.75"
+         ]
+        ],
+        "",
+        "B is even better, so A's target goes up."
+       ],
+       [
+        4,
+        [
+         [
+          "Q",
+          "{'A': 3.625, 'B': 7.5}"
+         ],
+         [
+          "trip",
+          "2"
+         ],
+         [
+          "target",
+          "5.75"
+         ]
+        ],
+        "",
+        "Halfway there again."
+       ],
+       [
+        5,
+        [
+         [
+          "Q",
+          "{'A': 3.625, 'B': 7.5}"
+         ],
+         [
+          "trip",
+          "2"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        6,
+        [
+         [
+          "Q",
+          "{'A': 3.625, 'B': 8.75}"
+         ],
+         [
+          "trip",
+          "2"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "Q",
+          "{'A': 3.625, 'B': 8.75}"
+         ],
+         [
+          "trip",
+          "2"
+         ],
+         [
+          "target",
+          "10"
+         ]
+        ],
+        "3.625 8.75\n",
+        "Good news from the flag, handed back step by step."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Practise in a dream",
+      "text": "While it learns, the robot bumps into walls hundreds of times. With a real robot that's slow, and it breaks things. So engineers build a **simulator**: a small program that behaves like the world. The robot practises there, and only drives for real when it's good.\n\nOur simulator is one function. You tell it the place and the move, and it answers with the new place, the reward, and whether the trip is over.",
+      "walk": "grid = [\"####\", \"#.G#\", \"####\"]\n\ndef step(place, move):\n    x, y = place[0] + move[0], place[1] + move[1]\n    if grid[y][x] == \"#\":\n        return place, -1, False\n    if grid[y][x] == \"G\":\n        return (x, y), 10, True\n    return (x, y), -1, False\n\nprint(step((1, 1), (0, 1)))\nprint(step((1, 1), (1, 0)))",
+      "short": "`step(place, move)` gives the new place, the reward, and whether it's finished. Learn there, then drive.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ]
+        ],
+        "",
+        "A tiny world: one free square and the flag."
+       ],
+       [
+        3,
+        [
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        11,
+        [
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ]
+        ],
+        "",
+        "Try to go down."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "step"
+         ],
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ],
+         [
+          "place",
+          "(1, 1)"
+         ],
+         [
+          "move",
+          "(0, 1)"
+         ],
+         [
+          "x",
+          "1"
+         ],
+         [
+          "y",
+          "2"
+         ]
+        ],
+        "",
+        "Where would this move go?"
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "step"
+         ],
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ],
+         [
+          "place",
+          "(1, 1)"
+         ],
+         [
+          "move",
+          "(0, 1)"
+         ],
+         [
+          "x",
+          "1"
+         ],
+         [
+          "y",
+          "2"
+         ]
+        ],
+        "",
+        "Into a wall?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "step"
+         ],
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ],
+         [
+          "place",
+          "(1, 1)"
+         ],
+         [
+          "move",
+          "(0, 1)"
+         ],
+         [
+          "x",
+          "1"
+         ],
+         [
+          "y",
+          "2"
+         ],
+         [
+          "gives back",
+          "((1, 1), -1, False)"
+         ]
+        ],
+        "",
+        "Then stay where you are. It still costs a point."
+       ],
+       [
+        11,
+        [
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ]
+        ],
+        "((1, 1), -1, False)\n",
+        "Bump. Nothing happens, and it cost a point."
+       ],
+       [
+        12,
+        [
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ]
+        ],
+        "",
+        "Try to go right."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "step"
+         ],
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ],
+         [
+          "place",
+          "(1, 1)"
+         ],
+         [
+          "move",
+          "(1, 0)"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "1"
+         ]
+        ],
+        "",
+        "Where would this move go?"
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "step"
+         ],
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ],
+         [
+          "place",
+          "(1, 1)"
+         ],
+         [
+          "move",
+          "(1, 0)"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "1"
+         ]
+        ],
+        "",
+        "Into a wall?"
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "step"
+         ],
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ],
+         [
+          "place",
+          "(1, 1)"
+         ],
+         [
+          "move",
+          "(1, 0)"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "1"
+         ]
+        ],
+        "",
+        "Is it the flag?"
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "step"
+         ],
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ],
+         [
+          "place",
+          "(1, 1)"
+         ],
+         [
+          "move",
+          "(1, 0)"
+         ],
+         [
+          "x",
+          "2"
+         ],
+         [
+          "y",
+          "1"
+         ],
+         [
+          "gives back",
+          "((2, 1), 10, True)"
+         ]
+        ],
+        "",
+        "10 points, and the trip is over."
+       ],
+       [
+        12,
+        [
+         [
+          "grid",
+          "['####', '#.G#', '####']"
+         ]
+        ],
+        "((2, 1), 10, True)\n",
+        "The flag!"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "projects",
   "title": "Projects",
   "blurb": "Build something whole, one piece at a time. Each piece starts with the code from the last one. The first lesson tells you which topics to do before it.",
