@@ -1,0 +1,36 @@
+:root{color-scheme:light;--ink:#13235a;--blue:#1746d1;--yel:#ffd23f;--mist:#eef2ff;--line:#cfd9f7;--good:#0c6b3d;--bad:#b3260a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 28px) 20px 24px}
+header>*{max-width:720px;margin-inline:auto}main{max-width:760px;margin-inline:auto}
+main{padding:0 20px calc(env(safe-area-inset-bottom) + 48px)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 auto 8px;text-wrap:balance}
+h2{font-size:23px;line-height:1.2;margin:0 0 6px}
+h3{font-size:19px;margin:0}
+p{margin:0 auto 12px}
+header p{margin-bottom:0}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.big{min-height:50px;padding:0 22px;border-radius:14px;background:var(--yel);font-weight:650}
+.quiet{min-height:44px;padding:0 16px;border-radius:12px;background:var(--mist);font-weight:550}
+button:disabled{background:#e6e8f0;color:#565f82;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+progress{display:block;width:100%;height:14px;margin:14px 0 6px;accent-color:var(--blue)}
+#alert{margin:20px 0 0;padding:14px 16px;border-radius:12px;background:#ffe3db;color:#5c1505}
+#saved,#copied{min-height:1.5em;margin:8px 0 0}
+#copied{margin-left:10px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{font:inherit;color:inherit;width:100%;min-height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+input::placeholder{color:#5f698c}
+.card{margin-top:22px}
+.card>div{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.card .quiet{flex:none}
+ul{list-style:none;margin:8px 0 0;padding:0}
+li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:9px 0;border-top:1px solid var(--line)}
+li b{font-weight:600;text-align:right}
+li small{grid-column:1/-1;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.pass b{color:var(--good)}.fail b{color:var(--bad)}
+pre{margin:16px 0;padding:14px;border-radius:12px;background:var(--mist);font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
