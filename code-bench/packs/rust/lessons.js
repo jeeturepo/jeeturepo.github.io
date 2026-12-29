@@ -192,7 +192,7 @@
       "id": "vars-4",
       "text": "A battery starts at 100. It loses 15, then loses 20, then gains 5 from charging.\n\nUse **one** variable called `battery`, update it three times, and print it after each change. You should see 85, 65, 70.",
       "code": "fn main() {\n    let battery = 100;\n}\n",
-      "check": "const last = r => r.lines.map(l => numbers(l).at(-1)).filter(n => n !== undefined).slice(-3).join();\nconst name = has(/\\blet\\s+(mut\\s+)?battery\\b/) ? 'battery' : code.match(/\\blet\\s+(?:mut\\s+)?(\\w+)\\s*(?::[^=]*)?=\\s*100\\b/)?.[1] || 'battery';\nneed(last(withValues({[name]: 100})) === '85,65,70', `Starting at 100, I want 85, 65 and 70. You printed: ${lines.join(', ') || 'nothing'}`);\nneed(last(withValues({[name]: 60})) === '45,25,30', 'When I start the battery at 60, the numbers should change too. Work them out from battery.');",
+      "check": "// 85, 65 and 70 in that order, whatever else is printed round them.\nconst shows = (r, want) => { let i = 0; for (const n of numbers(r.out)) if (n === want[i]) i++; return i === want.length; };\nconst name = has(/\\blet\\s+(mut\\s+)?battery\\b/) ? 'battery' : code.match(/\\blet\\s+(?:mut\\s+)?(\\w+)\\s*(?::[^=]*)?=\\s*100\\b/)?.[1] || 'battery';\nneed(shows(withValues({[name]: 100}), [85, 65, 70]), `Starting at 100, I want 85, 65 and 70. You printed: ${lines.join(', ') || 'nothing'}`);\nneed(shows(withValues({[name]: 60}), [45, 25, 30]), 'When I start the battery at 60, the numbers should change too. Work them out from battery.');",
       "solution": "fn main() {\n    let mut battery = 100;\n    battery -= 15;\n    println!(\"{battery}\");\n    battery -= 20;\n    println!(\"{battery}\");\n    battery += 5;\n    println!(\"{battery}\");\n}",
       "hints": [
        "The battery changes, so it needs `mut`.",
@@ -429,7 +429,7 @@
       "id": "numbers-4",
       "text": "A robot ran for 125 seconds. Print it as minutes and seconds, like `2 min 5 sec`.\n\nIt has to work for any number in `total`.",
       "code": "fn main() {\n    let total = 125;\n    println!(\"{total} sec\");\n}\n",
-      "check": "const two = n => numbers(withValues({total: n}).out).slice(-2).join();\nneed(two(125) === '2,5', `125 seconds is 2 minutes and 5 seconds. You printed: ${lines.join(', ')}`);\nneed(two(599) === '9,59', 'It works for 125. When I set total to 599 it should say 9 minutes and 59 seconds.');",
+      "check": "const says = (n, want) => `,${numbers(withValues({total: n}).out).join()},`.includes(`,${want},`);\nneed(says(125, '2,5'), `125 seconds is 2 minutes and 5 seconds. You printed: ${lines.join(', ')}`);\nneed(says(599, '9,59'), 'It works for 125. When I set total to 599 it should say 9 minutes and 59 seconds.');",
       "solution": "fn main() {\n    let total = 125;\n    let minutes = total / 60;\n    let seconds = total % 60;\n    println!(\"{minutes} min {seconds} sec\");\n}",
       "hints": [
        "How many whole 60s fit into 125? What's left over?",
@@ -627,7 +627,7 @@
          ]
         ],
         "10\n",
-        ""
+        "println! leaves out the .0, so 10.0 is shown as 10."
        ]
       ]
      },
@@ -1475,7 +1475,7 @@
       "id": "for-2",
       "text": "Print 5, 4, 3, 2, 1 and then `Lift off`.",
       "code": "fn main() {\n    for i in 1..4 {\n        println!(\"{i}\");\n    }\n    println!(\"Lift off\");\n}\n",
-      "check": "need(numbers(out).join() === '5,4,3,2,1', `I want 5, 4, 3, 2, 1. You printed: ${numbers(out).join(', ')}`);\nneed(/lift.?off/i.test(lines.at(-1)), 'Finish with Lift off.');\nneed(has(/\\b(for|while|loop)\\b/), 'Use a loop to do the counting.');",
+      "check": "need(numbers(out).join() === '5,4,3,2,1', `I want 5, 4, 3, 2, 1. You printed: ${numbers(out).join(', ') || 'no numbers'}`);\nneed(/lift.?off/i.test(lines.at(-1)), 'Finish with Lift off.');\nneed(has(/\\b(for|while|loop)\\b/), 'Use a loop to do the counting.');",
       "solution": "fn main() {\n    for i in (1..=5).rev() {\n        println!(\"{i}\");\n    }\n    println!(\"Lift off\");\n}",
       "hints": [
        "To include the 5, the range is `1..=5`.",
@@ -2849,7 +2849,7 @@
       "check": "const x = test('for v in [vec![1, 2, 3, 4], vec![10], vec![-5, 0], vec![]] { println!(\"{:.3}\", average(&v)); }', 'fn average(list: &Vec<i32>) -> f64');\n[['1, 2, 3, 4', 2.5], ['10', 10], ['-5, 0', -2.5], ['', 0]].forEach(([l, w], i) => need(+x.lines[i] === w, `The average of [${l}] should be ${w}, but I got ${x.lines[i]}.`));",
       "solution": "fn average(list: &Vec<i32>) -> f64 {\n    if list.len() == 0 {\n        return 0.0;\n    }\n    let mut total = 0;\n    for n in list {\n        total += n;\n    }\n    total as f64 / list.len() as f64\n}\n\nfn main() {\n    println!(\"{}\", average(&vec![1, 2, 3, 4]));\n}",
       "hints": [
-       "Add them all up, then divide by `list.len()`.",
+       "Add them all up with `for n in list`, then divide by `list.len()`. There's no `&` after `in`, because `list` is a borrow already.",
        "Both sides of the `/` have to be decimals: `total as f64 / list.len() as f64`.",
        "Before that, `if list.len() == 0 { return 0.0; }`"
       ]
@@ -3250,16 +3250,20 @@
      {
       "kind": "learn",
       "title": "Lend a list to a function",
-      "text": "`&Vec<i32>` is the type of a borrowed list of whole numbers. A function with `list: &Vec<i32>` can look at your list, and you still own it afterwards. Call it with an `&` too: `f(&list)`.\n\nTwo more things you'll want:\n\n- `.len()` is a kind of whole number called `usize`. For an exact division, write `list.len() as f64`\n- `return` leaves the function at once. It's handy for odd cases, like an empty list, before the real work starts",
-      "walk": "fn share(sweets: i32, kids: &Vec<i32>) -> f64 {\n    if kids.len() == 0 {\n        return 0.0;\n    }\n    sweets as f64 / kids.len() as f64\n}\n\nfn main() {\n    println!(\"{}\", share(5, &vec![10, 12]));\n    println!(\"{}\", share(5, &vec![]));\n}",
-      "short": "Take `list: &Vec<i32>`, call with `&list`, and use `return` for the odd cases first.",
+      "text": "`&Vec<i32>` is the type of a borrowed list of whole numbers. A function with `list: &Vec<i32>` can look at your list, and you still own it afterwards. Call it with an `&` too: `f(&list)`.\n\nInside the function, `list` **is** a borrow already. So a loop is just `for n in list`, without another `&`.\n\nTwo more things you'll want:\n\n- `.len()` is a kind of whole number called `usize`. For an exact division, write `list.len() as f64`\n- `return` leaves the function at once. It's handy for odd cases, like an empty list, before the real work starts",
+      "walk": "fn share_tall(sweets: i32, kids: &Vec<i32>) -> f64 {\n    if kids.len() == 0 {\n        return 0.0;\n    }\n    let mut tall = 0;\n    for cm in kids {\n        if *cm > 150 {\n            tall += 1;\n        }\n    }\n    println!(\"{tall} tall\");\n    sweets as f64 / kids.len() as f64\n}\n\nfn main() {\n    let kids = vec![140, 160];\n    println!(\"{}\", share_tall(5, &kids));\n    println!(\"{}\", share_tall(5, &vec![]));\n}",
+      "short": "Take `list: &Vec<i32>`, loop with `for n in list`, call with `&list`, and use `return` for the odd cases first.",
       "trace": [
        [
-        8,
+        16,
         [
          [
           "in",
           "main"
+         ],
+         [
+          "kids",
+          "[140, 160]"
          ]
         ],
         "",
@@ -3270,7 +3274,7 @@
         [
          [
           "in",
-          "share"
+          "share_tall"
          ],
          [
           "sweets",
@@ -3278,7 +3282,7 @@
          ],
          [
           "kids",
-          "[10, 12]"
+          "& to kids"
          ]
         ],
         "",
@@ -3289,15 +3293,11 @@
         [
          [
           "in",
-          "share"
+          "share_tall"
          ],
          [
           "sweets",
           "5"
-         ],
-         [
-          "kids",
-          "[10, 12]"
          ]
         ],
         "",
@@ -3308,15 +3308,168 @@
         [
          [
           "in",
-          "share"
+          "share_tall"
          ],
          [
           "sweets",
           "5"
          ],
          [
-          "kids",
-          "[10, 12]"
+          "tall",
+          "0"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "share_tall"
+         ],
+         [
+          "sweets",
+          "5"
+         ],
+         [
+          "tall",
+          "0"
+         ],
+         [
+          "cm",
+          "140"
+         ]
+        ],
+        "",
+        "No & after in, because kids is a borrow already."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "share_tall"
+         ],
+         [
+          "sweets",
+          "5"
+         ],
+         [
+          "tall",
+          "0"
+         ],
+         [
+          "cm",
+          "140"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "share_tall"
+         ],
+         [
+          "sweets",
+          "5"
+         ],
+         [
+          "tall",
+          "0"
+         ],
+         [
+          "cm",
+          "160"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "share_tall"
+         ],
+         [
+          "sweets",
+          "5"
+         ],
+         [
+          "tall",
+          "0"
+         ],
+         [
+          "cm",
+          "160"
+         ]
+        ],
+        "",
+        "More than 150."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "share_tall"
+         ],
+         [
+          "sweets",
+          "5"
+         ],
+         [
+          "tall",
+          "1"
+         ],
+         [
+          "cm",
+          "160"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "share_tall"
+         ],
+         [
+          "sweets",
+          "5"
+         ],
+         [
+          "tall",
+          "1"
+         ]
+        ],
+        "1 tall\n",
+        ""
+       ],
+       [
+        12,
+        [
+         [
+          "in",
+          "share_tall"
+         ],
+         [
+          "sweets",
+          "5"
+         ],
+         [
+          "tall",
+          "1"
          ],
          [
           "gives back",
@@ -3324,44 +3477,29 @@
          ]
         ],
         "",
-        "Decimals on both sides."
+        "Decimals on both sides, so 5 / 2 is exact."
        ],
        [
-        9,
+        17,
         [
          [
           "in",
           "main"
-         ]
-        ],
-        "2.5\n",
-        ""
-       ],
-       [
-        1,
-        [
-         [
-          "in",
-          "share"
-         ],
-         [
-          "sweets",
-          "5"
          ],
          [
           "kids",
-          "[]"
+          "[140, 160]"
          ]
         ],
-        "",
-        "Now with an empty list."
+        "2.5\n",
+        "main still has its list."
        ],
        [
         2,
         [
          [
           "in",
-          "share"
+          "share_tall"
          ],
          [
           "sweets",
@@ -3373,22 +3511,18 @@
          ]
         ],
         "",
-        "0 items. Go in."
+        "Now with an empty list. 0 items, so go in."
        ],
        [
         3,
         [
          [
           "in",
-          "share"
+          "share_tall"
          ],
          [
           "sweets",
           "5"
-         ],
-         [
-          "kids",
-          "[]"
          ],
          [
           "gives back",
@@ -3399,11 +3533,15 @@
         "return leaves at once, so nothing is divided by 0."
        ],
        [
-        10,
+        18,
         [
          [
           "in",
           "main"
+         ],
+         [
+          "kids",
+          "[140, 160]"
          ]
         ],
         "0\n",
@@ -3444,7 +3582,7 @@
       "kind": "code",
       "title": "Teach it something",
       "id": "structs-2",
-      "text": "Finish two methods. `charge` adds the amount to the battery, but never goes above 100. `is_low` gives back true when the battery is under 20.",
+      "text": "Finish two methods. Keep `battery` as the only field for now, so that I can test it. `charge` adds the amount to the battery, but never goes above 100. `is_low` gives back true when the battery is under 20.",
       "code": "struct Robot {\n    battery: i32,\n}\n\nimpl Robot {\n    fn charge(&mut self, amount: i32) {\n        self.battery += amount;\n    }\n\n    fn is_low(&self) -> bool {\n        false\n    }\n}\n\nfn main() {\n    let mut bolt = Robot { battery: 10 };\n    println!(\"Low? {}\", bolt.is_low());\n    bolt.charge(30);\n    println!(\"Now {}\", bolt.battery);\n}\n",
       "check": "const x = test(`for (b, a) in [(10, 30), (90, 30), (0, 19), (0, 20)] { let mut r = Robot { battery: b }; r.charge(a); println!(\"{} {}\", r.battery, r.is_low()); }`, 'a Robot with one field, battery: i32, and the methods charge(&mut self, amount: i32) and is_low(&self) -> bool');\n[['10 charged by 30', '40 false'], ['90 charged by 30', '100 false'], ['0 charged by 19', '19 true'], ['0 charged by 20', '20 false']].forEach(([w, e], i) => {\n  const [b, l] = e.split(' '), [gb, gl] = x.lines[i].split(' ');\n  need(b === gb, `A battery at ${w} should end at ${b}, but I got ${gb}.`);\n  need(l === gl, `With the battery at ${b}, is_low() should be ${l}.`);\n});",
       "solution": "struct Robot {\n    battery: i32,\n}\n\nimpl Robot {\n    fn charge(&mut self, amount: i32) {\n        self.battery += amount;\n        if self.battery > 100 {\n            self.battery = 100;\n        }\n    }\n\n    fn is_low(&self) -> bool {\n        self.battery < 20\n    }\n}\n\nfn main() {\n    let mut bolt = Robot { battery: 10 };\n    println!(\"Low? {}\", bolt.is_low());\n    bolt.charge(30);\n    println!(\"Now {}\", bolt.battery);\n}",
@@ -3880,7 +4018,7 @@
      {
       "kind": "learn",
       "title": "match picks one",
-      "text": "`match` looks at a value and picks the first line that fits. It's a tidy way to write a long row of `if` and `else if`. Each line is called an arm: what to look for, `=>`, then what you get.\n\n- `3` fits only 3\n- `1 | 2` fits 1 or 2\n- `5..=9` fits 5 to 9\n- `_` fits anything else. It goes last\n\nEvery arm ends with a comma. Like `if`, a `match` can give you a value to store.",
+      "text": "`match` looks at a value and picks the first line that fits. It's a tidy way to write a long row of `if` and `else if`. Each line is called an arm: what to look for, `=>`, then what you get.\n\n- `3` fits only 3\n- `1 | 2` fits 1 or 2\n- `5..=9` fits 5 to 9\n- `_` fits anything else. It goes last\n\nEvery arm ends with a comma. (After a `}` you can leave it out.) Like `if`, a `match` can give you a value to store.",
       "walk": "fn main() {\n    let floor = 7;\n    let button = match floor {\n        0 => \"ground\",\n        1 | 2 => \"shops\",\n        3..=8 => \"offices\",\n        _ => \"roof\",\n    };\n    println!(\"{button}\");\n}",
       "short": "`match value { fits => answer, _ => anything else }`. The first arm that fits wins.",
       "trace": [
@@ -4641,7 +4779,7 @@
      {
       "kind": "learn",
       "title": "filter keeps some",
-      "text": "`.filter(|x| ...)` is a gate on the belt. It asks a yes or no question about each item. Only a yes gets through.\n\nThere's one odd thing. `.iter()` lends you each item, and `.filter()` lends it once more. So you need **two** stars to get to the number: `**x`. If you forget, Rust reminds you.\n\n`.count()` at the end says how many got through.",
+      "text": "`.filter(|x| ...)` is a gate on the belt. It asks a yes or no question about each item. Only a yes gets through.\n\nThere's one odd thing. `.iter()` lends you each item, and `.filter()` lends it once more. So you need **two** stars to get to the number: `**x`. If you forget them, the types don't match and Rust tells you.\n\n`.count()` at the end says how many got through.\n\nA long chain can go over several lines. Each new line starts with the dot, and only the last one ends with a semicolon. If the belt carries Strings, the list at the end is a `Vec<String>`.",
       "walk": "fn main() {\n    let ages = vec![8, 13, 15];\n    let teens: Vec<&i32> = ages.iter().filter(|a| **a > 12).collect();\n    println!(\"{:?}\", teens);\n    println!(\"{}\", ages.iter().filter(|a| **a < 10).count());\n}",
       "short": "`.filter(|x| **x > 5)` keeps the items that answer yes.",
       "trace": [
@@ -6765,7 +6903,7 @@
      {
       "kind": "learn",
       "title": "Result: it worked, or here's why not",
-      "text": "`Option` says \"nothing there\". `Result` goes further and says **what went wrong**. It's either `Ok(value)` or `Err(problem)`.\n\nPython uses `try` and `except`, and you have to guess what might fail. In Rust the type tells you.\n\n`.parse()` gives back a Result, because the text might not be a number. Until now you used `.unwrap()`, which crashes if it went wrong. With `match` you can say what to do instead.\n\nThere's no variable here to put `: i32` on, so the type goes inside the call: `text.parse::<i32>()`.",
+      "text": "`Option` says \"nothing there\". `Result` goes further and says **what went wrong**. It's either `Ok(value)` or `Err(problem)`.\n\nPython uses `try` and `except`, and you have to guess what might fail. In Rust the type tells you.\n\n`.parse()` gives back a Result, because the text might not be a number. Until now you used `.unwrap()`, which crashes if it went wrong. With `match` you can say what to do instead.\n\n`for text in [\"12\", \"cat\"]` goes through a short list in plain `[ ]`. That's an array: like a Vec, but its size is fixed.\n\nThere's no variable here to put `: i32` on, so the type goes inside the call: `text.parse::<i32>()`.",
       "walk": "fn main() {\n    for text in [\"12\", \"cat\"] {\n        match text.parse::<i32>() {\n            Ok(n) => println!(\"{}\", n + 1),\n            Err(_) => println!(\"not a number\"),\n        }\n    }\n}",
       "short": "`Result` is `Ok(value)` or `Err(problem)`. Use `match` to handle both. `.unwrap_or(0)` works too.",
       "trace": [
@@ -6978,11 +7116,11 @@
       "kind": "learn",
       "title": "Make your own Result",
       "text": "Your own function can say what went wrong, in your own words. `Result<i32, String>` means \"a whole number, or some text about the problem\".\n\n- `Ok(n)` when all is well\n- `Err(\"too hot\".to_string())` when it isn't. The text has to be a String\n\nAn arm of a `match` can hold a whole `{ }` block, and there can be an `if` in it.",
-      "walk": "fn oven(degrees: i32) -> Result<i32, String> {\n    if degrees > 250 {\n        return Err(\"too hot\".to_string());\n    }\n    Ok(degrees)\n}\n\nfn main() {\n    match oven(300) {\n        Ok(n) => println!(\"Set to {n}\"),\n        Err(why) => println!(\"No: {why}\"),\n    }\n}",
+      "walk": "fn oven(typed: &str) -> Result<i32, String> {\n    match typed.parse::<i32>() {\n        Ok(n) => {\n            if n > 250 {\n                Err(\"too hot\".to_string())\n            } else {\n                Ok(n)\n            }\n        }\n        Err(_) => Err(\"no idea\".to_string()),\n    }\n}\n\nfn main() {\n    match oven(\"300\") {\n        Ok(n) => println!(\"Set to {n}\"),\n        Err(why) => println!(\"No: {why}\"),\n    }\n}",
       "short": "Give back `Ok(value)` or `Err(\"what went wrong\".to_string())`.",
       "trace": [
        [
-        9,
+        15,
         [
          [
           "in",
@@ -7000,8 +7138,8 @@
           "oven"
          ],
          [
-          "degrees",
-          "300"
+          "typed",
+          "\"300\""
          ]
         ],
         "",
@@ -7015,12 +7153,12 @@
           "oven"
          ],
          [
-          "degrees",
-          "300"
+          "typed",
+          "\"300\""
          ]
         ],
         "",
-        "More than 250? Yes."
+        "parse gives Ok(300)."
        ],
        [
         3,
@@ -7030,7 +7168,49 @@
           "oven"
          ],
          [
-          "degrees",
+          "typed",
+          "\"300\""
+         ],
+         [
+          "n",
+          "300"
+         ]
+        ],
+        "",
+        "This arm has a whole block."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "oven"
+         ],
+         [
+          "typed",
+          "\"300\""
+         ],
+         [
+          "n",
+          "300"
+         ]
+        ],
+        "",
+        "It's a number, but is it more than 250? Yes."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "oven"
+         ],
+         [
+          "typed",
+          "\"300\""
+         ],
+         [
+          "n",
           "300"
          ],
          [
@@ -7039,10 +7219,10 @@
          ]
         ],
         "",
-        "return leaves straight away."
+        "Our own words about the problem."
        ],
        [
-        11,
+        17,
         [
          [
           "in",
@@ -8064,7 +8244,7 @@
       "text": "Solve this maze, and when you arrive print how many squares you moved, like `Moved 12 squares`.\n\nBring your code from the last step.",
       "carry": true,
       "world": "###########\n#>....#...#\n#.###.#.#.#\n#.#.....#.#\n#.#.###.#.#\n#...#...#G#\n###########",
-      "check": "need(world.atGoal, 'Not out of the maze yet.');\nneed(numbers(lines.at(-1)).includes(world.moves), `The robot really moved ${world.moves} squares. Print that number at the end.`);\nconst w = runWorld('#######\\n#>..#.#\\n###...#\\n#...#.#\\n#.###.#\\n#....G#\\n#######');\nneed(!w.error && w.world?.atGoal && numbers(w.lines.at(-1)).includes(w.world.moves), 'It works in this maze, but the count was wrong in another one.');",
+      "check": "need(world.atGoal, 'Not out of the maze yet.');\nconst end = r => numbers(r.lines.slice(-3).join(' '));\nneed(end({lines}).includes(world.moves), `The robot really moved ${world.moves} squares. Print that number at the end.`);\nconst w = runWorld('#######\\n#>..#.#\\n###...#\\n#...#.#\\n#.###.#\\n#....G#\\n#######');\nneed(!w.error && w.world?.atGoal && end(w).includes(w.world.moves), 'It works in this maze, but the count was wrong in another one.');",
       "solution": "fn right_is_open() -> bool {\n    robot::right();\n    let open = robot::distance() > 0;\n    robot::left();\n    open\n}\n\nfn main() {\n    let mut moves = 0;\n    while !robot::at_goal() {\n        if right_is_open() {\n            robot::right();\n            robot::forward(1);\n            moves += 1;\n        } else if robot::distance() > 0 {\n            robot::forward(1);\n            moves += 1;\n        } else {\n            robot::left();\n        }\n    }\n    println!(\"Moved {moves} squares\");\n}",
       "hints": [
        "Keep a `let mut moves = 0;` in `main`, and add 1 whenever you call `forward(1)`."
@@ -8083,7 +8263,7 @@
      {
       "kind": "learn",
       "title": "Give back a whole report",
-      "text": "A function can only give back one value. If you measured three things, put them in a struct and give that back.\n\nWhen a variable has the same name as the field, you can write it once: `Report { left, right }` is short for `Report { left: left, right: right }`.\n\nAfter looking around, leave the robot facing the way it was. Then whoever called the function doesn't get a surprise.",
+      "text": "If you measured three things, you could give them back as a tuple. But then it's easy to mix them up. In a struct, each number has a name.\n\nWhen a variable has the same name as the field, you can write it once: `Report { left, right }` is short for `Report { left: left, right: right }`.\n\nAfter looking around, leave the robot facing the way it was. Then whoever called the function doesn't get a surprise.",
       "walk": "#[derive(Debug)]\nstruct Report {\n    ahead: i32,\n    left: i32,\n}\n\nfn check() -> Report {\n    let ahead = robot::distance();\n    robot::left();\n    let left = robot::distance();\n    robot::right();\n    Report { ahead, left }\n}\n\nfn main() {\n    let r = check();\n    println!(\"{:?} {}\", r, r.left);\n}",
       "short": "Pack several answers into a struct. `Report { ahead, left }` uses variables with the same names.",
       "trace": [
@@ -10695,7 +10875,7 @@
       "solution": "use std::io;\n\n#[derive(Clone, Copy, PartialEq, Debug)]\nenum Room {\n    Hall,\n    Lab,\n    Garden,\n}\n\nfn go(room: Room, word: &str) -> Room {\n    match (room, word) {\n        (Room::Hall, \"north\") => Room::Lab,\n        (Room::Lab, \"south\") => Room::Hall,\n        (Room::Hall, \"east\") => Room::Garden,\n        (Room::Garden, \"west\") => Room::Hall,\n        _ => room,\n    }\n}\n\nfn describe(room: Room) -> &'static str {\n    match room {\n        Room::Hall => \"A dusty hall. Doors lead north and east.\",\n        Room::Lab => \"A lab full of blinking robots. The door is south.\",\n        Room::Garden => \"A sunny garden with a locked gate. The hall is west.\",\n    }\n}\n\nfn main() {\n    let mut room = Room::Hall;\n    loop {\n        println!(\"{}\", describe(room));\n        let mut word = String::new();\n        io::stdin().read_line(&mut word).unwrap();\n        let word = word.trim();\n        if word == \"quit\" {\n            break;\n        }\n        room = go(room, word);\n    }\n}",
       "hints": [
        "`fn describe(room: Room) -> &'static str { match room { Room::Hall => \"A dusty hall.\", ... } }`",
-       "In `main`, use a `loop`. You know the four steps for reading a line from the Input topic. `break` when the word is `\"quit\"`."
+       "In `main`, use a `loop`. You know the four steps for reading a line from the Input topic. Make the new String **inside** the loop. `break` when the word is `\"quit\"`."
       ],
       "code": "#[derive(Clone, Copy, PartialEq, Debug)]\nenum Room {\n    Hall,\n    Lab,\n    Garden,\n}\n\nfn go(room: Room, word: &str) -> Room {\n    match (room, word) {\n        (Room::Hall, \"north\") => Room::Lab,\n        (Room::Lab, \"south\") => Room::Hall,\n        (Room::Hall, \"east\") => Room::Garden,\n        (Room::Garden, \"west\") => Room::Hall,\n        _ => room,\n    }\n}\n\nfn main() {\n    let mut room = Room::Hall;\n    for word in [\"north\", \"south\", \"east\", \"east\"] {\n        room = go(room, word);\n        println!(\"{word}: {:?}\", room);\n    }\n}\n"
      },

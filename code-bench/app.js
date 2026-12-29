@@ -1,13 +1,13 @@
 {
 const $ = (q, r = document) => r.querySelector(q), app = $('#app');
-const packs = window.PACKS, KEY = 'bench.v1';
+const packs = window.PACKS, BUILD = window.BUILD, KEY = 'bench.v1';
 
 /* ---------- saved on this device ---------- */
 let db, stored = null;  // stored: the text this tab last read or wrote
 try { stored = localStorage.getItem(KEY); db = JSON.parse(stored); } catch {}
 db ??= {people: [], now: null, open: false};
 let saveTimer;
-const write = () => { clearTimeout(saveTimer); saveTimer = 0; try { const text = JSON.stringify(db); localStorage.setItem(KEY, text); stored = text; } catch {} };
+const write = () => { clearTimeout(saveTimer); saveTimer = 0; try { if (document.hidden && localStorage.getItem(KEY) !== stored) return; /* another tab has newer work */ const text = JSON.stringify(db); localStorage.setItem(KEY, text); stored = text; } catch {} };
 const flushSave = () => { if (saveTimer) write(); };  // a tab with nothing new must not put its old copy over another tab's work
 const save = () => { saveTimer ||= setTimeout(write, 300); };
 // Another tab saved something while this one was away: start again from what it saved
@@ -42,6 +42,17 @@ const engine = id => {
 };
 // Optional packs: 'saved', 'none', 'getting' or 'failed'
 const got = {}, needsOf = p => [p.id, ...(p.needs || [])].filter(id => packOf(id)?.optional);
+// A button that deletes asks first: it turns red, names what goes, and has Cancel beside it. Any other tap, or waiting, calls it off.
+let calm = () => {};
+document.addEventListener('click', e => { if (!e.target.closest('.sure')) calm(); }, true);
+function sure(b, words, act) {
+  if (b.classList.contains('sure')) { if (Date.now() - b.dataset.at > 500) { calm(); act(); } return; }
+  calm();
+  const was = b.textContent, no = document.createElement('button'); b.textContent = words; b.classList.add('sure'); b.dataset.at = Date.now();
+  no.className = 'quiet'; no.type = 'button'; no.textContent = 'Cancel'; b.after(no);
+  const timer = setTimeout(() => calm(), 5000);
+  calm = () => { clearTimeout(timer); no.remove(); b.classList.remove('sure'); b.textContent = was; calm = () => {}; };
+}
 const missing = p => needsOf(p).length > 0 && off.s !== 'na' && !!navigator.serviceWorker?.controller && got[p.id]?.s !== 'saved';
 const getBox = p => { const g = got[p.id] || {}, mb = Math.max(1, Math.round(p.bytes / 1e6));
   return g.s === 'saved' ? `<p><b>${esc(p.name)} works offline.</b></p><button class="quiet" data-drop="${p.id}">Remove it to save ${mb} MB</button>`
@@ -51,9 +62,9 @@ const showGot = () => { document.querySelectorAll('.getbox').forEach(b => { b.in
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-get]'), d = e.target.closest('[data-drop]'), send = m => navigator.serviceWorker.controller?.postMessage(m);
   if (g) { const p = packOf(g.dataset.get); got[p.id] = {s: 'getting', part: 0}; showGot(); send({get: p.id, needs: needsOf(p)}); }
-  if (d) { if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = 'Tap again to remove. Programs and progress stay.'; return; }
+  if (d) sure(d, 'Remove the download. Programs and progress stay', () => {
     const p = packOf(d.dataset.drop); engines[p.id]?.close(); delete engines[p.id];
-    const used = new Set(packs.filter(x => x !== p && x.id !== p.id && !(p.needs || []).includes(x.id) && got[x.id]?.s === 'saved').flatMap(needsOf)); send({drop: needsOf(p).filter(id => !used.has(id))}); }
+    const used = new Set(packs.filter(x => x !== p && x.id !== p.id && !(p.needs || []).includes(x.id) && got[x.id]?.s === 'saved').flatMap(needsOf)); send({drop: needsOf(p).filter(id => !used.has(id))}); });
 });
 const topicsOf = areas => areas.flatMap(a => a.topics.map(t => ({...t, area: a.id})));
 const lessonId = (t, f) => `${t.id}-${f}`;
@@ -64,24 +75,49 @@ function resume(p, t) {
     const next = flow.slice(i).find(y => typeof y === 'number');
     return !next || !p.done[t.steps[next - 1].id];
   });
-  return finished(p, t) || !need.length ? flow[0] : need[0];
+  return need.length ? need[0] : flow[0];
 }
 const finished = (p, t) => p.known[t.id] || p.done[t.steps.at(-1).id] || t.steps.every(s => p.done[s.id]);
+
+// 'done' means every piece. 'final' means only the last challenge and maybe some others. 'known' means marked as known.
+const count = (p, t) => t.steps.filter(s => p.done[s.id]).length;
+const status = (p, t) => count(p, t) === t.steps.length ? 'done' : p.done[t.steps.at(-1).id] ? 'final' : p.known[t.id] ? 'known' : count(p, t) ? 'part' : 'new';
+const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+function tally(p, a) {
+  const n = {done: 0, final: 0, known: 0, part: 0, new: 0}; a.topics.forEach(t => n[status(p, t)]++);
+  const all = a.topics.length, cleared = n.done + n.final + n.known === all;
+  const text = n.done === all ? `All ${all} done` : n.new === all ? `${many(all, 'topic')}, not started`
+    : [n.done && `${n.done} done`, n.final && `${many(n.final, 'final challenge')} passed`, n.known && `${n.known} known`, n.part && `${n.part} started`].filter(Boolean).join(', ') + (cleared ? '' : ` of ${all}`);
+  const sum = all - n.new - n.part, brief = n.done === all || n.new === all ? text : sum ? `${cleared ? 'All' : sum + ' of'} ${all} cleared` : 'Started';
+  return {...n, all, cleared, text, brief};
+}
+
+/* ---------- what's new, told once to each learner ---------- */
+function whatsNew(pack, all) {
+  const m = me(), ids = all.map(t => t.id), begun = Object.values(m.langs || {}).some(l => Object.keys(l.done).length || Object.keys(l.known).length);
+  if (!m.seen) m.seen = {build: BUILD.id, topics: {}, fresh: {}, note: begun ? {why: 'update'} : null};
+  const s = m.seen, had = s.topics[pack.id], add = had ? ids.filter(x => !had.includes(x)) : [];
+  if (add.length) { s.fresh[pack.id] = [...(s.fresh[pack.id] || []), ...add]; s.note = {why: 'topics', lang: pack.id, ids: add}; }
+  else if (s.build !== BUILD.id) s.note ??= {why: 'update'};
+  s.build = BUILD.id; s.topics[pack.id] = ids; save();
+  return s;
+}
 
 /* ---------- offline ---------- */
 let off = {s: 'none'};
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const ipad = /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const offText = () => off.s === 'saved' ? 'Works offline' : off.s === 'saving' ? `Saving for offline ${Math.floor(off.part * 100)}%` : off.s === 'update' ? 'New version ready. Tap to update' : off.s === 'na' ? 'Online only here' : off.s === 'none' ? 'Checking offline copy' : 'Not saved for offline. Tap to retry';
-const showOff = o => { off = {...off, ...o}; document.querySelectorAll('.off').forEach(e => { e.textContent = offText(); e.dataset.s = off.s; }); };
+const offText = () => off.s === 'saved' ? 'Works offline' : off.s === 'saving' ? `Saving for offline ${Math.floor(off.part * 100)}%` : off.s === 'new' ? 'Getting a new version' : off.s === 'update' ? 'New version ready. Tap to update' : off.s === 'na' ? 'Online only here' : off.s === 'none' ? 'Checking offline copy' : 'Not saved for offline. Tap to retry';
+const showOff = o => { off = {...off, ...o}; document.querySelectorAll('.off').forEach(e => { e.textContent = offText(); e.dataset.s = off.s; }); document.querySelectorAll('.upd').forEach(e => { e.hidden = off.s !== 'update'; }); document.querySelectorAll('.news').forEach(e => { e.hidden = off.s === 'update'; }); };
+const updateBox = (tag, cls) => `<${tag} class="upd ${cls}"${off.s === 'update' ? '' : ' hidden'}><span><b>New lessons and fixes are ready.</b> Your work is safe.</span> <button class="big" data-update>Update now</button></${tag}>`;
 if ('serviceWorker' in navigator) {
   const sw = navigator.serviceWorker; let had = !!sw.controller;
   sw.addEventListener('message', ({data}) => {
     if (data.t === 'packs') { for (const p of packs) if (needsOf(p).length) { const ok = needsOf(p).every(id => data.saved.includes(id)); if (ok) got[p.id] = {s: 'saved'}; else if (got[p.id]?.s !== 'getting') got[p.id] = {s: 'none'}; } showGot(); }
     if (data.t === 'pack') { got[data.id] = data.failed ? {s: 'failed'} : {s: 'getting', part: data.part}; showGot(); }
-    if (data.t === 'saving' && off.s !== 'failed' && off.s !== 'saved' && off.s !== 'update') showOff({s: 'saving', part: data.part});
-    if (data.t === 'saved' && off.s !== 'update') showOff({s: 'saved'});
-    if (data.t === 'unsaved' && off.s !== 'update') showOff({s: 'failed'});
+    if (data.t === 'saving' && off.s !== 'failed' && off.s !== 'saved' && off.s !== 'update' && off.s !== 'new') showOff({s: 'saving', part: data.part});
+    if (data.t === 'saved' && off.s !== 'update' && off.s !== 'new') showOff({s: 'saved'});
+    if (data.t === 'unsaved' && off.s !== 'update' && off.s !== 'new') showOff({s: 'failed'});
   });
   sw.addEventListener('controllerchange', () => { if (had) { flushSave(); location.reload(); } had = true; });
   let seenReg;
@@ -104,7 +140,7 @@ if ('serviceWorker' in navigator) {
       if (reg.waiting && reg.active && Date.now() - away > 60e3 && !document.querySelector('.stop:not([hidden]),.ask:not([hidden])')) reg.waiting.postMessage('update'); else look();
     });
     addEventListener('online', look); setInterval(look, 30 * 60e3);
-    reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); if (w.state === 'redundant' && !reg.active) showOff({s: 'failed'}); }); });
+    reg.addEventListener('updatefound', () => { const w = reg.installing; if (reg.active) showOff({s: 'new'}); w.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); if (w.state === 'redundant' && off.s !== 'update') { showOff({s: reg.active ? 'none' : 'failed'}); reg.active?.postMessage('check'); } }); });
   }).catch(() => {
     if (tried++ || !navigator.onLine) return showOff({s: 'failed'});
     showOff({s: 'na'}); document.querySelector('.tip')?.remove();
@@ -113,10 +149,10 @@ if ('serviceWorker' in navigator) {
   navigator.storage?.persist?.().catch(() => {});
 }
 else off.s = 'na';
-document.addEventListener('click', e => { if (!e.target.closest('.off')) return; if (off.s === 'update') off.reg.waiting.postMessage('update'); if (off.s === 'failed') { showOff({s: 'saving', part: 0}); off.retry(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.off,[data-update]')) return; if (off.s === 'update') off.reg.waiting.postMessage('update'); if (off.s === 'failed') { showOff({s: 'saving', part: 0}); off.retry(); } });
 
 /* ---------- moving around ---------- */
-let leave = [];
+let leave = [], homeAt = null;
 const go = h => { if (location.hash === h) route(); else location.hash = h; };
 addEventListener('hashchange', route);
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
@@ -146,7 +182,9 @@ async function route() {
       const at = c || String(resume(prog(pack.id), t)), l = /^L(\d+)$/.exec(at);
       l && t.learn?.[l[1] - 1] ? lesson(pack, areas, t, at) : work(pack, areas, t, Math.max(0, Math.min(t.steps.length - 1, (at | 0) - 1 || 0)));
     } }
-  scrollTo(0, 0);
+  const y = !b && homeAt?.[0] === pack.id && homeAt[2] ? homeAt[1] : 0; // back from a topic: the same place on the map
+  if (!b) homeAt = null; else if (homeAt) homeAt[2] = true;
+  scrollTo(0, y);
 }
 
 /* ---------- password and learners ---------- */
@@ -163,18 +201,17 @@ function gate() {
 }
 function people(first) {
   document.body.className = 'blue';
-  const count = p => Object.values(p.langs || {}).reduce((n, l) => n + Object.keys(l.done).filter(k => !/-L\d+$/.test(k)).length, 0);
+  const pieces = p => Object.values(p.langs || {}).reduce((n, l) => n + Object.keys(l.done).filter(k => !/-L\d+$/.test(k)).length, 0);
   app.innerHTML = `<section class="door wide">${ROBOT}<h1>Who's coding?</h1>
-    <div class="who">${db.people.map(p => `<div><button class="big" data-p="${p.id}">${esc(p.name)}<small>${count(p)} steps done</small></button><button class="quiet" data-x="${p.id}">Remove</button></div>`).join('')}</div>
+    <div class="who">${db.people.map(p => `<div><button class="big" data-p="${p.id}">${esc(p.name)}<small>${many(pieces(p), 'piece')} done</small></button><button class="quiet" data-x="${p.id}">Remove</button></div>`).join('')}</div>
     <form><label for="nm">${db.people.length ? 'Add someone' : 'Your name'}</label><div class="row"><input id="nm" maxlength="20" autocomplete="off" autocorrect="off"><button class="big">Add</button></div></form>
-    <p class="fine">Names and progress stay on this device.</p>${first ? '' : '<button class="quiet" data-go="#/">Back</button>'}</section>`;
+    <p class="fine">Names and progress stay on this device.</p><p class="fine">Version: ${new Date(BUILD.at).toLocaleString([], {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'})}</p>${first ? '' : '<button class="quiet" data-go="#/">Back</button>'}</section>`;
   const pick = id => { db.now = id; write(); go('#/'); };
   $('form').onsubmit = e => { e.preventDefault(); const name = $('#nm').value.trim(); if (!name) return $('#nm').focus(); const id = Date.now().toString(36); db.people.push({id, name, langs: {}}); pick(id); };
   app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => pick(b.dataset.p));
-  app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => {
-    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete their progress'; return; }
+  app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { const x = db.people.find(p => p.id === b.dataset.x); sure(b, `Delete ${x.name} and ${many(pieces(x), 'piece')}`, () => {
     db.people = db.people.filter(p => p.id !== b.dataset.x); if (db.now === b.dataset.x) db.now = null; write(); route();
-  });
+  }); });
 }
 
 /* ---------- one idea: words, a program to step through, and what to remember ---------- */
@@ -208,7 +245,8 @@ function learn(pack, topics, topicId, n = 0) {
     d.innerHTML = `<header><h1>Look it up</h1><button class="quiet" data-x>Close</button></header><div class="body"><input id="find" type="search" placeholder="Search, like loop or list" aria-label="Search ideas" autocapitalize="off" autocorrect="off" autocomplete="off"><div class="found"></div></div>`;
     const list = q => { const w = q.toLowerCase().split(/\s+/).filter(Boolean);
       const hit = having.map(t => [t, t.learn.map((x, i) => [x, i]).filter(([x]) => { const hay = [t.title, t.glyph, t.blurb, x.title, x.text, x.walk, x.short].join(' ').toLowerCase(); return w.every(k => hay.includes(k)); })]).filter(([, l]) => l.length);
-      $('.found', d).innerHTML = hit.map(([t, l]) => `<h2>${esc(t.title)}</h2><div class="ideas">${l.map(([x, i]) => `<button class="quiet" data-t="${t.id}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div>`).join('') || '<p>Nothing found. Try a shorter word.</p>';
+      $('.found', d).innerHTML = hit.map(([t, l]) => `<h2>${esc(t.title)}</h2><div class="ideas">${l.map(([x, i]) => `<button class="quiet" data-t="${t.id}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div>`).join('') || '<p>Nothing here about that yet. Try another word, or see every idea.</p><button class="quiet" id="every">See every idea</button>';
+      if ($('#every', d)) $('#every', d).onclick = () => { $('#find', d).value = ''; list(''); };
       d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { topicId = b.dataset.t; n = +b.dataset.i; drawIdea(); }); };
     list(''); $('#find', d).oninput = e => list(e.target.value); close();
   };
@@ -238,25 +276,44 @@ const DEMO = {map: '#########\n#>...*..#\n#.##.##.#\n#....*.G#\n#########', ev: 
 function home(pack, areas) {
   const p = prog(pack.id), all = topicsOf(areas), left = all.filter(t => !finished(p, t));
   const last = all.find(t => t.id === p.last), next = last && !finished(p, last) ? last : left.find(t => !last || all.indexOf(t) > all.indexOf(last)) || left[0];
-  const at = next ? Math.max(0, next.steps.findIndex(s => !p.done[s.id])) : 0;
   const fresh = !Object.keys(p.done).length && !Object.keys(p.known).length;
-  const tested = all.some(t => t.quick);
+  const tested = all.some(t => t.quick), sums = areas.map(a => tally(p, a)), areaOf = t => areas.find(a => a.id === t.area);
+  const seen = whatsNew(pack, all), fresh1 = seen.fresh[pack.id] || [], note = seen.note, isNew = t => fresh1.includes(t.id) && status(p, t) === 'new';
+  const again = all.find(t => status(p, t) !== 'done'), other = packs.find(l => l !== pack && !Object.keys(me().langs?.[l.id]?.done || {}).length);
+  const idea1 = ['a number game that gets harder every round', 'a quiz about something your family argues over', 'a robot that finds its own way home', 'a drawing made of a hundred tiny shapes'][new Date().getDate() % 4];
+  const toTry = areas.find((a, i) => sums[i].new === sums[i].all && a.id !== 'projects');
+  const noteBox = () => {
+    if (!note || (note.lang ? note.lang !== pack.id : fresh)) return '';
+    const got = note.why === 'topics' ? all.filter(t => note.ids.includes(t.id)) : [], a = got.length ? areaOf(got[0]) : toTry;
+    return `<aside class="tip news"${off.s === 'update' ? ' hidden' : ''}><span><b>${got.length ? `New: ${many(got.length, 'topic')}.` : 'Code Bench has been updated.'}</b> ${got.length ? esc(got.slice(0, 4).map(t => t.title).join(', ')) + (got.length > 4 ? ' and more.' : '.') : a ? `Have you seen ${esc(a.title)}? You haven't started it yet.` : 'Your work is all here.'}</span>
+      ${a ? `<button class="big" data-area="${a.id}">Show me</button>` : ''}<button class="quiet" id="gotit">Got it</button></aside>`;
+  };
   app.innerHTML = `<header class="hero"><nav><button class="name" data-go="#/people">${esc(me().name)}<span>Switch</span></button>
       ${packs.length > 1 ? `<div class="langs" role="group" aria-label="Language">${packs.map(l => `<button data-go="#/${l.id}" aria-pressed="${l === pack}">${esc(l.name)}</button>`).join('')}</div>` : ''}
       <button class="off" data-s="${off.s}">${offText()}</button></nav>
-    <div class="top"><div><h1>${fresh ? `Pick a piece of ${esc(pack.name)}` : next ? `Next up: ${esc(next.title)}` : 'You finished everything'}</h1>
-      <p>${fresh ? 'Each idea is shown first, then you try it. Every topic is open, so start where you like.' : next ? esc(next.blurb) : 'Try the playground and build something of your own.'}</p>
-      <div class="row">${fresh && tested ? `<button class="big" data-go="#/${pack.id}/${next.id}">Start with lesson 1</button><button class="big ghost" data-go="#/${pack.id}/quick">I know some already</button><button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}`
-        : `${next ? `<button class="big" data-go="#/${pack.id}/${next.id}">${p.last === next.id ? 'Carry on' : 'Start'}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}/play">Playground</button>${all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : ''}${tested ? `<button class="big ghost" data-go="#/${pack.id}/quick">Quick check</button>` : ''}`}</div></div>
-      <canvas id="demo" aria-hidden="true"></canvas></div></header>
+    <div class="top"><div><h1>${fresh ? `Pick a piece of ${esc(pack.name)}` : next ? `Next up: ${esc(next.title)}` : `You've ${sums.every(x => x.done === x.all) ? 'finished' : 'cleared'} every ${esc(pack.name)} topic`}</h1>
+      <p>${fresh ? 'Each idea is shown first, then you try it. Every topic is open, so start where you like.' : next ? `<b>${esc(areaOf(next).title)}:</b> ${esc(next.blurb)}` : `Now build something of your own. One idea: ${idea1}.`}</p>
+      <div class="row">${(() => {
+        const btn = (words, to, main) => `<button class="big${main ? '' : ' ghost'}" data-go="#/${to}">${words}</button>`, look = all.some(t => t.learn) ? '<button class="big ghost" id="look">Look it up</button>' : '';
+        if (!next) return btn('Build it in the Playground', pack.id + '/play', 1) + (again ? btn(`Try what you skipped: ${esc(again.title)}`, `${pack.id}/${again.id}`) : '') + (other ? btn(`Start ${esc(other.name)}`, other.id) : '') + look;
+        if (fresh && tested) return btn('Start at the beginning', `${pack.id}/${next.id}`, 1) + btn('I know some already', pack.id + '/quick') + btn('Playground', pack.id + '/play') + look;
+        return btn(count(p, next) ? 'Carry on' : 'Start', `${pack.id}/${next.id}`, 1) + btn('Playground', pack.id + '/play') + look + (tested && all.some(t => t.quick && !finished(p, t)) ? btn('Quick check', pack.id + '/quick') : '');
+      })()}</div></div>
+      <canvas id="demo" aria-hidden="true"></canvas></div>
+    <nav class="jump" aria-label="Areas">${areas.map((a, n) => `<button class="c${n % 6}${sums[n].done === sums[n].all ? ' all' : ''}" data-area="${a.id}"><b>${esc(a.title)}</b><span>${sums[n].done === sums[n].all ? '✓ ' : ''}${sums[n].brief}</span></button>`).join('')}</nav></header>
+    ${updateBox('aside', 'tip')}${noteBox()}
     ${ipad && !standalone && off.s !== 'na' ? `<aside class="tip"><b>Put it on your Home Screen to use it offline.</b> Tap Share, then Add to Home Screen. Open it from the new icon once while you're online, and wait for "Works offline".</aside>` : ''}
     ${pack.review ? `<aside class="tip"><b>${esc(pack.name)} is new and still being checked.</b> Some lessons will change. If something seems wrong, it may not be you.</aside>` : ''}
     ${needsOf(pack).length && off.s !== 'na' ? `<aside class="tip getbox" data-id="${pack.id}">${getBox(pack)}</aside>` : ''}
-    ${areas.map((a, n) => `<section class="area c${n % 6}"><h2>${esc(a.title)}</h2><p>${esc(a.blurb)}</p><div class="tiles">${a.topics.map(t => {
-      const k = t.steps.filter(s => p.done[s.id]).length, d = finished(p, t);
-      return `<button class="tile${d ? ' done' : ''}" data-go="#/${pack.id}/${t.id}"><code>${esc(t.glyph)}</code><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span>
-        <em>${d ? (p.known[t.id] && !k ? 'Known already' : 'Done') : k ? `${k} of ${t.steps.length} done` : `${t.steps.length} pieces`}</em></button>`; }).join('')}</div></section>`).join('')}`;
+    ${areas.map((a, n) => `<section class="area c${n % 6}" id="area-${a.id}"><div class="areahead"><h2>${esc(a.title)}</h2><b>${sums[n].text}</b></div><p>${esc(a.blurb)}</p><div class="tiles">${a.topics.map(t => {
+      const k = count(p, t), n = t.steps.length, st = status(p, t);
+      return `<button class="tile ${st}" data-go="#/${pack.id}/${t.id}"><code>${esc(t.glyph)}</code><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span>
+        <em>${isNew(t) ? '<mark>New</mark> ' : ''}${{done: '✓ Done', final: `✓ Final challenge passed. ${many(n - k, 'piece')} left to try`, known: 'Known already', part: `${k} of ${n} done`, new: many(n, 'piece')}[st]}</em></button>`; }).join('')}</div></section>`).join('')}`;
   if ($('#look')) $('#look').onclick = () => learn(pack, all);
+  app.querySelectorAll('[data-area]').forEach(b => b.onclick = () => $(`#area-${b.dataset.area}`).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+  if ($('.news')) $('.news').onclick = e => { if (e.target.closest('button')) { seen.note = null; save(); $('.news').remove(); } };
+  $('.langs [aria-pressed=true]')?.scrollIntoView({block: 'nearest', inline: 'center'});
+  leave.push(() => { homeAt = [pack.id, scrollY, false]; });
   const st = new Stage($('#demo'), {bare: true}); st.map(DEMO.map); st.play(DEMO.ev);
   leave.push(() => st.close());
 }
@@ -267,9 +324,10 @@ function quick(pack, areas) {
   const ask = () => {
     if (i >= qs.length) {
       const miss = qs.filter(t => !finished(p, t)), rest = topicsOf(areas).filter(t => !finished(p, t))[0];
-      const start = miss[0] || rest;
+      const start = miss[0] || rest, checked = areas.filter(a => a.topics.some(t => t.quick));
+      const ahead = areas.filter(a => !checked.includes(a) && a.topics.some(t => !finished(p, t))).map(a => ({title: a.title, to: a.topics.find(t => !finished(p, t)).id, before: checked.map(a => esc(a.title)).join(' and ')}));
       app.innerHTML = `<section class="card"><h1>${got.length} of ${qs.length} right</h1><p>${got.length ? `Marked as known: ${got.map(t => esc(t.title)).join(', ')}. You can still open them any time.` : 'No problem. That tells you where to begin.'}</p>
-        ${start ? `<p>Good place to start: <b>${esc(start.title)}</b></p><div class="row"><button class="big" data-go="#/${pack.id}/${start.id}">Start ${esc(start.title)}</button>` : '<div class="row">'}<button class="big ghost" data-go="#/${pack.id}">See all topics</button></div></section>`;
+        ${!miss.length && ahead.length ? `<p>You know ${ahead[0].before}. Where next?</p><div class="row">${ahead.map((a, i) => `<button class="big${i ? ' ghost' : ''}" data-go="#/${pack.id}/${a.to}">${esc(a.title)}</button>`).join('')}` : start ? `<p>Good place to start: <b>${esc(start.title)}</b></p><div class="row"><button class="big" data-go="#/${pack.id}/${start.id}">Start ${esc(start.title)}</button>` : '<div class="row">'}<button class="big ghost" data-go="#/${pack.id}">See all topics</button></div></section>`;
       return;
     }
     const t = qs[i], q = t.quick;
@@ -278,8 +336,8 @@ function quick(pack, areas) {
     app.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
       const ok = +b.dataset.n === q.answer;
       app.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (+x.dataset.n === q.answer) x.className = 'yes'; });
-      if (ok) { got.push(t); p.known[t.id] = 1; save(); } else b.className = 'no';
-      $('.after').innerHTML = `<p><b>${ok ? 'Right.' : 'Not this time.'}</b> ${inline(q.why)}</p><button class="big">Next</button>`;
+      if (ok) { got.push(t); p.known[t.id] = 1; save(); } else if (b.dataset.n !== '-1') b.className = 'no';
+      $('.after').innerHTML = `<p><b>${ok ? 'Right.' : b.dataset.n === '-1' ? "Good to know. Here's how it works:" : 'Not this time.'}</b> ${inline(q.why)}</p><button class="big">Next</button>`;
       $('.after button').onclick = () => { i++; ask(); }; $('.after button').focus({preventScroll: true}); $('.after').scrollIntoView({block: 'nearest'});
     });
   };
@@ -367,16 +425,23 @@ function work(pack, areas, t, n) {
   document.body.className = 'fixed'; fit();
   const p = prog(pack.id), s = t.steps[n], next = t.flow[t.flow.indexOf(n + 1) + 1], nextLesson = typeof next === 'string' && t.learn[next.slice(1) - 1], base = `#/${pack.id}/${t.id}/`, final = n === t.steps.length - 1;
   p.last = t.id; save();
-  const all = topicsOf(areas), after = all.slice(all.findIndex(x => x.id === t.id) + 1).find(x => !finished(p, x)) || all.find(x => x.id !== t.id && !finished(p, x));
+  const area = areas.find(a => a.id === t.area), all = topicsOf(areas), after = all.slice(all.findIndex(x => x.id === t.id) + 1).find(x => !finished(p, x)) || all.find(x => x.id !== t.id && !finished(p, x));
   app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>${esc(t.title)}</b>
       ${rail(p, t, base, n + 1)}</header>
     <div class="panes"><article class="read">${t.learn ? `<button class="learnbtn" id="learn">Remind me how this works</button>` : ''}<h1>${esc(s.title)}</h1>${prose(s.text)}<div class="map"></div><div class="help"></div>
-      ${!final && !finished(p, t) && areas.find(a => a.id === t.area).id !== 'projects' ? `<div class="skipbox"><p>Know this already?</p><button class="quiet" data-go="${base}${t.steps.length}">Jump to the final challenge</button><button class="quiet" id="known">Mark topic as known</button></div>` : ''}</article>
+      ${!final && !finished(p, t) && area.id !== 'projects' ? `<div class="skipbox"><p>Know this already?</p><button class="quiet" data-go="${base}${t.steps.length}">Jump to the final challenge</button><button class="quiet" id="known">Mark topic as known</button></div>` : ''}</article>
     <section class="do"></section></div></div>`;
   if ($('#learn')) $('#learn').onclick = () => { const before = t.flow.slice(0, t.flow.indexOf(n + 1)).filter(f => typeof f === 'string'); learn(pack, all, t.id, Math.max(0, before.length - 1)); };
   if ($('#known')) $('#known').onclick = () => { p.known[t.id] = 1; save(); go(`#/${pack.id}`); };
   const box = $('.do');
-  const nextUp = () => final ? `<b>${esc(t.title)} is finished.</b><div class="row">${after ? `<button class="big" data-go="#/${pack.id}/${after.id}">Next: ${esc(after.title)}</button>` : ''}<button class="big ghost" data-go="#/${pack.id}">All topics</button></div>` : `<div class="row"><button class="big" data-go="${base}${next}">${nextLesson ? `Next lesson: ${esc(nextLesson.title)}` : 'Next piece'}</button></div>`;
+  const nextUp = () => {
+    if (!final) return `<div class="row"><button class="big" data-go="${base}${next}">${nextLesson ? `Next lesson: ${esc(nextLesson.title)}` : 'Next piece'}</button></div>`;
+    const left = t.steps.length - count(p, t), sum = tally(p, area), to = after && areas.find(a => a.id === after.area), moving = to && to !== area;
+    return `<b>${left ? `You passed the final challenge of ${esc(t.title)}.` : `${esc(t.title)} is finished.`}</b>${left ? `<p>${many(left, 'piece')} left to try, if you want more practice.</p>` : ''}
+      ${sum.cleared ? `<p><b>You've ${sum.done === sum.all ? 'finished' : 'cleared'} ${esc(area.title)}.</b>${after ? '' : ` That was the last open topic in ${esc(pack.name)}.`}</p>` : ''}
+      ${moving ? `<p>Next area: <b>${esc(to.title)}</b>. ${esc(to.blurb)}</p>` : ''}
+      <div class="row">${after ? `<button class="big" data-go="#/${pack.id}/${after.id}">${moving ? 'Start' : 'Next:'} ${esc(after.title)}</button>` : `<button class="big" data-go="#/${pack.id}">See what to do next</button>`}${left ? `<button class="big ghost" data-go="#/${pack.id}/${t.id}">Pieces I skipped</button>` : ''}${after ? `<button class="big ghost" data-go="#/${pack.id}">All topics</button>` : ''}</div>${updateBox('div', 'updline')}`;
+  };
   const pass = (v, msg) => { p.done[s.id] = 1; save(); $('.bar [aria-current]').classList.add('ok'); v.innerHTML += `<div class="good"><b>${msg}</b>${nextUp()}</div>`; };
 
   if (s.kind === 'predict') {
@@ -413,7 +478,9 @@ function work(pack, areas, t, n) {
     box.innerHTML = '<div class="scroll"><p class="lead">Tap lines to add them. Tap again to take them out.</p><div class="build" aria-label="Your program"></div><div class="pool" aria-label="Lines to use"></div><div class="benchbox"></div></div>';
     const b = bench(pack, $('.benchbox'), {world: s.world, stageAt: s.world && $('.map'), getCode: () => mine.map(x => x.l).join('\n') + '\n', onresult: (res, v) => {
       if (!res.error && !s.check) { res.checked = true; const same = mine.map(x => x.l).join('\n') === right.join('\n'); if (!same) res.fail = "It runs, but it's not right yet. Read it from the top as if you were the computer."; }
-      onresult(res, v);
+      onresult(res, v); const says = $('.bad p', v); // these lines can't be edited, so don't tell anyone to press Tab
+      if (res.error && says) says.textContent = says.textContent.replace('needs to be pushed in with Tab.', 'should be one that is pushed in.').replace('This line has extra spaces at the start. Take them away.', "This line is pushed in, but the line before it doesn't end with a colon.");
+      if (res.error) $('.bad p', v)?.insertAdjacentHTML('beforebegin', '<p>Try a different line there.</p>');
     }, check: s.check});
     const draw = () => {
       const line = x => `<button data-id="${x.id}"><pre class="code still">${paint(x.l, pack)}</pre></button>`;
@@ -439,18 +506,19 @@ function playground(pack) {
   const p = prog(pack.id), kinds = pack.playground;
   const add = (name, code) => { const f = {id: Date.now().toString(36), name, code}; p.files.unshift(f); save(); return f; };
   let f = p.files.find(x => x.id === p.file) || p.files[0] || add('My first program', Object.values(kinds)[0]);
-  const draw = () => {
+  const draw = gone => {
     leave.forEach(x => x()); leave = []; p.file = f.id; save();
     app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>Playground</b></header><div class="panes"><aside class="read files"><h1>My programs</h1>
       <div class="new">${Object.keys(kinds).map(k => `<button class="quiet" data-new="${esc(k)}">New: ${esc(k)}</button>`).join('')}</div>
       <ul>${p.files.map(x => `<li><button data-f="${x.id}" ${x === f ? 'aria-current="true"' : ''}>${esc(x.name)}</button></li>`).join('')}</ul></aside>
-      <section class="do"><div class="scroll"><div class="row filebar"><input id="fname" value="${esc(f.name)}" maxlength="40" aria-label="Program name"><button class="quiet" id="share">Share</button><button class="quiet" id="del">Delete</button></div><div class="edbox"></div><div class="benchbox"></div></div></section></div></div>`;
+      <section class="do"><div class="scroll">${gone ? `<div class="undo"><span>Deleted ${esc(gone[0].name)}.</span><button class="quiet" id="undo">Undo</button></div>` : ''}<div class="row filebar"><input id="fname" value="${esc(f.name)}" maxlength="40" aria-label="Program name"><button class="quiet" id="share">Share</button><button class="quiet" id="del">Delete</button></div><div class="edbox"></div><div class="benchbox"></div></div></section></div></div>`;
     const ed = makeEditor($('.edbox'), pack, f.code, v => { f.code = v; save(); });
     ed.onrun = bench(pack, $('.benchbox'), {getCode: ed.get, onresult() {}, ed}).run;
     $('#fname').oninput = e => { f.name = e.target.value || 'Untitled'; $(`[data-f="${f.id}"]`).textContent = f.name; save(); };
     app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { f = p.files.find(x => x.id === b.dataset.f); draw(); });
     app.querySelectorAll('[data-new]').forEach(b => b.onclick = () => { f = add(`${b.dataset.new} ${p.files.length + 1}`, kinds[b.dataset.new]); draw(); });
-    $('#del').onclick = e => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to delete'; return; } p.files = p.files.filter(x => x !== f); f = p.files[0] || add('My program', Object.values(kinds)[0]); draw(); };
+    $('#del').onclick = e => sure(e.target, 'Delete this program', () => { const was = [f, p.files.indexOf(f)]; p.files = p.files.filter(x => x !== f); f = p.files[0] || add('My program', Object.values(kinds)[0]); draw(was); });
+    if (gone) { $('#undo').onclick = () => { p.files.splice(gone[1], 0, gone[0]); f = gone[0]; draw(); }; const t = setTimeout(() => $('.undo')?.remove(), 12000); leave.push(() => clearTimeout(t)); }
     $('#share').onclick = async () => {
       const file = new File([f.code], (f.name.replace(/[^\w-]+/g, '_') || 'program') + '.' + pack.ext, {type: 'text/plain'});
       try { if (navigator.canShare?.({files: [file]})) return await navigator.share({files: [file]}); } catch (e) { if (e.name === 'AbortError') return; }

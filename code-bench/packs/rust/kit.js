@@ -159,7 +159,7 @@ class Run {
   }
   // Miri reports in regularly while a program runs, which is the one chance to stop a loop that never ends.
   alive() {
-    if (performance.now() - this.t0 - this.slept > MAX_MS) throw new StopRun(`That ran for ${MAX_MS / 1000} seconds, so I stopped it. Is there a loop that never ends, or a function that keeps calling itself? Rust is slower in this kit than on a real computer, so keep big loops small.`);
+    if (performance.now() - this.t0 - this.slept > MAX_MS) throw new StopRun(`That ran for ${MAX_MS / 1000} seconds, so I stopped it. Is there a loop that never ends, a function that keeps calling itself, or a lot of printing? Rust is slower in this kit than on a real computer, so keep big loops small.`);
     if (this.wasi?.inst?.exports.memory.buffer.byteLength > MAX_MEMORY) throw new StopRun(TOO_BIG);
   }
   stdin(size) {
@@ -296,9 +296,11 @@ function near(d) { // the compiler's own "a similar name exists"
 }
 const short = t => t.replace(/\b(?:std|alloc|core)::(?:string|vec|option|result|collections|fmt)::(?=[A-Z])/g, '');
 // The usual slips of someone who knows Python, found by looking at the line as well as at Rust's message.
+const OPEN = 'The value is still wrapped in a Result. Add .unwrap() to get it out, or use match to handle both cases.';
+const MIXED = 'One side is text and the other is a number. Turn the text into a number with .parse().unwrap().';
 const ROBOT = /^(forward|back|left|right|distance|colour|at_goal|on_bolt|pick_up|say)$/;
 const TYPES = {int: 'i32', integer: 'i32', float: 'f64', double: 'f64', str: 'String', string: 'String', boolean: 'bool', list: 'Vec<i32>', dict: 'HashMap'};
-function slip({d, m, code, label, a, now, before, all, sel}) {
+function slip({d, m, code, label, a, now, before, all, sel, line, at}) {
   const all2 = m + ' ' + label; let x;
   if (!code) {
     if (/unknown start of token: \\u\{20(1[89]|1[cd])\}/.test(m)) return 'These are curly quotes. Rust needs straight ones: " for text and \' for one letter. Delete them and use the quote key under the code.';
@@ -309,6 +311,14 @@ function slip({d, m, code, label, a, now, before, all, sel}) {
     if (/^\s*let\s+(mut\s+)?\d/.test(now)) return "A name can't start with a digit. Put a letter first.";
     if ((x = now.match(/^\s*let\s+(\w+)\s+mut\b/))) return `mut goes before the name: let mut ${x[1]}.`;
     if ((x = now.match(/^\s*let\s+(?:mut\s+)?(?!mut\b)(\w+)[ -]+(\w+)\s*[=:]/))) return `A name has to be one word. Join the parts with _, like ${x[1]}_${x[2]}.`;
+    if ((x = now.match(/^\s*let\s+(?:mut\s+)?(\w+)\s*([-+*\/])=/))) return `No let this time, because ${x[1]} is already there. Write ${x[1]} ${x[2]}= and the number.`;
+    if (/`self` parameter is only allowed/.test(m)) return 'A function with self belongs inside an impl block, like impl Robot { }. Check where its brackets end.';
+    if (/struct literal body without path/.test(m)) return "Put the struct's name in front of the { }, like Robot { battery: 100 }.";
+    if (/^\s*case\b/.test(now)) return 'Leave out the word case. An arm of a match is just what to look for, then =>.';
+    if (/^\s*else\s*=>/.test(now)) return 'In a match, "anything else" is written _ =>.';
+    if (/\}\s*;\s*else\b/.test(now) || /^\s*else\b/.test(now) && /^\s*\}\s*;\s*$/.test(before)) return "There can't be a semicolon between } and else.";
+    if (/^\s*else\b/.test(now) && /found keyword `else`/.test(m)) return 'else has to come straight after the } of its if.';
+    if ((x = now.match(/\((\w+)\s*=>/))) return `The input of a closure goes between bars: |${x[1]}| and then what to do.`;
     if (/unexpected `==`/.test(m) && /^\s*let\b/.test(now)) return 'One = stores a value. Two of them, ==, compare.';
     if (/^\s*mut\s+\w/.test(now)) return 'Start with let: let mut, then the name.';
     if (/\b(if|while)\b.*\bnot\b/.test(now)) return 'Rust writes not as !, like if !done. For a comparison, turn the sign round or put brackets after the !.';
@@ -343,13 +353,29 @@ function slip({d, m, code, label, a, now, before, all, sel}) {
     case 'E0428': case 'E0255': if (/^(robot|rand|turtle|kit)$/.test(a)) return `The name ${a} is already used by this kit. Names of types start with a capital letter, like ${a[0].toUpperCase() + a.slice(1)}.`; break;
     case 'E0061': if (/robot::(left|right)\(/.test(now)) return 'The robot always turns a quarter turn, so leave the brackets empty.';
       if ((x = m.match(/takes (\d+) arguments? but (\d+)/))) return `This needs ${x[1] === '0' ? 'nothing' : x[1] === '1' ? '1 value' : x[1] + ' values'} in the brackets, but it got ${x[2]}.`; break;
-    case 'E0368': if (/`&mut/.test(m)) return `This is a borrow. Put * in front to change the value it points to, like *${(sel || now.trim()).split(/\W/)[0] || 'n'} += 1.`; break;
+    case 'E0530': if (/tuple variant/.test(m)) return `This choice carries something. Give it a name in brackets, like ${sel || 'Some'}(n).`; break;
+    case 'E0368': if (/`(str|String|&str)`/.test(m)) return MIXED;
+      if (/`&mut/.test(m)) return `This is a borrow. Put * in front to change the value it points to, like *${(sel || now.trim()).split(/\W/)[0] || 'n'} += 1.`; break;
     case 'E0594': case 'E0596':
       if (/HashMap/.test(m)) return 'To set a value in a HashMap, use .insert(key, value).';
       if (/`self/.test(m) && /&` reference/.test(all2)) return "This method only borrowed self to look at. Write &mut self in its brackets if it changes something.";
       if (/&` reference/.test(all2)) return "This was lent with &, which is only for looking. To change it, lend it with &mut, in the function's brackets and in the call.";
       if ((x = tick(m).at(-1)) && /not declared as mutable/.test(m)) return `Write let mut ${x} where ${x} is made, so that it can change.`; break;
     case 'E0369': case 'E0277':
+      if (/is not an iterator/.test(m)) {
+        if (/^`&&/.test(m)) return 'This is a borrow already. Take away the & after in, like for n in list.';
+        if (/`&?(str|String)`/.test(m)) return 'To go through text letter by letter, write for c in text.chars().';
+        break;
+      }
+      if (/value of type `Vec<.*cannot be built/.test(m)) {
+        x = m.match(/elements of type `([^`]*)`/)?.[1] || '';
+        return x[0] === '&' ? 'The items are still borrowed here, so the type needs an & too' + (/\{/.test(x) ? ', like Vec<&i32>.' : `: Vec<${x}>.`) : /^\{/.test(x) || !x ? "The list's type doesn't fit what arrives on the belt." : `The belt carries ${x} here, so the list should be a Vec<${x}>.`;
+      }
+      if ((x = m.match(/trait bound `(\w+): (\w+)` is not satisfied/)) && new RegExp(`\\btrait\\s+${x[2]}\\b`).test(all)) return `${x[1]} doesn't keep the ${x[2]} promise yet. Write impl ${x[2]} for ${x[1]} { } with the promised methods in it.`;
+      if (/^`\(\)` doesn't implement/.test(m)) return /\.\w+\([^)]*\)\s*\)/.test(now) && !/\bself\b/.test(all) ? 'This gives nothing back, so there is nothing to print. Do it on its own line first, and then print.' : (/\w+\([^()]*\)\s*\)/.test(now) ? 'This function gives nothing back, so there is nothing to print. Add -> and a type to it, or call it without println!.' : 'There is nothing inside this. Is there a semicolon after the value where it was made?');
+      if (/Result</.test(m) && !/doesn't implement|`\?`/.test(m)) return OPEN;
+      if (!/indexed/.test(m) && /`&*(str|String)`/.test(m) && /`&*(\{?(integer|float)\}?|[iuf]\d+|usize)`/.test(m)) return /multiply/.test(m) ? 'To repeat text, use .repeat(3).' : /cannot add/.test(m) ? 'One side is text and the other is a number. For a sum, turn the text into a number with .parse().unwrap(). To join them, use format!("{a}{b}").' : MIXED;
+      if (/cannot (subtract|divide|multiply|calculate)/.test(m) && (m.match(/`&*(str|String)`/g) || []).length === 2) return 'These are both text. To do sums, turn them into numbers with .parse().unwrap().';
       if (/fn\(|fn item/.test(m)) return 'This is a function, so it needs brackets after its name: ().';
       if (/Option</.test(m) && !/doesn't implement/.test(m) && !/`\?`/.test(m)) return 'This value is still wrapped in an Option. Open it first with match, if let or .unwrap_or(...).';
       if (/doesn't implement/.test(m) && /`Option</.test(m)) return 'This is an Option, so there may be nothing inside. Open it with match or if let, or show it with {:?}.';
@@ -360,6 +386,7 @@ function slip({d, m, code, label, a, now, before, all, sel}) {
       if (/binary operation `[<>]=?`/.test(m) && /&/.test(m)) return 'One of these is a borrow and the other is a plain value. Put * in front of the borrow.';
       break;
     case 'E0599':
+      if (/\.(map|filter|sum|count)\(/.test(now) && /Vec<|array|`\[/.test(m) && /^(map|filter|sum|count|Vec)/.test(a)) return 'Put the list on the belt first, with .iter() in front.';
       if (/no variant/.test(m)) return `The enum ${tick(m)[1]} has no choice called ${a}. Check the spelling.`;
       if (/^(push|pop|insert|remove)$/.test(a) && /for array/.test(m)) return 'A list in plain [ ] has a fixed size. Make it with vec![...] if it should grow.';
       if (/^push/.test(a) && /str/.test(m)) return 'Text in quotes is a &str, which can\'t grow. Make it a String with .to_string(), and use let mut.';
@@ -370,8 +397,14 @@ function slip({d, m, code, label, a, now, before, all, sel}) {
       if (a === 'HashMap') return 'Put use std::collections::HashMap; on the first line.';
       if (a === 'io') return 'Write std::io, or put use std::io; on the first line.';
       break;
-    case 'E0423': case 'E0425': case 'E0412': case 'E0405': case 'E0574':
+    case 'E0423': case 'E0425': case 'E0412': case 'E0405': case 'E0574': case 'E0532':
+      if (code === 'E0532' && /found unit variant/.test(m)) return `${tick(m).at(-1)} carries nothing, so leave out the brackets.`;
+      if (code === 'E0532' && /found tuple variant/.test(m)) return `This choice carries something. Give it a name in brackets, like ${sel || a}(n).`;
       if (/cannot find type/.test(m)) return TYPES[a] ? `Rust's name for this type is ${TYPES[a]}, not ${a}.` : '';
+      const isType = /^(Turtle|HashMap|String|Vec)$/.test(a) || new RegExp(`\\b(struct|enum|trait)\\s+${a}\\b`).test(all);
+      if (!isType && /^[A-Z]/.test(a) && new RegExp(`\\blet\\s+(mut\\s+)?${a.toLowerCase()}\\b`).test(all)) return `Did you mean ${a.toLowerCase()}? Capital letters matter in a name.`;
+      if (isType && (x = now.match(new RegExp(`\\b${a}\\s*\\.\\s*(\\w+)\\s*\\(`)))) return `Use two colons after a type's name: ${a}::${x[1]}().`;
+      if (a === 'robot' && /\blet\s+(mut\s+)?robot\b/.test(all)) return "A function can't see another function's variables. Use the name of its own input.";
       if (/^[A-Z]/.test(a) && new RegExp(`\\benum\\s+${a}\\b`).test(all) && /\./.test(now)) return `Use two colons after an enum's name, like ${a}::${now.match(new RegExp(`\\b${a}\\s*\\.\\s*(\\w+)`))?.[1] || 'Name'}.`;
       if (/^[A-Z]/.test(a) && new RegExp(`\\bstruct\\s+${a}\\b`).test(all)) return `Make a struct with curly brackets and field names, like ${a} { ... }.`;
       if ((x = all.match(new RegExp(`\\benum\\s+(\\w+)[^}]*\\b${a}\\b`))) && /^[A-Z]/.test(a)) return `Put the enum's name first: ${x[1]}::${a}.`;
@@ -388,6 +421,25 @@ function slip({d, m, code, label, a, now, before, all, sel}) {
       if (w === 'str') return 'Text in quotes has the type &str. Write &str, or leave the type out.';
       if (w === 'bool' && !/\b(if|while)\b/.test(now)) return 'This needs true or false.';
       if (/types differ in mutability/.test(label)) return 'This wants to change the value, so lend it with &mut instead of &.';
+      if (w === '&&_' || /^&&/.test(w) && !/^&/.test(f)) return 'filter lends each item twice, so put ** in front to compare it, like **d < 50.';
+      if (/^(Map|Filter|Rev|Iter|StepBy)</.test(f)) return /integer|float|^[iuf]\d+$/.test(w) ? 'The items are still on the belt. Finish with .sum() to add them up.' : 'The items are still on the belt. Finish with .collect() to pack them into a list.';
+      if (/^Vec</.test(w) && /^Iter|Iter</.test(f)) return 'The items are still on the belt. Finish with .collect() to pack them into a list.';
+      if (/^Result</.test(f) && !/^(Result|\(\)$)/.test(w)) return OPEN;
+      if (/have incompatible types/.test(m) && /`\(\)`/.test(label)) return 'One side gives a value and the other only does something. To change a variable, use = or +=, not just +.';
+      if (/have incompatible types/.test(m)) {
+        const [e, g] = (label.match(/expected (.*), found (.*)/) || ['', '', '']).slice(1).map(t => t.replace(/`/g, ''));
+        const text = t => /^&*(str|String)$/.test(t), whole = t => /^(integer|[iu](\d+|size))$/.test(t), point = t => /^(floating-point number|f\d+)$/.test(t), number = t => whole(t) || point(t);
+        if (text(e) && text(g)) return 'One side is a &str and the other is a String. Add .to_string() to the text in quotes.';
+        if (whole(e) && point(g) || point(e) && whole(g)) return 'One side is a whole number and the other has a decimal point. Write 1.0 instead of 1.';
+        return text(e) && number(g) || number(e) && text(g) ? 'Both sides have to give the same kind of value: both text, or both numbers.' : 'Both sides have to give the same type.';
+      }
+      const test = now.match(/\b(?:if|while)\b([^{]*)/); // the question of an if, up to its first {
+      if (test && at < test.index + test[0].length && /[<>]|[=!]=/.test(test[1]) && (/^&?(str|String)$/.test(w) && /integer|float|^[iuf]\d+$/.test(f + label) || /integer|float|^[iuf]\d+$/.test(w) && /(str|String)$/.test(f))) return MIXED;
+      if (/^&?str$/.test(w) && f === 'String' && /\w\s*\+\s*\w/.test(now)) return 'These are both text. For a sum, turn each one into a number with .parse().unwrap(). To join them, use format!("{a}{b}").';
+      if (w === '()' && f) { // a value that isn't last, in a function that does give something back
+        const up = all.split('\n').slice(0, line).reverse().find(l => /\bfn\s+\w/.test(l));
+        if (up && /->/.test(up)) return /\.(insert|pop|remove|push|entry)\(/.test(sel) ? 'A semicolon ; is missing at the end of this line.' : "This value isn't used for anything. If it's the function's answer, write return in front of it. If not, store it with = or +=, or end the line with a semicolon.";
+      }
       if (w === '&_') return "One side is a borrow and the other is a plain value. Put * in front of the borrow, like *n > 3.";
       if (/^&(mut )?([iuf]\d+|usize)$/.test(w) && !/^&/.test(f)) return /^\s*\w+\s*=[^=]/.test(now) ? 'This is a borrow. Put * in front to change the value it points to, like *n = 10.' : `This needs a borrow. Put ${/mut/.test(w) ? '&mut' : '&'} in front of the variable.`;
       break;
@@ -442,7 +494,7 @@ function explain(d, src = '') {
     if (/cannot (add|subtract|multiply|divide|calculate)/.test(m) || /can't compare/.test(m)) help = /float|f64|f32/.test(m) ? "Rust won't mix whole numbers and decimals. Turn one into the other with as f64 or as i32." : 'These two are different types, so they can\'t be used together. Change one with as, or check for a missing & or *.';
     else if (/doesn't implement `.*Display`|cannot be formatted with the default/.test(m + label)) help = 'println! doesn\'t know how to show this with {}. Try {:?} instead. For your own struct or enum, add #[derive(Debug)] above it.';
     else if (/doesn't implement `.*Debug`|cannot be formatted using `\{:\?\}`/.test(m + label)) help = 'To show this with {:?}, put #[derive(Debug)] on the line above its struct or enum.';
-    else if (/cannot be indexed/.test(m)) help = /type `&?(str|String)`/.test(m) ? "You can't pick a letter out of text with [ ]. Use .chars().nth(n)." : 'A position in a list must be a usize. Add as usize to the number.';
+    else if (/cannot be indexed/.test(m)) help = /indexed by `&?(str|String)`/.test(m) ? 'A position is a number, without quotes.' : /type `&?(str|String)`/.test(m) ? "You can't pick a letter out of text with [ ]. Use .chars().nth(n)." : 'A position in a list must be a usize. Add as usize to the number.';
     else if (/is not an iterator/.test(m)) help = 'A for loop needs a list or a range, like 0..5.';
     else if (/\?/.test(m)) help = 'The ? only works in a function that gives back a Result or an Option.';
     else help = "This type can't do what you're asking of it here.";
@@ -475,7 +527,7 @@ function explain(d, src = '') {
   const w = shown.trim().split(/[\s(]/)[0], low = /expected one of|expected `|expected expression|expected item/.test(m);
   if (low && /^(def|elif|import|class|print|var|function|int)$/.test(w)) help = {def: 'Rust functions start with fn, not def.', elif: 'In Rust, elif is written else if.', import: 'Rust uses use, not import.', class: 'Rust has no class. Use struct for the data and impl for the methods.', print: 'In Rust, printing is println!("...").'}[w] || 'Rust makes a variable with let.';
   const ls = src.split('\n');
-  help = slip({d, m, code: code && /^E\d/.test(code) ? code : '', label, a: a || '', now: shown, before: ls[(line || 1) - 2] || '', all: src, sel: p ? shown.slice(p.column_start - 1, p.column_end - 1) : ''}) || help;
+  help = slip({d, m: short(m), code: code && /^E\d/.test(code) ? code : '', label, a: a || '', now: shown, before: ls[(line || 1) - 2] || '', all: src, line, at: (p?.column_start || 1) - 1, sel: p ? shown.slice(p.column_start - 1, p.column_end - 1) : ''}) || help;
   if (code === 'E0601') raw = raw.replace(/kit_root(\.rs)?/g, (_, x) => x ? 'main.rs' : 'your program');
   // Rust's own report is worth learning to read, so it is kept in full for the output.
   const report = (p ? d.rendered : '').replace(/^.*For more information about this error.*$/m, '').trimEnd();
@@ -485,7 +537,7 @@ function explainPanic({file, line, text}) {
   const m = text.join('\n').trim(), raw = `panicked: ${m}`;
   const help = /index out of bounds/.test(m) ? "That position isn't in the list. Counting starts at 0, so the last one is the length minus 1."
     : /divide by zero|remainder with a divisor of zero/.test(m) ? "You can't divide by zero. Check for 0 before you divide."
-    : /attempt to .* with overflow/.test(m) ? 'The answer doesn\'t fit in this kind of number. A u8 holds 0 to 255, and no unsigned number can go below 0.'
+    : /attempt to .* with overflow/.test(m) ? 'The answer doesn\'t fit in this kind of number. An i32 goes up to about 2 billion. A u8 holds 0 to 255, and types with a u can\'t go below 0.'
     : /unwrap\(\)` on a `None`/.test(m) ? 'There was nothing inside this Option, and .unwrap() crashes on None. Use match or if let to handle both cases.'
     : /unwrap\(\)` on an `Err`/.test(m) ? 'This went wrong, and .unwrap() crashes on an Err. If it came from typed text, was it really a number? Use match to handle both cases.'
     : /no entry found for key/.test(m) ? "That key isn't in the HashMap. Use .get(key), which gives an Option, when it might be missing."
@@ -553,7 +605,8 @@ function checkStep(src, r, check, map) {
     withValues: (values, o = {}) => settle(start(Object.entries(values).reduce((s, [k, v]) => setValue(s, k, v), src), o), Object.entries(values).map(([k, v]) => `${k} = ${v}`).join(', ')),
     // Runs some Rust that uses the learner's functions instead of their main. `sig` says what is expected of them.
     test: (rust, sig = '', o = {}) => {
-      const x = start(src, o, rust);
+      // What this code prints is marked, so that a println! or dbg! in the learner's own function doesn't get in the way.
+      const x = start(src, o, rust.replace(/println!\("/g, '$&\u00a6'));
       if (x.diags.some(d => d.level === 'error') && x.error && !x.panic) {
         const d = x.diags.find(d => d.level === 'error'), who = tick(d.message)[0];
         if (/^E0(425|433|412|422|432|531|574)$/.test(d.code?.code || '')) throw new CheckFail(`I can't find ${tick(d.message)[0]}. Check the name is exactly right.${sig ? ` I expected ${sig}` : ''}`);
@@ -561,6 +614,7 @@ function checkStep(src, r, check, map) {
         throw new CheckFail(sig ? `Your types are different from what I expected: ${sig}` : `I couldn't use your code. ${x.error.help}`);
       }
       if (x.error) throw new CheckFail(`I tried your code with other values and it stopped. ${x.error.raw || x.error.help}`);
+      if (/println!\(/.test(rust)) x.out = x.out.split('\n').filter(l => l.includes('\u00a6')).map(l => l.slice(l.indexOf('\u00a6') + 1) + '\n').join('');
       return x;
     },
     has: re => re.test(bare),
