@@ -182,7 +182,7 @@
       "kind": "code",
       "title": "Give it a name",
       "id": "vars-1",
-      "text": "A variable is a name stuck on a value. Use the name and Python swaps in the value.\n\nRun it, then change `speed` to 80. Notice that you only have to change it in one place.",
+      "text": "A variable is a box with a name. Use the name and Python looks in the box.\n\nRun it, then change `speed` to 80. Notice that you only have to change it in one place.",
       "code": "speed = 50\nprint(\"Left motor:\", speed)\nprint(\"Right motor:\", speed)\n"
      },
      {
@@ -1387,7 +1387,7 @@
      {
       "kind": "learn",
       "title": "Asking yes or no questions",
-      "text": "Before Python can decide, it has to ask a question with a yes or no answer. In Python the answers are `True` and `False`.\n\n`battery < 20` asks \"is battery less than 20?\"",
+      "text": "Before Python can decide, it has to ask a question with a yes or no answer. In Python the answers are `True` and `False`.\n\n`battery < 20` asks \"is battery less than 20?\" You can ask about text too: `colour == \"red\"`.",
       "walk": "battery = 15\nlow = battery < 20\nfull = battery == 100\nprint(low, full)",
       "short": "`<`, `>`, `<=`, `>=`, `==` and `!=` ask questions. The answer is True or False. One `=` stores, two `==` ask.",
       "trace": [
@@ -1711,7 +1711,7 @@
       "kind": "code",
       "title": "Count it out",
       "id": "for-1",
-      "text": "`range(5)` gives 0, 1, 2, 3, 4. It starts at 0 and stops **before** 5.\n\nRun it. Then try `range(2, 8)` and `range(10, 0, -1)`.",
+      "text": "`range(5)` gives 0, 1, 2, 3, 4. It starts at 0 and stops **before** 5.\n\nRun it. Then try `range(3)` and `range(10)`.",
       "code": "for i in range(5):\n    print(\"Step\", i)\nprint(\"Done\")\n"
      },
      {
@@ -1774,10 +1774,11 @@
      1,
      2,
      "L2",
-     3,
      "L3",
-     4,
+     3,
      "L4",
+     4,
+     "L5",
      5
     ],
     "learn": [
@@ -1875,6 +1876,180 @@
         ],
         "Finished\n",
         "Outside the loop, so it runs once."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Start, stop and step",
+      "text": "`range` doesn't have to start at 0. Give it two numbers and you choose where it starts and where it stops: `range(2, 5)`. It still stops **before** the last one.\n\nA third number is the size of the step. `range(0, 10, 2)` goes up in twos. With a minus, it counts down.",
+      "walk": "for n in range(2, 5):\n    print(n, end=\" \")\nprint()\nfor n in range(3, 0, -1):\n    print(n, end=\" \")",
+      "short": "`range(start, stop, step)`. It starts at start and stops before stop.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "The next number: start at 2, stop before 5."
+       ],
+       [
+        2,
+        [
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "2 ",
+        "Print it on the same line."
+       ],
+       [
+        1,
+        [
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "The next number: start at 2, stop before 5."
+       ],
+       [
+        2,
+        [
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "3 ",
+        "Print it on the same line."
+       ],
+       [
+        1,
+        [
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        "The next number: start at 2, stop before 5."
+       ],
+       [
+        2,
+        [
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "4 ",
+        "Print it on the same line."
+       ],
+       [
+        1,
+        [
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "",
+        "The next would be 5, so stop."
+       ],
+       [
+        3,
+        [
+         [
+          "n",
+          "4"
+         ]
+        ],
+        "\n",
+        "Start a new line."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "",
+        "Start at 3 and go down 1 each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "3"
+         ]
+        ],
+        "3 ",
+        "Print it on the same line."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "",
+        "Start at 3 and go down 1 each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "2"
+         ]
+        ],
+        "2 ",
+        "Print it on the same line."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "Start at 3 and go down 1 each time."
+       ],
+       [
+        5,
+        [
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "1 ",
+        "Print it on the same line."
+       ],
+       [
+        4,
+        [
+         [
+          "n",
+          "1"
+         ]
+        ],
+        "",
+        "The next would be 0, so stop."
        ]
       ]
      },
@@ -2857,12 +3032,12 @@
       "kind": "code",
       "title": "Give back an answer",
       "id": "functions-3",
-      "text": "Write a function `turns(distance, wheel)` that **returns** how many wheel turns are needed to go `distance` cm if one turn covers `wheel` cm.",
+      "text": "Write a function `turns(distance, wheel)` that **returns** how many wheel turns are needed to go `distance` cm if one turn covers `wheel` cm.\n\n`pass` means \"nothing here yet\". Replace it with your own code.",
       "code": "def turns(distance, wheel):\n    pass\n\nprint(turns(150, 20))\n",
       "check": "f = fn(\"turns\")\nneed(call(f, 150, 20) is not None, \"Your function gives back None. Use return, not print.\")\nneed(call(f, 150, 20) == 7.5, f\"turns(150, 20) should be 7.5, not {call(f, 150, 20)}.\")\nneed(call(f, 90, 30) == 3, \"turns(90, 30) should be 3.\")",
       "solution": "def turns(distance, wheel):\n    return distance / wheel\n\nprint(turns(150, 20))",
       "hints": [
-       "`pass` means \"nothing here yet\". Replace it."
+       "How many wheels fit into the distance? Divide, and put `return` in front."
       ]
      },
      {
@@ -2875,7 +3050,7 @@
       "solution": "def beep(times=1):\n    for i in range(times):\n        print(\"beep\", end=\" \")\n    print()\n\nbeep(3)\nbeep()",
       "hints": [
        "Give `times` a default: `def beep(times=1):`",
-       "`\" \".join([\"beep\"] * times)` works. So does a loop with `end=\" \"`."
+       "Text times a number repeats it: `\"beep \" * times`. A loop with `end=\" \"` works too."
       ]
      },
      {
@@ -3398,7 +3573,7 @@
       "kind": "code",
       "title": "A row of boxes",
       "id": "lists-1",
-      "text": "A list keeps things in order. Count from 0, so `readings[0]` is the first. `readings[-1]` is the last.\n\nRun it, then use `readings.append(50)` to add a reading before the prints.",
+      "text": "A list keeps things in order. Count from 0, so `readings[0]` is the first. `readings[-1]` is the last.\n\n`max()` finds the biggest number in a list. `readings[1:3]` cuts out a piece: positions 1 and 2.\n\nRun it, then use `readings.append(50)` to add a reading before the prints.",
       "code": "readings = [42, 38, 35, 60]\nprint(\"First:\", readings[0])\nprint(\"Last:\", readings[-1])\nprint(\"How many:\", len(readings))\nprint(\"Biggest:\", max(readings))\nprint(\"Middle two:\", readings[1:3])\n"
      },
      {
@@ -4949,7 +5124,9 @@
      1,
      2,
      "L3",
+     "L4",
      3,
+     "L5",
      4
     ],
     "learn": [
@@ -5485,6 +5662,70 @@
      },
      {
       "kind": "learn",
+      "title": "Putting things in order",
+      "text": "`sorted()` takes a list and gives you a **new** list in order, smallest first. Words go in ABC order. The old list stays as it was.\n\nIt's like tidying a copy of your bookshelf: the real shelf hasn't changed.",
+      "walk": "nums = [5, 2, 9]\nprint(sorted(nums))\nprint(sorted(nums, reverse=True))\nprint(sorted(nums)[:2])\nprint(nums)",
+      "short": "`sorted(list)` gives a new list in order. Add `reverse=True` for biggest first.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "nums",
+          "[5, 2, 9]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "nums",
+          "[5, 2, 9]"
+         ]
+        ],
+        "[2, 5, 9]\n",
+        "Smallest first."
+       ],
+       [
+        3,
+        [
+         [
+          "nums",
+          "[5, 2, 9]"
+         ]
+        ],
+        "[9, 5, 2]\n",
+        "`reverse=True` turns it round: biggest first."
+       ],
+       [
+        4,
+        [
+         [
+          "nums",
+          "[5, 2, 9]"
+         ]
+        ],
+        "[2, 5]\n",
+        "Sort, then cut out the first two."
+       ],
+       [
+        5,
+        [
+         [
+          "nums",
+          "[5, 2, 9]"
+         ]
+        ],
+        "[5, 2, 9]\n",
+        "The old list is still in its own order."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
       "title": "Sorting your own way",
       "text": "`sorted()` puts things in order. But which order, for a list of pairs? With `key=` you give it a small function that says what to look at. `sorted` calls it for every item, then sorts by the answers.",
       "walk": "scores = [(\"Ash\", 7), (\"Bit\", 9)]\n\ndef points(pair):\n    return pair[1]\n\nbest = sorted(scores, key=points, reverse=True)\nprint(best[0][0])",
@@ -5590,6 +5831,148 @@
         ],
         "Bit\n",
         "`reverse=True` put the biggest first."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Sorting two lists together",
+      "text": "If you sort a list of times alone, you forget whose time it was. So tie each time to its name first. `zip` makes the pairs, and `list()` lets you keep them.\n\n`sorted()` compares pairs by their **first** part. So put the thing you're sorting by first.",
+      "walk": "ages = [12, 9]\nkids = [\"Ada\", \"Ben\"]\npairs = list(zip(ages, kids))\nprint(pairs)\nin_order = sorted(pairs)\nprint(in_order[0])\nprint(in_order[0][1])",
+      "short": "`sorted(zip(numbers, names))` sorts by the numbers and keeps the names attached.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "ages",
+          "[12, 9]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "ages",
+          "[12, 9]"
+         ],
+         [
+          "kids",
+          "['Ada', 'Ben']"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        3,
+        [
+         [
+          "ages",
+          "[12, 9]"
+         ],
+         [
+          "kids",
+          "['Ada', 'Ben']"
+         ],
+         [
+          "pairs",
+          "[(12, 'Ada'), (9, 'Ben')]"
+         ]
+        ],
+        "",
+        "One pair for each kid, with the age first."
+       ],
+       [
+        4,
+        [
+         [
+          "ages",
+          "[12, 9]"
+         ],
+         [
+          "kids",
+          "['Ada', 'Ben']"
+         ],
+         [
+          "pairs",
+          "[(12, 'Ada'), (9, 'Ben')]"
+         ]
+        ],
+        "[(12, 'Ada'), (9, 'Ben')]\n",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "ages",
+          "[12, 9]"
+         ],
+         [
+          "kids",
+          "['Ada', 'Ben']"
+         ],
+         [
+          "pairs",
+          "[(12, 'Ada'), (9, 'Ben')]"
+         ],
+         [
+          "in_order",
+          "[(9, 'Ben'), (12, 'Ada')]"
+         ]
+        ],
+        "",
+        "Sorted by age. The names travel with them."
+       ],
+       [
+        6,
+        [
+         [
+          "ages",
+          "[12, 9]"
+         ],
+         [
+          "kids",
+          "['Ada', 'Ben']"
+         ],
+         [
+          "pairs",
+          "[(12, 'Ada'), (9, 'Ben')]"
+         ],
+         [
+          "in_order",
+          "[(9, 'Ben'), (12, 'Ada')]"
+         ]
+        ],
+        "(9, 'Ben')\n",
+        "The first pair: the youngest."
+       ],
+       [
+        7,
+        [
+         [
+          "ages",
+          "[12, 9]"
+         ],
+         [
+          "kids",
+          "['Ada', 'Ben']"
+         ],
+         [
+          "pairs",
+          "[(12, 'Ada'), (9, 'Ben')]"
+         ],
+         [
+          "in_order",
+          "[(9, 'Ben'), (12, 'Ada')]"
+         ]
+        ],
+        "Ben\n",
+        "The second part of that pair: just the name."
        ]
       ]
      }
@@ -6426,7 +6809,7 @@
          ]
         ],
         "7.07\n",
-        ""
+        "`round(side, 2)` keeps two digits after the dot."
        ],
        [
         6,
@@ -6437,7 +6820,7 @@
          ]
         ],
         "7\n",
-        ""
+        "`floor` always rounds down."
        ]
       ]
      },
@@ -6774,7 +7157,7 @@
       "kind": "arrange",
       "title": "Round the block",
       "id": "drive-3",
-      "text": "Put the lines in order so the robot drives round three sides of the block and picks up all three bolts. One line is not needed.",
+      "text": "Put the lines in order so the robot drives round three sides of the block and picks up all three bolts. One line is not needed.\n\n`robot.pick_up()` picks up the bolt on the robot's square. The robot has to be **on** the bolt first.",
       "world": "#######\n#>...*#\n#.###.#\n#.###.#\n#.###.#\n#*...*#\n#######",
       "code": "import robot\nfor side in range(3):\n    robot.forward(4)\n    robot.pick_up()\n    robot.right()\n",
       "extra": "    robot.left()",
@@ -6813,9 +7196,10 @@
      "L1",
      1,
      2,
-     3,
      "L2",
+     3,
      4,
+     "L3",
      5
     ],
     "learn": [
@@ -7122,6 +7506,99 @@
         "Six moves from one short piece."
        ]
       ]
+     },
+     {
+      "kind": "learn",
+      "title": "Name a group of moves",
+      "text": "Dancers don't say every step. They say \"do the chorus\". A function does that for moves: write the group once, give it a name, and call it when you need it.\n\nIf one part is a little different each time, make it an input.",
+      "walk": "def chorus(claps):\n    print(\"spin\")\n    print(\"clap \" * claps)\n\nchorus(2)\nprint(\"walk\")\nchorus(1)",
+      "short": "Same moves again? Make a function. A small difference? Make it an input.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        "Learn the group of moves. Nothing happens yet."
+       ],
+       [
+        5,
+        [],
+        "",
+        "Do the group, with 2 claps."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "chorus"
+         ],
+         [
+          "claps",
+          "2"
+         ]
+        ],
+        "spin\n",
+        "This part is always the same."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "chorus"
+         ],
+         [
+          "claps",
+          "2"
+         ]
+        ],
+        "clap clap \n",
+        "This part depends on the input."
+       ],
+       [
+        6,
+        [],
+        "walk\n",
+        "A move between the groups."
+       ],
+       [
+        7,
+        [],
+        "",
+        "The same group, with 1 clap."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "chorus"
+         ],
+         [
+          "claps",
+          "1"
+         ]
+        ],
+        "spin\n",
+        "This part is always the same."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "chorus"
+         ],
+         [
+          "claps",
+          "1"
+         ]
+        ],
+        "clap \n",
+        "This part depends on the input."
+       ]
+      ]
      }
     ]
    },
@@ -7186,6 +7663,7 @@
      2,
      "L2",
      3,
+     "L3",
      4
     ],
     "learn": [
@@ -7603,6 +8081,101 @@
         ""
        ]
       ]
+     },
+     {
+      "kind": "learn",
+      "title": "Try one way, then the other",
+      "text": "In a dark corridor you feel a wall in front of you. You put a hand out to the left. A wall there too? Then the way on must be to the right.\n\nThe robot can only see straight ahead. So it has to **turn** to look, and turn again if it's blocked.",
+      "walk": "room = {\"left\": 0, \"right\": 3}\nfacing = \"left\"\nif room[facing] == 0:\n    print(\"blocked\")\n    facing = \"right\"\nprint(\"go\", facing)",
+      "short": "Turn and look. If it's blocked, turn to the other side.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "room",
+          "{'left': 0, 'right': 3}"
+         ]
+        ],
+        "",
+        "What the robot will find: no room on the left, 3 squares on the right."
+       ],
+       [
+        2,
+        [
+         [
+          "room",
+          "{'left': 0, 'right': 3}"
+         ],
+         [
+          "facing",
+          "'left'"
+         ]
+        ],
+        "",
+        "Turn left first, to look."
+       ],
+       [
+        3,
+        [
+         [
+          "room",
+          "{'left': 0, 'right': 3}"
+         ],
+         [
+          "facing",
+          "'left'"
+         ]
+        ],
+        "",
+        "Is there no room this way?"
+       ],
+       [
+        4,
+        [
+         [
+          "room",
+          "{'left': 0, 'right': 3}"
+         ],
+         [
+          "facing",
+          "'left'"
+         ]
+        ],
+        "blocked\n",
+        "Blocked, so this isn't the way."
+       ],
+       [
+        5,
+        [
+         [
+          "room",
+          "{'left': 0, 'right': 3}"
+         ],
+         [
+          "facing",
+          "'right'"
+         ]
+        ],
+        "",
+        "Turn to the other side."
+       ],
+       [
+        6,
+        [
+         [
+          "room",
+          "{'left': 0, 'right': 3}"
+         ],
+         [
+          "facing",
+          "'right'"
+         ]
+        ],
+        "go right\n",
+        "This way is open."
+       ]
+      ]
      }
     ]
    },
@@ -7648,7 +8221,7 @@
       "check": "need(world.at_goal, \"Not out of the maze yet.\")\nneed(lines and lines[-1] == f\"Moved {world.moves} squares\", f\"The robot really moved {world.moves} squares. Print exactly: Moved {world.moves} squares\")",
       "solution": "import robot\n\nmoves = 0\n\ndef right_is_open():\n    robot.right()\n    is_open = robot.distance() > 0\n    robot.left()\n    return is_open\n\nwhile not robot.at_goal():\n    if right_is_open():\n        robot.right()\n        robot.forward(1)\n        moves += 1\n    elif robot.distance() > 0:\n        robot.forward(1)\n        moves += 1\n    else:\n        robot.left()\n\nprint(f\"Moved {moves} squares\")",
       "hints": [
-       "Keep a counter that goes up whenever you call `forward(1)`. Or write a `step()` function that does both."
+       "Keep a counter that goes up whenever you call `forward(1)`. There are two places in your loop where the robot moves."
       ],
       "code": "import robot\n\ndef right_is_open():\n    robot.right()\n    is_open = robot.distance() > 0\n    robot.left()\n    return is_open\n\nwhile not robot.at_goal():\n    if right_is_open():\n        robot.right()\n        robot.forward(1)\n    elif robot.distance() > 0:\n        robot.forward(1)\n    else:\n        robot.left()\n"
      }
@@ -8561,7 +9134,7 @@
       "kind": "code",
       "title": "Test your own code",
       "id": "tidy-4",
-      "text": "Pros write little tests that check their code. `assert` does nothing if something is true and stops the program if it isn't.\n\nSomeone wrote the tests. Write `to_power(percent)` so they all pass: 0 to 100 percent becomes 0 to 255, as a whole number, and anything outside is pulled back into range.",
+      "text": "Pros write little tests that check their code. `assert` does nothing if something is true and stops the program if it isn't.\n\nSomeone wrote the tests. Write `to_power(percent)` so they all pass: 0 to 100 percent becomes 0 to 255, as a whole number, and anything outside is pulled back into range.\n\n`int()` cuts off the decimals: `int(127.5)` is 127.",
       "code": "def to_power(percent):\n    return percent\n\nassert to_power(0) == 0\nassert to_power(100) == 255\nassert to_power(50) == 127\nassert to_power(150) == 255\nassert to_power(-20) == 0\nprint(\"All tests passed\")\n",
       "check": "f = fn(\"to_power\")\nfor p, want in [(0,0),(100,255),(50,127),(150,255),(-20,0),(20,51)]:\n    need(call(f, p) == want, f\"to_power({p}) should be {want}.\")\nneed(\"All tests passed\" in out, \"Keep the tests in and let them pass.\")",
       "solution": "def to_power(percent):\n    percent = max(0, min(100, percent))\n    return int(percent * 255 / 100)\n\nassert to_power(0) == 0\nassert to_power(100) == 255\nassert to_power(50) == 127\nassert to_power(150) == 255\nassert to_power(-20) == 0\nprint(\"All tests passed\")",
@@ -8575,7 +9148,7 @@
       "title": "Final challenge: rescue this script",
       "id": "tidy-5",
       "text": "This program works but it's a mess. Rewrite it with:\n\n- `average(numbers)` that returns the average\n- `report(name, numbers)` that prints one line\n- a dictionary called `sensors` and a loop\n\nThe output must not change.",
-      "code": "a = [10, 20, 30]\nt = 0\nfor x in a:\n    t = t + x\nprint(\"left: \" + str(t / len(a)))\nb = [40, 60]\nt = 0\nfor x in b:\n    t = t + x\nprint(\"right: \" + str(t / len(b)))\nc = [5, 5, 5, 9]\nt = 0\nfor x in c:\n    t = t + x\nprint(\"front: \" + str(t / len(c)))\n",
+      "code": "a = [10, 20, 30]\nt = 0\nfor x in a:\n    t = t + x\nprint(f\"left: {t / len(a)}\")\nb = [40, 60]\nt = 0\nfor x in b:\n    t = t + x\nprint(f\"right: {t / len(b)}\")\nc = [5, 5, 5, 9]\nt = 0\nfor x in c:\n    t = t + x\nprint(f\"front: {t / len(c)}\")\n",
       "check": "need(lines == [\"left: 20.0\", \"right: 50.0\", \"front: 6.0\"], \"The output should be the same three lines.\")\nneed(call(fn(\"average\"), [1, 2]) == 1.5, \"average([1, 2]) should return 1.5.\")\nneed(shown(fn(\"report\"), \"x\", [4, 6]).strip() == \"x: 5.0\", 'report(\"x\", [4, 6]) should print x: 5.0')\nneed(isinstance(ns.get(\"sensors\"), dict) and len(ns[\"sensors\"]) == 3, \"Put the three sensors in a dictionary called sensors.\")",
       "solution": "sensors = {\n    \"left\": [10, 20, 30],\n    \"right\": [40, 60],\n    \"front\": [5, 5, 5, 9],\n}\n\ndef average(numbers):\n    return sum(numbers) / len(numbers)\n\ndef report(name, numbers):\n    print(f\"{name}: {average(numbers)}\")\n\nfor name, numbers in sensors.items():\n    report(name, numbers)",
       "hints": [
@@ -8998,20 +9571,21 @@
     ],
     "flow": [
      "L1",
+     "L2",
      1,
      2,
      3,
-     "L2",
+     "L3",
      4,
      5
     ],
     "learn": [
      {
       "kind": "learn",
-      "title": "Things that know and do",
-      "text": "A robot **has** things (a name, a battery) and can **do** things (drive, beep). A class keeps both together. The class is the blueprint. Each robot you build from it is an **object**.\n\n`self` means \"this robot, the one we're talking about\".",
-      "walk": "class Robot:\n    def __init__(self, name):\n        self.name = name\n        self.battery = 100\n\n    def drive(self, cost):\n        self.battery -= cost\n\nash = Robot(\"Ash\")\nbit = Robot(\"Bit\")\nash.drive(30)\nprint(ash.battery, bit.battery)",
-      "short": "`class` is the blueprint, `Robot(\"Ash\")` builds one, `self.name` belongs to that one.",
+      "title": "Things that know",
+      "text": "One robot has a name and a battery. For ten robots you'd need twenty variables. A **class** keeps them together. The class is the blueprint, and each robot you build from it is an **object**.\n\n`__init__` runs when you build one, and sets it up. `self` means \"this robot, the one we're building\".",
+      "walk": "class Robot:\n    def __init__(self, name):\n        self.name = name\n        self.battery = 100\n\nash = Robot(\"Ash\")\nbit = Robot(\"Bit\")\nash.battery = 70\nprint(ash.name, ash.battery)\nprint(bit.name, bit.battery)",
+      "short": "`class` is the blueprint, `Robot(\"Ash\")` builds one, and `ash.battery` belongs to that one.",
       "trace": [
        [
         1,
@@ -9032,17 +9606,6 @@
        ],
        [
         6,
-        [
-         [
-          "in",
-          "class Robot"
-         ]
-        ],
-        "",
-        "It learns how to drive too."
-       ],
-       [
-        9,
         [],
         "",
         "Build a robot. `__init__` sets it up."
@@ -9086,7 +9649,7 @@
         "And give it a full battery."
        ],
        [
-        9,
+        6,
         [
          [
           "ash",
@@ -9097,7 +9660,7 @@
         "Back on this line, now that the function has finished."
        ],
        [
-        10,
+        7,
         [
          [
           "ash",
@@ -9146,7 +9709,7 @@
         "And give it a full battery."
        ],
        [
-        10,
+        7,
         [
          [
           "ash",
@@ -9161,11 +9724,11 @@
         "Back on this line, now that the function has finished."
        ],
        [
-        11,
+        8,
         [
          [
           "ash",
-          "Robot(name='Ash', battery=100)"
+          "Robot(name='Ash', battery=70)"
          ],
          [
           "bit",
@@ -9173,37 +9736,113 @@
          ]
         ],
         "",
-        "Tell ash to drive."
+        "Change only ash's battery."
        ],
        [
-        7,
+        9,
+        [
+         [
+          "ash",
+          "Robot(name='Ash', battery=70)"
+         ],
+         [
+          "bit",
+          "Robot(name='Bit', battery=100)"
+         ]
+        ],
+        "Ash 70\n",
+        "Use a dot to look inside ash."
+       ],
+       [
+        10,
+        [
+         [
+          "ash",
+          "Robot(name='Ash', battery=70)"
+         ],
+         [
+          "bit",
+          "Robot(name='Bit', battery=100)"
+         ]
+        ],
+        "Bit 100\n",
+        "bit has its own battery, still 100."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Things that do",
+      "text": "Objects can **do** things too. A function inside a class is called a **method**. You call it with a dot: `rex.learn()`.\n\nYou never fill in `self` yourself. Python puts in the object before the dot, so the method knows which dog to change.",
+      "walk": "class Dog:\n    def __init__(self):\n        self.tricks = 0\n\n    def learn(self):\n        self.tricks += 1\n\n    def report(self):\n        return f\"{self.tricks} tricks\"\n\nrex = Dog()\nrex.learn()\nprint(rex.report())",
+      "short": "A method is a function inside a class, with `self` first. Call it with `thing.method()`.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        "Python reads the blueprint."
+       ],
+       [
+        2,
         [
          [
           "in",
-          "drive"
-         ],
-         [
-          "self",
-          "Robot(name='Ash', battery=70)"
-         ],
-         [
-          "cost",
-          "30"
+          "class Dog"
          ]
         ],
         "",
-        "self is ash here, so only ash's battery changes."
+        "It learns how to set up a dog."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "class Dog"
+         ]
+        ],
+        "",
+        "It learns the learn method."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "class Dog"
+         ]
+        ],
+        "",
+        "It learns the report method."
+       ],
+       [
+        11,
+        [],
+        "",
+        "Build a dog."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "__init__"
+         ],
+         [
+          "self",
+          "Dog(tricks=0)"
+         ]
+        ],
+        "",
+        "A new dog knows no tricks."
        ],
        [
         11,
         [
          [
-          "ash",
-          "Robot(name='Ash', battery=70)"
-         ],
-         [
-          "bit",
-          "Robot(name='Bit', battery=100)"
+          "rex",
+          "Dog(tricks=0)"
          ]
         ],
         "",
@@ -9213,16 +9852,79 @@
         12,
         [
          [
-          "ash",
-          "Robot(name='Ash', battery=70)"
-         ],
-         [
-          "bit",
-          "Robot(name='Bit', battery=100)"
+          "rex",
+          "Dog(tricks=0)"
          ]
         ],
-        "70 100\n",
-        "bit still has 100."
+        "",
+        "The dog before the dot becomes self."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "learn"
+         ],
+         [
+          "self",
+          "Dog(tricks=1)"
+         ]
+        ],
+        "",
+        "self is rex here, so rex knows one more."
+       ],
+       [
+        12,
+        [
+         [
+          "rex",
+          "Dog(tricks=1)"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        13,
+        [
+         [
+          "rex",
+          "Dog(tricks=1)"
+         ]
+        ],
+        "",
+        "Ask rex, then print the answer."
+       ],
+       [
+        9,
+        [
+         [
+          "in",
+          "report"
+         ],
+         [
+          "self",
+          "Dog(tricks=1)"
+         ],
+         [
+          "gives back",
+          "'1 tricks'"
+         ]
+        ],
+        "",
+        "A method can give back an answer, like any function."
+       ],
+       [
+        13,
+        [
+         [
+          "rex",
+          "Dog(tricks=1)"
+         ]
+        ],
+        "1 tricks\n",
+        "Back on this line, now that the function has finished."
        ]
       ]
      },
@@ -9352,12 +10054,12 @@
       "title": "Follow the state",
       "id": "states-2",
       "text": "",
-      "code": "state = \"off\"\nfor button in \"ppp\":\n    if state == \"off\":\n        state = \"slow\"\n    elif state == \"slow\":\n        state = \"fast\"\n    else:\n        state = \"off\"\nprint(state)\n",
+      "code": "state = \"off\"\nfor button in [\"press\", \"press\", \"press\"]:\n    if state == \"off\":\n        state = \"slow\"\n    elif state == \"slow\":\n        state = \"fast\"\n    else:\n        state = \"off\"\nprint(state)\n",
       "options": [
        "slow",
        "fast",
        "off",
-       "ppp"
+       "press"
       ],
       "why": "off, slow, fast, off. Three presses bring it back to the start.",
       "answer": 2
@@ -9925,11 +10627,13 @@
     ],
     "flow": [
      "L1",
+     "L2",
      1,
      2,
-     "L2",
-     3,
      "L3",
+     3,
+     "L4",
+     "L5",
      4
     ],
     "learn": [
@@ -10135,6 +10839,109 @@
      },
      {
       "kind": "learn",
+      "title": "Two more ways to make a set",
+      "text": "You don't have to add things one by one.\n\n- `set(my_list)` puts a whole list in the bag, and the repeats vanish.\n- `{\"red\", \"blue\"}` writes a set straight down. It has curly brackets like a dictionary, but no colons.\n\nA set has no order. When order matters, `sorted()` turns it back into a list.",
+      "walk": "ages = [12, 9, 12, 12]\ndifferent = set(ages)\nprint(len(ages), len(different))\nprint(sorted(different))\ncolours = {\"red\", \"blue\", \"red\"}\nprint(len(colours))",
+      "short": "`set(list)` drops the repeats. `{1, 2}` is a set, `{}` is an empty dictionary, and `sorted(set)` is a list again.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "ages",
+          "[12, 9, 12, 12]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "ages",
+          "[12, 9, 12, 12]"
+         ],
+         [
+          "different",
+          "{12, 9}"
+         ]
+        ],
+        "",
+        "The whole list goes in. The repeats of 12 vanish."
+       ],
+       [
+        3,
+        [
+         [
+          "ages",
+          "[12, 9, 12, 12]"
+         ],
+         [
+          "different",
+          "{12, 9}"
+         ]
+        ],
+        "4 2\n",
+        "Four in the list, two in the set."
+       ],
+       [
+        4,
+        [
+         [
+          "ages",
+          "[12, 9, 12, 12]"
+         ],
+         [
+          "different",
+          "{12, 9}"
+         ]
+        ],
+        "[9, 12]\n",
+        "Back to a list, in order."
+       ],
+       [
+        5,
+        [
+         [
+          "ages",
+          "[12, 9, 12, 12]"
+         ],
+         [
+          "different",
+          "{12, 9}"
+         ],
+         [
+          "colours",
+          "{'blue', 'red'}"
+         ]
+        ],
+        "",
+        "Written straight down. The second \"red\" changes nothing."
+       ],
+       [
+        6,
+        [
+         [
+          "ages",
+          "[12, 9, 12, 12]"
+         ],
+         [
+          "different",
+          "{12, 9}"
+         ],
+         [
+          "colours",
+          "{'blue', 'red'}"
+         ]
+        ],
+        "2\n",
+        ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
       "title": "Comparing two sets",
       "text": "Imagine two friends with sticker collections.\n\n- `a & b`: stickers **both** have\n- `a | b`: every sticker **either** has\n- `a - b`: stickers a has and b doesn't",
       "walk": "need = {\"gear\", \"belt\", \"motor\"}\nhave = {\"gear\", \"bolt\"}\nready = need & have\nbuy = need - have\nprint(len(ready), len(buy))",
@@ -10315,6 +11122,277 @@
         ],
         "gold\n",
         "Look up a place on a map."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Which way am I facing?",
+      "text": "Two small numbers can say which way a robot faces. `dx` is how x changes in one step, and `dy` is how y changes. On the map, x gets bigger to the right, and y gets bigger as you go **down**.\n\nSo `1, 0` is right, `0, 1` is down, `-1, 0` is left and `0, -1` is up. There's a neat rule for turning right: `dx, dy = -dy, dx`.",
+      "walk": "dx, dy = 1, 0\nfor turn in range(4):\n    dx, dy = -dy, dx\n    print(dx, dy)",
+      "short": "Move with `x += dx` and `y += dy`. Turn right with `dx, dy = -dy, dx`.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "dx",
+          "1"
+         ],
+         [
+          "dy",
+          "0"
+         ]
+        ],
+        "",
+        "Facing right."
+       ],
+       [
+        2,
+        [
+         [
+          "dx",
+          "1"
+         ],
+         [
+          "dy",
+          "0"
+         ],
+         [
+          "turn",
+          "0"
+         ]
+        ],
+        "",
+        "Turn right again."
+       ],
+       [
+        3,
+        [
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "1"
+         ],
+         [
+          "turn",
+          "0"
+         ]
+        ],
+        "",
+        "Swap them, with a minus on the old dy."
+       ],
+       [
+        4,
+        [
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "1"
+         ],
+         [
+          "turn",
+          "0"
+         ]
+        ],
+        "0 1\n",
+        "Down."
+       ],
+       [
+        2,
+        [
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "1"
+         ],
+         [
+          "turn",
+          "1"
+         ]
+        ],
+        "",
+        "Turn right again."
+       ],
+       [
+        3,
+        [
+         [
+          "dx",
+          "-1"
+         ],
+         [
+          "dy",
+          "0"
+         ],
+         [
+          "turn",
+          "1"
+         ]
+        ],
+        "",
+        "Swap them, with a minus on the old dy."
+       ],
+       [
+        4,
+        [
+         [
+          "dx",
+          "-1"
+         ],
+         [
+          "dy",
+          "0"
+         ],
+         [
+          "turn",
+          "1"
+         ]
+        ],
+        "-1 0\n",
+        "Left."
+       ],
+       [
+        2,
+        [
+         [
+          "dx",
+          "-1"
+         ],
+         [
+          "dy",
+          "0"
+         ],
+         [
+          "turn",
+          "2"
+         ]
+        ],
+        "",
+        "Turn right again."
+       ],
+       [
+        3,
+        [
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "-1"
+         ],
+         [
+          "turn",
+          "2"
+         ]
+        ],
+        "",
+        "Swap them, with a minus on the old dy."
+       ],
+       [
+        4,
+        [
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "-1"
+         ],
+         [
+          "turn",
+          "2"
+         ]
+        ],
+        "0 -1\n",
+        "Up."
+       ],
+       [
+        2,
+        [
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "-1"
+         ],
+         [
+          "turn",
+          "3"
+         ]
+        ],
+        "",
+        "Turn right again."
+       ],
+       [
+        3,
+        [
+         [
+          "dx",
+          "1"
+         ],
+         [
+          "dy",
+          "0"
+         ],
+         [
+          "turn",
+          "3"
+         ]
+        ],
+        "",
+        "Swap them, with a minus on the old dy."
+       ],
+       [
+        4,
+        [
+         [
+          "dx",
+          "1"
+         ],
+         [
+          "dy",
+          "0"
+         ],
+         [
+          "turn",
+          "3"
+         ]
+        ],
+        "1 0\n",
+        "Right again."
+       ],
+       [
+        2,
+        [
+         [
+          "dx",
+          "1"
+         ],
+         [
+          "dy",
+          "0"
+         ],
+         [
+          "turn",
+          "3"
+         ]
+        ],
+        "",
+        "Four turns, and we're back where we started."
        ]
       ]
      }
@@ -10718,7 +11796,7 @@
       "kind": "learn",
       "title": "Tables in a file",
       "text": "A table can be a text file with commas between the columns. `.split(\",\")` cuts a line into its parts.\n\n`f.readlines()` gives you all the lines as a list. A slice from 1 leaves out the first, which holds the column names.",
-      "walk": "with open(\"pets.csv\", \"w\") as f:\n    f.write(\"pet,legs\\ncat,4\\nhen,2\\n\")\nwith open(\"pets.csv\") as f:\n    rows = f.readlines()\nfor row in rows[1:]:\n    pet, legs = row.strip().split(\",\")\n    print(pet, int(legs) + 0)",
+      "walk": "with open(\"pets.csv\", \"w\") as f:\n    f.write(\"pet,legs\\ncat,4\\nhen,2\\n\")\nwith open(\"pets.csv\") as f:\n    rows = f.readlines()\nfor row in rows[1:]:\n    pet, legs = row.strip().split(\",\")\n    print(pet, int(legs) * 2)",
       "short": "`f.readlines()[1:]` skips the names, and `.split(\",\")` cuts each row.",
       "trace": [
        [
@@ -10865,8 +11943,8 @@
           "'4'"
          ]
         ],
-        "cat 4\n",
-        "The parts are text, so use `int()` for a number."
+        "cat 8\n",
+        "The parts are text, so use `int()` before you do sums. Two of each pet."
        ],
        [
         5,
@@ -10946,8 +12024,8 @@
           "'2'"
          ]
         ],
-        "hen 2\n",
-        "The parts are text, so use `int()` for a number."
+        "hen 4\n",
+        "The parts are text, so use `int()` before you do sums. Two of each pet."
        ],
        [
         5,
@@ -11084,7 +12162,7 @@
       "kind": "predict",
       "title": "Which comes first?",
       "id": "recursion-1",
-      "text": "",
+      "text": "`str(n)` turns a number into text, so 3 becomes `\"3\"`.",
       "code": "def f(n):\n    if n == 0:\n        return \"\"\n    return f(n - 1) + str(n)\n\nprint(f(3))\n",
       "options": [
        "321",
@@ -11140,6 +12218,7 @@
      2,
      "L2",
      3,
+     "L3",
      4
     ],
     "learn": [
@@ -11742,6 +12821,371 @@
         "Back on this line, now that the function has finished."
        ]
       ]
+     },
+     {
+      "kind": "learn",
+      "title": "Two smaller jobs",
+      "text": "You climb stairs one or two steps at a time. In how many ways can you get to the top?\n\nYour **first** move is either one step or two. So count the ways after each, and add them. That's a function that calls itself **twice**.",
+      "walk": "def ways(steps):\n    if steps <= 1:\n        return 1\n    one = ways(steps - 1)\n    two = ways(steps - 2)\n    return one + two\n\nprint(ways(3))",
+      "short": "Two choices? Call yourself once for each choice, and add the answers.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        8,
+        [],
+        "",
+        "1+1+1, 1+2 or 2+1."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "3"
+         ]
+        ],
+        "",
+        "Nothing left to choose? That's the easy case."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "3"
+         ]
+        ],
+        "",
+        "How many ways, if I go up one first?"
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "2"
+         ]
+        ],
+        "",
+        "Nothing left to choose? That's the easy case."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "2"
+         ]
+        ],
+        "",
+        "How many ways, if I go up one first?"
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "1"
+         ]
+        ],
+        "",
+        "Nothing left to choose? That's the easy case."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "1"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        "Only one way."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "2"
+         ],
+         [
+          "one",
+          "1"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "2"
+         ],
+         [
+          "one",
+          "1"
+         ]
+        ],
+        "",
+        "How many ways, if I go up two first?"
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "0"
+         ]
+        ],
+        "",
+        "Nothing left to choose? That's the easy case."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "0"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        "Only one way."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "2"
+         ],
+         [
+          "one",
+          "1"
+         ],
+         [
+          "two",
+          "1"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "2"
+         ],
+         [
+          "one",
+          "1"
+         ],
+         [
+          "two",
+          "1"
+         ],
+         [
+          "gives back",
+          "2"
+         ]
+        ],
+        "",
+        "Every way starts with one or the other, so add them."
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "3"
+         ],
+         [
+          "one",
+          "2"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "3"
+         ],
+         [
+          "one",
+          "2"
+         ]
+        ],
+        "",
+        "How many ways, if I go up two first?"
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "1"
+         ]
+        ],
+        "",
+        "Nothing left to choose? That's the easy case."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "1"
+         ],
+         [
+          "gives back",
+          "1"
+         ]
+        ],
+        "",
+        "Only one way."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "3"
+         ],
+         [
+          "one",
+          "2"
+         ],
+         [
+          "two",
+          "1"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "ways"
+         ],
+         [
+          "steps",
+          "3"
+         ],
+         [
+          "one",
+          "2"
+         ],
+         [
+          "two",
+          "1"
+         ],
+         [
+          "gives back",
+          "3"
+         ]
+        ],
+        "",
+        "Every way starts with one or the other, so add them."
+       ],
+       [
+        8,
+        [],
+        "3\n",
+        "Back on this line, now that the function has finished."
+       ]
+      ]
      }
     ]
    },
@@ -11802,7 +13246,8 @@
       "solution": "def my_sort(nums):\n    left = nums.copy()\n    done = []\n    while left:\n        smallest = min(left)\n        left.remove(smallest)\n        done.append(smallest)\n    return done\n\nprint(my_sort([5, 2, 9, 1]))",
       "hints": [
        "Start with `nums = nums.copy()`.",
-       "Easiest: again and again, take the smallest with `min()`, `remove` it, and append it to a new list. Or use bubble sort."
+       "Easiest: again and again, take the smallest with `min()`, `remove` it, and append it to a new list.",
+       "Or use bubble sort: go along the row `len(nums)` times. Each time, `for i in range(len(nums) - 1):` compares `nums[i]` with `nums[i + 1]`."
       ]
      }
     ],
@@ -12658,7 +14103,8 @@
       "solution": "grid = [\n    \"#####\",\n    \"#..##\",\n    \"#...#\",\n    \"#####\",\n]\n\ndef neighbours(x, y):\n    found = []\n    for dx, dy in [(1, 0), (0, 1), (-1, 0), (0, -1)]:\n        if grid[y + dy][x + dx] != \"#\":\n            found.append((x + dx, y + dy))\n    return found\n\nprint(neighbours(1, 1))",
       "hints": [
        "Loop over the four moves: `for dx, dy in [(1, 0), (0, 1), (-1, 0), (0, -1)]:`",
-       "Remember that y comes first: `grid[y + dy][x + dx]`."
+       "Remember that y comes first: `grid[y + dy][x + dx]`.",
+       "Add the square as a pair, with two brackets: `found.append((x + dx, y + dy))`."
       ]
      },
      {
@@ -12671,6 +14117,7 @@
       "solution": "grid = [\n    \"#######\",\n    \"#.....#\",\n    \"#.###.#\",\n    \"#.#...#\",\n    \"#...#.#\",\n    \"#####.#\",\n    \"#######\",\n]\n\ndef neighbours(x, y):\n    moves = [(1, 0), (0, 1), (-1, 0), (0, -1)]\n    return [(x + dx, y + dy) for dx, dy in moves if grid[y + dy][x + dx] != \"#\"]\n\ndef steps(start, goal):\n    far = {start: 0}\n    queue = [start]\n    while queue:\n        here = queue.pop(0)\n        for place in neighbours(*here):\n            if place not in far:\n                far[place] = far[here] + 1\n                queue.append(place)\n    return far.get(goal, -1)\n\nprint(steps((1, 1), (5, 5)))",
       "hints": [
        "Follow the walkthrough in \"Learn it first\". Your places are `(x, y)` pairs.",
+       "`neighbours` wants two numbers, but `here` is one pair. Take it apart first: `x, y = here`, then `neighbours(x, y)`.",
        "When the loop ends, `far.get(goal, -1)` gives the answer."
       ]
      },
@@ -12696,6 +14143,7 @@
      "L2",
      2,
      "L3",
+     "L4",
      3
     ],
     "learn": [
@@ -13917,6 +15365,257 @@
         ""
        ]
       ]
+     },
+     {
+      "kind": "learn",
+      "title": "From places to moves",
+      "text": "A path is a list of places. A robot needs **moves**. A move is the difference between one place and the next: take the old x from the new x, and the same for y.\n\n`path[1:]` is the path without its first place. Zip the two together and you get each place with the one after it.",
+      "walk": "path = [(1, 1), (2, 1), (2, 2)]\nfor a, b in zip(path, path[1:]):\n    dx = b[0] - a[0]\n    dy = b[1] - a[1]\n    print(dx, dy)",
+      "short": "`for a, b in zip(path, path[1:]):` gives each place and the next. The move is b minus a.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(1, 1)"
+         ],
+         [
+          "b",
+          "(2, 1)"
+         ]
+        ],
+        "",
+        "a is a place, b is the next one."
+       ],
+       [
+        3,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(1, 1)"
+         ],
+         [
+          "b",
+          "(2, 1)"
+         ],
+         [
+          "dx",
+          "1"
+         ]
+        ],
+        "",
+        "How far across?"
+       ],
+       [
+        4,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(1, 1)"
+         ],
+         [
+          "b",
+          "(2, 1)"
+         ],
+         [
+          "dx",
+          "1"
+         ],
+         [
+          "dy",
+          "0"
+         ]
+        ],
+        "",
+        "How far down?"
+       ],
+       [
+        5,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(1, 1)"
+         ],
+         [
+          "b",
+          "(2, 1)"
+         ],
+         [
+          "dx",
+          "1"
+         ],
+         [
+          "dy",
+          "0"
+         ]
+        ],
+        "1 0\n",
+        "One to the right."
+       ],
+       [
+        2,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(2, 1)"
+         ],
+         [
+          "b",
+          "(2, 2)"
+         ],
+         [
+          "dx",
+          "1"
+         ],
+         [
+          "dy",
+          "0"
+         ]
+        ],
+        "",
+        "a is a place, b is the next one."
+       ],
+       [
+        3,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(2, 1)"
+         ],
+         [
+          "b",
+          "(2, 2)"
+         ],
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "0"
+         ]
+        ],
+        "",
+        "How far across?"
+       ],
+       [
+        4,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(2, 1)"
+         ],
+         [
+          "b",
+          "(2, 2)"
+         ],
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "1"
+         ]
+        ],
+        "",
+        "How far down?"
+       ],
+       [
+        5,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(2, 1)"
+         ],
+         [
+          "b",
+          "(2, 2)"
+         ],
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "1"
+         ]
+        ],
+        "0 1\n",
+        "One down."
+       ],
+       [
+        2,
+        [
+         [
+          "path",
+          "[(1, 1), (2, 1), (2, 2)]"
+         ],
+         [
+          "a",
+          "(2, 1)"
+         ],
+         [
+          "b",
+          "(2, 2)"
+         ],
+         [
+          "dx",
+          "0"
+         ],
+         [
+          "dy",
+          "1"
+         ]
+        ],
+        "",
+        "Three places have only two moves between them."
+       ]
+      ]
      }
     ]
    },
@@ -13931,14 +15630,14 @@
       "title": "A fresh start",
       "id": "generators-1",
       "text": "",
-      "code": "def g():\n    yield 1\n    yield 2\n\nprint(sum(g()) + len(list(g())))\n",
+      "code": "def g():\n    yield 1\n    yield 2\n\nfor n in g():\n    print(n, end=\" \")\nfor n in g():\n    print(n, end=\" \")\n",
       "options": [
-       "3",
-       "5",
-       "4",
+       "1 2",
+       "1 2 1 2",
+       "1 1 2 2",
        "Error"
       ],
-      "why": "The values add up to 3, and there are 2 of them. Each call to `g()` starts a fresh generator.",
+      "why": "Each call to `g()` makes a new generator, so the second loop starts from 1 again.",
       "answer": 1
      },
      {
@@ -13981,10 +15680,11 @@
     ],
     "flow": [
      "L1",
+     "L2",
      1,
      2,
      3,
-     "L2",
+     "L3",
      4
     ],
     "learn": [
@@ -14188,6 +15888,134 @@
         ],
         "1 2\n",
         ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A loop asks for you",
+      "text": "You don't have to press the button yourself. A `for` loop keeps asking for the next value, and stops when the function has nothing more to yield.\n\nCall the function again and you get a **new** machine, which starts from the beginning.",
+      "walk": "def lunch():\n    yield \"soup\"\n    yield \"cake\"\n\nfor food in lunch():\n    print(food)\nprint(\"full\")",
+      "short": "`for x in g():` takes every value. Calling `g()` again starts afresh.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        5,
+        [],
+        "",
+        "Ask for the first value."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "lunch"
+         ],
+         [
+          "gives back",
+          "'soup'"
+         ]
+        ],
+        "",
+        "Hand over the first value and pause."
+       ],
+       [
+        5,
+        [
+         [
+          "food",
+          "'soup'"
+         ]
+        ],
+        "",
+        "It paused, and its value landed in food."
+       ],
+       [
+        6,
+        [
+         [
+          "food",
+          "'soup'"
+         ]
+        ],
+        "soup\n",
+        "Use it, like an item from a list."
+       ],
+       [
+        5,
+        [
+         [
+          "food",
+          "'soup'"
+         ]
+        ],
+        "",
+        "Ask for the next one."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "lunch"
+         ],
+         [
+          "gives back",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Woken up. Hand over the second and pause."
+       ],
+       [
+        5,
+        [
+         [
+          "food",
+          "'cake'"
+         ]
+        ],
+        "",
+        "The second value landed in food."
+       ],
+       [
+        6,
+        [
+         [
+          "food",
+          "'cake'"
+         ]
+        ],
+        "cake\n",
+        "Use it, like an item from a list."
+       ],
+       [
+        5,
+        [
+         [
+          "food",
+          "'cake'"
+         ]
+        ],
+        "",
+        "Ask again. The function has reached its end, so the loop stops."
+       ],
+       [
+        7,
+        [
+         [
+          "food",
+          "'cake'"
+         ]
+        ],
+        "full\n",
+        "Then the program goes on."
        ]
       ]
      },
@@ -14443,7 +16271,7 @@
       "kind": "code",
       "title": "Final challenge: try again",
       "id": "decorators-4",
-      "text": "Sensors fail sometimes. Write a decorator `retry` that runs a function up to 3 times. If it raises an error, try again. If the third try fails too, return `None`.",
+      "text": "Sensors fail sometimes. Write a decorator `retry` that runs a function up to 3 times. If it raises an error, try again. If the third try fails too, return `None`.\n\n`read_sensor` is only pretending. `raise` makes an error on purpose, and `global tries` lets it change the `tries` outside. You don't need to change it.",
       "code": "def retry(func):\n    def wrapper(*args):\n        return func(*args)\n    return wrapper\n\ntries = 0\n\n@retry\ndef read_sensor():\n    global tries\n    tries += 1\n    if tries < 3:\n        raise ValueError(\"no signal\")\n    return 42\n\nprint(read_sensor())\n",
       "check": "R = fn(\"retry\")\ndef bad_until(n):\n    log = []\n    def f(x):\n        log.append(x)\n        if len(log) < n: raise ValueError(\"no signal\")\n        return x * 10\n    return f, log\nf, log = bad_until(1); need(call(call(R, f), 4) == 40 and len(log) == 1, \"When the first try works, it should run once and give the answer.\")\nf, log = bad_until(3); need(call(call(R, f), 4) == 40 and len(log) == 3, \"When it fails twice and then works, it should give the answer from the third try.\")\nf, log = bad_until(9); need(call(call(R, f), 4) is None, \"When it always fails, it should return None.\")\nneed(len(log) == 3, f\"It should stop after 3 tries, not {len(log)}.\")\nneed(42 in numbers(out), \"Your own program should print 42 at the end.\")",
       "solution": "def retry(func):\n    def wrapper(*args):\n        for attempt in range(3):\n            try:\n                return func(*args)\n            except Exception:\n                print(\"trying again\")\n        return None\n    return wrapper\n\ntries = 0\n\n@retry\ndef read_sensor():\n    global tries\n    tries += 1\n    if tries < 3:\n        raise ValueError(\"no signal\")\n    return 42\n\nprint(read_sensor())",
@@ -14459,8 +16287,9 @@
      1,
      2,
      "L3",
-     3,
      "L4",
+     3,
+     "L5",
      4
     ],
     "learn": [
@@ -14890,9 +16719,107 @@
      {
       "kind": "learn",
       "title": "Any number of inputs",
-      "text": "A wrapper should fit every function, whatever inputs it takes. `*args` catches all the inputs in one bundle. Writing `func(*args)` unpacks them again.\n\nAnd with `try` in a wrapper, you can decide what happens when the function inside fails.",
+      "text": "A wrapper should fit every function, whether it takes one input or five. A star does that.\n\nIn a `def`, `*args` packs all the inputs into one bag. In a call, the star unpacks the bag again.",
+      "walk": "def pack(*args):\n    print(len(args), args)\n\ndef add(a, b):\n    return a + b\n\npack(\"map\", \"rope\")\nbag = (2, 3)\nprint(add(*bag))",
+      "short": "`def f(*args)` packs. `f(*args)` unpacks.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        4,
+        [],
+        "",
+        ""
+       ],
+       [
+        7,
+        [],
+        "",
+        "Two inputs go in."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "pack"
+         ],
+         [
+          "args",
+          "('map', 'rope')"
+         ]
+        ],
+        "2 ('map', 'rope')\n",
+        "They're together in one bag called args."
+       ],
+       [
+        8,
+        [
+         [
+          "bag",
+          "(2, 3)"
+         ]
+        ],
+        "",
+        "A bag with two numbers."
+       ],
+       [
+        9,
+        [
+         [
+          "bag",
+          "(2, 3)"
+         ]
+        ],
+        "",
+        "Unpack it: 2 goes to a, and 3 goes to b."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "add"
+         ],
+         [
+          "a",
+          "2"
+         ],
+         [
+          "b",
+          "3"
+         ],
+         [
+          "gives back",
+          "5"
+         ]
+        ],
+        "",
+        "add gets two normal inputs."
+       ],
+       [
+        9,
+        [
+         [
+          "bag",
+          "(2, 3)"
+         ]
+        ],
+        "5\n",
+        "Back on this line, now that the function has finished."
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A wrapper that catches errors",
+      "text": "Good gift wrap also protects what's inside. With `try` in a wrapper, you decide what happens when the function inside fails. The function itself doesn't change.",
       "walk": "def safe(func):\n    def wrapper(*args):\n        try:\n            return func(*args)\n        except Exception:\n            return \"failed\"\n    return wrapper\n\n@safe\ndef share(a, b):\n    return a / b\n\nprint(share(6, 2))\nprint(share(6, 0))",
-      "short": "`*args` in the `def` bundles, `*args` in the call unpacks. A wrapper can catch errors too.",
+      "short": "Put the call in `try` inside the wrapper, and every function you wrap is safe.",
       "trace": [
        [
         1,
@@ -15244,6 +17171,7 @@
      "L2",
      2,
      "L3",
+     "L4",
      3
     ],
     "learn": [
@@ -15873,6 +17801,163 @@
         "Show what went wrong."
        ]
       ]
+     },
+     {
+      "kind": "learn",
+      "title": "len and in for your own things",
+      "text": "You know `len(list)` and `\"x\" in list`. Your own objects can answer them too. Each one calls a special method:\n\n- `len(club)` calls `__len__`, which returns a number\n- `9 in club` calls `__contains__`, which returns True or False",
+      "walk": "class Club:\n    def __len__(self):\n        return 3\n\n    def __contains__(self, age):\n        return 8 <= age <= 10\n\nclub = Club()\nprint(len(club))\nprint(9 in club, 15 in club)",
+      "short": "`__len__` answers `len()`. `__contains__` answers `in`.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        "A club for ages 8 to 10."
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "class Club"
+         ]
+        ],
+        "",
+        "It learns what len() gives."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "class Club"
+         ]
+        ],
+        "",
+        "It learns what `in` means."
+       ],
+       [
+        8,
+        [
+         [
+          "club",
+          "Club()"
+         ]
+        ],
+        "",
+        "Build it."
+       ],
+       [
+        9,
+        [
+         [
+          "club",
+          "Club()"
+         ]
+        ],
+        "",
+        "Python calls `__len__`."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "__len__"
+         ],
+         [
+          "self",
+          "Club()"
+         ],
+         [
+          "gives back",
+          "3"
+         ]
+        ],
+        "",
+        "Three ages: 8, 9 and 10."
+       ],
+       [
+        9,
+        [
+         [
+          "club",
+          "Club()"
+         ]
+        ],
+        "3\n",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        10,
+        [
+         [
+          "club",
+          "Club()"
+         ]
+        ],
+        "",
+        "Python calls `__contains__` once for each `in`."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "__contains__"
+         ],
+         [
+          "self",
+          "Club()"
+         ],
+         [
+          "age",
+          "9"
+         ],
+         [
+          "gives back",
+          "True"
+         ]
+        ],
+        "",
+        "Is this age between 8 and 10?"
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "__contains__"
+         ],
+         [
+          "self",
+          "Club()"
+         ],
+         [
+          "age",
+          "15"
+         ],
+         [
+          "gives back",
+          "False"
+         ]
+        ],
+        "",
+        "Is this age between 8 and 10?"
+       ],
+       [
+        10,
+        [
+         [
+          "club",
+          "Club()"
+         ]
+        ],
+        "True False\n",
+        "Back on this line, now that the function has finished."
+       ]
+      ]
      }
     ]
    }
@@ -15881,7 +17966,7 @@
  {
   "id": "projects",
   "title": "Projects",
-  "blurb": "Build something whole, one piece at a time. Each piece starts with the code from the last one.",
+  "blurb": "Build something whole, one piece at a time. Each piece starts with the code from the last one. The first lesson tells you which topics to do before it.",
   "topics": [
    {
     "id": "guess",
@@ -15940,7 +18025,7 @@
      {
       "kind": "learn",
       "title": "Too big, too small, or right",
-      "text": "A guess can only be one of three things. So you need three paths: one `if`, one `elif`, and an `else` for whatever is left.\n\nThe secret comes from `random.randint(1, 100)`, a whole number from 1 to 100. The guess comes from `input()`, so it needs `int()`. Below, both are filled in to keep it simple.",
+      "text": "A guess can only be one of three things. So you need three paths: one `if`, one `elif`, and an `else` for whatever is left.\n\nThe secret comes from `random.randint(1, 100)`, a whole number from 1 to 100. The guess comes from `input()`, so it needs `int()`. Below, both are filled in to keep it simple.\n\n**Do these topics first:** Decisions, While loops, Functions and Lists.",
       "walk": "weight = 40\nlimit = 25\nif weight < limit:\n    print(\"light\")\nelif weight > limit:\n    print(\"heavy\")\nelse:\n    print(\"exactly right\")",
       "short": "Smaller, bigger, or else the same.",
       "trace": [
@@ -16640,7 +18725,7 @@
      {
       "kind": "learn",
       "title": "Letters are numbers",
-      "text": "A computer stores each letter as a number. `ord(\"a\")` tells you the number, and `chr()` goes back. In small letters a is 97, b is 98, and so on to z.\n\nTo count from a = 0, take away 97. Then you can add, and use `% 26` to go round from z back to a.",
+      "text": "A computer stores each letter as a number. `ord(\"a\")` tells you the number, and `chr()` goes back. In small letters a is 97, b is 98, and so on to z.\n\nTo count from a = 0, take away 97. Then you can add, and use `% 26` to go round from z back to a.\n\n**Do these topics first:** Functions and Text tricks.",
       "walk": "letter = \"y\"\nplace = ord(letter) - 97\nplace = (place + 3) % 26\nnew = chr(place + 97)\nprint(new)",
       "short": "`ord()` letter to number, `chr()` number to letter, `% 26` to wrap round the alphabet.",
       "trace": [
@@ -17108,9 +19193,9 @@
       "title": "Piece 1: questions as data",
       "id": "quiz-1",
       "text": "Each question is a dictionary with `\"q\"` and `\"a\"`. Ask them all and print the score at the end, like `Score: 2/2`.\n\nChange the questions to your own if you like. Keep at least 2.",
-      "code": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\nscore = 0\n",
+      "code": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"Which word starts a function? \", \"a\": \"def\"},\n]\nscore = 0\n",
       "check": "qs = ns.get(\"questions\")\nr = run(*[q[\"a\"] for q in qs])\nneed(f\"{len(qs)}/{len(qs)}\" in r.out, f\"With every answer right, I want Score: {len(qs)}/{len(qs)} at the end.\")\nr = run(*[\"zzz\" for q in qs])\nneed(f\"0/{len(qs)}\" in r.out, f\"With every answer wrong, I want Score: 0/{len(qs)}.\")",
-      "solution": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer == item[\"a\"]:\n        score += 1\n\nprint(f\"Score: {score}/{len(questions)}\")",
+      "solution": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"Which word starts a function? \", \"a\": \"def\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer == item[\"a\"]:\n        score += 1\n\nprint(f\"Score: {score}/{len(questions)}\")",
       "hints": [
        "`for item in questions:` then `input(item[\"q\"])`."
       ]
@@ -17119,14 +19204,14 @@
       "kind": "code",
       "title": "Piece 2: be kind",
       "id": "quiz-2",
-      "text": "People type `Divides ` or `DIVIDES`. Accept answers whatever the capitals, and ignore spaces at the ends. When an answer is wrong, show the right one.",
+      "text": "People type `Def ` or `DEF`. Accept answers whatever the capitals, and ignore spaces at the ends. When an answer is wrong, show the right one.",
       "carry": true,
       "check": "qs = ns.get(\"questions\")\nr = run(*[\"  \" + q[\"a\"].upper() + \" \" for q in qs])\nneed(f\"{len(qs)}/{len(qs)}\" in r.out, \"I added spaces and capitals to the right answers and they were marked wrong.\")\nr = run_src(src.replace(\"input(\", \"(lambda p: 'zzz')(\"))\nneed(all(q[\"a\"].lower() in r.out.lower() for q in qs), \"When I get one wrong, show me the right answer.\")",
-      "solution": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer.strip().lower() == item[\"a\"].lower():\n        score += 1\n        print(\"Yes!\")\n    else:\n        print(\"No, it was\", item[\"a\"])\n\nprint(f\"Score: {score}/{len(questions)}\")",
+      "solution": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"Which word starts a function? \", \"a\": \"def\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer.strip().lower() == item[\"a\"].lower():\n        score += 1\n        print(\"Yes!\")\n    else:\n        print(\"No, it was\", item[\"a\"])\n\nprint(f\"Score: {score}/{len(questions)}\")",
       "hints": [
        "`.strip()` removes spaces at the ends. `.lower()` makes small letters. Do it to both sides."
       ],
-      "code": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer == item[\"a\"]:\n        score += 1\n\nprint(f\"Score: {score}/{len(questions)}\")\n"
+      "code": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"Which word starts a function? \", \"a\": \"def\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer == item[\"a\"]:\n        score += 1\n\nprint(f\"Score: {score}/{len(questions)}\")\n"
      },
      {
       "kind": "code",
@@ -17135,12 +19220,12 @@
       "text": "Ask the questions in a random order. When the round is over, ask `Again? ` and start a new round if they type `y`.",
       "carry": true,
       "check": "qs = ns.get(\"questions\")\nn = len(qs)\nr = run(*([\"zzz\"] * n + [\"y\"] + [\"zzz\"] * n + [\"n\"]))\nneed(r.error is None, \"I played a round, typed y, played again, then typed n. It crashed or didn't stop.\")\nneed(r.out.count(f\"0/{n}\") == 2, f\"I want the score after each round, starting again from 0. After two rounds I looked for 0/{n} twice.\")\nneed(calls(\"shuffle\", \"sample\", \"choice\", \"randint\", \"randrange\", \"random\"), \"Shuffle the questions with random.shuffle(questions).\")",
-      "solution": "import random\n\nquestions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\n\ndef play():\n    score = 0\n    random.shuffle(questions)\n    for item in questions:\n        answer = input(item[\"q\"])\n        if answer.strip().lower() == item[\"a\"].lower():\n            score += 1\n            print(\"Yes!\")\n        else:\n            print(\"No, it was\", item[\"a\"])\n    print(f\"Score: {score}/{len(questions)}\")\n\nwhile True:\n    play()\n    if input(\"Again? \") != \"y\":\n        break",
+      "solution": "import random\n\nquestions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"Which word starts a function? \", \"a\": \"def\"},\n]\n\ndef play():\n    score = 0\n    random.shuffle(questions)\n    for item in questions:\n        answer = input(item[\"q\"])\n        if answer.strip().lower() == item[\"a\"].lower():\n            score += 1\n            print(\"Yes!\")\n        else:\n            print(\"No, it was\", item[\"a\"])\n    print(f\"Score: {score}/{len(questions)}\")\n\nwhile True:\n    play()\n    if input(\"Again? \") != \"y\":\n        break",
       "hints": [
        "Put one round in a function called `play()`.",
        "Then loop: play, ask, and `break` unless the answer is `y`."
       ],
-      "code": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"What does // do? \", \"a\": \"divides\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer.strip().lower() == item[\"a\"].lower():\n        score += 1\n        print(\"Yes!\")\n    else:\n        print(\"No, it was\", item[\"a\"])\n\nprint(f\"Score: {score}/{len(questions)}\")\n"
+      "code": "questions = [\n    {\"q\": \"How many legs does a spider have? \", \"a\": \"8\"},\n    {\"q\": \"Which word starts a function? \", \"a\": \"def\"},\n]\nscore = 0\n\nfor item in questions:\n    answer = input(item[\"q\"])\n    if answer.strip().lower() == item[\"a\"].lower():\n        score += 1\n        print(\"Yes!\")\n    else:\n        print(\"No, it was\", item[\"a\"])\n\nprint(f\"Score: {score}/{len(questions)}\")\n"
      }
     ],
     "flow": [
@@ -17155,7 +19240,7 @@
      {
       "kind": "learn",
       "title": "A list of dictionaries",
-      "text": "One quiz question has parts: the question and its answer. A dictionary keeps those together. A quiz has many questions, so put the dictionaries in a list. This shape, a list of dictionaries, is everywhere: contacts, songs, high scores.",
+      "text": "One quiz question has parts: the question and its answer. A dictionary keeps those together. A quiz has many questions, so put the dictionaries in a list. This shape, a list of dictionaries, is everywhere: contacts, songs, high scores.\n\n**Do these topics first:** Functions, Dictionaries and Modules.",
       "walk": "quiz = [{\"q\": \"2+2\", \"a\": \"4\"}, {\"q\": \"3*3\", \"a\": \"9\"}]\nfor item in quiz:\n    print(item[\"q\"], \"is\", item[\"a\"])",
       "short": "`for item in list:` gives you one dictionary. Then `item[\"q\"]` gives you one part.",
       "trace": [
@@ -17338,7 +19423,7 @@
      {
       "kind": "learn",
       "title": "Mix it up and go again",
-      "text": "`random.shuffle(list)` mixes a list, like a pack of cards. It changes the list itself and gives nothing back.\n\nTo play more than once, put the whole round in a function. Then call it inside a loop until the person has had enough. Below, the list stands for what they type.",
+      "text": "`random.shuffle(list)` mixes a list, like a pack of cards. It changes the list itself and gives nothing back. Remember `import random` at the top.\n\nTo play more than once, put the whole round in a function. Then call it inside a loop until the person has had enough. Below, the list stands for what they type.",
       "walk": "answers = [\"y\", \"n\"]\n\ndef play():\n    print(\"a round\")\n\nwhile True:\n    play()\n    if answers.pop(0) != \"y\":\n        break\nprint(\"bye\")",
       "short": "A round in a function, a `while True` around it, and `break` when they don't say yes.",
       "trace": [
@@ -17536,7 +19621,7 @@
      {
       "kind": "learn",
       "title": "A dictionary inside a dictionary",
-      "text": "A game map answers questions like \"what's north of the hall?\". Do it in two steps: look up the room, then look up the direction inside it. So each room's value is another dictionary.",
+      "text": "A game map answers questions like \"what's north of the hall?\". Do it in two steps: look up the room, then look up the direction inside it. So each room's value is another dictionary.\n\n**Do these topics first:** While loops, Dictionaries and Text tricks.",
       "walk": "rooms = {\"hall\": {\"north\": \"lab\"}, \"lab\": {\"south\": \"hall\"}}\nhere = \"hall\"\nexits = rooms[here]\nhere = exits[\"north\"]\nprint(here)\nprint(\"east\" in rooms[here])",
       "short": "`rooms[here][\"north\"]` looks up the room, then the direction.",
       "trace": [
@@ -18052,10 +20137,10 @@
       "carry": true,
       "world": "########\n#>.....#\n#.####.#\n#.#..#.#\n#......#\n########",
       "check": "r = run(\"f2\", \"stop\")\nneed(r.error is None and r.world.moves == 2, \"I typed f2 then stop. The robot should move 2 and the program should end.\")\nr = run(\"banana\", \"f\", \"fx\", \"stop\")\nneed(r.error is None, \"I typed banana, f and fx, and it crashed.\")\nneed(r.out.count(\"?\") - run(\"l\", \"l\", \"l\", \"stop\").out.count(\"?\") >= 3, \"For each bad command it should print ?\")\nr = run(\"f99\", \"stop\")\nneed(r.error is None and r.world.moves == 5, \"I typed f99. It should drive to the wall and stop there.\")",
-      "solution": "import robot\n\ndef do(command):\n    if command == \"l\":\n        robot.left()\n    elif command == \"r\":\n        robot.right()\n    elif command == \"p\":\n        robot.pick_up()\n    elif command.startswith(\"f\"):\n        try:\n            steps = int(command[1:])\n            robot.forward(min(steps, robot.distance()))\n        except ValueError:\n            print(\"?\")\n    else:\n        print(\"?\")\n\nwhile True:\n    command = input(\"> \")\n    if command == \"stop\":\n        break\n    do(command)",
+      "solution": "import robot\n\ndef do(command):\n    if command == \"l\":\n        robot.left()\n    elif command == \"r\":\n        robot.right()\n    elif command == \"p\":\n        robot.pick_up()\n    elif command.startswith(\"f\"):\n        rest = command[1:]\n        if rest.isdigit():\n            robot.forward(min(int(rest), robot.distance()))\n        else:\n            print(\"?\")\n    else:\n        print(\"?\")\n\nwhile True:\n    command = input(\"> \")\n    if command == \"stop\":\n        break\n    do(command)",
       "hints": [
        "`min(steps, robot.distance())` never goes too far.",
-       "`try` the `int(...)`, and print `?` in `except ValueError`. Don't forget an `else` for unknown letters."
+       "For `f`, look at `rest = command[1:]`. Go only if `rest.isdigit()`, or else print `?`. Don't forget a last `else` for unknown letters."
       ],
       "code": "import robot\n\ndef do(command):\n    if command == \"l\":\n        robot.left()\n    elif command == \"r\":\n        robot.right()\n    elif command == \"p\":\n        robot.pick_up()\n    elif command[0] == \"f\":\n        robot.forward(int(command[1:]))\n\ndef run(program):\n    for command in program.split():\n        do(command)\n\nrun(\"f3 p f1 r f2 r f4 l f2 l f4\")\n"
      }
@@ -18072,7 +20157,7 @@
      {
       "kind": "learn",
       "title": "Codes that mean something",
-      "text": "`f3` is a tiny language: a letter for what to do, then a number for how much. To read it, cut it in two and turn the second part into a number.",
+      "text": "`f3` is a tiny language: a letter for what to do, then a number for how much. To read it, cut it in two and turn the second part into a number.\n\n**Do these topics first:** Functions, Text tricks, and Sensors in the Robot lab.",
       "walk": "command = \"f3\"\nwhat = command[0]\nrest = command[1:]\nsteps = int(rest)\nprint(what, steps)",
       "short": "`text[0]` is the first letter, `text[1:]` is everything after it.",
       "trace": [
@@ -18478,7 +20563,7 @@
      {
       "kind": "learn",
       "title": "Drawing with letters",
-      "text": "A picture on the screen can be made of letters: rows going down, and places going across. So use two loops. The outer one goes down the rows (y). The inner one goes across (x) and builds up one line of text.",
+      "text": "A picture on the screen can be made of letters: rows going down, and places going across. So use two loops. The outer one goes down the rows (y). The inner one goes across (x) and builds up one line of text.\n\n**Do these topics first:** Functions, and Sets and tuples.",
       "walk": "stars = {(1, 0)}\nfor y in range(2):\n    line = \"\"\n    for x in range(2):\n        line += \"*\" if (x, y) in stars else \" \"\n    print(line + \"|\")",
       "short": "Rows outside, places inside, print once per row.",
       "trace": [
@@ -19568,13 +21653,14 @@
      1,
      "L2",
      2,
+     "L3",
      3
     ],
     "learn": [
      {
       "kind": "learn",
       "title": "Asking questions of data",
-      "text": "Robots, games and websites write down what happens. That's a log. Nobody reads thousands of lines, so you write a program that asks questions: how many? which is biggest? when did it start?\n\nMost answers follow the same three steps: **split** each line, **keep** the ones you want, **sum up**.",
+      "text": "Robots, games and websites write down what happens. That's a log. Nobody reads thousands of lines, so you write a program that asks questions: how many? which is biggest? when did it start?\n\nMost answers follow the same three steps: **split** each line, **keep** the ones you want, **sum up**.\n\n**Do these topics first:** Dictionaries, and Files and saving.",
       "walk": "log = [\"09:10,ok\", \"09:14,fault\", \"09:20,fault\"]\nfaults = []\nfor line in log:\n    time, what = line.split(\",\")\n    if what == \"fault\":\n        faults.append(time)\nprint(len(faults), \"first at\", faults[0])",
       "short": "Split, keep, sum up.",
       "trace": [
@@ -20156,6 +22242,220 @@
         ],
         "{'Al': 3, 'Bo': 1}\n",
         ""
+       ]
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Stop at the first one",
+      "text": "Looking for the first red car, you stop as soon as you see it. In a function, `return` inside the loop does that.\n\nWhat if there isn't one? You only know after looking at everything. So `return None`, which means \"nothing\", comes **after** the loop.",
+      "walk": "def first_long(words):\n    for word in words:\n        if len(word) > 4:\n            return word\n    return None\n\nprint(first_long([\"cat\", \"horse\", \"tiger\"]))\nprint(first_long([\"cat\"]))",
+      "short": "`return` the first match inside the loop. `return None` after it.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        ""
+       ],
+       [
+        7,
+        [],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat', 'horse', 'tiger']"
+         ],
+         [
+          "word",
+          "'cat'"
+         ]
+        ],
+        "",
+        "The next word."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat', 'horse', 'tiger']"
+         ],
+         [
+          "word",
+          "'cat'"
+         ]
+        ],
+        "",
+        "More than 4 letters?"
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat', 'horse', 'tiger']"
+         ],
+         [
+          "word",
+          "'horse'"
+         ]
+        ],
+        "",
+        "The next word."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat', 'horse', 'tiger']"
+         ],
+         [
+          "word",
+          "'horse'"
+         ]
+        ],
+        "",
+        "More than 4 letters?"
+       ],
+       [
+        4,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat', 'horse', 'tiger']"
+         ],
+         [
+          "word",
+          "'horse'"
+         ],
+         [
+          "gives back",
+          "'horse'"
+         ]
+        ],
+        "",
+        "Found one, so stop. \"tiger\" is never looked at."
+       ],
+       [
+        7,
+        [],
+        "horse\n",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        8,
+        [],
+        "",
+        ""
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat']"
+         ],
+         [
+          "word",
+          "'cat'"
+         ]
+        ],
+        "",
+        "The next word."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat']"
+         ],
+         [
+          "word",
+          "'cat'"
+         ]
+        ],
+        "",
+        "More than 4 letters?"
+       ],
+       [
+        2,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat']"
+         ],
+         [
+          "word",
+          "'cat'"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ],
+       [
+        5,
+        [
+         [
+          "in",
+          "first_long"
+         ],
+         [
+          "words",
+          "['cat']"
+         ],
+         [
+          "word",
+          "'cat'"
+         ]
+        ],
+        "",
+        "The loop ended without finding one."
+       ],
+       [
+        8,
+        [],
+        "None\n",
+        "Back on this line, now that the function has finished."
        ]
       ]
      }

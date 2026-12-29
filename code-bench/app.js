@@ -3,14 +3,18 @@ const $ = (q, r = document) => r.querySelector(q), app = $('#app');
 const packs = window.PACKS, KEY = 'bench.v1';
 
 /* ---------- saved on this device ---------- */
-let db;
-try { db = JSON.parse(localStorage.getItem(KEY)); } catch {}
+let db, stored = null;  // stored: the text this tab last read or wrote
+try { stored = localStorage.getItem(KEY); db = JSON.parse(stored); } catch {}
 db ??= {people: [], now: null, open: false};
 let saveTimer;
-const flushSave = () => { clearTimeout(saveTimer); saveTimer = 0; try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
-const save = () => { saveTimer ||= setTimeout(flushSave, 300); };
+const write = () => { clearTimeout(saveTimer); saveTimer = 0; try { const text = JSON.stringify(db); localStorage.setItem(KEY, text); stored = text; } catch {} };
+const flushSave = () => { if (saveTimer) write(); };  // a tab with nothing new must not put its old copy over another tab's work
+const save = () => { saveTimer ||= setTimeout(write, 300); };
+// Another tab saved something while this one was away: start again from what it saved
+const catchUp = () => { if (document.hidden || saveTimer) return; let now = stored; try { now = localStorage.getItem(KEY); } catch {} if (now !== stored) location.reload(); };
 addEventListener('pagehide', flushSave);
-document.addEventListener('visibilitychange', () => document.hidden && flushSave());
+addEventListener('pageshow', catchUp);
+document.addEventListener('visibilitychange', () => document.hidden ? flushSave() : catchUp());
 const me = () => db.people.find(p => p.id === db.now);
 // Each learner keeps progress per language: {done:{step:1}, known:{topic:1}, code:{step:text}, files:[{id,name,code}], last}
 const prog = id => ((me().langs ??= {})[id] ??= {done: {}, known: {}, code: {}, files: [], last: null});
@@ -97,7 +101,7 @@ if ('serviceWorker' in navigator) {
     const look = () => { if (Date.now() - looked > 60e3 && navigator.onLine) { looked = Date.now(); reg.update().catch(() => {}); } };
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { away = Date.now(); return; }
-      if (reg.waiting && reg.active && Date.now() - away > 60e3) reg.waiting.postMessage('update'); else look();
+      if (reg.waiting && reg.active && Date.now() - away > 60e3 && !document.querySelector('.stop:not([hidden]),.ask:not([hidden])')) reg.waiting.postMessage('update'); else look();
     });
     addEventListener('online', look); setInterval(look, 30 * 60e3);
     reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); if (w.state === 'redundant' && !reg.active) showOff({s: 'failed'}); }); });
@@ -153,23 +157,23 @@ function gate() {
   app.innerHTML = `<form class="door">${ROBOT}<h1>Code Bench</h1><label for="pw">Password</label><input id="pw" type="password" autocapitalize="off" autocorrect="off" autocomplete="current-password" autofocus><p class="oops" role="alert"></p><button class="big">Open</button></form>`;
   $('form').onsubmit = async e => {
     e.preventDefault();
-    if (await hash('bench:' + $('#pw').value.trim().toLowerCase()) === window.PASSWORD_HASH) { db.open = true; flushSave(); route(); }
+    if (await hash('bench:' + $('#pw').value.trim().toLowerCase()) === window.PASSWORD_HASH) { db.open = true; write(); route(); }
     else { $('.oops').textContent = "That's not it. Try again."; $('#pw').select(); }
   };
 }
 function people(first) {
   document.body.className = 'blue';
-  const count = p => Object.values(p.langs || {}).reduce((n, l) => n + Object.keys(l.done).length, 0);
+  const count = p => Object.values(p.langs || {}).reduce((n, l) => n + Object.keys(l.done).filter(k => !/-L\d+$/.test(k)).length, 0);
   app.innerHTML = `<section class="door wide">${ROBOT}<h1>Who's coding?</h1>
     <div class="who">${db.people.map(p => `<div><button class="big" data-p="${p.id}">${esc(p.name)}<small>${count(p)} steps done</small></button><button class="quiet" data-x="${p.id}">Remove</button></div>`).join('')}</div>
     <form><label for="nm">${db.people.length ? 'Add someone' : 'Your name'}</label><div class="row"><input id="nm" maxlength="20" autocomplete="off" autocorrect="off"><button class="big">Add</button></div></form>
     <p class="fine">Names and progress stay on this device.</p>${first ? '' : '<button class="quiet" data-go="#/">Back</button>'}</section>`;
-  const pick = id => { db.now = id; flushSave(); go('#/'); };
+  const pick = id => { db.now = id; write(); go('#/'); };
   $('form').onsubmit = e => { e.preventDefault(); const name = $('#nm').value.trim(); if (!name) return $('#nm').focus(); const id = Date.now().toString(36); db.people.push({id, name, langs: {}}); pick(id); };
   app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => pick(b.dataset.p));
   app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => {
     if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete their progress'; return; }
-    db.people = db.people.filter(p => p.id !== b.dataset.x); if (db.now === b.dataset.x) db.now = null; flushSave(); route();
+    db.people = db.people.filter(p => p.id !== b.dataset.x); if (db.now === b.dataset.x) db.now = null; write(); route();
   });
 }
 
@@ -185,7 +189,7 @@ function idea(host, pack, x, onend) {
     if (at) $('.walk', host).scrollIntoView({block: 'nearest'});
     const inside = r => r?.[1].find(b => b[0] === 'in')?.[1], place = inside(row);
     const old = Object.fromEntries(rows.slice(0, Math.max(0, at - 1)).findLast(r => inside(r) === place)?.[1] || []);
-    $('.boxes', host).innerHTML = `<p class="say">${row ? inline(row[3] || (row[2] ? 'It prints.' : 'This line runs.')) : 'Press Next line and watch what each line does.'}</p>
+    $('.boxes', host).innerHTML = `<p class="say">${row ? inline(row[3] || (row[2] ? 'It prints.' : 'This line runs.')) : 'Press <b>Start</b>, then watch what each line does.'}</p>
       ${place ? `<p class="place">${place.startsWith('class ') ? `Reading the ${esc(place)}` : `Inside ${esc(place)}()`}</p>` : ''}<div class="vars">${(row?.[1] || []).filter(b => b[0] !== 'in').map(([k, v]) => `<div class="${old[k] !== v ? 'fresh' : ''}${k === 'gives back' ? ' ret' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
       ${rows.some(r => r[2]) ? `<div class="printed"><b>Printed so far</b><pre>${esc(printed)}</pre></div>` : ''}`;
     $('#prev', host).disabled = !at; $('#next', host).disabled = at >= rows.length; $('#next', host).textContent = at ? 'Next line' : 'Start'; $('.count', host).textContent = at ? `${at} of ${rows.length}` : '';
@@ -379,7 +383,7 @@ function work(pack, areas, t, n) {
     box.innerHTML = `<div class="scroll">${codeBlock(s.code, pack)}<p class="lead">What will it print?</p><div class="opts">${s.options.map((o, i) => `<button data-n="${i}">${esc(o)}</button>`).join('')}</div><div class="after" aria-live="polite"></div></div>`;
     box.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
       const ok = +b.dataset.n === s.answer;
-      if (!ok) { b.className = 'no'; b.disabled = true; $('.after').innerHTML = '<p>Not that one. Follow the code line by line, then pick again.</p>'; return; }
+      if (!ok) { b.className = 'no'; b.disabled = true; $('.after').innerHTML = `<p>Not that one. Follow the code line by line, then pick again.${t.learn ? ' Stuck? Tap <b>Remind me how this works</b>.' : ''}</p>`; return; }
       box.querySelectorAll('.opts button').forEach(x => x.disabled = true); b.className = 'yes';
       $('.after').innerHTML = `<p>${inline(s.why)}</p>`; pass($('.after'), 'Right.'); $('.after').scrollIntoView({block: 'nearest', behavior: 'smooth'});
     });

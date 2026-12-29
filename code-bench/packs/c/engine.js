@@ -8,7 +8,7 @@ let lang = 'c', runLLVM;
 /* ---------------------------------------------------------------- compiling */
 const CHECKS = 'alignment,array-bounds,bool,builtin,enum,float-cast-overflow,integer-divide-by-zero,nonnull-attribute,null,pointer-overflow,return,returns-nonnull-attribute,shift-base,shift-exponent,signed-integer-overflow,unreachable,vla-bound';
 // Mistakes a compiler normally only warns about, but which nearly always mean the program is wrong.
-const STRICT = ['return-type', 'format', 'format-extra-args', 'uninitialized', 'sometimes-uninitialized', 'parentheses', 'implicit-function-declaration', 'int-conversion', 'incompatible-pointer-types', 'empty-body', 'array-bounds', 'string-compare', 'return-stack-address', 'unused-value', 'unused-comparison', 'format-security', 'dangling', 'tautological-compare', 'unsequenced', 'constant-conversion', 'literal-conversion', 'multichar', 'string-plus-int', 'infinite-recursion', 'int-to-pointer-cast', 'pointer-integer-compare', 'non-pod-varargs', 'invalid-source-encoding', 'fortify-source', 'sizeof-array-argument', 'free-nonheap-object', 'bitwise-op-parentheses', 'division-by-zero', 'implicit-int', 'return-local-addr'];
+const STRICT = ['return-type', 'format', 'format-extra-args', 'uninitialized', 'sometimes-uninitialized', 'parentheses', 'implicit-function-declaration', 'int-conversion', 'incompatible-pointer-types', 'empty-body', 'array-bounds', 'string-compare', 'return-stack-address', 'unused-value', 'unused-comparison', 'format-security', 'dangling', 'tautological-compare', 'unsequenced', 'constant-conversion', 'literal-conversion', 'multichar', 'string-plus-int', 'infinite-recursion', 'int-to-pointer-cast', 'pointer-integer-compare', 'non-pod-varargs', 'invalid-source-encoding', 'fortify-source', 'sizeof-array-argument', 'free-nonheap-object', 'bitwise-op-parentheses', 'division-by-zero', 'implicit-int', 'vexing-parse', 'return-local-addr'];
 const cc1 = (l, {learner = true, test = false} = {}) => ['clang', '-cc1', '-triple', 'wasm32-unknown-wasip1', '-O0', '-disable-free', '-clear-ast-before-backend',
   '-mrelocation-model', 'static', '-mframe-pointer=none', '-ffp-contract=on', '-fno-rounding-math', '-target-cpu', 'generic', '-fvisibility=hidden',
   '-resource-dir', '/usr', '-isysroot', '/usr', '-internal-isystem', '/usr/kit/' + l,
@@ -93,6 +93,11 @@ function compileError(log, src) {
 function explain(m, code, full, log = '') {
   let x; const cpp = lang === 'cpp', name = (m.match(/'([^']+)'/) || [])[1], plain = strip(code).bare;
   const has = r => (x = m.match(r));
+  if (/^\s*(?:case\b|default\b)/.test(plain) && has(/^expected ':'/)) return 'A case ends with a colon, like case 1:';
+  if (has(/^statement requires expression of integer type/)) return 'switch only works with whole numbers, single characters and enum names. For text, use if and else if.';
+  if (has(/^empty parentheses interpreted as a function declaration/)) return "Leave the () away here. With them, this line promises a function and doesn't make anything.";
+  if (has(/^calling a private constructor|constructor.*private/)) return 'The constructor is private, so nobody can use it. Write public: above it.';
+  if (has(/must explicitly initialize the reference member '([^']+)'/)) return `${x[1]} is a reference, so it needs something to refer to from the start. Fill it in after the colon: Name(int &s) : ${x[1]}(s) { }.`;
   if (/\belse\s*\(/.test(plain) && has(/^expected ';'/)) return 'else has no test of its own. For another test, write else if (...).';
   if (!cpp && /[\w)]\s+(and|or)\s+[\w(!]|\bnot\s+\w/.test(plain) && has(/^expected|undeclared/)) return 'In C, and is written &&, or is written || and not is written !.';
   if (/[\w)]\s*\*\*\s*[\w(]/.test(plain) && has(/^indirection|^invalid operands/)) return `There's no ** for powers here. Multiply the number by itself, like n * n, or use pow(n, 3) with #include <${cpp ? 'cmath' : 'math.h'}>.`;
@@ -147,6 +152,7 @@ function explain(m, code, full, log = '') {
   if (has(/^void function '([^']+)' should not return/)) return `${x[1]} is void, which means it gives nothing back. Change void to the type you want to return, like int.`;
   if (has(/^too (few|many) arguments.*expected (?:at (?:least|most) )?(?:single argument|(\d+))/)) return `The number of values in the brackets doesn't match. This function wants ${x[2] || 1}.`;
   if (has(/^too (few|many) arguments/)) return "The number of values in the brackets doesn't match what the function asks for.";
+  if (has(/^no matching function for call to '__/)) return /Robot/.test(log) ? "There's only one robot, so it can't be copied into a list." : "The library can't use these values here. They may not be copyable, or they are the wrong type.";
   if (has(/^no matching (?:function|member function) for call to '([^']+)'/)) return `${x[1]} doesn't work with the values you gave it. Check how many there are, and their types.`;
   if (has(/^no matching constructor for initialization of '([^']+)'/)) return `You can't make a ${x[1]} from those values. Check what its constructor asks for.`;
   if (has(/^cannot assign to variable '([^']+)' with const/) || has(/^cannot assign to non-static data member/) || has(/read-only|const-qualified/)) return 'This is const, which means it can never change.';
@@ -176,7 +182,7 @@ function explain(m, code, full, log = '') {
   if (has(/must use 'struct' tag/)) return `Write struct ${name || ''} here, or make a short name with typedef.`;
   if (has(/use of undeclared label|subscripted value is not an array/)) return "The square brackets come after something that isn't an array.";
   if (has(/will always overflow|size argument|writes? \d+ bytes/)) return "The text is too long for the array it's going into. Remember the hidden 0 at the end of text.";
-  if (has(/deleted.*'Robot'/)) return "There's only one robot, so it can't be copied. Put & after the type: Robot &robot.";
+  if (has(/deleted.*'(?:const )?Robot'/)) return "There's only one robot, so it can't be copied. Put & after the type: Robot &robot.";
   if (has(/deleted|unique_ptr/)) return "This can't be copied. A unique_ptr has only one owner. Pass it on with std::move, or use a reference &.";
   if (/-Werror/.test(full)) return 'This is allowed, but it almost always means a mistake.';
   return `The compiler can't read this line. Look for a missing ; or bracket or quote, here or on the line above.`;
@@ -233,7 +239,7 @@ function fault(kind, line, t, a, b) {
     case 13: return new Stop(`This assert is not true: ${t}. That's a test telling you what to fix.`, line, 'assertion failed');
     case 14: return new Stop("free was given an address that didn't come from malloc.", null, 'invalid free');
     case 15: return new Stop('The same block was given back twice. Call free once for each malloc.', null, 'double free');
-    case 16: return new Stop(`Something wrote past the end of a block of ${a} bytes that came from ${lang === 'c' ? 'malloc' : 'new'}. Check the size you asked for and your loops.`, null, 'heap overflow');
+    case 16: return new Stop(`Something wrote past the end of a block of ${a} bytes that came from ${lang === 'c' ? 'malloc' : 'new'}. Check the size you asked for and your loops. It's noticed when the block is given back, but it happened earlier.`, null, 'heap overflow');
     case 18: return new Stop("This pointer doesn't hold a sensible address. Was it ever given one?", line, 'bad pointer');
     default: return new Stop('The program stopped itself.', line, 'abort');
   }
@@ -360,7 +366,7 @@ function execute(module, {source = '', inputs = [], world = null, seed = 7, live
     tick,
     fault: (k, line, t, a, b) => { throw fault(k, line, str(t), a, b); },
     library: t => { throw library(str(t)); },
-    at: n => { r.at = n; },
+    at: n => { r.was = r.at; r.at = n; },
     heap: n => { if (n < 0) { r.full = true; return; } if (n > r.blocks) r.borrowed++; r.blocks = n; },
     robot, turtle,
   };
@@ -470,23 +476,40 @@ function check(src, r, test, world) {
 // Some mistakes are noticed deep inside a library, which doesn't know the learner's line. Then the program is built again
 // with a marker before each statement and run once more, with the same input and the same random numbers.
 function findLine(src, how, raw) {
-  const {bare} = strip(src), lines = src.split('\n'), out = [], stack = []; let before = '', round = 0;
-  bare.split('\n').forEach((b, i) => {
-    const t = b.trim(), fresh = stack.at(-1) && !round && /[;{}]$/.test(before) && t && !/^(?:[}#{]|else\b|case\b|default\b|while\b.*;$|public\b|private\b|protected\b)/.test(t);
-    out.push((fresh ? `kit_at(${i + 1}); ` : '') + lines[i]);
-    let sofar = before + ' ';
-    for (const c of b) {
-      if (c === '(') round++; else if (c === ')') round--;
-      else if (c === '{') stack.push(/\)\s*(?:const|noexcept|override|\s)*$|\b(?:else|do)\s*$|\)\s*:[^{}]*$/.test(sofar) || (!!stack.at(-1) && /[;{}]\s*$/.test(sofar)));
-      else if (c === '}') stack.pop();
-      sofar += c;
+  const {bare} = strip(src), lines = src.split('\n'), stack = []; let before = '', round = 0, kind = '', parts = 0;
+  const marked = bare.split('\n').map((b, i) => {
+    const n = i + 1, t = b.trim(), start = b.length - b.trimStart().length, put = []; let m, sofar = before + ' ';
+    if (stack.at(-1) && !round && t && !/^[}#{]/.test(t)) {
+      if ((m = b.match(/^\s*(?:case\b(?:[^:]|::)*|default\s*):(?!:)/))) { if (b.slice(m[0].length).trim()) put.push([m[0].length, `kit_mark(${n}); `]); }
+      else if (/[;{}]$/.test(before) || /^(?:case\b.*|default\s*):$/.test(before)) { if (!/^else\b/.test(t)) put.push([start, `kit_mark(${n}); `]); }
+      else if (/(?:\)|\belse)$/.test(before) && !/^(?:if|for|while|do|switch|break|continue|else)\b/.test(t)) put.push([start + (/^return\b/.test(t) ? 6 : 0), ` kit_mark(${n}), `]); // the one statement of an if without { }
+    }
+    if (stack.at(-1) && (m = b.match(/\belse\s+(?!if\b|\{|return\b|for\b|while\b|break\b|continue\b)(?=\S)/))) put.push([m.index + m[0].length, `kit_mark(${n}), `]);
+    for (let c = 0; c < b.length; c++) {
+      const ch = b[c];
+      if (ch === '(') {
+        if (!round++) { kind = (sofar.match(/\b(if|while|for|switch)\s*$/) || [''])[0].trim(); parts = 0; if (kind && kind !== 'for') put.push([c + 1, `kit_mark(${n}), `]); }
+      } else if (ch === ')') round--;
+      else if (ch === ';' && round === 1 && kind === 'for' && !parts++ && /^\s*[^\s;]/.test(b.slice(c + 1))) put.push([c + 1, ` kit_mark(${n}), `]);
+      else if (ch === '{') {
+        const after = /\)\s*(?:const|noexcept|override|\s)*$|\)\s*:[^{}]*$/.test(sofar);
+        stack.push(after || /\b(?:else|do)\s*$/.test(sofar) || (!!stack.at(-1) && /[;{}:]\s*$/.test(sofar)));
+        if (after && !kind) put.push([c + 1, ` KIT_KEEP kit_mark(${n}); `]); // a function: the caller's line comes back when it ends
+      } else if (ch === '}') stack.pop();
+      sofar += ch;
     }
     if (t && !t.startsWith('#')) before = t;
+    let line = lines[i]; for (const [at, text] of put.map((x, k) => [...x, k]).sort((x, y) => y[0] - x[0] || y[2] - x[2])) line = line.slice(0, at) + text + line.slice(at);
+    return line;
   });
-  const p = build(`${lang === 'cpp' ? 'extern "C" ' : ''}void kit_at(int);\n#line 1\n${out.join('\n')}`, true);
-  if (!p.module) return null;
+  const p = build(`${lang === 'cpp' ? 'extern "C" ' : ''}void kit_at(int);
+static int kit_now; static void kit_mark(int n) { kit_at(kit_now = n); } static void kit_back(int *n) { kit_mark(*n); }
+#define KIT_KEEP __attribute__((cleanup(kit_back))) int kit_was = kit_now;
+#line 1
+${marked.join('\n')}`, true);
+  if (!p.module) return null; // no line is better than a wrong one
   const again = execute(p.module, how);
-  return again.error?.raw === raw && again.at || null;
+  return again.error?.raw === raw && (/stack smashing/.test(raw) ? again.was : again.at) || null; // smashing is noticed just after the caller's line came back
 }
 
 /* ---------------------------------------------------------------- one job */
@@ -512,7 +535,7 @@ function missingHeader(src) {
   for (const [h, list] of Object.entries(names)) {
     if (have.has(h) || (h === 'string' && ['iostream', 'sstream', 'robot.h', 'turtle.h'].some(x => have.has(x)))) continue;
     const m = bare.match(new RegExp(`\\bstd\\s*::\\s*(${list.split(' ').join('|')})\\b`)) || (std && h !== 'functional' && h !== 'array' && bare.match(new RegExp(`(?:^|[;{}(,=!&|?]|<<|>>|\\breturn)\\s*(${list.split(' ').join('|')})\\s*(?=${/^(vector|map|set|array|optional|function|sstream|random)$/.test(h) ? '<' : '[<(]|<<|>>'})`)));
-    if (m) return {line: bare.slice(0, m.index).split('\n').length, raw: `error: no member named '${m[1]}' in namespace 'std'`, help: `${m[1]} comes from a library. Add #include <${h}> at the top.`};
+    if (m) return {line: bare.slice(0, m.index + m[0].lastIndexOf(m[1])).split('\n').length, raw: `error: no member named '${m[1]}' in namespace 'std'`, help: `${m[1]} comes from a library. Add #include <${h}> at the top.`};
   }
   return null;
 }
