@@ -50,13 +50,17 @@ if ('serviceWorker' in navigator) {
   });
   sw.addEventListener('controllerchange', () => { if (had) { flushSave(); location.reload(); } had = true; });
   let seenReg;
+  let tried = 0;
   off.retry = () => sw.register('sw.js').then(reg => {
     if (reg.active) reg.active.postMessage('check');
     if (reg === seenReg) return; seenReg = reg;
     const waiting = () => reg.waiting && reg.active && (off.reg = reg, showOff({s: 'update'}));
     waiting();
     reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); if (w.state === 'redundant' && !reg.active) showOff({s: 'failed'}); }); });
-  }).catch(() => { showOff({s: 'na'}); document.querySelector('.tip')?.remove(); });
+  }).catch(() => {
+    if (tried++ || !navigator.onLine) return showOff({s: 'failed'});
+    showOff({s: 'na'}); document.querySelector('.tip')?.remove();
+  });
   off.retry();
   navigator.storage?.persist?.().catch(() => {});
 }
@@ -189,7 +193,7 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
     const my = ++token, seed = Math.floor(Math.random() * 1e9), inputs = [], code = getCode(); let seen = 0;
     host.querySelector('.verdict').innerHTML = ''; pre.textContent = ''; form.hidden = true; ed?.mark(0);
     if (world) stage.map(world); else q('.stage').hidden = true;
-    document.activeElement?.blur?.();
+    document.activeElement?.blur?.(); q('.runbar').scrollIntoView({block: 'nearest'});
     for (;;) {
       busy(true); let first = true;
       const res = await eng.run({code, inputs, seed, world, check}, t => { if (my !== token) return; if (first) { pre.textContent = ''; first = false; } pre.textContent += t; pre.scrollTop = 1e9; });
@@ -224,7 +228,7 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
   q('.run').onclick = run;
   q('.stop').onclick = () => eng.stop();
   q('.skip').onclick = () => stage.finish();
-  leave.push(() => { token++; eng.stop(); eng.onstate = () => {}; clearTimeout(slow); clearTimeout(wait); stage.close(); });
+  leave.push(() => { ed?.close(); token++; eng.stop(); eng.onstate = () => {}; clearTimeout(slow); clearTimeout(wait); stage.close(); });
   return {run, clear() { q('.verdict').innerHTML = ''; }};
 }
 

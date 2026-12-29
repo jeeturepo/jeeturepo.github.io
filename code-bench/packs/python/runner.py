@@ -646,7 +646,12 @@ def check_step(src, r, check, world):
         """Runs the program with some of its starting variables set to other values."""
         t, left = ast.parse(src), dict(values)
         for n in t.body:
-            if isinstance(n, ast.Assign) and len(n.targets) == 1 and getattr(n.targets[0], "id", None) in left:
+            if (isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Tuple) and isinstance(n.value, ast.Tuple)
+                    and len(n.targets[0].elts) == len(n.value.elts)):  # a, b = 1, 2
+                for i, name in enumerate(n.targets[0].elts):
+                    if getattr(name, "id", None) in left:
+                        n.value.elts[i] = ast.parse(repr(left.pop(name.id)), mode="eval").body
+            elif isinstance(n, ast.Assign) and len(n.targets) == 1 and getattr(n.targets[0], "id", None) in left:
                 n.value = ast.parse(repr(left.pop(n.targets[0].id)), mode="eval").body
         if left:
             raise CheckFail(f"Keep a line near the top that sets {next(iter(left))}, so I can try other values.")
@@ -722,4 +727,8 @@ def kit_run(job_json):
     if not r.waiting and not r.error and job.get("check"):
         res["checked"] = True
         res["fail"] = check_step(src, r, job["check"], world)
-    return json.dumps(res)
+    try:
+        return json.dumps(res)
+    except (TypeError, ValueError):  # something undrawable, like t.pensize(print)
+        res.update(events=[], checked=False, error=dict(line=None, raw="", help="One of the drawing commands was given something that can't be drawn."))
+        return json.dumps(res)

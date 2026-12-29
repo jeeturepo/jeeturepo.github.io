@@ -91,6 +91,19 @@ function makeEditor(host, pack, value, onchange) {
   }
   const go = document.createElement('button');
   go.type = 'button'; go.className = 'wide gokey'; go.textContent = 'Run'; go.tabIndex = -1; go.onclick = () => ed.onrun?.(); keys.prepend(go);
+  // The key bar stays at the bottom of the screen, so keep the line being typed above it.
+  const see = () => {
+    if (!ta.isConnected) return document.removeEventListener('selectionchange', see);
+    if (document.activeElement !== ta) return;
+    const line = pre.children[ta.value.slice(0, ta.selectionEnd).split('\n').length - 1], box = host.closest('.scroll');
+    if (!line || !box) return;
+    const pane = getComputedStyle(box).overflowY === 'visible' ? box.closest('.panes') : box;
+    const l = line.getBoundingClientRect(), under = l.bottom - keys.getBoundingClientRect().top, over = pane.getBoundingClientRect().top - l.top;
+    if (under > 0) pane.scrollTop += under + 4; else if (over > 0) pane.scrollTop -= over + 4;
+  };
+  document.addEventListener('selectionchange', see);
+  ta.addEventListener('input', () => requestAnimationFrame(see)); ta.addEventListener('focus', () => setTimeout(see, 350)); visualViewport?.addEventListener('resize', see);
+  ed.close = () => { document.removeEventListener('selectionchange', see); visualViewport?.removeEventListener('resize', see); };
   ed.get = () => ta.value;
   ed.set = v => { ta.value = v; ed.bad = 0; draw(); onchange(v); };
   ed.mark = n => { ed.bad = n || 0; draw(); };
