@@ -156,8 +156,16 @@ let leave = [], homeAt = null;
 const go = h => { if (location.hash === h) route(); else location.hash = h; };
 addEventListener('hashchange', route);
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-const fit = () => { const v = visualViewport; document.documentElement.style.setProperty('--h', (v ? v.height : innerHeight) + 'px'); document.body.classList.toggle('typing', !!v && v.height < innerHeight * .78); if (v && $('.work')) scrollTo(0, 0); };
-visualViewport?.addEventListener('resize', fit); addEventListener('resize', fit); fit();
+// The browser sizes the page (100dvh), because a height measured here can be wrong while a phone wakes up, turns or unfolds, and
+// would stay wrong. Only the on-screen keyboard needs measuring: iOS lays it over the page without telling the layout.
+const fit = () => {
+  const v = visualViewport, h = v ? v.height * v.scale : 0, keys = h > 60 && !!document.activeElement?.matches('input,textarea');
+  document.documentElement.style.setProperty('--h', keys ? h + 'px' : '100dvh');
+  document.body.classList.toggle('typing', keys && h < innerHeight * .78);
+  if (v && $('.work')) scrollTo(0, 0);
+};
+visualViewport?.addEventListener('resize', fit); for (const e of ['resize', 'pageshow', 'focusin', 'focusout']) addEventListener(e, fit);
+document.addEventListener('visibilitychange', fit); fit();
 
 async function route() {
   leave.forEach(f => f()); leave = [];
