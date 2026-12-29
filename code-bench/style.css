@@ -156,3 +156,12 @@ code{font-family:var(--mono);font-size:.92em;background:var(--mist);padding:.1em
 .helpers{margin-bottom:16px}.helpers .learnbtn{margin:0}.push{margin-left:auto}.verdict [data-ask]{margin-top:10px}
 @media (max-height:560px){.asking{padding-top:8px}}
 body.typing .learn{margin-top:calc(env(safe-area-inset-top) + 8px)}
+.versus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin:16px 0}.versus figure{margin:0;min-width:0}.versus figcaption{font-weight:700;margin-bottom:6px}
+.after-lesson .steps{margin:0;flex-wrap:nowrap;align-items:center;flex-direction:row}.after-lesson .steps #next{order:-1;min-width:128px}.after-lesson button{white-space:nowrap}.after-lesson .big:disabled{opacity:.35}.after-lesson span:empty{display:none}.after-lesson .count{white-space:nowrap}.lesson .walk{scroll-margin:12px}
+@media(max-width:900px){.after-lesson{flex-wrap:wrap;gap:8px}.after-lesson .steps{flex-basis:100%}.after-lesson>span{display:none}}
+@media(max-width:900px) and (max-height:560px){.after-lesson{flex-wrap:nowrap}.after-lesson .steps{flex-basis:auto}}
+@media(max-width:600px){.after-lesson button{font-size:16px;padding-inline:12px}.lesson .walk .code{max-height:max(140px,calc(var(--h)*.28))}}
+@media(max-width:360px){.after-lesson{padding-inline:14px;gap:6px}.after-lesson button{font-size:15px;padding-inline:9px}.lesson .walk .code{max-height:max(90px,calc(var(--h)*.18))}.lesson .say{min-height:0}}
+.lesson .short{scroll-margin:16px}.versus figure{border:2px solid #d5dcf5;border-radius:18px;padding:10px}
+@media(max-height:600px){.lesson .say{min-height:0;margin-bottom:6px}.lesson .boxes{padding:10px 14px;min-height:0}}
+@media(min-width:700px) and (max-width:900px){.after-lesson{flex-wrap:nowrap}.after-lesson .steps{flex-basis:auto}}

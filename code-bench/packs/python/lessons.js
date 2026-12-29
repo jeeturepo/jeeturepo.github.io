@@ -72,7 +72,7 @@
      {
       "kind": "learn",
       "title": "What a program is",
-      "text": "A program is a list of instructions. The computer follows them one at a time, from top to bottom, exactly as written. It never guesses what you meant.\n\n`print()` is the instruction that shows something on the screen. The brackets hold what to show.",
+      "text": "A program is a list of instructions. The computer follows them one at a time, from top to bottom, exactly as written. It never guesses what you meant.\n\n`print()` is the instruction that shows something on the screen. The brackets hold what to show.\n\n**When you'd use it:** every game, app and robot is a list of instructions like this. Coders also use `print()` as a window into a running program: a robot that prints \"wall ahead\" tells you what it's thinking.",
       "walk": "print(\"Hello\")\nprint(\"I have\", 2, \"motors\")\nprint(\"Bye\")",
       "short": "Python runs line by line, top to bottom. Text goes in quotes. `print()` shows it.",
       "trace": [
@@ -121,7 +121,7 @@
      {
       "kind": "learn",
       "title": "Text or number?",
-      "text": "Quotes make something **text**. Without quotes, `2` is a number that Python can count with. With quotes, `\"2\"` is only a shape on paper, like a sticker.\n\nSo `+` does two jobs. Between numbers it adds. Between pieces of text it sticks them together.",
+      "text": "A shop app adds 3 and 4 and shows 34. What went wrong? The prices were text, not numbers.\n\nQuotes make something **text**. Without quotes, `2` is a number that Python can count with. With quotes, `\"2\"` is only a shape on paper, like a sticker.\n\nSo `+` does two jobs. Between numbers it adds. Between pieces of text it sticks them together.\n\n**When you'd use it:** use a number for anything you'll do sums with, like a score or a price. Use text for names and messages. A phone number is text too: you never add two phone numbers, and a number would lose the 0 at the front.",
       "walk": "print(3 + 4)\nprint(\"3\" + \"4\")\nprint(\"robot\" + \"arm\")\nprint(\"ha\" * 3)",
       "short": "Quotes mean text. `+` adds numbers, but joins text.",
       "trace": [
@@ -166,7 +166,7 @@
      {
       "kind": "learn",
       "title": "sep and end",
-      "text": "`print()` has two settings you can change. `sep` is what goes **between** the things. `end` is what goes **after** the last one. Normally `sep` is a space and `end` starts a new line.",
+      "text": "You want to show a date as `2026-12-29`, but `print()` puts spaces between the parts. Or you want a row of ten stars, and each one lands on its own line.\n\n`print()` has two settings you can change. `sep` is what goes **between** the things. `end` is what goes **after** the last one. Normally `sep` is a space and `end` starts a new line.\n\n**When you'd use it:** dates, scores like `3-1`, or rows of a game board.\n\n**When not to bother:** for an ordinary message, leave both settings alone.",
       "walk": "print(\"A\", \"B\", \"C\", sep=\"-\")\nprint(\"left\", end=\" \")\nprint(\"right\")",
       "short": "`sep=\"-\"` changes the gaps. `end=\" \"` keeps the next print on the same line.",
       "trace": [
@@ -282,7 +282,7 @@
      {
       "kind": "learn",
       "title": "A name for a value",
-      "text": "Think of a variable as a labelled box. `speed = 5` makes a box called speed and puts 5 in it. Later, when you write `speed`, Python looks in the box.\n\nThe `=` doesn't mean \"equal\" like in maths. It means **put this value in this box**.",
+      "text": "Your robot's speed is written in 12 places in the program. Now you want it faster. Do you want to change 12 numbers, and hope you didn't miss one? Give the speed a name, and there's only one place to change.\n\nThink of a variable as a labelled box. `speed = 5` makes a box called speed and puts 5 in it. Later, when you write `speed`, Python looks in the box.\n\nThe `=` doesn't mean \"equal\" like in maths. It means **put this value in this box**.\n\n**When you'd use it:** for anything that you use more than once, or that changes while the program runs: a score, the player's name, lives left, the speed of a motor.\n\n**When not to bother:** a value that you use once and that's clear by itself, like `print(\"Hello\")`, doesn't need a name.",
       "walk": "speed = 5\ntime = 3\ndistance = speed * time\nspeed = 10\nprint(distance)",
       "short": "`name = value` stores a value. The right side is worked out first. Changing one box later doesn't change the others.",
       "trace": [
@@ -386,7 +386,7 @@
      {
       "kind": "learn",
       "title": "Updating a variable",
-      "text": "`score = score + 1` looks impossible in maths. In Python it's fine, because the right side happens first: take the old score, add 1, store the answer back in the same box.\n\nIt's so common that there's a short way: `score += 1`. There's `-=`, `*=` and `/=` too.",
+      "text": "The player picks up a coin. The new score depends on the old one, so you can't just write a number. You need \"whatever it was, plus 10\".\n\n`score = score + 1` looks impossible in maths. In Python it's fine, because the right side happens first: take the old score, add 1, store the answer back in the same box.\n\nIt's so common that there's a short way: `score += 1`. There's `-=`, `*=` and `/=` too.\n\n**When you'd use it:** scores going up, lives and batteries going down, money in a game, or counting how many times something happened.",
       "walk": "score = 0\nscore = score + 10\nscore += 5\nscore -= 3\nprint(score)",
       "short": "`x += 5` means \"add 5 to x\". `-=`, `*=` and `/=` work the same way.",
       "trace": [
@@ -477,7 +477,7 @@
      {
       "kind": "learn",
       "title": "Swapping two boxes",
-      "text": "You have juice in one cup and milk in another, and want to swap them. You can't pour one into the other. You need a **third cup**.\n\nIt's the same with variables. Putting a new value in a box throws the old one away, so save it somewhere first.",
+      "text": "You have juice in one cup and milk in another, and want to swap them. You can't pour one into the other. You need a **third cup**.\n\nIt's the same with variables. Putting a new value in a box throws the old one away, so save it somewhere first.\n\n**When you'd use it:** two players change places, a card game swaps two cards, or a program puts a list in order by swapping neighbours.",
       "walk": "juice = \"red cup\"\nmilk = \"blue cup\"\nspare = juice\njuice = milk\nmilk = spare\nprint(juice, milk)",
       "short": "A new value wipes out the old one. Save it in a spare variable first.",
       "trace": [
@@ -673,7 +673,7 @@
      {
       "kind": "learn",
       "title": "Two kinds of dividing",
-      "text": "Say you have 17 sweets and bags that hold 5. You can ask two questions:\n\n- How many **full bags**? 3. That's `17 // 5`.\n- How many are **left over**? 2. That's `17 % 5`.\n\nNormal dividing, `17 / 5`, gives 3.4, which is no use for bags.",
+      "text": "Say you have 17 sweets and bags that hold 5. You can ask two questions:\n\n- How many **full bags**? 3. That's `17 // 5`.\n- How many are **left over**? 2. That's `17 % 5`.\n\nNormal dividing, `17 / 5`, gives 3.4, which is no use for bags.\n\n**When you'd use it:** sharing things out, and turning small units into big ones. 200 minutes is `200 // 60` hours and `200 % 60` minutes. A shop uses the same sums to give change in notes and coins.\n\n**When not to bother:** when half an answer makes sense, like an average or a distance, use the normal `/`.",
       "walk": "sweets = 17\nbags = sweets // 5\nleft = sweets % 5\nexact = sweets / 5\nprint(bags, left, exact)",
       "short": "`//` for whole times, `%` for what's left, `/` for the exact answer.",
       "trace": [
@@ -788,7 +788,7 @@
      {
       "kind": "learn",
       "title": "Maths signs, and which goes first",
-      "text": "`+` and `-` look the way you know. Times is `*` and divide is `/`. Two stars, `**`, mean \"to the power of\", so `5 ** 2` is 5 times 5.\n\nPython does `*` and `/` **before** `+` and `-`, just like in maths class. Brackets go first of all.",
+      "text": "A game gives 10 points for each of 3 coins, and takes 5 off for a crash. Is `10 * 3 - 5` the same as `10 * (3 - 5)`? One gives 25 and the other gives -20. You need to know what Python does first.\n\n`+` and `-` look the way you know. Times is `*` and divide is `/`. Two stars, `**`, mean \"to the power of\", so `5 ** 2` is 5 times 5.\n\nPython does `*` and `/` **before** `+` and `-`, just like in maths class. Brackets go first of all.\n\n**When you'd use it:** in every score, price and distance that a program works out. When you aren't sure of the order, add brackets. They cost nothing, and they help the next reader.",
       "walk": "print(10 - 2 * 3)\nprint((10 - 2) * 3)\nprint(5 ** 2)\nprint(8 / 2)",
       "short": "`*` and `/` go before `+` and `-`. Use brackets to choose the order yourself.",
       "trace": [
@@ -840,7 +840,7 @@
      {
       "kind": "learn",
       "title": "What % is good for",
-      "text": "`%` looks odd, but coders use it all the time. If `n % 2` is 0, nothing is left over after sharing by 2, so `n` is even. It also makes numbers go round in a circle, like a clock.",
+      "text": "`%` looks odd, but coders use it all the time. If `n % 2` is 0, nothing is left over after sharing by 2, so `n` is even. It also makes numbers go round in a circle, like a clock.\n\n**When you'd use it:** whose turn is it in a two-player game? `turn % 2` is 0, 1, 0, 1 and so on. It also colours every second row of a table, gives a bonus on every 10th coin, and goes round from the last picture in a slideshow to the first.",
       "walk": "n = 14\nprint(n % 2)\nhour = 22\nhour = (hour + 5) % 24\nprint(hour)",
       "short": "`n % 2 == 0` tests for even. `% 24` wraps round after 23.",
       "trace": [
@@ -1001,7 +1001,7 @@
      {
       "kind": "learn",
       "title": "Joining text and values",
-      "text": "Computers treat text and numbers as different kinds of thing. You can't add `\"Score: \"` and `5`. An f-string solves this: put `f` before the quotes and Python fills in whatever is in the `{ }`.\n\nIt's like a form with blanks to fill in.",
+      "text": "\"Hi Ada, you got 7.\" A game has to fit a new name and a new number into that sentence for every player.\n\nComputers treat text and numbers as different kinds of thing. You can't add `\"Score: \"` and `5`. An f-string solves this: put `f` before the quotes and Python fills in whatever is in the `{ }`.\n\nIt's like a form with blanks to fill in.\n\n```Without an f-string\nprint(\"Hi\", name, \", you got\", points)\n# Hi Ada , you got 7\n```With an f-string\nprint(f\"Hi {name}, you got {points}\")\n# Hi Ada, you got 7\n```\n\n**When you'd use it:** whenever a message has something in it that changes: a player's score, the time left, a file name, or a robot saying how far it drove.\n\n**When not to bother:** a message that never changes needs no `f`.",
       "walk": "name = \"Zip\"\npoints = 7\nline = f\"{name} has {points} points\"\nprint(line)\nprint(f\"Double is {points * 2}\")",
       "short": "`f\"Hi {name}\"` puts the value of name into the text. Forget the `f` and you see the braces.",
       "trace": [
@@ -1102,7 +1102,7 @@
      {
       "kind": "learn",
       "title": "Tidy decimals",
-      "text": "Sensors and sums give long decimals. Inside the `{ }` of an f-string, add a colon and a format after the value. `.1f` means \"one digit after the dot\".\n\nIt only changes how the number is **shown**. The variable keeps its full value.",
+      "text": "10 divided by 3 is 3.3333333333333335 on the screen. Nobody wants to see that on a scoreboard.\n\nSensors and sums give long decimals. Inside the `{ }` of an f-string, add a colon and a format after the value. `.1f` means \"one digit after the dot\".\n\nIt only changes how the number is **shown**. The variable keeps its full value.\n\n**When you'd use it:** prices with two digits, race times, temperatures, and averages. Two digits after the dot is usual for money.",
       "walk": "temp = 21.6789\nprint(f\"{temp:.1f}\")\nprint(f\"{temp:.3f}\")\nprint(f\"{temp:.0f}\")\nprint(temp)",
       "short": "`{value:.1f}` shows one digit after the dot. Change the 1 for more or fewer.",
       "trace": [
@@ -1172,7 +1172,7 @@
      {
       "kind": "learn",
       "title": "Text has tools",
-      "text": "Text comes with tools built in. You use them with a dot: `name.upper()`. The original doesn't change. You get a new piece of text back, so store it if you want to keep it.",
+      "text": "Text comes with tools built in. You use them with a dot: `name.upper()`. The original doesn't change. You get a new piece of text back, so store it if you want to keep it.\n\n**When you'd use it:** a game that shows WINNER in big letters, a sign-up page that checks a password has at least 8 letters, or a search that finds \"Robot\" when you type \"robot\".",
       "walk": "word = \"robot\"\nloud = word.upper()\nsize = len(word)\nprint(word, loud, size)",
       "short": "`.upper()`, `.lower()`, `.strip()` and `.replace()` give back new text. `len()` counts letters.",
       "trace": [
@@ -1328,7 +1328,7 @@
      {
       "kind": "learn",
       "title": "input gives you text",
-      "text": "`input(\"Name? \")` shows a question, waits, and hands you what the person typed.\n\nThe surprise is that it's **always text**, even if they type 5. Text `\"5\"` and the number `5` are different things, like a drawing of an apple and an apple. `int()` turns the text into a number.\n\nBelow, pretend the person typed 5.",
+      "text": "A program that always does the same thing gets boring. You want to ask for the player's name, or let them choose a level.\n\n`input(\"Name? \")` shows a question, waits, and hands you what the person typed.\n\nThe surprise is that it's **always text**, even if they type 5. Text `\"5\"` and the number `5` are different things, like a drawing of an apple and an apple. `int()` turns the text into a number.\n\nBelow, pretend the person typed 5.\n\n**When you'd use it:** games, quizzes, and any tool where the person decides something. A calculator is no use if you can't type the numbers.\n\n**When not to bother:** while you're still testing, it's quicker to write a value into the program than to type it again at every run.",
       "walk": "typed = \"5\"\nprint(typed * 2)\nnumber = int(typed)\nprint(number * 2)",
       "short": "Use `int(input(\"...\"))` for whole numbers and `float(input(\"...\"))` for decimals.",
       "trace": [
@@ -1416,7 +1416,7 @@
      {
       "kind": "learn",
       "title": "Decimals from input",
-      "text": "`int()` only understands whole numbers. If someone may type 2.5, use `float()`, which makes a decimal number. It's fine with whole numbers too.\n\nYou can put `float()` right round the `input()`: the inside runs first, then the outside. Below, pretend the person typed 2.5.",
+      "text": "`int()` only understands whole numbers. If someone may type 2.5, use `float()`, which makes a decimal number. It's fine with whole numbers too.\n\nYou can put `float()` right round the `input()`: the inside runs first, then the outside. Below, pretend the person typed 2.5.\n\n**When you'd use it:** when you ask for things that you measure or pay: 1.52 metres, 2.5 kilograms, 49.50 rupees.\n\n**When not to bother:** for things that you count, like players or lives, use `int()`. Nobody has 2.5 lives.",
       "walk": "typed = \"2.5\"\nlength = float(typed)\nprint(length * 2)\nprint(f\"{length / 2} metres\")",
       "short": "`int()` for whole numbers, `float()` for decimals. Both can wrap `input()`: `float(input(\"Length? \"))`.",
       "trace": [
@@ -1581,7 +1581,7 @@
      {
       "kind": "learn",
       "title": "Asking yes or no questions",
-      "text": "Before Python can decide, it has to ask a question with a yes or no answer. In Python the answers are `True` and `False`.\n\n`battery < 20` asks \"is battery less than 20?\" You can ask about text too: `colour == \"red\"`.",
+      "text": "Before Python can decide, it has to ask a question with a yes or no answer. In Python the answers are `True` and `False`.\n\n`battery < 20` asks \"is battery less than 20?\" You can ask about text too: `colour == \"red\"`.\n\n**When you'd use it:** every choice in a program starts with a question like this. Is the password right? Has the ball left the screen? Is something in front of the robot?",
       "walk": "battery = 15\nlow = battery < 20\nfull = battery == 100\nprint(low, full)",
       "short": "`<`, `>`, `<=`, `>=`, `==` and `!=` ask questions. The answer is True or False. One `=` stores, two `==` ask.",
       "trace": [
@@ -1666,7 +1666,7 @@
      {
       "kind": "learn",
       "title": "if, elif, else",
-      "text": "Think of `if` as a fork in the road. Python takes **one** path. It checks each question from the top, and goes down the first path where the answer is yes.\n\nThe colon says \"here's what to do\", and the lines pushed in belong to that path.",
+      "text": "Without decisions, a program does the same thing every time. A robot would drive into the wall, because it can't say \"if there's a wall, stop\".\n\nThink of `if` as a fork in the road. Python takes **one** path. It checks each question from the top, and goes down the first path where the answer is yes.\n\nThe colon says \"here's what to do\", and the lines pushed in belong to that path.\n\n**When you'd use it:** when different things should happen at different times: a lift that stays put if the door is open, a game that ends when you have no lives, or marks turned into grades.",
       "walk": "light = 45\nif light < 30:\n    print(\"dark\")\nelif light < 70:\n    print(\"normal\")\nelse:\n    print(\"bright\")\nprint(\"done\")",
       "short": "Only the first true branch runs. `else` catches everything left. Indented lines belong to the branch above them.",
       "trace": [
@@ -1751,7 +1751,7 @@
      {
       "kind": "learn",
       "title": "One chain, or separate ifs?",
-      "text": "`if`, `elif` and `else` make one chain, and only **one** part of a chain runs. But a new `if` starts a new question. Python asks it whatever happened before.",
+      "text": "A player collects 100 coins and also finds the key. Should they get one message, or both? Both! Then you need two separate ifs.\n\n`if`, `elif` and `else` make one chain, and only **one** part of a chain runs. But a new `if` starts a new question. Python asks it whatever happened before.\n\n**When you'd use it:** use a chain when only one answer can be right, like small, medium or large. Use separate ifs when several things can be true at once, like \"low battery\" and \"no signal\" on a phone.",
       "walk": "age = 12\nif age > 10:\n    print(\"chain A\")\nelif age > 5:\n    print(\"chain B\")\nif age > 5:\n    print(\"a new question\")",
       "short": "`elif` belongs to the chain above it. A new `if` is always asked.",
       "trace": [
@@ -1820,7 +1820,7 @@
      {
       "kind": "learn",
       "title": "and, or, not",
-      "text": "Sometimes one question isn't enough.\n\n- `and` is strict: **both** must be true.\n- `or` is easy-going: **one** is enough.\n- `not` flips the answer.",
+      "text": "A ride at the fair says: you must be 10 or older **and** taller than 140 cm. That's two questions for one decision.\n\nSometimes one question isn't enough.\n\n- `and` is strict: **both** must be true.\n- `or` is easy-going: **one** is enough.\n- `not` flips the answer.\n\n```Without and\nif age >= 10:\n    if height > 140:\n        print(\"Come in\")\n```With and\nif age >= 10 and height > 140:\n    print(\"Come in\")\n```\n\n**When you'd use it:** logging in needs the right name **and** the right password. A robot stops for a wall **or** a low battery. A game carries on while it's **not** over.",
       "walk": "charged = True\nblocked = True\ngo = charged and not blocked\nwarn = blocked or not charged\nprint(go, warn)",
       "short": "`and` needs both. `or` needs one. `not` swaps True and False.",
       "trace": [
@@ -2048,7 +2048,7 @@
      {
       "kind": "learn",
       "title": "Doing something many times",
-      "text": "Instead of writing a line five times, tell Python to repeat it. In `for i in range(3):`, Python makes a variable `i` and gives it a new value each time round: 0, then 1, then 2.\n\nWhy start at 0? Computers count from 0. `range(3)` still gives you three numbers.",
+      "text": "You want 100 stars on the screen. You could write 100 lines. And if you then want 200?\n\nInstead of writing the line again and again, tell Python to repeat it. In `for i in range(3):`, Python makes a variable `i` and gives it a new value each time round: 0, then 1, then 2.\n\nWhy start at 0? Computers count from 0. `range(3)` still gives you three numbers.\n\n```Without a loop\nprint(\"Lap\", 0)\nprint(\"Lap\", 1)\nprint(\"Lap\", 2)\n```With a loop\nfor i in range(3):\n    print(\"Lap\", i)\n```\n\n**When you'd use it:** when you know how many times: 10 enemies, 4 sides of a square, 30 days in a chart.\n\n**When not to bother:** two lines that are nearly the same don't need a loop. From about three, a loop is easier to read and to change.",
       "walk": "for i in range(3):\n    print(\"Lap\", i)\nprint(\"Finished\")",
       "short": "`for i in range(n):` runs the pushed-in lines n times, with i going from 0 up to n - 1.",
       "trace": [
@@ -2142,6 +2142,7 @@
        ]
       ],
       "ask": [
+       "repeat",
        "loop",
        "what does i mean",
        "what does the i mean",
@@ -2165,7 +2166,7 @@
      {
       "kind": "learn",
       "title": "Start, stop and step",
-      "text": "`range` doesn't have to start at 0. Give it two numbers and you choose where it starts and where it stops: `range(2, 5)`. It still stops **before** the last one.\n\nA third number is the size of the step. `range(0, 10, 2)` goes up in twos. With a minus, it counts down.",
+      "text": "`range` doesn't have to start at 0. Give it two numbers and you choose where it starts and where it stops: `range(2, 5)`. It still stops **before** the last one.\n\nA third number is the size of the step. `range(0, 10, 2)` goes up in twos. With a minus, it counts down.\n\n**When you'd use it:** a rocket countdown from 10 to 1, the years 2020 to 2026 in a menu, or a check on every 5th minute.",
       "walk": "for n in range(2, 5):\n    print(n, end=\" \")\nprint()\nfor n in range(3, 0, -1):\n    print(n, end=\" \")",
       "short": "`range(start, stop, step)`. It starts at start and stops before stop.",
       "trace": [
@@ -2367,7 +2368,7 @@
      {
       "kind": "learn",
       "title": "Adding up in a loop",
-      "text": "A very useful pattern: make a box **before** the loop, change it **inside** the loop, use it **after** the loop. Coders call the box an accumulator, but it's just a running total.",
+      "text": "A shop till doesn't know how many things you'll buy. It starts at 0 and adds each price as it beeps.\n\nA very useful pattern: make a box **before** the loop, change it **inside** the loop, use it **after** the loop. Coders call the box an accumulator, but it's just a running total.\n\n**When you'd use it:** adding up a bill, counting steps in a day, totals in a game, or finding out how far a robot drove in all.\n\n**When not to bother:** if you only need the sum of a list, Python has `sum()`. Use the loop when you also have to choose what to add.",
       "walk": "total = 0\nfor n in range(1, 4):\n    total += n\nprint(total)",
       "short": "Start at 0 before the loop, add inside it, print after it.",
       "trace": [
@@ -2513,7 +2514,7 @@
      {
       "kind": "learn",
       "title": "A loop inside a loop",
-      "text": "Think of a clock. The minute hand goes all the way round before the hour hand moves once. With loops, the inner one runs from start to finish for every single step of the outer one.",
+      "text": "Think of a clock. The minute hand goes all the way round before the hour hand moves once. With loops, the inner one runs from start to finish for every single step of the outer one.\n\n**When you'd use it:** anything with rows **and** columns: a chess board, the pixels of a picture, seats in a cinema, or every team playing against every other team.\n\n**Watch out:** the rounds multiply. A loop of 1,000 inside a loop of 1,000 makes a million rounds, so check that you really need both.",
       "walk": "for row in range(2):\n    for col in range(3):\n        print(row, col, end=\"  \")\n    print()",
       "short": "The inner loop does all its rounds each time the outer loop does one. Rows outside, columns inside.",
       "trace": [
@@ -2813,7 +2814,7 @@
      {
       "kind": "learn",
       "title": "Asking about every number",
-      "text": "Put an `if` inside a loop and you can treat each number differently. To test whether a number divides exactly by another, see if nothing is left over: `n % 4 == 0`.\n\nThe order of the questions matters. Python stops at the first yes, so ask the **strictest** question first.",
+      "text": "A game gives a small prize on every 2nd level, and a big prize on every 4th. Level 8 is both! It should get the big one. So the program has to ask about each level, and ask in the right order.\n\nPut an `if` inside a loop and you can treat each number differently. To test whether a number divides exactly by another, see if nothing is left over: `n % 4 == 0`.\n\nThe order of the questions matters. Python stops at the first yes, so ask the **strictest** question first.\n\n**When you'd use it:** picking out some of many: messages you haven't read, enemies that are near, or sensor readings that are too high.",
       "walk": "for n in [6, 8, 7]:\n    if n % 2 == 0 and n % 4 == 0:\n        print(n, \"by 2 and 4\")\n    elif n % 2 == 0:\n        print(n, \"by 2 only\")\n    else:\n        print(n, \"no\")",
       "short": "`n % 4 == 0` asks \"does n divide by 4?\" Put the strictest question first.",
       "trace": [
@@ -3038,7 +3039,7 @@
      {
       "kind": "learn",
       "title": "Repeat while it's true",
-      "text": "A `for` loop knows how many times. A `while` loop doesn't. It asks a question before each round and keeps going as long as the answer is yes, like stirring paint until it's mixed.\n\nSomething inside the loop has to change, or the answer never becomes no.",
+      "text": "How many times should a robot step before it reaches the wall? You don't know. It depends on the room. So you can't use a number, you need \"until\".\n\nA `for` loop knows how many times. A `while` loop doesn't. It asks a question before each round and keeps going as long as the answer is yes, like stirring paint until it's mixed.\n\nSomething inside the loop has to change, or the answer never becomes no.\n\n**When you'd use it:** a game that runs until you have no lives, a robot that drives until something is in the way, or a download that goes on until it's finished.\n\n**When not to bother:** if you know the number of times, use `for`. It counts for you, and it can't run for ever by mistake.",
       "walk": "battery = 50\nlaps = 0\nwhile battery > 15:\n    battery -= 20\n    laps += 1\nprint(laps, \"laps\")",
       "short": "`while question:` repeats as long as the answer is yes. Make sure something in the loop changes.",
       "trace": [
@@ -3213,7 +3214,7 @@
      {
       "kind": "learn",
       "title": "Leaving early with break",
-      "text": "`while True:` would run for ever. `break` is the emergency exit: it jumps straight out of the loop. It's handy when you only find out in the middle that it's time to stop.",
+      "text": "`while True:` would run for ever. `break` is the emergency exit: it jumps straight out of the loop. It's handy when you only find out in the middle that it's time to stop.\n\n**When you'd use it:** menus that repeat until someone types \"quit\", and searches that can stop as soon as they've found what you wanted.\n\n**When not to bother:** if the question fits at the top of the loop, `while lives > 0:` is easier to read than a `break` in the middle.",
       "walk": "distance = 30\nwhile True:\n    distance -= 10\n    if distance < 15:\n        break\n    print(\"driving\", distance)\nprint(\"stopped at\", distance)",
       "short": "`break` ends the loop at once. The next line to run is the first one after the loop.",
       "trace": [
@@ -3463,7 +3464,7 @@
      {
       "kind": "learn",
       "title": "Make your own command",
-      "text": "A function is like a recipe. Writing the recipe with `def` doesn't cook anything. You cook when you **call** it, with its name and brackets.\n\nWatch the order: Python skips over the `def`, and jumps back into it when it's called.",
+      "text": "You wrote four lines that draw a tree. Your picture needs 20 trees. Copy the lines 20 times, and when you find a mistake, you have 20 places to fix.\n\nA function is like a recipe. Writing the recipe with `def` doesn't cook anything. You cook when you **call** it, with its name and brackets.\n\nWatch the order: Python skips over the `def`, and jumps back into it when it's called.\n\n```Without a function\nprint(\"Go Ash\")\nprint(\"You can do it, Ash\")\nprint(\"Go Bit\")\nprint(\"You can do it, Bit\")\n```With a function\ndef cheer(name):\n    print(\"Go\", name)\n    print(\"You can do it,\", name)\ncheer(\"Ash\")\ncheer(\"Bit\")\n```\n\n**When you'd use it:** when you'd copy and paste, or when a job deserves a name: `jump()`, `draw_tree()`, `turn_around()`. A game made of jobs with names is much easier to read.\n\n**When not to bother:** one simple line that you use once doesn't need a function.",
       "walk": "def cheer(name):\n    print(\"Go\", name)\n\ncheer(\"Ash\")\ncheer(\"Bit\")",
       "short": "`def` teaches Python a new command. `name()` with brackets runs it. What you put in the brackets goes into the function's own variables.",
       "trace": [
@@ -3535,7 +3536,7 @@
      {
       "kind": "learn",
       "title": "Getting an answer back",
-      "text": "Some functions do a job. Others work something out and hand it back, like a calculator. `return` hands back the answer, and the call turns into that value.\n\n`print` shows a value to a person. `return` gives it to your program. They're not the same.",
+      "text": "A function works out the price of a pizza and prints it. Now you want the price of three. But the number is only on the screen, and your program can't do sums with it.\n\nSome functions do a job. Others work something out and hand it back, like a calculator. `return` hands back the answer, and the call turns into that value.\n\n`print` shows a value to a person. `return` gives it to your program. They're not the same.\n\n**When you'd use it:** when the rest of the program needs the answer: a function that works out a price, a distance or the winner. You can put the answer in a variable, do sums with it, or give it to another function.\n\n**When not to bother:** a function that only does something, like drawing a tree or making the robot beep, doesn't have to return anything.",
       "walk": "def area(w, h):\n    return w * h\n\na = area(3, 4)\nb = area(a, 2)\nprint(b)",
       "short": "`return` gives a value back to the place that called the function, and ends the function. With no `return`, you get `None`.",
       "trace": [
@@ -3662,7 +3663,7 @@
      {
       "kind": "learn",
       "title": "Inputs with a usual value",
-      "text": "Order a pizza and you get the normal size, unless you say something else. Functions can do that too: `size=\"normal\"` in the `def` is the usual value. Give another one in the call and it's used instead.",
+      "text": "Order a pizza and you get the normal size, unless you say something else. Functions can do that too: `size=\"normal\"` in the `def` is the usual value. Give another one in the call and it's used instead.\n\n**When you'd use it:** you've used this already. `print()` has `end` and `sep`, and you only write them when you want something special. In a game, `jump()` could jump normally and `jump(3)` could jump high.\n\n**When not to bother:** if there's no value that is right most of the time, leave the usual value out. Then nobody can forget to choose.",
       "walk": "def pizza(top, size=\"normal\"):\n    print(size, \"pizza with\", top)\n\npizza(\"cheese\")\npizza(\"corn\", \"big\")\nprint(\"yum \" * 2)",
       "short": "`def f(x, size=1):` makes size 1 unless the call says otherwise.",
       "trace": [
@@ -3738,7 +3739,7 @@
      {
       "kind": "learn",
       "title": "What happens inside, stays inside",
-      "text": "A function has its own private boxes. If it makes a variable called `score`, that's a **new** box, even if there's already one outside with the same name. When the function ends, its boxes are thrown away.\n\nTo get something out, use `return`.",
+      "text": "Imagine that every function shared the same boxes. You write `i = 0` in one function, and it breaks a loop in another one that you wrote last month.\n\nA function has its own private boxes. If it makes a variable called `score`, that's a **new** box, even if there's already one outside with the same name. When the function ends, its boxes are thrown away.\n\nTo get something out, use `return`.\n\n**When you'd use it:** this works for you in every function. It means you can use simple names like `i` and `total` again and again, and friends can put their functions into your program without a clash.",
       "walk": "score = 5\n\ndef play():\n    score = 100\n    print(\"inside\", score)\n\nplay()\nprint(\"outside\", score)",
       "short": "Variables made inside a function are private to it.",
       "trace": [
@@ -3828,7 +3829,7 @@
      {
       "kind": "learn",
       "title": "Return ends the function",
-      "text": "`return` does two things at once: it hands back the answer, and it **stops** the function. Lines after it don't run. So you can deal with special cases first, one `if` at a time, and put the normal case last.",
+      "text": "`return` does two things at once: it hands back the answer, and it **stops** the function. Lines after it don't run. So you can deal with special cases first, one `if` at a time, and put the normal case last.\n\n**When you'd use it:** to get the odd cases out of the way first: the cart is empty, the player has no lives, the distance is 0. After that, the rest of the function can think about the normal case only.",
       "walk": "def ticket(age):\n    if age < 4:\n        return \"free\"\n    if age < 16:\n        return \"half price\"\n    return \"full price\"\n\nprint(ticket(2))\nprint(ticket(40))",
       "short": "`return` leaves the function at once. Special cases first, normal case last.",
       "trace": [
@@ -4064,7 +4065,7 @@
      {
       "kind": "learn",
       "title": "Many values, one name",
-      "text": "A list is a row of numbered boxes with one name. The numbers start at 0. So the first item is `[0]`, the second is `[1]`, and `[-1]` is a quick way to reach the last.",
+      "text": "You're keeping the scores of 30 players. `score1`, `score2`, `score3`... Would you really make 30 variables? And how would you add them all up?\n\nA list is a row of numbered boxes with one name. The numbers start at 0. So the first item is `[0]`, the second is `[1]`, and `[-1]` is a quick way to reach the last.\n\n```Without a list\nbot1 = \"Ash\"\nbot2 = \"Bit\"\nbot3 = \"Cog\"\n```With a list\nbots = [\"Ash\", \"Bit\", \"Cog\"]\n```\n\n**When you'd use it:** for many things of the same kind, in order: a playlist, a shopping list, high scores, messages in a chat, or the last ten readings of a sensor.\n\n**When not to bother:** for different facts about **one** thing, like a name, an age and a team, a dictionary is clearer.",
       "walk": "bots = [\"Ash\", \"Bit\"]\nprint(bots[0])\nbots.append(\"Cog\")\nbots[1] = \"Bee\"\nprint(bots[-1], len(bots))",
       "short": "`[0]` is the first item, `[-1]` the last. `.append(x)` adds one. `len()` counts them.",
       "trace": [
@@ -4153,7 +4154,7 @@
      {
       "kind": "learn",
       "title": "Visit every item",
-      "text": "`for r in readings:` puts each item into `r`, one after another. You don't need positions at all. Add an `if` and you can pick out the ones you want.",
+      "text": "A list of songs is only useful if a program can do something with each one: play it, show it, or check how long it is.\n\n`for r in readings:` puts each item into `r`, one after another. You don't need positions at all. Add an `if` and you can pick out the ones you want.\n\n**When you'd use it:** showing every message in a chat, moving every enemy in a game, or picking out the readings that are too close to a wall.",
       "walk": "readings = [12, 40, 8]\nclose = []\nfor r in readings:\n    if r < 20:\n        close.append(r)\nprint(close)",
       "short": "`for item in list:` visits every item in order. Start with `[]` and append to build a new list.",
       "trace": [
@@ -4385,7 +4386,7 @@
      {
       "kind": "learn",
       "title": "One list, two names",
-      "text": "Here's a trap that catches everyone. `b = a` doesn't copy a list. It gives the **same** list a second name, like calling one dog Rex and Rexy. Change it through one name and you see it through the other.",
+      "text": "You save your hand of cards before a move, so that you can undo it. Then you play a card, and your saved hand has changed too!\n\nHere's a trap that catches everyone. `b = a` doesn't copy a list. It gives the **same** list a second name, like calling one dog Rex and Rexy. Change it through one name and you see it through the other.\n\n**When you'd use it:** make a copy when you want to keep the old version: undo, \"before and after\", or trying something out. A list of lists, like a game board, needs `copy.deepcopy()` from the `copy` module, because `.copy()` still shares the rows.\n\n**When not to bother:** if you only read the list, one list with two names does no harm.",
       "walk": "a = [1, 2]\nb = a\nc = a.copy()\nb.append(3)\nprint(a, c)",
       "short": "`b = a` shares the list. `b = a.copy()` makes a new one.",
       "trace": [
@@ -4482,7 +4483,7 @@
      {
       "kind": "learn",
       "title": "The last few",
-      "text": "A slice cuts a piece out of a list: `days[1:3]` starts at 1 and stops before 3. Leave out the end and it goes on to the end. With a minus you count from the back, so `days[-2:]` is the last two.\n\n`sum()` adds up a list and `len()` counts it. Sum divided by count is the average.",
+      "text": "One reading from a distance sensor can be wrong. The average of the last three is much safer, and those are always at the end of the list.\n\nA slice cuts a piece out of a list: `days[1:3]` starts at 1 and stops before 3. Leave out the end and it goes on to the end. With a minus you count from the back, so `days[-2:]` is the last two.\n\n`sum()` adds up a list and `len()` counts it. Sum divided by count is the average.\n\n**When you'd use it:** the last five messages in a chat, the top three of a sorted score list, or the average of the last few readings.",
       "walk": "days = [4, 9, 2, 8, 6]\nprint(days[1:3])\nlast = days[-2:]\nprint(last)\nprint(sum(last) / len(last))\nprint([7][-2:])",
       "short": "`list[-2:]` is the last two. `sum(x) / len(x)` is the average, as long as the list isn't empty.",
       "trace": [
@@ -4660,7 +4661,7 @@
      {
       "kind": "learn",
       "title": "Look things up by name",
-      "text": "In a real dictionary you look up a word to find its meaning. In Python's, you look up a **key** to find its **value**. You don't need to know where it is, only what it's called.",
+      "text": "In a list of 50 prices, the banana might be at position 37. Who can remember that?\n\nIn a real dictionary you look up a word to find its meaning. In Python's, you look up a **key** to find its **value**. You don't need to know where it is, only what it's called.\n\n```Without a dictionary\nprices = [25, 10]\nprint(prices[1])\n```With a dictionary\nprices = {\"mango\": 25, \"banana\": 10}\nprint(prices[\"banana\"])\n```\n\n**When you'd use it:** whenever you look something up by its name: a phone's contacts, prices in a shop, the keys that move a player, or the points for each kind of coin.\n\n**When not to bother:** when order is what matters, like a queue or a playlist, use a list.",
       "walk": "stock = {\"gear\": 4, \"bolt\": 9}\nprint(stock[\"bolt\"])\nstock[\"gear\"] -= 1\nstock[\"belt\"] = 2\nprint(\"motor\" in stock)\nprint(stock.get(\"motor\", 0))",
       "short": "`d[\"key\"]` finds a value. `d[\"key\"] = x` adds or changes one. `.get(key, 0)` is safe when it might not be there.",
       "trace": [
@@ -4752,7 +4753,7 @@
      {
       "kind": "learn",
       "title": "Go through a dictionary",
-      "text": "A `for` loop over `.items()` gives you two things each time round: the key and its value. So you need two names in the `for`.",
+      "text": "A `for` loop over `.items()` gives you two things each time round: the key and its value. So you need two names in the `for`.\n\n**When you'd use it:** showing a whole score table, printing a price list, or finding the player with the most points.",
       "walk": "ages = {\"Ada\": 10, \"Ben\": 12}\nfor name, age in ages.items():\n    print(name, \"is\", age)",
       "short": "`for key, value in d.items():` visits every pair.",
       "trace": [
@@ -4872,7 +4873,7 @@
      {
       "kind": "learn",
       "title": "Counting with a dictionary",
-      "text": "How would you count votes on paper? Write each name once and add a mark beside it. A dictionary does the same: names are keys, counts are values.",
+      "text": "You could make a variable for each answer: `red = 0`, `blue = 0`. But what if someone votes for purple? You can't know every name before you start.\n\nHow would you count votes on paper? Write each name once and add a mark beside it. A dictionary does the same: names are keys, counts are values.\n\n**When you'd use it:** votes, how often each word comes in a story, which letters are the most common in a secret code, or how many of each part are in a box.",
       "walk": "votes = [\"red\", \"blue\", \"red\"]\ncount = {}\nfor v in votes:\n    count[v] = count.get(v, 0) + 1\nprint(count)",
       "short": "`count[x] = count.get(x, 0) + 1` counts anything.",
       "trace": [
@@ -5145,7 +5146,7 @@
      {
       "kind": "learn",
       "title": "Cutting text into pieces",
-      "text": "Each letter has a position, starting at 0. `word[1:4]` starts at 1 and stops **before** 4.\n\nIt helps to imagine the numbers between the letters, where scissors would cut.",
+      "text": "Each letter has a position, starting at 0. `word[1:4]` starts at 1 and stops **before** 4.\n\nIt helps to imagine the numbers between the letters, where scissors would cut.\n\n**When you'd use it:** when the place tells you what a piece means. In `\"2026-12-29\"`, the year is always the first four letters. Shops do this with codes on parts, and programs do it with file endings like `.png`.\n\n**When not to bother:** if the pieces can have different lengths, like the words in a sentence, cut at the spaces with `.split()` instead. That's next.",
       "walk": "word = \"robot\"\nprint(word[0])\nprint(word[1:4])\nprint(word[:2])\nprint(word[-1])",
       "short": "`text[start:stop]` cuts out a piece, not including stop. Leave a side empty to go all the way.",
       "trace": [
@@ -5220,7 +5221,7 @@
      {
       "kind": "learn",
       "title": "split and join",
-      "text": "`.split()` breaks a line into a list of words. `\", \".join(list)` glues a list back into one piece of text. They're opposites.",
+      "text": "Someone types `move 30`. To you it's a word and a number. To Python it's one piece of text, seven characters long.\n\n`.split()` breaks a line into a list of words. `\", \".join(list)` glues a list back into one piece of text. They're opposites.\n\n**When you'd use it:** commands in a game, lines from a file with commas in them, or counting the words in your homework. `join` does the opposite: it turns a list into something nice to read, like `Ash, Bit, Cog`.",
       "walk": "line = \"move 30\"\nparts = line.split()\nsteps = int(parts[1])\nprint(steps + 1)\nprint(\"-\".join(parts))",
       "short": "`text.split()` makes a list. `\"-\".join(list)` makes text.",
       "trace": [
@@ -5320,7 +5321,7 @@
      {
       "kind": "learn",
       "title": "Two answers at once",
-      "text": "A function can hand back two values with a comma between them. They travel together, like two things in one bag. The bag is called a **tuple** and looks like `(\"left\", 5)`.",
+      "text": "You ask \"where's the treasure?\" One number isn't enough. You need an x and a y.\n\nA function can hand back two values with a comma between them. They travel together, like two things in one bag. The bag is called a **tuple** and looks like `(\"left\", 5)`.\n\n**When you'd use it:** a position on a map, the smallest and the biggest score, or a command and its number, like `turn` and `90`.\n\n**When not to bother:** with more than about three answers, people forget which is which. Then a dictionary with names is better.",
       "walk": "def first_last(word):\n    return word[0], word[-1]\n\nboth = first_last(\"robot\")\na, b = first_last(\"gear\")\nprint(both, a, b)",
       "short": "`return a, b` hands back both. Catch them with `x, y = f()`.",
       "trace": [
@@ -5443,7 +5444,7 @@
      {
       "kind": "learn",
       "title": "Clean before you compare",
-      "text": "To Python, `\"Mum\"` and `\"mum \"` are different. Before comparing, clean both sides the same way.\n\n- `.lower()` makes small letters\n- `.replace(\"-\", \"\")` swaps every `-` for nothing, so they disappear\n- `[::-1]` turns text back to front",
+      "text": "The quiz answer is `Paris`. Someone types `paris ` with a space at the end, and your program says it's wrong. That's annoying!\n\nTo Python, `\"Mum\"` and `\"mum \"` are different. Before comparing, clean both sides the same way.\n\n- `.lower()` makes small letters\n- `.replace(\"-\", \"\")` swaps every `-` for nothing, so they disappear\n- `[::-1]` turns text back to front\n\n**When you'd use it:** quiz answers, search boxes, names at a login, and any time people type things in.\n\n**Watch out:** never do this with passwords. There, big and small letters should count.",
       "walk": "code = \"AB-ba\"\nclean = code.lower().replace(\"-\", \"\")\nback = \"stop\"[::-1]\nprint(clean, back)\nprint(\"Hi\" == \"hi\")\nprint(\"Hi\".lower() == \"hi\")",
       "short": "Clean first, then compare. `==` gives you `True` or `False`, ready to return.",
       "trace": [
@@ -5638,7 +5639,7 @@
      {
       "kind": "learn",
       "title": "One-line lists",
-      "text": "You already know how to build a list with a loop and `append`. Python has a shorter way to write it. Read it from the middle: **for** each n in the list, give me n times 2.\n\nBoth versions here do exactly the same thing.",
+      "text": "\"Make a new list from an old one\" comes up all the time, and it takes three lines each time. This is the short way.\n\nYou already know how to build a list with a loop and `append`. Python has a shorter way to write it. Read it from the middle: **for** each n in the list, give me n times 2.\n\nBoth versions here do exactly the same thing.\n\n**When you'd use it:** turning a list of words into capitals, centimetres into metres, or keeping only the scores above 50.\n\n**When not to bother:** if you have to stop and think about what the line means, write the normal loop. Shorter isn't always clearer.",
       "walk": "nums = [1, 2, 3]\nlong = []\nfor n in nums:\n    long.append(n * 2)\nshort = [x * 2 for x in nums]\nodd = [x for x in nums if x % 2 == 1]\nprint(short, odd)",
       "short": "`[what for item in list if test]`",
       "trace": [
@@ -5883,13 +5884,14 @@
        "make a list with a loop in one line",
        "list comprehension",
        "make a list in one line",
-       "for inside square brackets"
+       "for inside square brackets",
+       "[x*2 for x in nums]"
       ]
      },
      {
       "kind": "learn",
       "title": "enumerate and zip",
-      "text": "Two helpers for loops:\n\n- `enumerate` gives you the **position** and the item together.\n- `zip` joins two lists like a zip on a jacket, one tooth from each side.",
+      "text": "You want to print a top ten with places: 1. Ada, 2. Ben. The loop gives you the names, but who counts the places?\n\nTwo helpers for loops:\n\n- `enumerate` gives you the **position** and the item together.\n- `zip` joins two lists like a zip on a jacket, one tooth from each side.\n\n**When you'd use it:** `enumerate` is for numbered lists: a menu, a scoreboard, or lines in a file. `zip` is for two lists that belong together: names and scores, or questions and answers.\n\n**When not to bother:** if you only need the items, a plain `for` is enough.",
       "walk": "bots = [\"Ash\", \"Bit\"]\npoints = [7, 9]\nfor i, bot in enumerate(bots):\n    print(i, bot)\nfor bot, p in zip(bots, points):\n    print(bot, p)",
       "short": "`for i, x in enumerate(list)` when you need the position. `for a, b in zip(list1, list2)` for two lists side by side.",
       "trace": [
@@ -6182,7 +6184,7 @@
      {
       "kind": "learn",
       "title": "Putting things in order",
-      "text": "`sorted()` takes a list and gives you a **new** list in order, smallest first. Words go in ABC order. The old list stays as it was.\n\nIt's like tidying a copy of your bookshelf: the real shelf hasn't changed.",
+      "text": "`sorted()` takes a list and gives you a **new** list in order, smallest first. Words go in ABC order. The old list stays as it was.\n\nIt's like tidying a copy of your bookshelf: the real shelf hasn't changed.\n\n**When you'd use it:** high scores, names in ABC order, the cheapest three things in a shop, or the newest messages first.\n\n**When not to bother:** if you only want the smallest or the biggest, `min()` and `max()` say it better.",
       "walk": "nums = [5, 2, 9]\nprint(sorted(nums))\nprint(sorted(nums, reverse=True))\nprint(sorted(nums)[:2])\nprint(nums)",
       "short": "`sorted(list)` gives a new list in order. Add `reverse=True` for biggest first.",
       "trace": [
@@ -6260,7 +6262,7 @@
      {
       "kind": "learn",
       "title": "Sorting your own way",
-      "text": "`sorted()` puts things in order. But which order, for a list of pairs? With `key=` you give it a small function that says what to look at. `sorted` calls it for every item, then sorts by the answers.",
+      "text": "Your list holds a name and a score for each player. Sorted the normal way, it goes by name. But you want the best score at the top!\n\n`sorted()` puts things in order. But which order, for a list of pairs? With `key=` you give it a small function that says what to look at. `sorted` calls it for every item, then sorts by the answers.\n\n**When you'd use it:** every \"sort by\" button in an app works like this: by price, by date, by name, or by size.",
       "walk": "scores = [(\"Ash\", 7), (\"Bit\", 9)]\n\ndef points(pair):\n    return pair[1]\n\nbest = sorted(scores, key=points, reverse=True)\nprint(best[0][0])",
       "short": "`sorted(list, key=function)` sorts by what the function returns. Notice there are no brackets after the function's name.",
       "trace": [
@@ -6377,7 +6379,7 @@
      {
       "kind": "learn",
       "title": "Sorting two lists together",
-      "text": "If you sort a list of times alone, you forget whose time it was. So tie each time to its name first. `zip` makes the pairs, and `list()` lets you keep them.\n\n`sorted()` compares pairs by their **first** part. So put the thing you're sorting by first.",
+      "text": "If you sort a list of times alone, you forget whose time it was. So tie each time to its name first. `zip` makes the pairs, and `list()` lets you keep them.\n\n`sorted()` compares pairs by their **first** part. So put the thing you're sorting by first.\n\n**When you'd use it:** race results, a class list with marks, or parts with prices. If your things start out in two lists, tie them together before you sort.\n\n**When not to bother:** if you're making the data yourself, keep each name and time together from the start. Then there's nothing to tie.",
       "walk": "ages = [12, 9]\nkids = [\"Ada\", \"Ben\"]\npairs = list(zip(ages, kids))\nprint(pairs)\nin_order = sorted(pairs)\nprint(in_order[0])\nprint(in_order[0][1])",
       "short": "`sorted(zip(numbers, names))` sorts by the numbers and keeps the names attached.",
       "trace": [
@@ -6608,7 +6610,7 @@
      {
       "kind": "learn",
       "title": "Reading an error",
-      "text": "An error isn't the computer being angry. It's a note saying where it got stuck. Look for two things:\n\n- the **line number**: where to look\n- the **last line**: what went wrong\n\n`NameError` means a name it doesn't know, often a spelling slip. `TypeError` means two kinds of thing that don't mix. `IndexError` means a position that isn't in the list. `SyntaxError` means it couldn't even read the line.\n\nWhen there's no error but the answer is wrong, add a `print()` to see what's in your variables. Here, that shows the mistake at once.",
+      "text": "Your program stops with red writing. It's tempting to change things until it works. But the message has already told you where to look!\n\nAn error isn't the computer being angry. It's a note saying where it got stuck. Look for two things:\n\n- the **line number**: where to look\n- the **last line**: what went wrong\n\n`NameError` means a name it doesn't know, often a spelling slip. `TypeError` means two kinds of thing that don't mix. `IndexError` means a position that isn't in the list. `SyntaxError` means it couldn't even read the line.\n\nWhen there's no error but the answer is wrong, add a `print()` to see what's in your variables. Here, that shows the mistake at once.\n\n**When you'd use it:** every day. Professional coders see errors all the time. They're faster because they read the last line first, then go to the line number.",
       "walk": "prices = [3, 5]\ntotal = 0\nfor p in prices:\n    total = p\n    print(\"total is\", total)",
       "short": "Read the line number, then the message. No error but a wrong answer? Print your variables inside the loop.",
       "trace": [
@@ -6796,7 +6798,7 @@
      {
       "kind": "learn",
       "title": "One too many, one too few",
-      "text": "The most common bug in the world is being off by one. Items count from 0, and `range` stops **before** its end. So for a list of 3 things, `range(3)` gives 0, 1, 2: exactly the right positions.\n\nCheck the ends: what's the first position, and what's the last?",
+      "text": "How many fence posts do you need for 10 metres, with one post every metre? It isn't 10, it's 11. Programs make the same mistake.\n\nThe most common bug in the world is being off by one. Items count from 0, and `range` stops **before** its end. So for a list of 3 things, `range(3)` gives 0, 1, 2: exactly the right positions.\n\nCheck the ends: what's the first position, and what's the last?\n\n**When you'd use it:** check the ends whenever you count or use positions: the last square of a board, the last day of a month, or the last item in a list.",
       "walk": "bags = [\"red\", \"blue\", \"tan\"]\nprint(len(bags))\nprint(list(range(3)))\nprint(list(range(3 - 1)))\nprint(bags[0], bags[2])",
       "short": "Positions go from 0 to `len(x) - 1`. When something is missing, check the first and last.",
       "trace": [
@@ -6866,7 +6868,7 @@
      {
       "kind": "learn",
       "title": "Catching an error",
-      "text": "Sometimes you know a line might fail, like turning typed text into a number. `try` means \"have a go\". If it fails, Python jumps to `except` and the program carries on.",
+      "text": "Your game asks for a number, and someone types \"ten\". Without help, the whole game crashes, and the score is gone.\n\nSometimes you know a line might fail, like turning typed text into a number. `try` means \"have a go\". If it fails, Python jumps to `except` and the program carries on.\n\n**When you'd use it:** for things that you can't control: what people type, a file that may be missing, or a sensor that has come loose.\n\n**When not to bother:** don't use it to hide your own mistakes. If your sum is wrong, you want to see the error, not cover it up.",
       "walk": "answers = [\"12\", \"ten\"]\nfor a in answers:\n    try:\n        n = int(a)\n        print(\"got\", n)\n    except ValueError:\n        print(\"not a number\")",
       "short": "Put the risky line in `try`. Say which error you expect: `except ValueError:`.",
       "trace": [
@@ -7077,7 +7079,7 @@
      {
       "kind": "learn",
       "title": "Keep trying until it works",
-      "text": "Put `try` inside `while True`, and you can ask again and again. When it works, `return` (or `break`) leaves the loop. When it fails, the loop simply goes round again.\n\nBelow, the list stands for what someone types: first a word, then a number.",
+      "text": "Put `try` inside `while True`, and you can ask again and again. When it works, `return` (or `break`) leaves the loop. When it fails, the loop simply goes round again.\n\nBelow, the list stands for what someone types: first a word, then a number.\n\n**When you'd use it:** any question that needs a proper answer before the program can go on: \"How many players?\", \"Which level?\", \"How far should I drive?\"\n\n**When not to bother:** if a missing answer doesn't matter, use a normal value and carry on. Nobody likes being asked the same thing ten times.",
       "walk": "typed = [\"six\", \"6\"]\n\ndef get_number():\n    while True:\n        text = typed.pop(0)\n        try:\n            return int(text)\n        except ValueError:\n            print(\"Try again\")\n\nprint(get_number())",
       "short": "`while True`, then `try`. `return` when it works, a message when it doesn't.",
       "trace": [
@@ -7398,7 +7400,7 @@
      {
       "kind": "learn",
       "title": "Borrowing tools",
-      "text": "Python keeps extra tools in separate boxes called modules, so your program isn't cluttered. `import math` brings a box to your desk. `math.sqrt` means \"the sqrt tool from the math box\".",
+      "text": "Do you know how to work out a square root by hand? You don't have to. Someone has already written it, tested it, and put it in a box for you.\n\nPython keeps extra tools in separate boxes called modules, so your program isn't cluttered. `import math` brings a box to your desk. `math.sqrt` means \"the sqrt tool from the math box\".\n\n**When you'd use it:** before you write something hard yourself, check whether there's a module: `math` for circles and roots, `random` for luck, `time` for waiting, `json` for saving. Nearly every real program starts with a few imports.\n\n**When not to bother:** don't import a box for something that Python does already, like adding or finding the biggest number.",
       "walk": "import math\nfrom math import floor\n\nside = math.sqrt(50)\nprint(round(side, 2))\nprint(floor(side))",
       "short": "`import box`, then `box.tool()`. Or `from box import tool`, then `tool()`. Useful boxes: `random`, `math`, `time`, `string`.",
       "trace": [
@@ -7461,7 +7463,7 @@
      {
       "kind": "learn",
       "title": "Random things",
-      "text": "The `random` module picks things for you, like a dice or a lucky dip.\n\n- `random.randint(1, 6)` gives a whole number from 1 to 6. Both ends can come up.\n- `random.choice(list)` picks one item.\n\n`random.seed(3)` below makes it pick the same things every time, so that this page is always right. You normally leave it out.",
+      "text": "A game where the enemy always comes from the left is boring after one go.\n\nThe `random` module picks things for you, like a dice or a lucky dip.\n\n- `random.randint(1, 6)` gives a whole number from 1 to 6. Both ends can come up.\n- `random.choice(list)` picks one item.\n\n`random.seed(3)` below makes it pick the same things every time, so that this page is always right. You normally leave it out.\n\n**When you'd use it:** dice, cards, treasure in a new place every time, a quiz with its questions mixed up, or a robot vacuum cleaner that turns a random way when it bumps into something.\n\n**Watch out:** real secrets, like passwords for a bank, need Python's `secrets` module. `random` is good for games, but a clever person could guess what comes next.",
       "walk": "import random\nrandom.seed(3)\nroll = random.randint(1, 6)\npet = random.choice([\"cat\", \"dog\", \"fish\"])\nprint(roll, pet)",
       "short": "`random.randint(a, b)` for a number, `random.choice(list)` for an item.",
       "trace": [
@@ -7535,7 +7537,7 @@
      {
       "kind": "learn",
       "title": "Waiting",
-      "text": "Computers are so fast that you often have to slow them down. `time.sleep(2)` makes the program wait for 2 seconds. On a real robot, that's how long a motor keeps running before the next line.",
+      "text": "Computers are so fast that you often have to slow them down. `time.sleep(2)` makes the program wait for 2 seconds. On a real robot, that's how long a motor keeps running before the next line.\n\n**When you'd use it:** a countdown before a race, text that appears slowly in a story, a light that blinks, or a motor that runs for about 2 seconds.\n\n**Watch out:** while it sleeps, the program does nothing else. A robot that sleeps for 5 seconds can't see a wall in that time, so keep the sleeps short.",
       "walk": "import time\nprint(\"Ready\")\ntime.sleep(0.1)\nprint(\"Go\")",
       "short": "`import time`, then `time.sleep(seconds)`.",
       "trace": [
@@ -7583,7 +7585,7 @@
      {
       "kind": "learn",
       "title": "Building text bit by bit",
-      "text": "You know how to add up numbers in a loop. Text works the same way: start with empty text, `\"\"`, and stick a bit on each time round.",
+      "text": "You know how to add up numbers in a loop. Text works the same way: start with empty text, `\"\"`, and stick a bit on each time round.\n\n**When you'd use it:** making a password letter by letter, drawing one row of a game board, or writing a secret message.\n\n**When not to bother:** if you already have a list of pieces, `\"\".join(pieces)` does it in one go.",
       "walk": "word = \"\"\nfor i in range(3):\n    word = word + \"z\"\nprint(word)\nletters = \"ab\" + \"12\"\nprint(letters)",
       "short": "Start with `\"\"`, then `text += something` in a loop.",
       "trace": [
@@ -7873,7 +7875,7 @@
      {
       "kind": "learn",
       "title": "Thinking like the robot",
-      "text": "The robot only knows where it is and which way it faces. `forward` changes where it is. `left` and `right` change only the way it faces.\n\nInside, a robot is just a few variables. Here it starts at column 1, row 1, facing right. Down the screen means a bigger row number.",
+      "text": "You say \"go left\", and the robot goes the wrong way. That's because it's facing you, and **its** left is your right.\n\nThe robot only knows where it is and which way it faces. `forward` changes where it is. `left` and `right` change only the way it faces.\n\nInside, a robot is just a few variables. Here it starts at column 1, row 1, facing right. Down the screen means a bigger row number.\n\n**When you'd use it:** whenever something moves on a map: robots, a character in a game, or a delivery drone. If it goes wrong, be the robot: stand up, walk the moves, and see where you end up.",
       "walk": "col, row = 1, 1\nfacing = \"right\"\ncol += 3\nfacing = \"down\"\nrow += 2\nprint(col, row, facing)",
       "short": "Turning and moving are separate. If you get lost, put your finger on the map and pretend to be the robot.",
       "trace": [
@@ -8006,7 +8008,7 @@
      {
       "kind": "learn",
       "title": "Spot the repeat",
-      "text": "When you see the same moves again and again, find the smallest piece that repeats. Write it once and put it in a loop. Then count how many times it happens.",
+      "text": "You've got 12 lines that drive up a staircase, and the staircase just got longer.\n\nWhen you see the same moves again and again, find the smallest piece that repeats. Write it once and put it in a loop. Then count how many times it happens.\n\n**When you'd use it:** stairs, mowing a lawn in rows, a dance, a knitting pattern, or a drum beat in a song.\n\n**When not to bother:** if you can't find a piece that repeats exactly, don't force it. Write the moves out, and look again later.",
       "walk": "moves = \"\"\nfor step in range(3):\n    moves += \"up \"\n    moves += \"across \"\nprint(moves)",
       "short": "Find the piece that repeats, then loop it.",
       "trace": [
@@ -8196,7 +8198,7 @@
      {
       "kind": "learn",
       "title": "Name a group of moves",
-      "text": "Dancers don't say every step. They say \"do the chorus\". A function does that for moves: write the group once, give it a name, and call it when you need it.\n\nIf one part is a little different each time, make it an input.",
+      "text": "Dancers don't say every step. They say \"do the chorus\". A function does that for moves: write the group once, give it a name, and call it when you need it.\n\nIf one part is a little different each time, make it an input.\n\n**When you'd use it:** when you'd give the moves a name in real life anyway: `park()`, `turn_around()`, `pick_up_and_go()`. For a robot contest, teams write a box of moves like this first, and then build every mission from them.\n\n**When not to bother:** if you do the moves only once, a comment above them is enough.",
       "walk": "def chorus(claps):\n    print(\"spin\")\n    print(\"clap \" * claps)\n\nchorus(2)\nprint(\"walk\")\nchorus(1)",
       "short": "Same moves again? Make a function. A small difference? Make it an input.",
       "trace": [
@@ -8360,7 +8362,7 @@
      {
       "kind": "learn",
       "title": "Sense, think, act",
-      "text": "A program that counts squares works on one map only. Real robots do three things, again and again: **sense** (look), **think** (decide), **act** (move). That works on maps they've never seen.\n\nHere `ahead` is what `robot.distance()` would say.",
+      "text": "A program that counts squares works on one map only. Real robots do three things, again and again: **sense** (look), **think** (decide), **act** (move). That works on maps they've never seen.\n\nHere `ahead` is what `robot.distance()` would say.\n\n**When you'd use it:** a robot vacuum cleaner, a self-driving car, automatic doors, and a heater that keeps a room at 21 degrees. They all go round this loop, again and again.\n\n**When not to bother:** if nothing around the robot can ever change, counted moves are simpler. An arm in a factory often does exactly the same thing all day.",
       "walk": "ahead = 3\nmoves = 0\nwhile ahead > 0:\n    ahead -= 1\n    moves += 1\nprint(\"wall after\", moves)",
       "short": "Put the sensor in the loop's question, so the robot looks again before every move.",
       "trace": [
@@ -8574,7 +8576,7 @@
      {
       "kind": "learn",
       "title": "Follow the signs",
-      "text": "You drive by looking at signs. A robot can too: it reads the floor under it and has a rule for each colour. After each step, look, decide, and go on.\n\nHere the list stands for the colours the robot finds.",
+      "text": "You want your robot to take a new way tomorrow, without changing the program. So put the instructions on the floor!\n\nYou drive by looking at signs. A robot can too: it reads the floor under it and has a rule for each colour. After each step, look, decide, and go on.\n\nHere the list stands for the colours the robot finds.\n\n**When you'd use it:** robots in big warehouses often read marks on the floor to find their way. A line-following robot at school does the same with black tape.",
       "walk": "floor = [\"none\", \"yellow\", \"none\", \"white\"]\nat = 0\nwhile floor[at] != \"white\":\n    if floor[at] == \"yellow\":\n        print(\"turn\")\n    at += 1\nprint(\"stop at\", at)",
       "short": "In the loop: check the colour, do what it says, move on.",
       "trace": [
@@ -8795,7 +8797,7 @@
      {
       "kind": "learn",
       "title": "Try one way, then the other",
-      "text": "In a dark corridor you feel a wall in front of you. You put a hand out to the left. A wall there too? Then the way on must be to the right.\n\nThe robot can only see straight ahead. So it has to **turn** to look, and turn again if it's blocked.",
+      "text": "In a dark corridor you feel a wall in front of you. You put a hand out to the left. A wall there too? Then the way on must be to the right.\n\nThe robot can only see straight ahead. So it has to **turn** to look, and turn again if it's blocked.\n\n**When you'd use it:** any robot that has to find its own way through a place it doesn't know: rescue robots, or a game character that walks round a corner.",
       "walk": "room = {\"left\": 0, \"right\": 3}\nfacing = \"left\"\nif room[facing] == 0:\n    print(\"blocked\")\n    facing = \"right\"\nprint(\"go\", facing)",
       "short": "Turn and look. If it's blocked, turn to the other side.",
       "trace": [
@@ -8952,7 +8954,7 @@
      {
       "kind": "learn",
       "title": "Look and come back",
-      "text": "To see what's on its left, a robot has to turn its head, or its whole body. The rule for a good look: whatever you turn, **turn back**. Then the rest of the program can trust that nothing has changed.\n\nHere's the same idea with a list you peek into. Several answers come back together in a dictionary.",
+      "text": "Your robot looks to the left and forgets to turn back. From then on every \"forward\" goes the wrong way, and the bug seems to be somewhere else.\n\nTo see what's on its left, a robot has to turn its head, or its whole body. The rule for a good look: whatever you turn, **turn back**. Then the rest of the program can trust that nothing has changed.\n\nHere's the same idea with a list you peek into. Several answers come back together in a dictionary.\n\n**When you'd use it:** any function that looks at something should leave things as it found them. It's like borrowing a book and putting it back in the same place. Then you can call it anywhere without worry.",
       "walk": "def peek(row, at):\n    seen = {}\n    seen[\"here\"] = row[at]\n    at += 1\n    seen[\"next\"] = row[at]\n    at -= 1\n    return seen\n\nprint(peek([\"wall\", \"gap\"], 0))",
       "short": "Turn, look, turn back. Collect the answers in a dictionary.",
       "trace": [
@@ -9125,7 +9127,7 @@
      {
       "kind": "learn",
       "title": "Keep a hand on the wall",
-      "text": "Imagine you're in a dark maze. Put your right hand on the wall and walk, never letting go. If the maze's walls are all joined up, you'll reach the exit in the end. You might take the long way round.\n\nAs a rule for each square: try right first, then straight on, then left. This walk shows how the rule picks a way.",
+      "text": "Imagine you're in a dark maze. Put your right hand on the wall and walk, never letting go. If the maze's walls are all joined up, you'll reach the exit in the end. You might take the long way round.\n\nAs a rule for each square: try right first, then straight on, then left. This walk shows how the rule picks a way.\n\n**When you'd use it:** when you have no map and little memory. The robot only needs to know what's next to it, right now.\n\n**When not to bother:** if you have a map, there are faster ways. The topic Route finding, in Advanced, finds the **shortest** way.",
       "walk": "right, ahead = False, True\nif right:\n    way = \"turn right and go\"\nelif ahead:\n    way = \"go straight on\"\nelse:\n    way = \"turn left\"\nprint(way)",
       "short": "Right if you can, else straight on, else turn left. Then look again.",
       "trace": [
@@ -9287,7 +9289,7 @@
      {
       "kind": "learn",
       "title": "Angles",
-      "text": "The turtle turns in degrees. A full turn is 360. If it walks round any closed shape and ends up facing the way it started, it has turned 360 in total. So each corner of a shape with equal sides is 360 divided by the number of sides.",
+      "text": "The turtle turns in degrees. A full turn is 360. If it walks round any closed shape and ends up facing the way it started, it has turned 360 in total. So each corner of a shape with equal sides is 360 divided by the number of sides.\n\n**When you'd use it:** games turn ships and cars with angles. Drawing programs, robots that turn on the spot, and robot arms all use them too.",
       "walk": "sides = 6\nturn = 360 / sides\ntotal = 0\nfor i in range(sides):\n    total += turn\nprint(turn, total)",
       "short": "Turn by `360 / sides` at each corner.",
       "trace": [
@@ -9682,7 +9684,7 @@
      {
       "kind": "learn",
       "title": "A function that calls itself",
-      "text": "Imagine two mirrors facing each other: a picture in a picture in a picture. A recursive function does a small part of the job, then calls **itself** for the rest.\n\nIt needs a way to stop. That's the `if` at the top.",
+      "text": "Look at a tree. Each branch is like a small tree, with its own branches, and those have even smaller ones. How many loops inside loops would you need to draw that? With a function that calls itself, you only write **one** branch.\n\nImagine two mirrors facing each other: a picture in a picture in a picture. A recursive function does a small part of the job, then calls **itself** for the rest.\n\nIt needs a way to stop. That's the `if` at the top.\n\n**When you'd use it:** to draw things that are made of smaller copies of themselves: trees, snowflakes, ferns and coastlines. Games and films make whole forests this way.\n\n**When not to bother:** to count down, like in this small example, a loop is simpler. It's only here because it's easy to follow.",
       "walk": "def countdown(n):\n    if n == 0:\n        return\n    print(n)\n    countdown(n - 1)\n\ncountdown(2)",
       "short": "Every recursive function needs a stopping `if`, and must call itself with something **smaller**.",
       "trace": [
@@ -9921,7 +9923,7 @@
      {
       "kind": "learn",
       "title": "One job, one function",
-      "text": "When a program gets long, it's hard to see what it does. Functions let you give each job a name. Then the main part reads like a to-do list.\n\nA good test: can you say what the function does in one short sentence, without \"and\"?",
+      "text": "You open a game that you wrote two months ago. It's 200 lines with no names, and you want to change how jumping works. Where do you start looking?\n\nWhen a program gets long, it's hard to see what it does. Functions let you give each job a name. Then the main part reads like a to-do list.\n\nA good test: can you say what the function does in one short sentence, without \"and\"?\n\n**When you'd use it:** when you can't see the whole program on one screen, when you find the same lines twice, or when a friend is going to work on it with you.\n\n**When not to bother:** a program of ten lines is fine as it is. Tidy it when it starts to grow.",
       "walk": "def average(nums):\n    return sum(nums) / len(nums)\n\ndef report(name, nums):\n    print(name, average(nums))\n\nreport(\"left\", [2, 4])\nreport(\"right\", [9])",
       "short": "If you copy and paste code, make it a function. What changes becomes its inputs.",
       "trace": [
@@ -10076,7 +10078,7 @@
      {
       "kind": "learn",
       "title": "Plans in a list",
-      "text": "Instead of writing a line for every move, write the moves in a **list** and let one loop read it. It's like a shopping list: the shop trip stays the same, only the list changes.\n\nEach item can be a pair. Two names in the `for` take the pair apart.",
+      "text": "Instead of writing a line for every move, write the moves in a **list** and let one loop read it. It's like a shopping list: the shop trip stays the same, only the list changes.\n\nEach item can be a pair. Two names in the `for` take the pair apart.\n\n```Without a list\nprint(\"soup\", 2)\nprint(\"cake\", 5)\nprint(\"tea\", 1)\n```With a list\nmenu = [(\"soup\", 2), (\"cake\", 5), (\"tea\", 1)]\nfor dish, cost in menu:\n    print(dish, cost)\n```\n\n**When you'd use it:** levels in a game, questions in a quiz, the notes of a song, or a route for a robot. You can add a new level without touching the code that plays it.",
       "walk": "meal = [(\"soup\", 2), (\"cake\", 5)]\nfor dish, cost in meal:\n    print(dish, cost)",
       "short": "Put what changes in a list. Keep the code that uses it short.",
       "trace": [
@@ -10195,7 +10197,7 @@
      {
       "kind": "learn",
       "title": "assert, a tiny test",
-      "text": "`assert` checks something you're sure about. If it's true, nothing happens. If it's false, the program stops there and tells you. So a few asserts will spot it when a later change breaks something.",
+      "text": "You make your robot's `turn()` a bit faster, and suddenly parking is broken. You only notice a week later. A tiny test would have told you at once.\n\n`assert` checks something you're sure about. If it's true, nothing happens. If it's false, the program stops there and tells you. So a few asserts will spot it when a later change breaks something.\n\n**When you'd use it:** beside any function that works something out, like a score, a price or a distance. Big teams run thousands of tests like these every time somebody changes a line.\n\n**When not to bother:** don't use it to check what a person typed. That isn't a mistake in your code, so use `if` or `try` and ask again.",
       "walk": "def double(n):\n    return n + n\n\nassert double(4) == 8\nassert double(0) == 0\nprint(\"all good\")",
       "short": "`assert call == answer`. Silence means it passed.",
       "trace": [
@@ -10350,7 +10352,7 @@
      {
       "kind": "learn",
       "title": "Things that know",
-      "text": "One robot has a name and a battery. For ten robots you'd need twenty variables. A **class** keeps them together. The class is the blueprint, and each robot you build from it is an **object**.\n\n`__init__` runs when you build one, and sets it up. `self` means \"this robot, the one we're building\".",
+      "text": "One robot has a name and a battery. For ten robots you'd need twenty variables. A **class** keeps them together. The class is the blueprint, and each robot you build from it is an **object**.\n\n`__init__` runs when you build one, and sets it up. `self` means \"this robot, the one we're building\".\n\n```Without a class\nname1 = \"Ash\"\nbattery1 = 100\nname2 = \"Bit\"\nbattery2 = 100\n```With a class\n# the class is written once, see below\nash = Robot(\"Ash\")\nbit = Robot(\"Bit\")\n```\n\n**When you'd use it:** when you have many things of the same kind, and each has its own facts: enemies in a game, players, bank accounts, or songs in a music app.\n\n**When not to bother:** if your things only **hold** facts, a dictionary for each one is enough. A class pays off when they also have to **do** things, like drive or charge. That's the next lesson.",
       "walk": "class Robot:\n    def __init__(self, name):\n        self.name = name\n        self.battery = 100\n\nash = Robot(\"Ash\")\nbit = Robot(\"Bit\")\nash.battery = 70\nprint(ash.name, ash.battery)\nprint(bit.name, bit.battery)",
       "short": "`class` is the blueprint, `Robot(\"Ash\")` builds one, and `ash.battery` belongs to that one.",
       "trace": [
@@ -10553,7 +10555,7 @@
      {
       "kind": "learn",
       "title": "Things that do",
-      "text": "Objects can **do** things too. A function inside a class is called a **method**. You call it with a dot: `rex.learn()`.\n\nYou never fill in `self` yourself. Python puts in the object before the dot, so the method knows which dog to change.",
+      "text": "A game has dogs, cats and birds, and each moves in its own way. With plain functions you'd have to remember which function fits which animal. If the function lives **inside** the animal, you just say `rex.move()`.\n\nObjects can **do** things too. A function inside a class is called a **method**. You call it with a dot: `rex.learn()`.\n\nYou never fill in `self` yourself. Python puts in the object before the dot, so the method knows which dog to change.\n\n**When you'd use it:** when facts and actions belong together: an account that can `pay()`, a door that can `lock()`, or a player who can `jump()`. You've used methods already: `name.upper()` and `scores.append(5)`.\n\n**When not to bother:** if a function doesn't need any facts from an object, leave it as a normal function.",
       "walk": "class Dog:\n    def __init__(self):\n        self.tricks = 0\n\n    def learn(self):\n        self.tricks += 1\n\n    def report(self):\n        return f\"{self.tricks} tricks\"\n\nrex = Dog()\nrex.learn()\nrex.learn()\nprint(rex.report())",
       "short": "A method is a function inside a class, with `self` first. Call it with `thing.method()`.",
       "trace": [
@@ -10765,7 +10767,7 @@
      {
       "kind": "learn",
       "title": "Building on another class",
-      "text": "A digger is a robot with one more skill. You don't have to write the whole robot again. `class Digger(Robot):` starts with everything a Robot has.",
+      "text": "Your game has ten kinds of enemy. All of them walk and lose lives, but only one can fly. Would you write the walking code ten times?\n\nA digger is a robot with one more skill. You don't have to write the whole robot again. `class Digger(Robot):` starts with everything a Robot has.\n\n**When you'd use it:** when something is a special kind of something else: a boss is an enemy with more lives, and an electric car is a car with a battery.\n\n**When not to bother:** if the two things only share a line or two, don't connect them. Changes in the first class will change the second one as well.",
       "walk": "class Robot:\n    def beep(self):\n        print(\"beep\")\n\nclass Digger(Robot):\n    def dig(self):\n        print(\"digging\")\n\nd = Digger()\nd.beep()\nd.dig()",
       "short": "`class New(Old):` gets all of Old's methods. Add new ones, or write one again to change it.",
       "trace": [
@@ -10952,7 +10954,7 @@
      {
       "kind": "learn",
       "title": "What am I doing right now?",
-      "text": "Think of a door: it's open, closed or locked. It's always exactly one of those, and only some changes make sense. You can't lock an open door.\n\nA state machine is a variable that holds \"what I'm doing now\", plus rules for when it changes. Many robots and game characters are built this way.",
+      "text": "Your robot should search, then pick up, then go home. If you use `searching`, `carrying` and `going_home`, each True or False, they can all be True at once by mistake. What should it do then? One `state` can only have one value.\n\nThink of a door: it's open, closed or locked. It's always exactly one of those, and only some changes make sense. You can't lock an open door.\n\nA state machine is a variable that holds \"what I'm doing now\", plus rules for when it changes. Many robots and game characters are built this way.\n\n**When you'd use it:** a traffic light, a washing machine, an enemy that guards, chases and runs away, or a phone that's locked, ringing or in a call.\n\n**When not to bother:** if there are only two choices, one True or False variable is enough.",
       "walk": "state = \"sleep\"\nfor sound in [\"quiet\", \"bang\", \"quiet\"]:\n    if state == \"sleep\" and sound == \"bang\":\n        state = \"awake\"\n    elif state == \"awake\" and sound == \"quiet\":\n        state = \"sleep\"\n    print(state)",
       "short": "One variable for the state. Each rule says: in **this** state, when **this** happens, go to **that** state.",
       "trace": [
@@ -11188,7 +11190,7 @@
      {
       "kind": "learn",
       "title": "Rules in a dictionary",
-      "text": "When every state has exactly one next state, you don't need a chain of ifs. Write the rules as a dictionary: the key is where you are, the value is where you go next.",
+      "text": "When every state has exactly one next state, you don't need a chain of ifs. Write the rules as a dictionary: the key is where you are, the value is where you go next.\n\n```Without a dictionary\nif day == \"Fri\":\n    day = \"Sat\"\nelif day == \"Sat\":\n    day = \"Sun\"\nelif day == \"Sun\":\n    day = \"Fri\"\n```With a dictionary\nnext_day = {\n    \"Fri\": \"Sat\",\n    \"Sat\": \"Sun\",\n    \"Sun\": \"Fri\",\n}\nday = next_day[day]\n```\n\n**When you'd use it:** traffic lights, turns in a board game, or menus that lead to other menus. You can read all the rules at a glance, and adding one is a single line.\n\n**When not to bother:** if the next state depends on more than where you are, like a sensor **and** a timer, ifs are easier to read.",
       "walk": "next_day = {\"Fri\": \"Sat\", \"Sat\": \"Sun\", \"Sun\": \"Fri\"}\nday = \"Fri\"\nfor i in range(3):\n    day = next_day[day]\n    print(day)",
       "short": "`state = after[state]` moves to the next state.",
       "trace": [
@@ -11499,7 +11501,7 @@
      {
       "kind": "learn",
       "title": "A bag with no repeats",
-      "text": "A set is a bag of things where nothing appears twice, and order doesn't matter. Put the same thing in again and nothing happens. It's perfect for \"have I been here before?\"\n\n**Do these topics first:** Loop power-ups, and Drive and Sensors in the Robot lab.",
+      "text": "A robot explores a big building. In every room it asks \"have I been here before?\" With a list, Python has to look through all the old rooms each time, and that gets slower and slower. A set knows the answer almost at once, however big it is.\n\nA set is a bag of things where nothing appears twice, and order doesn't matter. Put the same thing in again and nothing happens.\n\n**When you'd use it:** squares that a robot has visited, players who are online, words that you've already learned, or finding out how many **different** things there are.\n\n**When not to bother:** if order matters, or the same thing may come twice, like cards in a hand, use a list.\n\n**Do these topics first:** Loop power-ups, and Drive and Sensors in the Robot lab.",
       "walk": "seen = set()\nfor spot in [\"A\", \"B\", \"A\"]:\n    if spot in seen:\n        print(\"been to\", spot)\n    seen.add(spot)\nprint(len(seen))",
       "short": "`set()` makes an empty one, `.add(x)` puts something in, `x in s` checks. No repeats, no order.",
       "trace": [
@@ -11700,14 +11702,13 @@
        "no repeats in my list",
        "what is a set",
        "no duplicates",
-       "check if something is in it",
-       "no repeats"
+       "check if something is in it"
       ]
      },
      {
       "kind": "learn",
       "title": "Two more ways to make a set",
-      "text": "You don't have to add things one by one.\n\n- `set(my_list)` puts a whole list in the bag, and the repeats vanish.\n- `{\"red\", \"blue\"}` writes a set straight down. It has curly brackets like a dictionary, but no colons.\n\nA set has no order. When order matters, `sorted()` turns it back into a list.",
+      "text": "500 people answered \"what's your favourite sport?\" You want to know which sports came up, with each one only once.\n\nYou don't have to add things one by one.\n\n- `set(my_list)` puts a whole list in the bag, and the repeats vanish.\n- `{\"red\", \"blue\"}` writes a set straight down. It has curly brackets like a dictionary, but no colons.\n\nA set has no order. When order matters, `sorted()` turns it back into a list.\n\n**When you'd use it:** taking repeats out of any list: email addresses, visitors to a website, or colours in a picture.",
       "walk": "ages = [12, 9, 12, 12]\ndifferent = set(ages)\nprint(len(ages), len(different))\nprint(sorted(different))\ncolours = {\"red\", \"blue\", \"red\"}\nprint(len(colours))",
       "short": "`set(list)` drops the repeats. `{1, 2}` is a set, `{}` is an empty dictionary, and `sorted(set)` is a list again.",
       "trace": [
@@ -11816,7 +11817,7 @@
      {
       "kind": "learn",
       "title": "Comparing two sets",
-      "text": "Imagine two friends with sticker collections.\n\n- `a & b`: stickers **both** have\n- `a | b`: every sticker **either** has\n- `a - b`: stickers a has and b doesn't",
+      "text": "You have a box of parts, and a plan that needs some. What do you still have to buy? With lists you'd write a loop and an `if`. With sets it's one minus sign.\n\nImagine two friends with sticker collections.\n\n- `a & b`: stickers **both** have\n- `a | b`: every sticker **either** has\n- `a - b`: stickers a has and b doesn't\n\n```Without sets\nbuy = []\nfor part in need:\n    if part not in have:\n        buy.append(part)\n```With sets\nbuy = need - have\n```\n\n**When you'd use it:** friends that two people have in common, things that you still need for a recipe, or what changed between yesterday's list and today's.",
       "walk": "need = {\"gear\", \"belt\", \"motor\"}\nhave = {\"gear\", \"bolt\"}\nready = need & have\nbuy = need - have\nprint(len(ready), len(buy))",
       "short": "`&` both, `|` either, `-` the first without the second.",
       "trace": [
@@ -11921,7 +11922,7 @@
      {
       "kind": "learn",
       "title": "Tuples",
-      "text": "A tuple is like a list that can't be changed: `(3, 5)`. That sounds like a bad thing, but it's useful for things that belong together, like a position. And because it can't change, you can put it in a set or use it as a dictionary key. A list can't do that.",
+      "text": "A tuple is like a list that can't be changed: `(3, 5)`. That sounds like a bad thing, but it's useful for things that belong together, like a position. And because it can't change, you can put it in a set or use it as a dictionary key. A list can't do that.\n\n**When you'd use it:** a position on a map, a colour made of red, green and blue, or a date. You also need one when a dictionary should be looked up by **two** things at once, like the row and the column of a chess board.\n\n**When not to bother:** if you want to add things or change them later, use a list.",
       "walk": "spot = (3, 5)\nx, y = spot\ntreasure = {(3, 5): \"gold\", (0, 1): \"map\"}\nprint(treasure[(x, y)])",
       "short": "`(x, y)` keeps values together. It can't change, so it can go in sets and dictionary keys.",
       "trace": [
@@ -12014,7 +12015,7 @@
      {
       "kind": "learn",
       "title": "Which way am I facing?",
-      "text": "Two small numbers can say which way a robot faces. `dx` is how x changes in one step, and `dy` is how y changes. On the map, x gets bigger to the right, and y gets bigger as you go **down**.\n\nSo `1, 0` is right, `0, 1` is down, `-1, 0` is left and `0, -1` is up. There's a neat rule for turning right: `dx, dy = -dy, dx`.",
+      "text": "You could write four ifs: if I'm facing up, take 1 from y, if I'm facing right, add 1 to x, and so on. And then four more for turning. Two small numbers do it all.\n\nTwo small numbers can say which way a robot faces. `dx` is how x changes in one step, and `dy` is how y changes. On the map, x gets bigger to the right, and y gets bigger as you go **down**.\n\nSo `1, 0` is right, `0, 1` is down, `-1, 0` is left and `0, -1` is up. There's a neat rule for turning right: `dx, dy = -dy, dx`.\n\n**When you'd use it:** Snake, Pac-Man, a ball that bounces round the screen, and every robot that keeps track of its own place on a map.",
       "walk": "dx, dy = 1, 0\nfor turn in range(4):\n    dx, dy = -dy, dx\n    print(dx, dy)",
       "short": "Move with `x += dx` and `y += dy`. Turn right with `dx, dy = -dy, dx`.",
       "trace": [
@@ -12372,7 +12373,7 @@
      {
       "kind": "learn",
       "title": "Why files?",
-      "text": "Variables vanish when a program ends. A file stays. You open it, write or read, and close it, like a notebook.\n\n`with open(...) as f:` closes it for you when the pushed-in part ends, even if something goes wrong. The letter says what you want: `\"w\"` to write a new one, `\"a\"` to add to the end, `\"r\"` to read.",
+      "text": "Someone gets a new high score. They close the game, and the next day it's gone.\n\nVariables vanish when a program ends. A file stays. (In this app, files last only until you press Stop, change language or close it. On a computer, they're still there the next day.) You open it, write or read, and close it, like a notebook.\n\n`with open(...) as f:` closes it for you when the pushed-in part ends, even if something goes wrong. The letter says what you want: `\"w\"` to write a new one, `\"a\"` to add to the end, `\"r\"` to read.\n\n**When you'd use it:** saved games, high scores, settings, a diary, or a robot's log that you read after the run.\n\n**When not to bother:** if you only need something while the program runs, a variable is faster and simpler.",
       "walk": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"start\\n\")\n    f.write(\"stop\\n\")\nwith open(\"log.txt\") as f:\n    text = f.read()\nprint(text)",
       "short": "`\"w\"` starts a new file and wipes the old one. `\"a\"` adds. No letter means read. End each line with `\\n`.",
       "trace": [
@@ -12491,7 +12492,7 @@
      {
       "kind": "learn",
       "title": "Line by line",
-      "text": "A file is a row of lines, and a `for` loop goes through them. Each line is **text**, with an invisible new line at its end. `.strip()` takes that off, and `int()` makes a number.",
+      "text": "A robot wrote down 10,000 readings overnight. You want the total, and you don't want to type them in again.\n\nA file is a row of lines, and a `for` loop goes through them. Each line is **text**, with an invisible new line at its end. `.strip()` takes that off, and `int()` makes a number.\n\n**When you'd use it:** reading anything that has one thing on each line: a log, a list of words for a word game, or the names of a class.",
       "walk": "with open(\"ages.txt\", \"w\") as f:\n    f.write(\"9\\n12\\n\")\ntotal = 0\nwith open(\"ages.txt\") as f:\n    for line in f:\n        total += int(line.strip())\nprint(total)",
       "short": "`for line in f:` reads one line at a time. Use `int(line.strip())` for numbers.",
       "trace": [
@@ -12701,7 +12702,7 @@
      {
       "kind": "learn",
       "title": "Tables in a file",
-      "text": "A table can be a text file with commas between the columns. `.split(\",\")` cuts a line into its parts.\n\n`f.readlines()` gives you all the lines as a list. A slice from 1 leaves out the first, which holds the column names.",
+      "text": "A table can be a text file with commas between the columns. `.split(\",\")` cuts a line into its parts.\n\n`f.readlines()` gives you all the lines as a list. A slice from 1 leaves out the first, which holds the column names.\n\n**When you'd use it:** spreadsheets can save and open these files. So you can type a table in Excel or Numbers, save it as CSV, and let Python do the work. Weather data and sports results often come this way too.\n\n**When not to bother:** if the text itself can have commas in it, a simple `.split(\",\")` cuts in the wrong places. Python's `csv` module knows how to deal with that.",
       "walk": "with open(\"pets.csv\", \"w\") as f:\n    f.write(\"pet,legs\\ncat,4\\nhen,2\\n\")\nwith open(\"pets.csv\") as f:\n    rows = f.readlines()\nfor row in rows[1:]:\n    pet, legs = row.strip().split(\",\")\n    print(pet, int(legs) * 2)",
       "short": "`f.readlines()[1:]` skips the names, and `.split(\",\")` cuts each row.",
       "trace": [
@@ -12971,7 +12972,7 @@
      {
       "kind": "learn",
       "title": "Saving lists and dictionaries",
-      "text": "A file holds only text. JSON is a way to write lists and dictionaries as text, so you can save them and get them back exactly. Almost every app and website uses it.",
+      "text": "You want to save a dictionary of scores. You could write each name and number on its own line, and then write code to read it all back. JSON does both in one step.\n\nA file holds only text. JSON is a way to write lists and dictionaries as text, so you can save them and get them back exactly. Almost every app and website uses it.\n\n**When you'd use it:** saving a whole game, with the player, the level and the bag in one go. When an app asks a website for the weather, the answer usually comes back as JSON.\n\n**When not to bother:** text that people should read, like a story, is better as a plain file.",
       "walk": "import json\nscores = {\"Ash\": 12, \"Bit\": 30}\ntext = json.dumps(scores)\nprint(text[0:8])\nback = json.loads(text)\nprint(back[\"Bit\"] + 1)",
       "short": "`json.dumps(thing)` makes text, `json.loads(text)` makes the thing again.",
       "trace": [
@@ -13143,7 +13144,7 @@
      {
       "kind": "learn",
       "title": "Trust the smaller answer",
-      "text": "How many people are in front of you in a queue? You could count them all. Or you could ask the person in front: \"how many are in front of **you**?\", and add 1. They ask the next person, and so on, until someone at the very front says \"nobody\".\n\nThat's recursion. Two parts:\n\n- The **easy case**: the answer is known at once.\n- The **rest**: call yourself with something smaller, and use its answer.",
+      "text": "Some things are made of smaller copies of themselves. A folder can hold folders, and a comment can have replies that have replies. You don't know how deep it goes, so you can't say how many loops you'd need. A function that calls itself goes as deep as it has to.\n\nHow many people are in front of you in a queue? You could count them all. Or you could ask the person in front: \"how many are in front of **you**?\", and add 1. They ask the next person, and so on, until someone at the very front says \"nobody\".\n\nThat's recursion. Two parts:\n\n- The **easy case**: the answer is known at once.\n- The **rest**: call yourself with something smaller, and use its answer.\n\n**When you'd use it:** going through folders inside folders, showing replies to replies, a family tree, the paint bucket in a drawing app (fill this square, then do the same for its neighbours), or a chess program that thinks \"if I go here, and they go there...\"\n\n**When not to bother:** for a plain list, like the one in this example, a loop is simpler and faster. The example is small so that you can watch every step. The next lesson shows a job that a simple loop can't do.",
       "walk": "def total(nums):\n    if not nums:\n        return 0\n    rest = total(nums[1:])\n    return nums[0] + rest\n\nprint(total([5, 7]))",
       "short": "Easy case first, then call yourself with something smaller. Trust that the smaller call works.",
       "trace": [
@@ -13354,7 +13355,7 @@
      {
       "kind": "learn",
       "title": "Lists inside lists",
-      "text": "Think of folders on a computer. A folder holds files, and more folders, and those hold more. To add up everything, look at each thing. If it's a file, count it. If it's a folder, open it and do **the same job** again.\n\n`isinstance(x, list)` asks \"is x a list?\"",
+      "text": "Think of folders on a computer. A folder holds files, and more folders, and those hold more. To add up everything, look at each thing. If it's a file, count it. If it's a folder, open it and do **the same job** again.\n\n`isinstance(x, list)` asks \"is x a list?\"\n\n```Without recursion\nfor x in things:\n    if isinstance(x, list):\n        for y in x:\n            if isinstance(y, list):\n                # and if it goes deeper?\n                for z in y:\n                    total += z\n            else:\n                total += y\n    else:\n        total += x\n```With recursion\nfor x in things:\n    if isinstance(x, list):\n        total += add_up(x)\n    else:\n        total += x\n```\n\n**When you'd use it:** how big is a folder with everything in it? How many people are in a family tree? How many replies does a comment have in all? A web page is built like this too: boxes inside boxes inside boxes.\n\n**When not to bother:** if you know that it's exactly two deep, like a game board with rows and columns, two loops are clearer.",
       "walk": "def add_up(things):\n    total = 0\n    for x in things:\n        if isinstance(x, list):\n            total += add_up(x)\n        else:\n            total += x\n    return total\n\nprint(add_up([1, [5]]))",
       "short": "Loop over the things. For a list inside, call yourself.",
       "trace": [
@@ -13754,7 +13755,7 @@
      {
       "kind": "learn",
       "title": "Two smaller jobs",
-      "text": "You climb stairs one or two steps at a time. In how many ways can you get to the top?\n\nYour **first** move is either one step or two. So count the ways after each, and add them. That's a function that calls itself **twice**.",
+      "text": "You climb stairs one or two steps at a time. In how many ways can you get to the top?\n\nYour **first** move is either one step or two. So count the ways after each, and add them. That's a function that calls itself **twice**.\n\n**When you'd use it:** when each step gives you a choice and you want to try them all: ways through a maze, moves in noughts and crosses, or which things to pack in a small bag.\n\n**Watch out:** two calls each time grow very fast. `ways(40)` makes hundreds of millions of calls. The topic \"Never solve it twice\", in Problem solving, fixes that.",
       "walk": "def ways(steps):\n    if steps <= 1:\n        return 1\n    one = ways(steps - 1)\n    two = ways(steps - 2)\n    return one + two\n\nprint(ways(3))",
       "short": "Two choices? Call yourself once for each choice, and add the answers.",
       "trace": [
@@ -14198,7 +14199,7 @@
      {
       "kind": "learn",
       "title": "Why the method matters",
-      "text": "To find a name in a phone book, you don't start on page 1. You open it in the middle, see that you've gone too far, and throw away half the book. Computers can do the same, but only if the list is **in order**.\n\nWith a million items, looking one by one can take a million steps. Halving takes 20.",
+      "text": "To find a name in a phone book, you don't start on page 1. You open it in the middle, see that you've gone too far, and throw away half the book. Computers can do the same, but only if the list is **in order**.\n\nWith a million items, looking one by one can take a million steps. Halving takes 20.\n\n**When you'd use it:** finding a word in a dictionary app, a name in a long sorted list, or the version of a program where a bug first appeared: test the middle one, and throw away half.\n\n**When not to bother:** if the list isn't in order, and you only search once, just look one by one. Sorting it first takes longer than the search.",
       "walk": "nums = [3, 8, 15, 21, 40]\nwant = 21\nlow, high = 0, 4\nwhile low <= high:\n    mid = (low + high) // 2\n    if nums[mid] == want:\n        break\n    if nums[mid] < want:\n        low = mid + 1\n    else:\n        high = mid - 1\nprint(\"found at\", mid)",
       "short": "Binary search: look in the middle, throw away the half that can't be right. The list must be sorted.",
       "trace": [
@@ -14529,7 +14530,7 @@
      {
       "kind": "learn",
       "title": "One by one",
-      "text": "The simplest way to find something: start at the front and look at each thing until you see it. It works even when nothing is in order.\n\nWhat if it isn't there? You only know that when you've looked at **everything**, so the \"not found\" answer comes after the loop.",
+      "text": "The simplest way to find something: start at the front and look at each thing until you see it. It works even when nothing is in order.\n\nWhat if it isn't there? You only know that when you've looked at **everything**, so the \"not found\" answer comes after the loop.\n\n**When you'd use it:** short lists, lists in no order, and questions like \"is there **any** enemy near me?\"\n\n**When not to bother:** in real programs, `\"red\" in cars` does this for you. Write the loop yourself when the question is harder, like \"the first car that costs less than 500\".",
       "walk": "def has_red(cars):\n    for car in cars:\n        if car == \"red\":\n            return \"yes\"\n    return \"no\"\n\nprint(has_red([\"blue\", \"red\", \"tan\"]))\nprint(has_red([\"blue\"]))",
       "short": "Return as soon as you find it. \"Not found\" comes after the loop.",
       "trace": [
@@ -14756,7 +14757,7 @@
      {
       "kind": "learn",
       "title": "Sorting by swapping",
-      "text": "How would you sort cards in your hand? One simple way: look at two neighbours, and swap them if they're the wrong way round. Go along the row again and again until nothing needs swapping. The biggest card bubbles to the end each time, so it's called bubble sort.",
+      "text": "In real programs you'd call `sorted()`. So why build your own? Because sorting is the best way to see that two programs can give the same answer, and one can be a thousand times slower.\n\nHow would you sort cards in your hand? One simple way: look at two neighbours, and swap them if they're the wrong way round. Go along the row again and again until nothing needs swapping. The biggest card bubbles to the end each time, so it's called bubble sort.\n\n**When you'd use it:** to understand how sorting works, or on a tiny robot board that has no `sorted()`.\n\n**When not to bother:** in a normal Python program, always use `sorted()`. It's much faster, and it's already tested.",
       "walk": "cards = [5, 2, 4]\nfor end in [2, 1]:\n    for i in range(end):\n        if cards[i] > cards[i + 1]:\n            cards[i], cards[i + 1] = cards[i + 1], cards[i]\nprint(cards)",
       "short": "Compare neighbours, swap if needed, repeat. Python's own `sorted()` is much faster, but now you know what sorting means.",
       "trace": [
@@ -15105,7 +15106,7 @@
      {
       "kind": "learn",
       "title": "A map made of text",
-      "text": "A map can be a list of text. Each piece of text is one row. To read a square, pick the row first, then the place in that row: `grid[y][x]`. So **y comes first**, which feels backwards.\n\nTo step in a direction, add a small move to x and y. `(1, 0)` is one to the right, and `(0, 1)` is one down.",
+      "text": "You want to design a level for a game. You could write down the place of every wall as numbers. Or you could just **draw** the level with letters.\n\nA map can be a list of text. Each piece of text is one row. To read a square, pick the row first, then the place in that row: `grid[y][x]`. So **y comes first**, which feels backwards.\n\nTo step in a direction, add a small move to x and y. `(1, 0)` is one to the right, and `(0, 1)` is one down.\n\n**When you'd use it:** levels in a maze game, a chess board, seats in a cinema, or a map for a robot. You can see the map while you edit it.",
       "walk": "grid = [\"ab\", \"cd\"]\nx, y = 0, 0\nprint(grid[y][x])\nfor dx, dy in [(1, 0), (0, 1)]:\n    print(dx, dy, grid[y + dy][x + dx])",
       "short": "`grid[y][x]`: row first. Neighbours are at `x + dx, y + dy`.",
       "trace": [
@@ -15305,7 +15306,7 @@
      {
       "kind": "learn",
       "title": "Spreading like water",
-      "text": "Pour water on the start square. After one second it reaches the squares next to it. After two seconds, the ones next to those. The first time water touches the goal, it came by the **shortest** way.\n\nThis is called breadth-first search. Maps in games use this idea. You need two things: a **queue** of squares to spread from, first in, first out, and a memory of how far each square is.\n\nHere the map is just places and what they're joined to.",
+      "text": "Pour water on the start square. After one second it reaches the squares next to it. After two seconds, the ones next to those. The first time water touches the goal, it came by the **shortest** way.\n\nThis is called breadth-first search. Maps in games use this idea. You need two things: a **queue** of squares to spread from, first in, first out, and a memory of how far each square is.\n\nHere the map is just places and what they're joined to.\n\n**When you'd use it:** the shortest way in a maze, enemies that find the player, the fewest stops between two stations, or how many friends-of-friends it takes to get from you to somebody else.\n\n**When not to bother:** it counts **steps**. If some roads are slower than others, you need \"Cheapest route\" in Problem solving.",
       "walk": "near = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [], \"D\": []}\nfar = {\"A\": 0}\nqueue = [\"A\"]\nwhile queue:\n    here = queue.pop(0)\n    for place in near[here]:\n        if place not in far:\n            far[place] = far[here] + 1\n            queue.append(place)\nprint(far[\"D\"])",
       "short": "Take from the front of the queue, look at the neighbours, add the new ones to the back. The first visit is the shortest.",
       "trace": [
@@ -16058,7 +16059,7 @@
      {
       "kind": "learn",
       "title": "Leave a trail",
-      "text": "In the story, Hansel and Gretel drop stones to find their way home. A search can do it too: for each new place, write down where you **came from**.\n\nAt the goal, follow the notes back to the start. That gives you the path back to front, so turn it round.",
+      "text": "The search says \"the goal is 12 steps away\". Great, but which way do I go? A number alone doesn't help the robot.\n\nIn the story, Hansel and Gretel drop stones to find their way home. A search can do it too: for each new place, write down where you **came from**.\n\nAt the goal, follow the notes back to the start. That gives you the path back to front, so turn it round.\n\n**When you'd use it:** a map app that has to **draw** the way, not only say how far it is. It's also how an undo button gets you back, one step at a time.",
       "walk": "came = {\"home\": None, \"wood\": \"home\", \"hut\": \"wood\"}\npath = []\nplace = \"hut\"\nwhile place is not None:\n    path.append(place)\n    place = came[place]\npath.reverse()\nprint(path)",
       "short": "Store where you came from, walk back from the goal, then reverse.",
       "trace": [
@@ -16344,7 +16345,7 @@
      {
       "kind": "learn",
       "title": "From places to moves",
-      "text": "A path is a list of places. A robot needs **moves**. A move is the difference between one place and the next: take the old x from the new x, and the same for y.\n\n`path[1:]` is the path without its first place. Zip the two together and you get each place with the one after it.",
+      "text": "A path is a list of places. A robot needs **moves**. A move is the difference between one place and the next: take the old x from the new x, and the same for y.\n\n`path[1:]` is the path without its first place. Zip the two together and you get each place with the one after it.\n\n**When you'd use it:** turning a line on a map into \"go right, then down\" for a robot, a drone or a game character. Comparing each thing with the next one is handy in other places too, like how much the temperature changed from day to day.",
       "walk": "path = [(1, 1), (2, 1), (2, 2)]\nfor a, b in zip(path, path[1:]):\n    dx = b[0] - a[0]\n    dy = b[1] - a[1]\n    print(dx, dy)",
       "short": "`for a, b in zip(path, path[1:]):` gives each place and the next. The move is b minus a.",
       "trace": [
@@ -16669,7 +16670,7 @@
      {
       "kind": "learn",
       "title": "A function that pauses",
-      "text": "A normal function returns once and is finished. A function with `yield` hands over a value and then **pauses**. When you ask for the next value, it wakes up exactly where it stopped, with all its variables still there.\n\nThink of a vending machine: it doesn't throw out all the snacks at once. You get one each time you press.",
+      "text": "Each new enemy in your game should be a bit faster than the last: 10, 15, 20 and so on, for as long as someone plays. You can't make a list of all the speeds first, because you don't know how many you'll need. And a normal function forgets its variables when it returns, so it would say 10 every time. A generator remembers where it was, and makes the next one when you ask for it.\n\nA normal function returns once and is finished. A function with `yield` hands over a value and then **pauses**. When you ask for the next value, it wakes up exactly where it stopped, with all its variables still there.\n\nThink of a vending machine: it doesn't throw out all the snacks at once. You get one each time you press.\n\n```Without yield\ndef speeds():\n    speed = 10\n    while True:\n        # finished: next time it's 10 again\n        return speed\n        speed += 5\n```With yield\ndef speeds():\n    speed = 10\n    while True:\n        # pauses, then goes on: 10, 15, 20\n        yield speed\n        speed += 5\n```\n\n**When you'd use it:** things without an end, like levels, player numbers or new positions for a patrol. It's also for things too big to hold all at once: a file with a million lines, read one line at a time.\n\n**When not to bother:** for a short list that you'll use several times, just make a list. A generator can only be gone through once.",
       "walk": "def count_up():\n    n = 1\n    while True:\n        yield n\n        n += 1\n\nmachine = count_up()\na = next(machine)\nb = next(machine)\nprint(a, b)",
       "short": "`yield` hands over a value and pauses. `next(g)` asks for one, and a `for` loop asks until there are no more.",
       "trace": [
@@ -16877,7 +16878,7 @@
      {
       "kind": "learn",
       "title": "A loop asks for you",
-      "text": "You don't have to press the button yourself. A `for` loop keeps asking for the next value, and stops when the function has nothing more to yield.\n\nCall the function again and you get a **new** machine, which starts from the beginning.",
+      "text": "You don't have to press the button yourself. A `for` loop keeps asking for the next value, and stops when the function has nothing more to yield.\n\nCall the function again and you get a **new** machine, which starts from the beginning.\n\n**When you'd use it:** walking through a huge log file, showing search results one page at a time, or joining small steps: one generator reads, the next one picks, the last one adds up. `range()` and `enumerate()` also give you their values one at a time.\n\n**When not to bother:** if you need `len()`, or you want the third item, you need a list. A generator can't go back or tell you how many are left.",
       "walk": "def lunch():\n    yield \"soup\"\n    yield \"cake\"\n\nfor food in lunch():\n    print(food)\nprint(\"full\")",
       "short": "`for x in g():` takes every value. Calling `g()` again starts afresh.",
       "trace": [
@@ -17008,7 +17009,7 @@
      {
       "kind": "learn",
       "title": "Remember the last one",
-      "text": "To compare each thing with the one before, keep the last one in a variable. At the start there's no last one, so use `None`, which means \"nothing yet\".\n\nAsk with `is not None`, not just `if last`. The number 0 counts as \"no\" in an `if`, but it's a real reading.",
+      "text": "To compare each thing with the one before, keep the last one in a variable. At the start there's no last one, so use `None`, which means \"nothing yet\".\n\nAsk with `is not None`, not just `if last`. The number 0 counts as \"no\" in an `if`, but it's a real reading.\n\n**When you'd use it:** did the temperature go up or down? Has the button **just** been pressed, or was it pressed already? Is the robot getting nearer to the wall? You can only tell by comparing with the last one.",
       "walk": "last = None\nfor n in [4, 0, 3]:\n    if last is not None:\n        print(last, \"then\", n)\n    last = n",
       "short": "Start with `last = None`, and update it at the end of each round.",
       "trace": [
@@ -17286,7 +17287,7 @@
      {
       "kind": "learn",
       "title": "Functions are things too",
-      "text": "A function is a value, like a number or a list. You can store it in another variable, put it in a dictionary, or hand it to another function. The trick is to leave out the brackets: `beep` is the function itself, and `beep()` runs it.",
+      "text": "You're making a menu with 10 choices, and each choice runs a different function. You could write 10 ifs. Or you could put the functions in a dictionary, and look up the right one.\n\nA function is a value, like a number or a list. You can store it in another variable, put it in a dictionary, or hand it to another function. The trick is to leave out the brackets: `beep` is the function itself, and `beep()` runs it.\n\n```Without a dictionary of functions\nif choice == \"jump\":\n    jump()\nelif choice == \"duck\":\n    duck()\n```With a dictionary of functions\nmoves = {\"jump\": jump, \"duck\": duck}\nmoves[choice]()\n```\n\n**When you'd use it:** buttons in an app (\"when it's tapped, run **this**\"), menus, keys in a game, and `sorted(scores, key=points)`, where you hand over the function that says what to sort by.",
       "walk": "def beep():\n    print(\"beep\")\n\ndef twice(action):\n    action()\n    action()\n\ntwice(beep)",
       "short": "`f` is the function, `f()` runs it. You can pass functions around like any value.",
       "trace": [
@@ -17370,7 +17371,7 @@
      {
       "kind": "learn",
       "title": "A function that makes functions",
-      "text": "A function can build another function inside itself and hand it back. The new function remembers the values from when it was made.\n\nIt's like a stamp shop: you say which word you want, and get a stamp that prints that word every time.",
+      "text": "You need a function that doubles, one that triples, and one that multiplies by ten. They're the same, except for one number.\n\nA function can build another function inside itself and hand it back. The new function remembers the values from when it was made.\n\nIt's like a stamp shop: you say which word you want, and get a stamp that prints that word every time.\n\n```Without a function maker\ndef double(n):\n    return n * 2\ndef triple(n):\n    return n * 3\n```With a function maker\ndef make_times(k):\n    def times(n):\n        return n * k\n    return times\ndouble = make_times(2)\ntriple = make_times(3)\n```\n\n**When you'd use it:** ten buttons that do nearly the same thing, each with its own number. It's also what you need for the next lesson: a decorator is a function that makes a function.\n\n**When not to bother:** if you can simply give the number as an extra input, like `times(n, 3)`, do that. It's easier to read.",
       "walk": "def make_stamp(word):\n    def stamp(times):\n        return word * times\n    return stamp\n\nhey = make_stamp(\"hey \")\nprint(hey(2))\nprint(hey(3))",
       "short": "A function can return a function. It remembers the values it was made with.",
       "trace": [
@@ -17531,7 +17532,7 @@
      {
       "kind": "learn",
       "title": "Wrapping a function",
-      "text": "Imagine gift wrap. The present inside is the same, but something is added round it. A decorator takes a function and gives back a new one that does something extra, then runs the old one.\n\n`@loud` above a function is a short way to write `greet = loud(greet)`.",
+      "text": "Your game has 20 functions, and there's a bug somewhere. You want each one to say when it starts and when it's finished. That's two extra lines in every function: 40 lines. And if you want to change the message, you have 20 places to fix.\n\nWith a decorator you write the extra **once**, and put one line, `@logged`, above each function. Want it to show the time as well? Or to say nothing at all? Change `logged`, and all 20 functions change with it.\n\nImagine gift wrap. The present inside is the same, but something is added round it. A decorator takes a function and gives back a new one that does something extra, then runs the old one.\n\nYou use one by writing its name with an `@` above a function. In the program further down, `@loud` above `greet` is a short way to write `greet = loud(greet)`.\n\n```Without a decorator\ndef jump():\n    print(\"calling jump\")\n    print(\"up!\")\n    print(\"finished jump\")\ndef duck():\n    print(\"calling duck\")\n    print(\"down!\")\n    print(\"finished duck\")\n```With a decorator\n# logged is written once, somewhere else\n@logged\ndef jump():\n    print(\"up!\")\n@logged\ndef duck():\n    print(\"down!\")\n```\n\n**When you'd use it:** when many functions need the same extra: write down every call, measure how long it takes, check that a player is logged in first, or try again when a sensor fails. Many people build websites with a kit called Flask. There, `@app.route(\"/scores\")` above a function means \"run this when somebody opens the scores page\".\n\n**When not to bother:** if only one function needs the extra, write it inside that function. A decorator pays off when you use it again and again.",
       "walk": "def loud(func):\n    def wrapper(name):\n        answer = func(name)\n        return answer.upper()\n    return wrapper\n\n@loud\ndef greet(name):\n    return \"hi \" + name\n\nprint(greet(\"ash\"))",
       "short": "A decorator is a function that takes a function and returns a better one. `@name` above a `def` uses it.",
       "trace": [
@@ -17724,7 +17725,7 @@
      {
       "kind": "learn",
       "title": "Any number of inputs",
-      "text": "A wrapper should fit every function, whether it takes one input or five. A star does that.\n\nIn a `def`, `*args` packs all the inputs into one bag. In a call, the star unpacks the bag again.",
+      "text": "Your `@logged` works on `greet(name)`, which has one input. Then you put it on `drive(speed, seconds)`, and it crashes, because the wrapper only takes one.\n\nA wrapper should fit every function, whether it takes one input or five. A star does that.\n\nIn a `def`, `*args` packs all the inputs into one bag. In a call, the star unpacks the bag again.\n\n**When you'd use it:** in wrappers, and in functions where people can give as many things as they like. `print(\"a\", \"b\", \"c\")` and `max(3, 9, 4)` work this way.\n\n**When not to bother:** if you know the inputs, write their names. `def drive(speed, seconds)` tells people what to give. `def drive(*args)` tells them nothing.",
       "walk": "def pack(*args):\n    print(len(args), args)\n\ndef add(a, b):\n    return a + b\n\npack(\"map\", \"rope\")\nbag = (2, 3)\nprint(add(*bag))",
       "short": "`def f(*args)` packs. `f(*args)` unpacks.",
       "trace": [
@@ -17828,7 +17829,7 @@
      {
       "kind": "learn",
       "title": "A wrapper that catches errors",
-      "text": "Good gift wrap also protects what's inside. With `try` in a wrapper, you decide what happens when the function inside fails. The function itself doesn't change.",
+      "text": "Five functions read five sensors, and any of them can come loose. You don't want to write `try` and `except` five times.\n\nGood gift wrap also protects what's inside. With `try` in a wrapper, you decide what happens when the function inside fails. The function itself doesn't change.\n\n**When you'd use it:** reading sensors, asking a website for something, or opening files: jobs that sometimes fail through no fault of yours, and that shouldn't stop everything else.\n\n**When not to bother:** don't put it on every function. It hides real mistakes too, and then you'll wonder why the answer is always \"failed\".",
       "walk": "def safe(func):\n    def wrapper(*args):\n        try:\n            return func(*args)\n        except Exception:\n            return \"failed\"\n    return wrapper\n\n@safe\ndef share(a, b):\n    return a / b\n\nprint(share(6, 2))\nprint(share(6, 0))",
       "short": "Put the call in `try` inside the wrapper, and every function you wrap is safe.",
       "trace": [
@@ -18192,7 +18193,7 @@
      {
       "kind": "learn",
       "title": "Teach objects to behave",
-      "text": "Print an object and you see something like `<Robot object at 0x3f2a>`. Python has special methods, with two underscores on each side, that say how your objects should behave.\n\n- `__str__`: what `print()` shows\n- `__eq__`: what `==` means\n- `__add__`: what `+` means\n- `__len__`: what `len()` gives\n\n**Do these topics first:** Classes.",
+      "text": "Print an object and you see something like `<Robot object at 0x3f2a>`. Python has special methods, with two underscores on each side, that say how your objects should behave.\n\n- `__str__`: what `print()` shows\n- `__eq__`: what `==` means\n- `__add__`: what `+` means\n- `__len__`: what `len()` gives\n\n**When you'd use it:** `__str__` helps in nearly every class, because you'll want to print your objects when you look for a bug. `__add__` fits things that you really add, like points on a map, money, or two scores.\n\n**When not to bother:** only teach an object something that makes sense. What would `robot + robot` even mean?\n\n**Do these topics first:** Classes.",
       "walk": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __add__(self, other):\n        return Point(self.x + other.x, self.y + other.y)\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\na = Point(1, 2)\nb = Point(3, 0)\nc = a + b\nprint(c)",
       "short": "Special methods like `__str__` and `__add__` plug your class into print, +, == and the rest of Python.",
       "trace": [
@@ -18505,7 +18506,7 @@
      {
       "kind": "learn",
       "title": "Has a, or is a?",
-      "text": "There are two ways to build on other classes.\n\n- A digger **is a** robot. Use inheritance: `class Digger(Robot):`\n- A robot **has a** motor. Put one object inside another: `self.motor = Motor()`\n\nWhen you're not sure, choose \"has a\". It's easier to swap parts, just like on a real robot.",
+      "text": "You wrote a robot with two motors. Now a new robot needs four, and another one has a better kind. If all the motor code is mixed up inside the robot, you have to rewrite it each time.\n\nThere are two ways to build on other classes.\n\n- A digger **is a** robot. Use inheritance: `class Digger(Robot):`\n- A robot **has a** motor. Put one object inside another: `self.motor = Motor()`\n\nWhen you're not sure, choose \"has a\". It's easier to swap parts, just like on a real robot.\n\n**When you'd use it:** cars have engines, players have bags, phones have cameras. If you can say \"has a\", make it its own class and put it inside.\n\n**When not to bother:** if the part is only one number, like a colour or a name, a plain variable will do.",
       "walk": "class Motor:\n    def __init__(self):\n        self.power = 0\n\nclass Robot:\n    def __init__(self):\n        self.left = Motor()\n        self.right = Motor()\n\n    def spin(self):\n        self.left.power = 50\n        self.right.power = -50\n\nr = Robot()\nr.spin()\nprint(r.left.power, r.right.power)",
       "short": "\"Is a\" means inheritance. \"Has a\" means one object inside another.",
       "trace": [
@@ -18746,7 +18747,7 @@
      {
       "kind": "learn",
       "title": "Say no with raise",
-      "text": "What should happen if someone sets a speed of 9000? If your class quietly accepts it, the bug shows up much later, somewhere else. `raise` stops at once and says what's wrong, right where it happened.",
+      "text": "What should happen if someone sets a speed of 9000? If your class quietly accepts it, the bug shows up much later, somewhere else. `raise` stops at once and says what's wrong, right where it happened.\n\n**When you'd use it:** when someone uses your function in a way that can't work: a speed that's too high, an age below 0, or a move onto a square that isn't on the board.\n\n**When not to bother:** if something is normal and expected, like \"no more moves\", return an answer instead. An error is for things that shouldn't happen.",
       "walk": "def set_speed(speed):\n    if speed > 100:\n        raise ValueError(\"speed is too high\")\n    print(\"speed is\", speed)\n\ntry:\n    set_speed(40)\n    set_speed(9000)\nexcept ValueError as problem:\n    print(\"No:\", problem)",
       "short": "`raise ValueError(\"what's wrong\")` refuses a bad value. The caller can catch it with `except`.",
       "trace": [
@@ -18861,7 +18862,7 @@
      {
       "kind": "learn",
       "title": "len and in for your own things",
-      "text": "You know `len(list)` and `\"x\" in list`. Your own objects can answer them too. Each one calls a special method:\n\n- `len(club)` calls `__len__`, which returns a number\n- `9 in club` calls `__contains__`, which returns True or False",
+      "text": "You wrote a `Playlist` class. Your friend uses it and writes `len(playlist)`, because that's how it works for lists. It would be nice if it just worked.\n\nYou know `len(list)` and `\"x\" in list`. Your own objects can answer them too. Each one calls a special method:\n\n- `len(club)` calls `__len__`, which returns a number\n- `9 in club` calls `__contains__`, which returns True or False\n\n**When you'd use it:** classes that hold other things: a bag in a game, a pack of cards, a playlist, or a team. People can then use them without learning new names.\n\n**When not to bother:** if your object doesn't hold anything, like a motor, leave these out.",
       "walk": "class Club:\n    def __len__(self):\n        return 3\n\n    def __contains__(self, age):\n        return 8 <= age <= 10\n\nclub = Club()\nprint(len(club))\nprint(9 in club, 15 in club)",
       "short": "`__len__` answers `len()`. `__contains__` answers `in`.",
       "trace": [
@@ -19109,7 +19110,7 @@
      {
       "kind": "learn",
       "title": "Count the work",
-      "text": "Two programs can give the same answer, and one can be a thousand times slower. You don't need a stopwatch to see it. Count how many times the inside of the loop runs.\n\nOne loop over n things does n jobs. A loop **inside** a loop does n jobs, n times: that's n times n. With 10 things it's 100 jobs. With 10,000 things it's a hundred million, and you'll be waiting.\n\n**Do these topics first:** Functions, Dictionaries, and Sets and tuples.",
+      "text": "Your game is fine with 10 enemies and freezes with 1,000. What happened?\n\nTwo programs can give the same answer, and one can be a thousand times slower. You don't need a stopwatch to see it. Count how many times the inside of the loop runs.\n\nOne loop over n things does n jobs. A loop **inside** a loop does n jobs, n times: that's n times n. With 10 things it's 100 jobs. With 10,000 things it's a hundred million, and you'll be waiting.\n\n**When you'd use it:** before you write a loop inside a loop, ask how big n can get. A search in a phone's contacts, a game with many things that can bump into each other, a list of all players in the world.\n\n**When not to bother:** if there will never be more than a few hundred things, write the simplest version. Nobody notices the difference.\n\n**Do these topics first:** Functions, Dictionaries, and Sets and tuples.",
       "walk": "n = 3\njobs = 0\nfor a in range(n):\n    for b in range(n):\n        jobs += 1\nprint(n, jobs)",
       "short": "One loop: n jobs. A loop in a loop: n × n jobs. That's fine for 100 things and terrible for 100,000.",
       "trace": [
@@ -19744,7 +19745,7 @@
      {
       "kind": "learn",
       "title": "The hidden loop",
-      "text": "`x in my_list` looks like one job. It isn't. Python has to walk along the list until it finds x, so it's a loop in disguise.\n\nA **set** or a **dictionary** works like a cloakroom with numbered hooks. Python works out the hook from the thing itself and goes straight there. It takes about the same time with ten coats or ten million.",
+      "text": "`x in my_list` looks like one job. It isn't. Python has to walk along the list until it finds x, so it's a loop in disguise.\n\nA **set** or a **dictionary** works like a cloakroom with numbered hooks. Python works out the hook from the thing itself and goes straight there. It takes about the same time with ten coats or ten million.\n\n**When you'd use it:** when you ask \"have I seen this before?\" again and again: names that are taken, squares a robot has visited, words that are spelled right.\n\n**When not to bother:** if you look only once, or the list is short, a list is fine. And a set doesn't keep the order.",
       "walk": "coats = [\"red\", \"blue\", \"tan\", \"grey\"]\nlooks = 0\nfor coat in coats:\n    looks += 1\n    if coat == \"grey\":\n        break\nprint(\"list:\", looks)\nhooks = set(coats)\nprint(\"grey\" in hooks)",
       "short": "`in` on a list is a hidden loop. `in` on a set or a dictionary is instant.",
       "trace": [
@@ -20091,7 +20092,7 @@
      {
       "kind": "learn",
       "title": "Do the adding once",
-      "text": "A car's trip counter shows the total distance so far. How far was it from the third stop to the seventh? You don't add up all the bits between. You take one total away from the other.\n\nSo make a list of running totals first. After that, any stretch takes **one** subtraction, however long it is.",
+      "text": "A car's trip counter shows the total distance so far. How far was it from the third stop to the seventh? You don't add up all the bits between. You take one total away from the other.\n\nSo make a list of running totals first. After that, any stretch takes **one** subtraction, however long it is.\n\n**When you'd use it:** when many questions are asked about the same numbers: steps walked between two days, rain from March to May, money spent between two dates.\n\n**When not to bother:** if the numbers keep changing, you'd have to make the totals again each time. And for one single question, `sum()` is simpler.",
       "walk": "trips = [5, 2, 4, 3]\ntotals = [0]\nfor t in trips:\n    totals.append(totals[-1] + t)\nprint(totals)\nprint(totals[3] - totals[1])",
       "short": "`totals[b] - totals[a]` is the sum of the items from a up to, but not including, b.",
       "trace": [
@@ -20393,7 +20394,7 @@
      {
       "kind": "learn",
       "title": "Squeeze from both ends",
-      "text": "You want two numbers from a **sorted** list that add up to 10. Put one finger on the smallest and one on the biggest.\n\n- Sum too big? The big one is no use with anything, so move the right finger down.\n- Sum too small? The small one is no use with anything, so move the left finger up.\n\nEvery step throws one number away for good, so you're done in one pass.\n\n**Do these topics first:** Functions, and Sets and tuples.",
+      "text": "You have 50 euros for two presents and a long price list. Which two cost exactly 50? Trying every pair works, but with 10,000 prices that's 50 million pairs.\n\nLet's take small numbers: two from a **sorted** list that add up to 10. Put one finger on the smallest and one on the biggest.\n\n- Sum too big? The big one is no use with anything, so move the right finger down.\n- Sum too small? The small one is no use with anything, so move the left finger up.\n\nEvery step throws one number away for good, so you're done in one pass.\n\n**When you'd use it:** when a list is sorted, or can be, and you want a **pair**: two prices that fit a budget, or two weights that balance a robot.\n\n**When not to bother:** if the list isn't sorted and its order matters, remember what you've seen in a set.\n\n**Do these topics first:** Functions, and Sets and tuples.",
       "walk": "nums = [1, 4, 6, 9, 12]\nleft, right = 0, 4\nwhile left < right:\n    total = nums[left] + nums[right]\n    if total == 10:\n        break\n    if total > 10:\n        right -= 1\n    else:\n        left += 1\nprint(nums[left], nums[right])",
       "short": "Sort first. Then move one finger at a time, and each move rules out one number for good.",
       "trace": [
@@ -20658,7 +20659,7 @@
      {
       "kind": "learn",
       "title": "A window that slides",
-      "text": "Look out of a train window. As the train moves, one new tree comes into view on one side and one old tree goes out on the other. You don't look at every tree again.\n\nTo add up every 3 numbers in a row, do the same. Start with the first 3. Then each step **adds the new one** and **takes away the old one**.",
+      "text": "Look out of a train window. As the train moves, one new tree comes into view on one side and one old tree goes out on the other. You don't look at every tree again.\n\nTo add up every 3 numbers in a row, do the same. Start with the first 3. Then each step **adds the new one** and **takes away the old one**.\n\n**When you'd use it:** for questions about things **in a row**: your best 7 days of steps, the hottest week of the year, or a robot's sensor smoothed over its last 5 readings.\n\n**When not to bother:** if the window is only 2 or 3 wide, adding it up each time is just as good.",
       "walk": "nums = [4, 1, 5, 9, 2]\ntotal = sum(nums[:3])\nprint(total)\nfor i in range(3, 5):\n    total += nums[i]\n    total -= nums[i - 3]\n    print(total)",
       "short": "Slide by one: add `nums[i]`, take away `nums[i - k]`.",
       "trace": [
@@ -20879,7 +20880,7 @@
      {
       "kind": "learn",
       "title": "A window that stretches",
-      "text": "Some windows change size. Think of a caterpillar: the front crawls forward one step at a time. When something is wrong inside, the back catches up until it's right again.\n\nHere the rule is that the window's sum may not go over 6. How long can the window get?",
+      "text": "Some windows change size. Think of a caterpillar: the front crawls forward one step at a time. When something is wrong inside, the back catches up until it's right again.\n\n**When you'd use it:** when you look for the longest or shortest stretch that keeps a rule. How many songs in a row fit into a 30-minute trip? What's the longest time a robot ran without a bump?\n\n**When not to bother:** this only works if making the window longer always pushes the sum the same way. With minus numbers in the list it doesn't.\n\nHere the rule is that the window's sum may not go over 6. How long can the window get?",
       "walk": "nums = [3, 1, 2, 4]\nback = total = longest = 0\nfor front in range(4):\n    total += nums[front]\n    while total > 6:\n        total -= nums[back]\n        back += 1\n    longest = max(longest, front - back + 1)\nprint(longest)",
       "short": "Move the front with `for`. Move the back with `while` until the rule holds. Then measure.",
       "trace": [
@@ -21643,7 +21644,7 @@
      {
       "kind": "learn",
       "title": "A pile of plates",
-      "text": "Put plates in a pile. The one you take is always the one you put on **last**. That's a stack, and a normal list can be one.\n\n- `stack.append(x)` puts x on top.\n- `stack.pop()` takes the top one off and gives it to you.\n- `stack[-1]` peeks at the top and leaves it there.\n\nThe Back button in a web browser is a stack of pages.\n\n**Do these topics first:** Functions and Dictionaries.",
+      "text": "You press Undo in a drawing app. How does it know what to take back? Always the **last** thing you did.\n\nPut plates in a pile. The one you take is always the one you put on **last**. That's a stack, and a normal list can be one.\n\n- `stack.append(x)` puts x on top.\n- `stack.pop()` takes the top one off and gives it to you.\n- `stack[-1]` peeks at the top and leaves it there.\n\nThe Back button in a web browser is a stack of pages.\n\n**When you'd use it:** whenever you must go back in the opposite order: Undo, the Back button, or a robot that drives home the way it came.\n\n**When not to bother:** if the first one in should be the first one out, like people waiting at a shop, you need a queue.\n\n**Do these topics first:** Functions and Dictionaries.",
       "walk": "pages = []\npages.append(\"home\")\npages.append(\"games\")\npages.append(\"chess\")\nleft = pages.pop()\nprint(\"left\", left)\nprint(\"now on\", pages[-1])",
       "short": "`append` to put on, `pop()` to take off, `[-1]` to peek. An empty list counts as False, so `if stack:` asks \"is anything there?\"",
       "trace": [
@@ -21746,7 +21747,7 @@
      {
       "kind": "learn",
       "title": "What am I waiting for?",
-      "text": "Python checks your brackets every time you press Run. Counting them isn't enough: `( [ ) ]` has the right number of each and is still wrong. The bracket opened **last** must be closed **first**. That's a stack.\n\nTrick: when a bracket opens, push the closing one you're now **waiting for**.",
+      "text": "Python checks your brackets every time you press Run. Counting them isn't enough: `( [ ) ]` has the right number of each and is still wrong. The bracket opened **last** must be closed **first**. That's a stack.\n\nTrick: when a bracket opens, push the closing one you're now **waiting for**.\n\n**When you'd use it:** for anything that's opened and must be closed again: brackets in code, tags in a web page, quotes in a message, folders inside folders.",
       "walk": "partner = {\"(\": \")\", \"[\": \"]\"}\nwaiting = []\nok = True\nfor c in \"(a[1])\":\n    if c in partner:\n        waiting.append(partner[c])\n    elif c in \")]\":\n        if not waiting or waiting.pop() != c:\n            ok = False\nprint(ok, waiting)",
       "short": "Push what you're waiting for. A closing bracket must match the top. At the end the stack must be empty.",
       "trace": [
@@ -22306,7 +22307,7 @@
      {
       "kind": "learn",
       "title": "Maths without brackets",
-      "text": "Some calculators, and the inside of many programming languages, write the sign **after** the numbers. `3 4 +` means 3 + 4. And `3 4 + 2 *` means \"3 and 4, add them, then times 2\". No brackets needed, ever.\n\nA stack makes it easy. A number goes on the pile. A sign takes the top two off and puts the answer back.",
+      "text": "Some calculators, and the inside of many programming languages, write the sign **after** the numbers. `3 4 +` means 3 + 4. And `3 4 + 2 *` means \"3 and 4, add them, then times 2\". No brackets needed, ever.\n\nA stack makes it easy. A number goes on the pile. A sign takes the top two off and puts the answer back.\n\n**When you'd use it:** when a program has to work out a sum that somebody typed. Python itself does it like this: it turns your line into small steps that work on a stack.\n\n**When not to bother:** for a sum in your own program, just write `(3 + 4) * 2`.",
       "walk": "stack = []\nfor part in \"3 4 + 2 *\".split():\n    if part == \"+\":\n        b = stack.pop()\n        a = stack.pop()\n        stack.append(a + b)\n    elif part == \"*\":\n        b = stack.pop()\n        a = stack.pop()\n        stack.append(a * b)\n    else:\n        stack.append(int(part))\nprint(stack.pop())",
       "short": "Numbers go on. A sign takes off `b`, then `a`, and pushes the answer. The order matters for minus and divide.",
       "trace": [
@@ -23325,7 +23326,7 @@
      {
       "kind": "learn",
       "title": "Write the answer down",
-      "text": "So keep a notebook. Before you work something out, look in the notebook. When you've worked it out, write it in. It's a dictionary from the question to its answer, often called `memo`.\n\nThis one change turns minutes into a blink.",
+      "text": "So keep a notebook. Before you work something out, look in the notebook. When you've worked it out, write it in. It's a dictionary from the question to its answer, often called `memo`.\n\nThis one change turns minutes into a blink. For 30 stairs, `ways` is called more than a million times without a notebook. With one, it's 59 times.\n\n**When you'd use it:** when the same question comes back often and is slow to answer: the number of ways across a city if you only go right or down, the best move on a board that you reach in different ways, or a web page that was already loaded.\n\n**When not to bother:** if every question is asked only once, the notebook just takes up memory. And if the answer can change, like today's weather, an old note is wrong.",
       "walk": "memo = {}\n\ndef ways(n):\n    if n <= 1:\n        return 1\n    if n not in memo:\n        memo[n] = ways(n - 1) + ways(n - 2)\n    return memo[n]\n\nprint(ways(4))",
       "short": "Look in `memo` first. If it's not there, work it out **and store it**. Then return it.\n\nA notebook is only right for one set of rules. If the answers also depend on something else, like which coins there are, start an empty notebook inside the function.",
       "trace": [
@@ -23907,7 +23908,7 @@
      {
       "kind": "learn",
       "title": "Start small and build up",
-      "text": "You can also fill in the notebook from the bottom. No recursion at all: answer the smallest question first, then use it for the next one. This is called **dynamic programming**. It has another advantage: recursion that goes thousands of calls deep is stopped with a `RecursionError`, and a loop isn't.\n\nWhich coins make 6, using as few as possible? The coins are 1, 3 and 4. To make 6, the last coin was a 1, a 3 or a 4. So look at the answers for 5, 3 and 2, take the best, and add one coin.",
+      "text": "You want to pay 10 with as few coins as possible, and there are coins of 1, 5 and 6. Take the biggest first? That's 6 + 1 + 1 + 1 + 1, five coins. But 5 + 5 is only two! So how do you find the best way every time?\n\nFill in the notebook from the bottom. No recursion at all: answer the smallest question first, then use it for the next one. This is called **dynamic programming**. It has another advantage: recursion that goes thousands of calls deep is stopped with a `RecursionError`, and a loop isn't.\n\n**When you'd use it:** when a big answer can be made from smaller ones, and grabbing the biggest thing first can go wrong. Spelling helpers use it to find the word that's closest to what you typed.\n\n**When not to bother:** if always taking the biggest thing that fits is best anyway. For most real coins, like 1, 2 and 5, it is.\n\nBelow, the coins are only 1 and 3. To make 4, the last coin was a 1 or a 3. So look at the answers for 3 and for 1, take the better one, and add one coin.",
       "walk": "coins = [1, 3]\nbest = [0]\nfor total in range(1, 5):\n    options = [best[total - c] + 1 for c in coins if c <= total]\n    best.append(min(options))\nprint(best)",
       "short": "`best[total] = 1 + the smallest best[total - coin]`. Work from 0 upwards.",
       "trace": [
@@ -24260,7 +24261,7 @@
      {
       "kind": "learn",
       "title": "The same idea on a grid",
-      "text": "A robot starts in the top left corner and moves only right or down. Each square holds some bolts. What's the most it can collect?\n\nThere are far too many routes to try. But look at one square: the robot came from **above** or from the **left**. If you know the best for both, take the bigger and add this square's bolts. So go through the grid from the top left, and every answer is ready when you need it.",
+      "text": "A robot starts in the top left corner and moves only right or down. Each square holds some bolts. What's the most it can collect?\n\nThere are far too many routes to try. But look at one square: the robot came from **above** or from the **left**. If you know the best for both, take the bigger and add this square's bolts. So go through the grid from the top left, and every answer is ready when you need it.\n\n**When you'd use it:** to compare two things step by step: what changed between two versions of a file, or how alike two pieces of DNA are. Both are a grid that you walk through like this.\n\n**When not to bother:** if the robot could also go up or left, there would be no first square to start with. Then use route finding.",
       "walk": "grid = [[1, 5], [2, 1]]\nbest = {(0, 0): 1}\nbest[(1, 0)] = best[(0, 0)] + grid[0][1]\nbest[(0, 1)] = best[(0, 0)] + grid[1][0]\nabove = best[(1, 0)]\nleft = best[(0, 1)]\nbest[(1, 1)] = max(above, left) + grid[1][1]\nprint(best[(1, 1)])",
       "short": "`best here = max(best above, best left) + what's here`",
       "trace": [
@@ -24472,7 +24473,7 @@
      {
       "kind": "learn",
       "title": "In a maze with a piece of string",
-      "text": "How do you search a maze properly? At each fork you pick a way and go on. Dead end? Go back to the last fork and take the other way. You **choose**, you **explore**, you **undo**.\n\nRecursion does this for you, because each call remembers its own fork. This is called **backtracking**. Here we find every meal on a menu: one dish from each course.\n\n**Do these topics first:** Recursion, and Decorators, for functions inside functions.",
+      "text": "How do you search a maze properly? At each fork you pick a way and go on. Dead end? Go back to the last fork and take the other way. You **choose**, you **explore**, you **undo**.\n\nRecursion does this for you, because each call remembers its own fork. This is called **backtracking**.\n\n**When you'd use it:** when you need **every** way or have to try out combinations: all the teams you can make from your class, a timetable without clashes, or a Sudoku.\n\n**When not to bother:** the number of ways grows terribly fast. If you only want the shortest way, route finding is much quicker.\n\nIn the example below, we find every meal on a menu: one dish from each course.\n\n**Do these topics first:** Recursion, and Decorators, for functions inside functions.",
       "walk": "menu = [[\"pie\", \"soup\"], [\"cake\"]]\nplate = []\n\ndef order(course):\n    if course == 2:\n        print(plate)\n    else:\n        for dish in menu[course]:\n            plate.append(dish)\n            order(course + 1)\n            plate.pop()\n\norder(0)",
       "short": "For each choice: **do it**, call yourself, **undo it**.",
       "trace": [
@@ -25216,7 +25217,7 @@
      {
       "kind": "learn",
       "title": "Stop at the first answer",
-      "text": "Often you want just **one** answer. Then let the function say whether it worked: return `True` when it's solved, and `False` when it's a dead end.\n\nIf the call inside comes back with `True`, return `True` straight away and don't undo anything. The answer is still in the list.",
+      "text": "Often you want just **one** answer. Then let the function say whether it worked: return `True` when it's solved, and `False` when it's a dead end.\n\nIf the call inside comes back with `True`, return `True` straight away and don't undo anything. The answer is still in the list.\n\n**When you'd use it:** when any answer will do: one way out of the maze, one filled-in Sudoku, one timetable that works.",
       "walk": "picks = []\n\ndef fill(space, sizes):\n    if space == 0:\n        return True\n    for s in sizes:\n        if s <= space:\n            picks.append(s)\n            if fill(space - s, sizes):\n                return True\n            picks.pop()\n    return False\n\nprint(fill(3, [2, 3]), picks)",
       "short": "`if explore(): return True`, then undo. After the loop, `return False`.",
       "trace": [
@@ -25805,7 +25806,7 @@
      {
       "kind": "learn",
       "title": "Take it or leave it",
-      "text": "In the last lesson a size could be used again and again. What if there's only **one** of each thing?\n\nThen go through the things one by one, and ask a yes or no question about each: take it, or leave it? `i` says which thing you're looking at. Both answers go on to `i + 1`, so nothing is ever used twice.",
+      "text": "In the last lesson a size could be used again and again. What if there's only **one** of each thing?\n\nThen go through the things one by one, and ask a yes or no question about each: take it, or leave it? `i` says which thing you're looking at. Both answers go on to `i + 1`, so nothing is ever used twice.\n\n**When you'd use it:** when you have one of each and a limit: which things fit in a rucksack, which songs fill exactly 10 minutes, which parts a robot can carry.\n\n**When not to bother:** with 20 things there are already a million ways, and with 40 it takes for ever.",
       "walk": "items = [\"map\", \"rope\"]\nbag = []\n\ndef choose(i):\n    if i == len(items):\n        print(bag)\n    else:\n        bag.append(items[i])\n        choose(i + 1)\n        bag.pop()\n        choose(i + 1)\n\nchoose(0)",
       "short": "Take it: append, go on to `i + 1`, pop. Leave it: go on to `i + 1`.",
       "trace": [
@@ -26399,7 +26400,7 @@
      {
       "kind": "learn",
       "title": "Queens that can't see each other",
-      "text": "A famous puzzle: put 8 queens on a chessboard so that none can attack another. A queen moves along rows, columns and diagonals.\n\nThere can only be one queen in each row, so a list is enough: `cols[row]` is the column of the queen in that row. Two queens clash when they have the same column, or when they're on a diagonal: then they're **as far apart sideways as they are down**.",
+      "text": "A famous puzzle: put 8 queens on a chessboard so that none can attack another. A queen moves along rows, columns and diagonals.\n\nThere can only be one queen in each row, so a list is enough: `cols[row]` is the column of the queen in that row. Two queens clash when they have the same column, or when they're on a diagonal: then they're **as far apart sideways as they are down**.\n\n**When you'd use it:** nobody needs eight queens on a board. But it's the same puzzle as planning exams or matches so that no two clash. If you can do this one, you can do those.",
       "walk": "cols = [0]\nrow = 1\nfor col in range(3):\n    ok = True\n    for r, c in enumerate(cols):\n        if c == col or abs(c - col) == row - r:\n            ok = False\n    print(col, ok)",
       "short": "Clash: `c == col`, or `abs(c - col) == row - r`.",
       "trace": [
@@ -27128,7 +27129,7 @@
      {
       "kind": "learn",
       "title": "A queue where the smallest goes first",
-      "text": "In a hospital, the next patient isn't the one who came first. It's the most urgent one. That's a **priority queue**, and Python has one in the `heapq` module.\n\n- `heappush(queue, x)` puts x in.\n- `heappop(queue)` takes out the **smallest**.\n\nPut in pairs, like `(2, \"Bit\")`. Pairs are compared by their first part, so the number decides.\n\n**Do these topics first:** Route finding.",
+      "text": "In a hospital, the next patient isn't the one who came first. It's the most urgent one. That's a **priority queue**, and Python has one in the `heapq` module.\n\n- `heappush(queue, x)` puts x in.\n- `heappop(queue)` takes out the **smallest**.\n\nPut in pairs, like `(2, \"Bit\")`. Pairs are compared by their first part, so the number decides.\n\n**When you'd use it:** when things keep coming in and you always need the most important one next: jobs in a computer, alarms on a robot, enemies in a game sorted by who's closest.\n\n**When not to bother:** if you have everything at the start and nothing new comes in, `sorted()` once is simpler.\n\n**Do these topics first:** Route finding.",
       "walk": "from heapq import heappush, heappop\nqueue = []\nheappush(queue, (5, \"wash\"))\nheappush(queue, (1, \"fire\"))\nheappush(queue, (3, \"charge\"))\nn, job = heappop(queue)\nprint(job)\nn, job = heappop(queue)\nprint(job)",
       "short": "`heappush(queue, (number, thing))` in, `heappop(queue)` takes the smallest out. It's fast, even with a million things.",
       "trace": [
@@ -27263,7 +27264,7 @@
      {
       "kind": "learn",
       "title": "Water that runs at different speeds",
-      "text": "In Route finding, every step cost the same. Real roads don't work like that: a long way round on a motorway can beat a short way through mud.\n\nThe trick, found by Edsger Dijkstra in 1956, is to always go on from the place that is **cheapest to reach so far**. When a place comes out of the queue for the first time, you've found the cheapest way to it, because everything still waiting costs at least as much.",
+      "text": "In Route finding, every step cost the same. Real roads don't work like that: a long way round on a motorway can beat a short way through mud.\n\nThe trick, found by Edsger Dijkstra in 1956, is to always go on from the place that is **cheapest to reach so far**. When a place comes out of the queue for the first time, you've found the cheapest way to it, because everything still waiting costs at least as much.\n\n**When you'd use it:** when steps cost different amounts: time on roads, battery on sand and on stone, or the price of trains. Maps on a phone use cleverer versions of this.\n\n**When not to bother:** if every step costs the same, use the simpler Route finding.",
       "walk": "from heapq import heappush, heappop\nroads = {\"A\": {\"B\": 9, \"C\": 2}, \"C\": {\"B\": 3}, \"B\": {}}\nqueue, cost = [(0, \"A\")], {}\nwhile queue:\n    c, place = heappop(queue)\n    if place in cost:\n        continue\n    cost[place] = c\n    for to, extra in roads[place].items():\n        heappush(queue, (c + extra, to))\nprint(cost)",
       "short": "Pop the cheapest. Seen it already? Skip it. If not, its price is final, and you push its neighbours.",
       "trace": [
@@ -28213,7 +28214,7 @@
      {
       "kind": "learn",
       "title": "Take the route with you",
-      "text": "Now you know what it costs, but not which way to go. You could store where you came from, like in Route finding. Here's another way: put the **whole path** in the queue, next to its cost.\n\n`path + [to]` makes a new, longer list. The old one stays as it was, so different routes don't get mixed up.",
+      "text": "Now you know what it costs, but not which way to go. You could store where you came from, like in Route finding. Here's another way: put the **whole path** in the queue, next to its cost.\n\n`path + [to]` makes a new, longer list. The old one stays as it was, so different routes don't get mixed up.\n\n**When you'd use it:** when somebody has to **follow** the answer: a robot, a driver or an enemy in a game. \"It costs 12\" doesn't help them.\n\n**When not to bother:** if you only need the number, leave the path out. It's faster.",
       "walk": "from heapq import heappush, heappop\nqueue = [(0, [\"A\"])]\nc, path = heappop(queue)\nhere = path[-1]\nfor to, extra in {\"B\": 9, \"C\": 2}.items():\n    heappush(queue, (c + extra, path + [to]))\nc, path = heappop(queue)\nprint(c, path)",
       "short": "Push `(cost, path + [to])`. When the goal comes out, its path is the answer.",
       "trace": [
@@ -28504,7 +28505,7 @@
      {
       "kind": "learn",
       "title": "An if in one line",
-      "text": "Sometimes you only want to choose between two values. Python has a short way to write that, and it reads almost like English: this value, **if** something is true, **else** that value.",
+      "text": "Four lines of `if` and `else`, only to pick one of two words, make a program long and hard to read.\n\nSometimes you only want to choose between two values. Python has a short way to write that, and it reads almost like English: this value, **if** something is true, **else** that value.\n\n**When you'd use it:** for small choices: `\"door open\" if open else \"door closed\"`, or \"1 life\" and \"2 lives\".\n\n**When not to bother:** if there are more than two answers, or something has to be **done** and not just picked, a normal `if` is easier to read.",
       "walk": "for floor in [\"mud\", \"clean\"]:\n    price = 5 if floor == \"mud\" else 1\n    print(floor, price)",
       "short": "`x = a if test else b` does the same as an `if` and `else` that each set x.",
       "trace": [
@@ -28731,7 +28732,7 @@
      {
       "kind": "learn",
       "title": "How to attack a puzzle",
-      "text": "From here on, nobody tells you which trick to use. That's the real skill, and it takes practice. This is what good solvers do:\n\n- **Do a small one by hand.** Use a pencil. How did **you** find the answer?\n- **Write the slow, simple way first.** It's often good enough, and it shows you what's going on.\n- **Then ask what's being done twice.** A set, a dictionary, running totals or a memo can remember it.\n- **Try the nasty cases:** nothing at all, only one thing, all the same.\n\nBeing stuck for a while is normal. Take a break, or do a different one and come back.\n\n**Do these topics first:** the other ones in this area, and Route finding.",
+      "text": "From here on, nobody tells you which trick to use. That's the real skill, and it takes practice. This is what good solvers do:\n\n- **Do a small one by hand.** Use a pencil. How did **you** find the answer?\n- **Write the slow, simple way first.** It's often good enough, and it shows you what's going on.\n- **Then ask what's being done twice.** A set, a dictionary, running totals or a memo can remember it.\n- **Try the nasty cases:** nothing at all, only one thing, all the same.\n\nBeing stuck for a while is normal. Take a break, or do a different one and come back.\n\n**When you'd use it:** for school maths, for a robot that won't do what you want, and for every program you'll ever write.\n\n**Do these topics first:** the other ones in this area, and Route finding.",
       "short": "Small example by hand, simple way first, then remove the work that's done twice, then the nasty cases."
      }
     ]
@@ -28802,7 +28803,7 @@
      {
       "kind": "learn",
       "title": "The average can fool you",
-      "text": "Five kids get pocket money: 4, 5, 5, 6 and 80. The average is 20. But nobody gets anything like 20! One strange value pulled it up.\n\nThe **median** is the one in the middle when you put them in order: 5. One strange value hardly moves it. Robots use it to ignore a sensor that goes wrong for a moment. (The usual average is called the **mean**.)\n\n**Do these topics first:** Functions, Lists, and Loop power-ups.",
+      "text": "Five kids get pocket money: 4, 5, 5, 6 and 80. The average is 20. But nobody gets anything like 20! One strange value pulled it up.\n\nThe **median** is the one in the middle when you put them in order: 5. One strange value hardly moves it. Robots use it to ignore a sensor that goes wrong for a moment. (The usual average is called the **mean**.)\n\n**When you'd use it:** the median when a few values can be wrong or huge: house prices, pay, a sensor with hiccups.\n\n**When not to bother:** if all values count and none is crazy, like your marks at school, use the mean. You also need the mean if you want the total later: mean times how many.\n\n**Do these topics first:** Functions, Lists, and Loop power-ups.",
       "walk": "money = [5, 80, 4, 6, 5]\nmean = sum(money) / len(money)\nprint(mean)\norder = sorted(money)\nmiddle = len(order) // 2\nprint(order[middle])",
       "short": "Mean: add up and divide. Median: sort and take the middle one. Strange values pull the mean, not the median.",
       "trace": [
@@ -28926,7 +28927,7 @@
      {
       "kind": "learn",
       "title": "How spread out?",
-      "text": "Two robots both drive 100 cm on average. One does 99, 100, 101. The other does 50, 100, 150. The mean is the same, and you'd only trust the first one!\n\nThe **standard deviation** says how far values usually are from the mean. For each value: how far off is it? Square that, so minus signs vanish and big misses count more. Take the mean of the squares. Then `** 0.5`, the square root, undoes the squaring.\n\nIf you only want to know how far off one value is, `abs(r - mean)` gives it without the minus sign: `abs(-3)` is 3.",
+      "text": "Two robots both drive 100 cm on average. One does 99, 100, 101. The other does 50, 100, 150. The mean is the same, and you'd only trust the first one!\n\nThe **standard deviation** says how far values usually are from the mean. For each value: how far off is it? Square that, so minus signs vanish and big misses count more. Take the mean of the squares. Then `** 0.5`, the square root, undoes the squaring.\n\nIf you only want to know how far off one value is, `abs(r - mean)` gives it without the minus sign: `abs(-3)` is 3.\n\n**When you'd use it:** when you want to know if something is **reliable**. A factory checks that all screws are nearly the same, and a coach checks if a player is good every time or just lucky once. It also finds strange values: one that's more than 2 standard deviations from the mean is suspicious.",
       "walk": "runs = [98, 100, 102, 104]\nmean = sum(runs) / len(runs)\nsquares = [(r - mean) ** 2 for r in runs]\nprint(squares)\naverage = sum(squares) / len(squares)\nprint(round(average ** 0.5, 2))",
       "short": "Off by how much? Square, mean, square root. A small answer means you can rely on it.",
       "trace": [
@@ -29098,7 +29099,7 @@
      {
       "kind": "learn",
       "title": "Draw your numbers",
-      "text": "Nobody can look at 200 numbers and see what's going on. Draw them, and you see it at once.\n\n`matplotlib` is the module that scientists use for this. The line `import matplotlib.pyplot as plt` borrows it under a short name. This kit has a small version of it, and the same programs work with the big one on a computer.\n\nYou build a chart piece by piece, and nothing appears until `plt.show()`. So the title and the labels go before it. In this kit a new chart takes the place of the one before, so look at one at a time.\n\n- `plt.plot(x, y)` joins the points with a line. Good for something that changes over **time**.\n- `plt.bar(names, values)` draws bars. Good for **comparing** things.\n- `plt.scatter(x, y)` draws only dots. Good to see if two things **belong together**.\n\nSay what the numbers are: `plt.title(...)`, `plt.xlabel(...)` for the bottom and `plt.ylabel(...)` for the side.\n\n**Do these topics first:** What's typical? and Dictionaries.",
+      "text": "Nobody can look at 200 numbers and see what's going on. Draw them, and you see it at once.\n\n`matplotlib` is the module that scientists use for this. The line `import matplotlib.pyplot as plt` borrows it under a short name. This kit has a small version of it, and the same programs work with the big one on a computer.\n\nYou build a chart piece by piece, and nothing appears until `plt.show()`. So the title and the labels go before it. In this kit a new chart takes the place of the one before, so look at one at a time.\n\n- `plt.plot(x, y)` joins the points with a line. Good for something that changes over **time**.\n- `plt.bar(names, values)` draws bars. Good for **comparing** things.\n- `plt.scatter(x, y)` draws only dots. Good to see if two things **belong together**.\n\nSay what the numbers are: `plt.title(...)`, `plt.xlabel(...)` for the bottom and `plt.ylabel(...)` for the side.\n\n**When you'd use it:** as the very first step with new numbers, and to show others what you found. A wrong value that hides in a list jumps out of a chart.\n\n**When not to bother:** for three or four numbers, just print them.\n\n**Do these topics first:** What's typical? and Dictionaries.",
       "short": "Line for time, bars for comparing, dots for two things together. Then a title, labels and `plt.show()`.",
       "ask": [
        "make a graph",
@@ -29113,7 +29114,7 @@
      {
       "kind": "learn",
       "title": "Two lines in one chart",
-      "text": "Call `plt.plot` twice before `plt.show()`, and both lines land in the same chart. Give each one a `label`, and `plt.legend()` shows which is which.\n\nA noisy sensor jumps up and down. To see what's really happening, draw a **smooth** line too: each point is the mean of the last few readings.",
+      "text": "Call `plt.plot` twice before `plt.show()`, and both lines land in the same chart. Give each one a `label`, and `plt.legend()` shows which is which.\n\nA noisy sensor jumps up and down. To see what's really happening, draw a **smooth** line too: each point is the mean of the last few readings.\n\n**When you'd use it:** to compare: this week and last week, the plan and what really happened, a robot before and after you changed it.",
       "walk": "readings = [10, 16, 10, 22]\nsmooth = []\nfor i in range(len(readings)):\n    last = readings[max(0, i - 1):i + 1]\n    smooth.append(sum(last) / len(last))\nprint(smooth)",
       "short": "`plt.plot(x, y, label=\"...\")` for each line, then `plt.legend()`.",
       "trace": [
@@ -29521,7 +29522,7 @@
      {
       "kind": "learn",
       "title": "Let the computer play",
-      "text": "How likely is it to throw at least one six with two dice? You could work it out with maths. Or you could throw the dice 10,000 times and count. A computer does that before you've blinked.\n\nThe **chance** of something is a number from 0 (never) to 1 (always): the times it happened, divided by the tries. More tries give a better answer. Scientists do this all the time, and call it a **simulation**.\n\n**Do these topics first:** Modules, Functions, and Loop power-ups.",
+      "text": "How likely is it to throw at least one six with two dice? You could work it out with maths. Or you could throw the dice 10,000 times and count. A computer does that before you've blinked.\n\nThe **chance** of something is a number from 0 (never) to 1 (always): the times it happened, divided by the tries. More tries give a better answer. Scientists do this all the time, and call it a **simulation**.\n\n**When you'd use it:** when the maths is too hard, or you don't trust yours. How often does a rare card turn up in a game? What happens at a shop when more people come? Weather forecasts run the same day many times, too, and count how often it rains.\n\n**When not to bother:** if you can work it out exactly, like one dice showing a 6, do that. A simulation is always a little bit off.\n\n**Do these topics first:** Modules, Functions, and Loop power-ups.",
       "walk": "throws = [(3, 6), (1, 2), (6, 6), (5, 4)]\nwins = 0\nfor a, b in throws:\n    if a == 6 or b == 6:\n        wins += 1\nprint(wins / len(throws))",
       "short": "Do it many times, count how often it happens, divide by the number of tries.",
       "trace": [
@@ -29839,7 +29840,7 @@
      {
       "kind": "learn",
       "title": "Measure a shape with rain",
-      "text": "Here's something strange: you can work out pi by throwing darts.\n\nDraw a square with sides of 1, and a quarter circle in it with radius 1. Let random drops of rain fall on the square. The quarter circle covers `pi / 4` of the square, so that part of the drops lands inside it. Count, times 4, and you have pi.\n\n`random.random()` gives a random decimal from 0 to 1. A drop at x, y is inside the circle if `x * x + y * y` is 1 or less. That's Pythagoras: the distance from the corner.",
+      "text": "Here's something strange: you can work out pi by throwing darts.\n\nDraw a square with sides of 1, and a quarter circle in it with radius 1. Let random drops of rain fall on the square. The quarter circle covers `pi / 4` of the square, so that part of the drops lands inside it. Count, times 4, and you have pi.\n\n`random.random()` gives a random decimal from 0 to 1. A drop at x, y is inside the circle if `x * x + y * y` is 1 or less. That's Pythagoras: the distance from the corner.\n\n**When you'd use it:** when a shape is too odd for a formula: the area of a lake on a map, or how much of a wall a lamp lights up. The light in animated films is worked out with random rays.\n\n**When not to bother:** for a circle or a square there's a formula, and it's exact.",
       "walk": "drops = [(0.2, 0.5), (0.9, 0.8), (0.6, 0.7)]\ninside = 0\nfor x, y in drops:\n    if x * x + y * y <= 1:\n        inside += 1\nprint(4 * inside / len(drops))",
       "short": "Part of the drops inside = part of the area. This works for any shape, even when there's no formula.",
       "trace": [
@@ -30104,7 +30105,7 @@
      {
       "kind": "learn",
       "title": "Is there a repeat?",
-      "text": "You have a list of numbers. Is any of them in it twice? You could compare every pair. There's a much shorter way.\n\nA **set** is like a list that keeps only one of each. Put `[3, 7, 3]` in a set, and the second 3 disappears. So if the set is **shorter** than the list, there was a repeat.",
+      "text": "You have a list of numbers. Is any of them in it twice? You could compare every pair. There's a much shorter way.\n\nA **set** is like a list that keeps only one of each. Put `[3, 7, 3]` in a set, and the second 3 disappears. So if the set is **shorter** than the list, there was a repeat.\n\n**When you'd use it:** to check that a name isn't taken twice, that no card is dealt twice, or that a Sudoku row is right.\n\n**When not to bother:** if you need to know **which** one is there twice, count them in a dictionary.",
       "walk": "days = [3, 7, 3]\nprint(set(days))\nprint(len(days), len(set(days)))\nif len(set(days)) < len(days):\n    print(\"there's a repeat\")",
       "short": "`len(set(a)) < len(a)` is True when something is in `a` more than once.",
       "trace": [
@@ -30247,7 +30248,7 @@
      {
       "kind": "learn",
       "title": "Maths on a whole list",
-      "text": "`[1, 2, 3] * 2` gives `[1, 2, 3, 1, 2, 3]`. That's no help when you want to double your readings.\n\n`numpy` has a better kind of list for numbers, the **array**. Any maths you do with it happens to **every** number in it. No loop. And it's fast, because the loop runs inside numpy, which is written in C. Almost all machine learning in Python uses it.\n\nThe first program that uses numpy takes a few seconds to start.\n\n**Do these topics first:** Loop power-ups, and What's typical?",
+      "text": "`[1, 2, 3] * 2` gives `[1, 2, 3, 1, 2, 3]`. That's no help when you want to double your readings.\n\n`numpy` has a better kind of list for numbers, the **array**. Any maths you do with it happens to **every** number in it. For a normal list you'd write `[x * 2 for x in a]`. For an array it's `a * 2`. No loop. And it's fast, because the loop runs inside numpy, which is written in C. Almost all machine learning in Python uses it.\n\nThe first program that uses numpy takes a few seconds to start.\n\n**When you'd use it:** when the same sum is done with many numbers: making a photo brighter, a sound quieter, or moving 10,000 stars in a game.\n\n**When not to bother:** for ten numbers, or a list of names, a normal list and a loop are fine, and start faster.\n\n**Do these topics first:** Loop power-ups, and What's typical?",
       "walk": "import numpy as np\nmm = np.array([120, 45, 300])\ncm = mm / 10\nprint(cm)\nprint(cm + 1)\nprint(mm + np.array([1, 2, 3]))",
       "short": "`np.array(list)` makes one. Then `+ - * / **` work on every number at once.",
       "trace": [
@@ -30339,7 +30340,7 @@
      {
       "kind": "learn",
       "title": "Ask a question of every number",
-      "text": "Compare an array with a number, and you get an array of `True` and `False`, one answer for each number.\n\nPut those answers in square brackets, and you get only the numbers where it's True. It's like a stencil that you lay over the array.\n\nArrays can also sum themselves up: `a.sum()`, `a.mean()`, `a.max()`, `a.std()` (that's the standard deviation). True counts as 1, so the `mean()` of a True and False array is the **part** that's True.",
+      "text": "Compare an array with a number, and you get an array of `True` and `False`, one answer for each number.\n\nPut those answers in square brackets, and you get only the numbers where it's True. It's like a stencil that you lay over the array.\n\nArrays can also sum themselves up: `a.sum()`, `a.mean()`, `a.max()`, `a.std()` (that's the standard deviation). True counts as 1, so the `mean()` of a True and False array is the **part** that's True.\n\n**When you'd use it:** to pick or count: the days above 30 degrees, the readings that can't be right, or the dark dots of a photo.",
       "walk": "import numpy as np\nd = np.array([5, 80, 12, 90])\nfar = d > 50\nprint(far)\nprint(d[far])\nprint(far.mean())",
       "short": "`a[a > 50]` keeps some of them. `(a > 50).mean()` tells you what part it is.",
       "trace": [
@@ -30419,7 +30420,7 @@
      {
       "kind": "learn",
       "title": "A picture is a grid of numbers",
-      "text": "An array can have rows and columns. `a.shape` tells you how many: `(2, 3)` is 2 rows of 3. For one square, write both in one pair of brackets, row first: `a[1, 2]`. A `:` means \"all of them\", so `a[:, 0]` is the whole first column.\n\nEvery photo is a grid like this: one number for how bright each dot is. So changing a photo is maths.\n\nWith a grid you can also sum up in one direction. `a.mean(axis=0)` goes **down** the rows and gives one mean for each column. `a.mean(axis=1)` goes **across** and gives one for each row.",
+      "text": "An array can have rows and columns. `a.shape` tells you how many: `(2, 3)` is 2 rows of 3. For one square, write both in one pair of brackets, row first: `a[1, 2]`. A `:` means \"all of them\", so `a[:, 0]` is the whole first column.\n\nEvery photo is a grid like this: one number for how bright each dot is. So changing a photo is maths.\n\nWith a grid you can also sum up in one direction. `a.mean(axis=0)` goes **down** the rows and gives one mean for each column. `a.mean(axis=1)` goes **across** and gives one for each row.\n\n**When you'd use it:** for photos, game maps, a class with a row for each pupil and a column for each test, or the readings of 5 sensors every second.",
       "walk": "import numpy as np\na = np.array([[1, 2, 3], [5, 6, 7]])\nprint(a.shape)\nprint(a[1, 2])\nprint(a[:, 0])\nprint(a.mean(axis=0))\nprint(a.mean(axis=1))",
       "short": "`a[row, col]`, `:` for all of them. `axis=0` goes down, `axis=1` goes across.",
       "trace": [
@@ -30550,7 +30551,7 @@
      {
       "kind": "learn",
       "title": "Some things count more",
-      "text": "You choose a robot for a race. Speed matters a lot, grip matters a bit, and weight is bad. So give each one a **weight**, which says how much it counts: 3 for speed, 1 for grip, -2 for heaviness.\n\nThe score of a robot is each value times its weight, all added up. This is called the **dot product**. Remember it well. Every neural network, also the biggest in the world, is made of this sum.\n\n**Do these topics first:** Numpy.",
+      "text": "You choose a robot for a race. Speed matters a lot, grip matters a bit, and weight is bad. So give each one a **weight**, which says how much it counts: 3 for speed, 1 for grip, -2 for heaviness.\n\nThe score of a robot is each value times its weight, all added up. This is called the **dot product**. Remember it well. Every neural network, also the biggest in the world, is made of this sum.\n\n**When you'd use it:** to choose when several things matter: which phone to buy, which player to pick, or which way a robot should turn when it has 3 sensors.\n\n**When not to bother:** if one thing decides everything, an `if` is enough.\n\n**Do these topics first:** Numpy.",
       "walk": "values = [5, 2, 4]\nweights = [3, 1, -2]\nscore = 0\nfor v, w in zip(values, weights):\n    score += v * w\nprint(score)",
       "short": "Dot product: multiply pair by pair, add it all up.",
       "trace": [
@@ -30820,7 +30821,7 @@
      {
       "kind": "learn",
       "title": "One sign for all of it",
-      "text": "Numpy has a sign for this: `@`. `X @ w` takes every row of the grid X, does the dot product with w, and gives you all the scores at once.\n\nThe shapes have to fit. X is (robots, **features**) and w is (**features**), so a robot with 3 values needs 3 weights. A \"feature\" is just one thing you've measured.\n\nIf w is a grid too, with one **column** for each kind of race, you get a grid of scores: `(2, 3) @ (3, 4)` gives `(2, 4)`. The two numbers in the middle must be the same, and they vanish.",
+      "text": "Numpy has a sign for this: `@`. `X @ w` takes every row of the grid X, does the dot product with w, and gives you all the scores at once.\n\nThe shapes have to fit. X is (robots, **features**) and w is (**features**), so a robot with 3 values needs 3 weights. A \"feature\" is just one thing you've measured.\n\nIf w is a grid too, with one **column** for each kind of race, you get a grid of scores: `(2, 3) @ (3, 4)` gives `(2, 4)`. The two numbers in the middle must be the same, and they vanish.\n\n**When you'd use it:** when many things get a score from the same weights. A video site gives thousands of videos a score for you with sums like this, and shows you the best ones.\n\n**When not to bother:** for one or two robots, the loop you wrote is just as good and easier to read.",
       "walk": "import numpy as np\nX = np.array([[5, 2, 4], [1, 9, 0]])\nw = np.array([3, 1, -2])\nprint(X @ w)\nW = np.array([[3, 0], [1, 1], [-2, 0]])\nprint(X @ W)\nprint((X @ W).shape)",
       "short": "`X @ w`: a dot product for each row. `(a, b) @ (b, c)` gives `(a, c)`.",
       "trace": [
@@ -30996,7 +30997,7 @@
      {
       "kind": "learn",
       "title": "Rules you never wrote",
-      "text": "How would you write a program that tells an apple from a lemon? With `if`, you'd need a rule for every colour, size and shape, and somebody would still find an apple that breaks it.\n\nMachine learning turns it round. You don't write the rules. You give the computer **examples**, each with the right answer, and it works out an answer for something new. The right answers are called **labels**.\n\nThe simplest way that works is this: find the example that's **most like** the new thing, and copy its label.\n\n\"Like\" has to be a number. If you've measured two things about each fruit, then each fruit is a point on a map, and \"like\" means \"close by\".\n\n**Do these topics first:** Numpy, and Weights and scores.",
+      "text": "How would you write a program that tells an apple from a lemon? With `if`, you'd need a rule for every colour, size and shape, and somebody would still find an apple that breaks it.\n\nMachine learning turns it round. You don't write the rules. You give the computer **examples**, each with the right answer, and it works out an answer for something new. The right answers are called **labels**.\n\nThe simplest way that works is this: find the example that's **most like** the new thing, and copy its label.\n\n\"Like\" has to be a number. If you've measured two things about each fruit, then each fruit is a point on a map, and \"like\" means \"close by\".\n\n**When you'd use it:** when you have good examples and it's hard to write down the rule: what a fruit is, which film you'd like, which key a player will press next.\n\n**When not to bother:** if you know the rule, write the rule! \"Stop when the wall is closer than 10 cm\" needs no learning, and you know exactly what it does.\n\n**Do these topics first:** Numpy, and Weights and scores.",
       "walk": "lemon = [6, 9]\napple = [8, 3]\nnew = [7, 4]\nto_lemon = (6 - 7) ** 2 + (9 - 4) ** 2\nto_apple = (8 - 7) ** 2 + (3 - 4) ** 2\nprint(to_lemon ** 0.5)\nprint(to_apple ** 0.5)",
       "short": "Example + label. For something new, find the closest example and copy its label.",
       "trace": [
@@ -31168,7 +31169,7 @@
      {
       "kind": "learn",
       "title": "Ask more than one neighbour",
-      "text": "What if the closest example is a strange one, or has the wrong label? Then you copy a mistake. So ask the **three** closest, or five, and let them vote. This is called **k nearest neighbours**, where k is how many you ask.\n\nTo count votes, `Counter` from `collections` helps. `most_common(1)` gives a list with one pair in it: the winner and its votes.",
+      "text": "What if the closest example is a strange one, or has the wrong label? Then you copy a mistake. So ask the **three** closest, or five, and let them vote. This is called **k nearest neighbours**, where k is how many you ask.\n\nTo count votes, `Counter` from `collections` helps. `most_common(1)` gives a list with one pair in it: the winner and its votes.\n\n**When you'd use it:** when some of your examples may be wrong, and in real life some always are. Shops use the same idea: people who like the same things as you also bought this.\n\n**When not to bother:** if you have only two or three examples of each kind, asking five brings in the wrong ones.",
       "walk": "from collections import Counter\nnear = [(1.2, \"apple\"), (4.0, \"lemon\"), (0.9, \"lemon\"), (1.5, \"apple\")]\nfirst = sorted(near)[:3]\nprint(first)\nvotes = Counter([label for d, label in first])\nprint(votes.most_common(1))\nprint(votes.most_common(1)[0][0])",
       "short": "Sort by distance, take the first k, count the labels.",
       "trace": [
@@ -31281,7 +31282,7 @@
      {
       "kind": "learn",
       "title": "An honest test",
-      "text": "Is your machine any good? If you test it with the examples it learned from, it gets full marks: the closest example is the thing itself. That's like an exam where you've seen the answers.\n\nSo **split** your examples before you start. Most are for learning, the **training set**. Hide the rest, the **test set**, and use them only to check. The part it gets right is the **accuracy**.\n\nA machine that's perfect on the training set and bad on the test set has learned by heart, and understood nothing. It's called **overfitting**, and it's the most common mistake in machine learning.",
+      "text": "Is your machine any good? If you test it with the examples it learned from, it gets full marks: the closest example is the thing itself. That's like an exam where you've seen the answers.\n\nSo **split** your examples before you start. Most are for learning, the **training set**. Hide the rest, the **test set**, and use them only to check. The part it gets right is the **accuracy**.\n\nA machine that's perfect on the training set and bad on the test set has learned by heart, and understood nothing. It's called **overfitting**, and it's the most common mistake in machine learning.\n\n**When you'd use it:** **always**, before you trust something that learned, and also when somebody else says their AI is 99% right. Ask them: tested on what?",
       "walk": "guesses = [\"red\", \"blue\", \"red\", \"grey\"]\ntruth = [\"red\", \"blue\", \"grey\", \"grey\"]\nright = 0\nfor g, t in zip(guesses, truth):\n    if g == t:\n        right += 1\nprint(right / len(truth))",
       "short": "Train on some examples, test on others. Accuracy = right answers / all answers.",
       "trace": [
@@ -31758,7 +31759,7 @@
      {
       "kind": "learn",
       "title": "A guess with a knob",
-      "text": "Nearest neighbour keeps all its examples for ever. Most machine learning works in another way. It has a formula with **knobs**, and learning means turning the knobs until the formula fits the examples. After that you can throw the examples away.\n\nSay a robot drives further when you give it more power. The simplest formula is `cm = w * power`. The knob is `w`. Which w is best?\n\nFirst we need a number for how **wrong** a knob is: the **loss**. For each example: guess, take away the truth, square it. Then the mean. A perfect fit has a loss of 0.\n\n**Do these topics first:** What's typical? and Charts.",
+      "text": "Nearest neighbour keeps all its examples for ever. Most machine learning works in another way. It has a formula with **knobs**, and learning means turning the knobs until the formula fits the examples. After that you can throw the examples away.\n\nSay a robot drives further when you give it more power. The simplest formula is `cm = w * power`. The knob is `w`. Which w is best?\n\nFirst we need a number for how **wrong** a knob is: the **loss**. For each example: guess, take away the truth, square it. Then the mean. A perfect fit has a loss of 0.\n\n**When you'd use it:** when the answer is a **number** and more of one thing means more (or less) of another: how far a robot goes, how long a battery lasts, how tall a plant will be.\n\n**When not to bother:** if a chart of the examples doesn't look like a line at all, one straight line can't fit it.\n\n**Do these topics first:** What's typical? and Charts.",
       "walk": "powers = [1, 2, 3]\ncms = [2, 4, 6]\nfor w in [1, 2]:\n    squares = []\n    for p, cm in zip(powers, cms):\n        squares.append((w * p - cm) ** 2)\n    print(w, sum(squares) / 3)",
       "short": "Model = formula with knobs. Loss = the mean of (guess - truth) squared. Learning = making the loss small.",
       "trace": [
@@ -32432,7 +32433,7 @@
      {
       "kind": "learn",
       "title": "Downhill in the fog",
-      "text": "You're on a hill in thick fog and want to get to the valley. You can't see it, but you can feel with your foot which way goes down. Take a small step that way. Feel again. In the end you're at the bottom.\n\nThat's how machines learn. The height is the loss. The place where you stand is the setting of the knobs. The **slope** tells you which way is down: turn the knob a tiny bit, and see how much the loss changes.\n\n- Slope above 0: more w makes it worse, so turn w **down**.\n- Slope below 0: more w makes it better, so turn w **up**.\n\nBoth are the same line: `w -= rate * slope`. The `rate` says how big your steps are. This is called **gradient descent**, and \"gradient\" is another word for slope.",
+      "text": "Trying every setting of one knob works. With two knobs and 100 settings each, it's 10,000 tries. With ten knobs, it would take millions of years.\n\nYou're on a hill in thick fog and want to get to the valley. You can't see it, but you can feel with your foot which way goes down. Take a small step that way. Feel again. In the end you're at the bottom.\n\nThat's how machines learn. The height is the loss. The place where you stand is the setting of the knobs. The **slope** tells you which way is down: turn the knob a tiny bit, and see how much the loss changes.\n\n- Slope above 0: more w makes it worse, so turn w **down**.\n- Slope below 0: more w makes it better, so turn w **up**.\n\nBoth are the same line: `w -= rate * slope`. The `rate` says how big your steps are. This is called **gradient descent**, and \"gradient\" is another word for slope.\n\n**When you'd use it:** when there are too many knobs to try them all, and you can measure how wrong you are. That's how nearly all of today's AI is trained.\n\n**When not to bother:** with one knob and 20 settings, just try them all.",
       "walk": "def loss(w):\n    return (w * 2 - 6) ** 2\n\nw = 0\nfor step in range(3):\n    slope = (loss(w + 0.001) - loss(w)) / 0.001\n    w -= 0.1 * slope\n    print(round(w, 2), round(loss(w), 2))",
       "short": "Feel the slope, take a step down: `w -= rate * slope`. Repeat.",
       "trace": [
@@ -32687,7 +32688,7 @@
      {
       "kind": "learn",
       "title": "The slope without feeling",
-      "text": "Turning each knob a bit to feel the slope is slow. With a million knobs you'd have to work out the loss a million times for a single step. Luckily, maths can give you the slope straight away.\n\nLook at one example. `off = guess - truth` is how far off you are.\n\n- `b` moves the guess directly, so its slope is `2 * off`.\n- `w` moves the guess **x times as much**, because it's multiplied by x. So its slope is `2 * off * x`.\n\nWith many examples, take the mean. That's all the maths you need for a neural network too.",
+      "text": "Turning each knob a bit to feel the slope is slow. With a million knobs you'd have to work out the loss a million times for a single step. Luckily, maths can give you the slope straight away.\n\nLook at one example. `off = guess - truth` is how far off you are.\n\n- `b` moves the guess directly, so its slope is `2 * off`.\n- `w` moves the guess **x times as much**, because it's multiplied by x. So its slope is `2 * off * x`.\n\nWith many examples, take the mean. That's all the maths you need for a neural network too.\n\n**When you'd use it:** feeling the slope is good for checking a formula. The formula is what you use for real, because it's so much faster.",
       "walk": "w, b = 0, 0\nx, y = 2, 10\nfor step in range(2):\n    off = w * x + b - y\n    w -= 0.1 * 2 * off * x\n    b -= 0.1 * 2 * off\n    print(w * x + b)",
       "short": "Slope for b: the mean of `2 * off`. Slope for w: the mean of `2 * off * x`.",
       "trace": [
@@ -33128,7 +33129,7 @@
      {
       "kind": "learn",
       "title": "Squash it into a yes or no",
-      "text": "A line can guess a number, like how many centimetres. But often you want a yes or no. Will the robot tip over? Is this email spam?\n\nYou know the first half: each value times its weight, all added up, plus b. That gives a score, which can be any number. The second half squashes the score into a number from 0 to 1, and that's how sure it is that the answer is yes. The squashing function is called **sigmoid**, and it looks like a lazy S:\n\n`1 / (1 + 2.718 ** -score)`\n\nA score of 0 gives 0.5: no idea. A big score gives nearly 1, and a very low one nearly 0. (2.718... is a special number called e. In Python, `math.exp(x)` is e to the power x.)\n\nWeights, a sum, b and a squash: that's a **neuron**. It's a very rough copy of a cell in your brain.\n\n**Do these topics first:** Weights and scores, and Turn the knobs.",
+      "text": "A line can guess a number, like how many centimetres. But often you want a yes or no. Will the robot tip over? Is this email spam?\n\nYou know the first half: each value times its weight, all added up, plus b. That gives a score, which can be any number. The second half squashes the score into a number from 0 to 1, and that's how sure it is that the answer is yes. The squashing function is called **sigmoid**, and it looks like a lazy S:\n\n`1 / (1 + 2.718 ** -score)`\n\nA score of 0 gives 0.5: no idea. A big score gives nearly 1, and a very low one nearly 0. (2.718... is a special number called e. In Python, `math.exp(x)` is e to the power x.)\n\nWeights, a sum, b and a squash: that's a **neuron**. It's a very rough copy of a cell in your brain.\n\n**When you'd use it:** for yes-or-no questions where you also want to know **how sure** it is. A doctor's program shouldn't just say \"ill\". 51% and 99% are very different.\n\n**When not to bother:** if the answer is a number, like centimetres, leave the squash out.\n\n**Do these topics first:** Weights and scores, and Turn the knobs.",
       "walk": "import math\n\ndef sigmoid(score):\n    return 1 / (1 + math.exp(-score))\n\nfor score in [-5, 0, 2, 5]:\n    print(score, round(sigmoid(score), 3))",
       "short": "Neuron: `sigmoid(sum of value * weight + b)`. Above 0.5 means yes.",
       "trace": [
@@ -33735,7 +33736,7 @@
      {
       "kind": "learn",
       "title": "All the examples at once",
-      "text": "With numpy, one line does the work of three loops. X is a grid with one **row** for each example. Then:\n\n- `guess = sigmoid(X @ w + b)` gives all the guesses at once.\n- `off = guess - y` gives how far off each one is.\n- `X.T @ off` gives the slope for **every** weight, already added up over all the examples.\n\nWhy `X.T`? `.T` turns rows into columns, so each row is now one **feature** in all the examples. The dot product with `off` is then \"value times off, added up\", which is just what we need. Divide by the number of examples to get the mean.\n\n`np.exp(a)` does `math.exp` for a whole array, and `np.zeros(3)` makes an array of three zeros.",
+      "text": "With numpy, one line does the work of three loops. X is a grid with one **row** for each example. Then:\n\n- `guess = sigmoid(X @ w + b)` gives all the guesses at once.\n- `off = guess - y` gives how far off each one is.\n- `X.T @ off` gives the slope for **every** weight, already added up over all the examples.\n\nWhy `X.T`? `.T` turns rows into columns, so each row is now one **feature** in all the examples. The dot product with `off` is then \"value times off, added up\", which is just what we need. Divide by the number of examples to get the mean.\n\n`np.exp(a)` does `math.exp` for a whole array, and `np.zeros(3)` makes an array of three zeros.\n\n**When you'd use it:** as soon as you have more than a few hundred examples. With loops, training can take minutes, and like this it's done in a blink.\n\n**When not to bother:** while you're trying to understand it, loops are easier to follow. That's why you wrote it that way first.",
       "walk": "import numpy as np\nX = np.array([[1, 0], [1, 1], [0, 2]])\noff = np.array([0.5, -0.5, 1])\nprint(X.T)\nprint(X.T @ off)\nprint(off.mean())",
       "short": "`w -= rate * X.T @ off / n` and `b -= rate * off.mean()`. All the examples, all the weights, one step.",
       "trace": [
@@ -33887,7 +33888,7 @@
      {
       "kind": "learn",
       "title": "What one neuron can't do",
-      "text": "There are two light switches on the stairs. The light is on when **exactly one** of them is up. This is called XOR.\n\nOne neuron can't learn that, however long you train it. It can only draw **one straight line**, with yes on one side and no on the other. For XOR, no such line exists.\n\nIn 1969 two scientists proved this, and many people gave up on neural networks for years. But there's a way out: use **more** neurons, and let one listen to the others.\n\n**Do these topics first:** One neuron.",
+      "text": "There are two light switches on the stairs. The light is on when **exactly one** of them is up. This is called XOR.\n\nOne neuron can't learn that, however long you train it. It can only draw **one straight line**, with yes on one side and no on the other. For XOR, no such line exists.\n\nIn 1969 two scientists proved this, and many people gave up on neural networks for years. But there's a way out: use **more** neurons, and let one listen to the others.\n\n**When you'd use it:** when one straight line can't split yes from no: a place **inside** a circle, a temperature that must be not too hot and not too cold, or a picture.\n\n**When not to bother:** try one neuron first. It's quicker, and you can read from its weights what it thinks is important.\n\n**Do these topics first:** One neuron.",
       "walk": "for a in [0, 1]:\n    for b in [0, 1]:\n        one = a + b >= 1\n        both = a + b >= 2\n        light = one and not both\n        print(a, b, light)",
       "short": "One neuron draws one line. Neurons that listen to other neurons can make any shape.",
       "trace": [
@@ -34536,7 +34537,7 @@
      {
       "kind": "learn",
       "title": "Layers are grids",
-      "text": "A row of neurons that all look at the same values is called a **layer**. The first layer is **hidden**, because you never see its answers. The last one gives the answer.\n\nA layer of 3 neurons for 2 features needs 2 × 3 weights. That's a grid with one **column** for each neuron. So `X @ W1 + b1` works out the whole layer, for all the examples, in one go. You've done this with robots and races.\n\nHidden neurons use an even simpler squash: below 0 becomes 0, and the rest stays as it is. It's called **relu**, and in numpy it's `np.maximum(0, scores)`. A neuron that gives 0 is **silent**.",
+      "text": "Three neurons and 300 examples: with a loop that's 900 sums, one by one, and real networks have thousands of neurons. A grid does a whole layer in one line.\n\nA row of neurons that all look at the same values is called a **layer**. The first layer is **hidden**, because you never see its answers. The last one gives the answer.\n\nA layer of 3 neurons for 2 features needs 2 × 3 weights. That's a grid with one **column** for each neuron. So `X @ W1 + b1` works out the whole layer, for all the examples, in one go. You've done this with robots and races.\n\nHidden neurons use an even simpler squash: below 0 becomes 0, and the rest stays as it is. It's called **relu**, and in numpy it's `np.maximum(0, scores)`. A neuron that gives 0 is **silent**.\n\n**When you'd use it:** each time you build a layer. Want 50 neurons in place of 3? Only the size of the grid changes.",
       "walk": "import numpy as np\nX = np.array([[1, 2], [3, 0]])\nW1 = np.array([[1, -1, 0], [0, 1, 2]])\nb1 = np.array([0, 0, -1])\nprint(X @ W1 + b1)\nhidden = np.maximum(0, X @ W1 + b1)\nprint(hidden)",
       "short": "`hidden = np.maximum(0, X @ W1 + b1)`, then `out = sigmoid(hidden @ W2 + b2)`. That's a whole neural network.",
       "trace": [
@@ -34631,7 +34632,7 @@
      {
       "kind": "learn",
       "title": "Pass the blame back",
-      "text": "How do the **hidden** weights learn? You know how far off the answer is, but nobody tells a hidden neuron what it should have said.\n\nThink of a chain of whispers. The last person says something wrong. They ask: how much of my mistake came from what **you** told me? A person I listened to a lot gets a lot of the blame, and one I ignored gets none. Then that person does the same with the one before.\n\nSo a hidden neuron's blame is the mistake at the end, times the **weight** the last neuron gave it. After that, everything is as before: each weight changes by its blame times the value that came in. This is called **backpropagation**, and it trains almost every neural network there is.\n\nHere's the smallest network possible, without a squash: one hidden neuron and one output.",
+      "text": "How do the **hidden** weights learn? You know how far off the answer is, but nobody tells a hidden neuron what it should have said.\n\nThink of a chain of whispers. The last person says something wrong. They ask: how much of my mistake came from what **you** told me? A person I listened to a lot gets a lot of the blame, and one I ignored gets none. Then that person does the same with the one before.\n\nSo a hidden neuron's blame is the mistake at the end, times the **weight** the last neuron gave it. After that, everything is as before: each weight changes by its blame times the value that came in. This is called **backpropagation**, and it trains almost every neural network there is.\n\n**When you'd use it:** in every network with a hidden layer. Without it, nobody would know which of the weights to change.\n\nHere's the smallest network possible, without a squash: one hidden neuron and one output.",
       "walk": "x, want = 2, 3\nw1, w2 = 0.5, 1.0\nfor step in range(2):\n    hidden = x * w1\n    out = hidden * w2\n    off = out - want\n    blame = off * w2\n    w2 -= 0.1 * off * hidden\n    w1 -= 0.1 * blame * x\n    print(round(out, 2), \"->\", round(x * w1 * w2, 2))",
       "short": "`blame = off passed back through the weights`. Then each weight: `-= rate * blame * what came in`.",
       "trace": [
@@ -35374,7 +35375,7 @@
      {
       "kind": "learn",
       "title": "The whole thing in numpy",
-      "text": "You've just done it with one number for each thing. With layers, each thing is a grid, and the lines stay the same:\n\n`off = (out - y) / n`\n`blame = off @ W2.T * (hidden > 0)`\n\n`W2.T` sends the blame back the way it came. And `hidden > 0` is 1 for neurons that said something, and 0 for the silent ones: those are not to blame.\n\nThen change all four: weights by \"what came in, turned round, `@` blame\", and each b by the sum of the blame.\n\n`W2 -= rate * hidden.T @ off`\n`b2 -= rate * off.sum(axis=0)`\n`W1 -= rate * X.T @ blame`\n`b1 -= rate * blame.sum(axis=0)`\n\nOne more thing: the weights can't all start at 0, because then every hidden neuron would do the same for ever. Start with small **random** numbers. `np.random.randn(2, 8)` makes a grid of them.",
+      "text": "You've just done it with one number for each thing. With layers, each thing is a grid, and the lines stay the same:\n\n`off = (out - y) / n`\n`blame = off @ W2.T * (hidden > 0)`\n\n`W2.T` sends the blame back the way it came. And `hidden > 0` is 1 for neurons that said something, and 0 for the silent ones: those are not to blame.\n\nThen change all four: weights by \"what came in, turned round, `@` blame\", and each b by the sum of the blame.\n\n`W2 -= rate * hidden.T @ off`\n`b2 -= rate * off.sum(axis=0)`\n`W1 -= rate * X.T @ blame`\n`b1 -= rate * blame.sum(axis=0)`\n\nOne more thing: the weights can't all start at 0, because then every hidden neuron would do the same for ever. Start with small **random** numbers. `np.random.randn(2, 8)` makes a grid of them.\n\n**When you'd use it:** write it by hand once, as you do now, and you'll always know what happens inside. After that people use a toolkit, like PyTorch in the next area.",
       "walk": "import numpy as np\noff = np.array([[0.5], [-1.0]])\nW2 = np.array([[2.0], [0.0], [1.0]])\nhidden = np.array([[1, 4, 0], [3, 1, 2]])\nprint(off @ W2.T)\nprint(off @ W2.T * (hidden > 0))",
       "short": "Forward, off, blame, then four changes. Work out the blame **before** you change W2.",
       "trace": [
@@ -35539,7 +35540,7 @@
      {
       "kind": "learn",
       "title": "Ten answers instead of one",
-      "text": "A yes or no needs one output. For the numbers 0 to 9 we use **ten** outputs, one for each. The highest one wins.\n\nIt would be nice if the ten were chances that add up to 1, like \"80% a 3, 15% an 8\". The function that does it is called **softmax**: take e to the power of each score, so that everything is above 0, then divide each by the sum.\n\nThe truth needs the same shape. For a 3 it's `0 0 0 1 0 0 0 0 0 0`. This is called **one-hot**, because only one is \"hot\".\n\n**Do these topics first:** Neural network.",
+      "text": "A yes or no needs one output. For the numbers 0 to 9 we use **ten** outputs, one for each. The highest one wins.\n\nIt would be nice if the ten were chances that add up to 1, like \"80% a 3, 15% an 8\". The function that does it is called **softmax**: take e to the power of each score, so that everything is above 0, then divide each by the sum.\n\nThe truth needs the same shape. For a 3 it's `0 0 0 1 0 0 0 0 0 0`. This is called **one-hot**, because only one is \"hot\".\n\n**When you'd use it:** when one of several answers is right: which number, which bird is singing, which word comes next in a sentence. Chat programs pick their next word from chances like these.\n\n**When not to bother:** if several answers can be right at once, like \"sunny\" and \"windy\", give each one its own yes or no.\n\n**Do these topics first:** Neural network.",
       "walk": "import math\nscores = [2, 1, -1]\npowers = [math.exp(s) for s in scores]\ntotal = sum(powers)\nchances = [round(p / total, 2) for p in powers]\nprint(chances)\nprint(chances.index(max(chances)))",
       "short": "Softmax turns scores into chances that add up to 1. One-hot turns a label into 0s and a single 1.",
       "trace": [
@@ -35675,7 +35676,7 @@
      {
       "kind": "learn",
       "title": "Look at the mistakes",
-      "text": "95% sounds great. But what about the other 5%? Good engineers always look at what went **wrong**, because one number can hide a lot. Maybe it never gets an 8 right, and the other numbers make up for it.\n\n`np.where(a)[0]` gives the positions where an array is True.",
+      "text": "95% sounds great. But what about the other 5%? Good engineers always look at what went **wrong**, because one number can hide a lot. Maybe it never gets an 8 right, and the other numbers make up for it.\n\n`np.where(a)[0]` gives the positions where an array is True.\n\n**When you'd use it:** each time before you try to make something better. Then you know **what** to fix: more 8s, bigger pictures, or a label that was simply wrong.",
       "walk": "import numpy as np\nguess = np.array([3, 8, 1, 8])\ntruth = np.array([3, 3, 1, 8])\nwrong = np.where(guess != truth)[0]\nprint(wrong)\nfor i in wrong:\n    print(\"a\", truth[i], \"read as\", guess[i])",
       "short": "Accuracy tells you how many. Only the mistakes themselves tell you **why**.",
       "trace": [
@@ -35887,7 +35888,7 @@
      {
       "kind": "learn",
       "title": "Points for good moves",
-      "text": "A puppy doesn't learn from a list of right answers. It tries things. Sit, and it gets a treat. Bite the shoe, and it doesn't. After a while it sits a lot.\n\nThis is called **reinforcement learning**. Programs learned chess and Go like this, by playing millions of games against themselves, and real robots learn to walk with it.\n\nThe robot keeps a table, and calls it `Q`. For each place and each move, it holds how good that move seems to be, as a number. At the start they're all 0, so it knows nothing. When it has to move, it picks the move with the highest number.\n\n**Do these topics first:** Dictionaries, Route finding, and Turn the knobs.",
+      "text": "A puppy doesn't learn from a list of right answers. It tries things. Sit, and it gets a treat. Bite the shoe, and it doesn't. After a while it sits a lot.\n\nThis is called **reinforcement learning**. Programs learned chess and Go like this, by playing millions of games against themselves, and real robots learn to walk with it.\n\nThe robot keeps a table, and calls it `Q`. For each place and each move, it holds how good that move seems to be, as a number. At the start they're all 0, so it knows nothing. When it has to move, it picks the move with the highest number.\n\n**When you'd use it:** when nobody can say what the right move is, but you can say afterwards how well it went: games, a robot that learns to walk, or keeping a room warm with little power.\n\n**When not to bother:** if you can write down the best way, or find it with Route finding, that's faster and surer. We use a maze so that you can check what it learned.\n\n**Do these topics first:** Dictionaries, Route finding, and Turn the knobs.",
       "walk": "Q = {(\"hall\", \"left\"): 0, (\"hall\", \"right\"): 4, (\"hall\", \"up\"): -1}\nplace = \"hall\"\nbest = None\nfor move in [\"left\", \"right\", \"up\"]:\n    if best is None or Q[(place, move)] > Q[(place, best)]:\n        best = move\nprint(best)",
       "short": "`Q[(place, move)]` = how good that move seems there. Pick the biggest.",
       "trace": [
@@ -36177,7 +36178,7 @@
      {
       "kind": "learn",
       "title": "Curious or clever?",
-      "text": "Always picking the best has a problem. Say the robot once found a small treat on the left. It will go left for ever, and never find out that there's a feast on the right.\n\nSo now and then it must try something **random**, just to see. With a chance of 0.2, say, it's curious. The rest of the time it's clever and picks the best. You do that too: usually your favourite ice cream, and sometimes a new one.\n\n`random.random() < 0.2` is True about 1 time in 5. And with `max(moves, key=...)` you can find the best move in one line: `key` is a function that says how good each one is.\n\nYou can write a function **inside** another one. The inner one can use everything the outer one knows. So here `how_good` can see `scores`, though max only gives it a move.",
+      "text": "Always picking the best has a problem. Say the robot once found a small treat on the left. It will go left for ever, and never find out that there's a feast on the right.\n\nSo now and then it must try something **random**, just to see. With a chance of 0.2, say, it's curious. The rest of the time it's clever and picks the best. You do that too: usually your favourite ice cream, and sometimes a new one.\n\n`random.random() < 0.2` is True about 1 time in 5. And with `max(moves, key=...)` you can find the best move in one line: `key` is a function that says how good each one is.\n\nYou can write a function **inside** another one. The inner one can use everything the outer one knows. So here `how_good` can see `scores`, though max only gives it a move.\n\n**When you'd use it:** whenever you learn while you're doing. A music app plays you a new song now and then to find out if you like it.\n\n**When not to bother:** when it has finished learning and has to do the real job. Then it should always pick the best.",
       "walk": "def best_of(moves, scores):\n    def how_good(move):\n        return scores[move]\n    return max(moves, key=how_good)\n\npoints = {\"left\": 1, \"right\": 7, \"up\": 3}\nprint(best_of([\"left\", \"right\", \"up\"], points))",
       "short": "Usually the best move, sometimes a random one. `max(moves, key=function)` finds the best.",
       "trace": [
@@ -36355,7 +36356,7 @@
      {
       "kind": "learn",
       "title": "Good news travels back",
-      "text": "The robot gets 10 points when it reaches the flag, and loses 1 for every other move, so that it hurries. But the first moves don't lead straight to the flag. How can it know that they were good?\n\nA move is good if you get points for it **now**, or if it brings you to a place where good moves are waiting. So the target is:\n\n`target = reward + 0.9 * the best number at the next place`\n\nThe 0.9 makes points that are far away count a bit less. Then move the number in the table a part of the way to the target: here half of it.\n\nAt first only the last move before the flag gets a good number. On the next try, the move before that. The good news travels back to the start, one step at a time.",
+      "text": "The robot gets 10 points when it reaches the flag, and loses 1 for every other move, so that it hurries. But the first moves don't lead straight to the flag. How can it know that they were good?\n\nA move is good if you get points for it **now**, or if it brings you to a place where good moves are waiting. So the target is:\n\n`target = reward + 0.9 * the best number at the next place`\n\nThe 0.9 makes points that are far away count a bit less. Then move the number in the table a part of the way to the target: here half of it.\n\nAt first only the last move before the flag gets a good number. On the next try, the move before that. The good news travels back to the start, one step at a time.\n\n**When you'd use it:** when the reward comes much later than the move that earned it, as in chess, where you only know at the end.",
       "walk": "Q = {\"A\": 0, \"B\": 0}\nfor trip in range(3):\n    target = -1 + 0.9 * Q[\"B\"]\n    Q[\"A\"] += 0.5 * (target - Q[\"A\"])\n    target = 10\n    Q[\"B\"] += 0.5 * (target - Q[\"B\"])\n    print(Q[\"A\"], Q[\"B\"])",
       "short": "`target = reward + 0.9 * best next`, then `Q += 0.5 * (target - Q)`. At the flag, the target is just the reward.",
       "trace": [
@@ -36713,7 +36714,7 @@
      {
       "kind": "learn",
       "title": "Practise in a dream",
-      "text": "While it learns, the robot bumps into walls hundreds of times. With a real robot that's slow, and it breaks things. So engineers build a **simulator**: a small program that behaves like the world. The robot practises there, and only drives for real when it's good.\n\nOur simulator is one function. You tell it the place and the move, and it answers with the new place, the reward, and whether the trip is over.",
+      "text": "While it learns, the robot bumps into walls hundreds of times. With a real robot that's slow, and it breaks things. So engineers build a **simulator**: a small program that behaves like the world. The robot practises there, and only drives for real when it's good.\n\nOur simulator is one function. You tell it the place and the move, and it answers with the new place, the reward, and whether the trip is over.\n\n**When you'd use it:** when mistakes cost time, money or bones: pilots, self-driving cars and robots in space all practise in a simulator first.\n\n**When not to bother:** if trying it for real is quick and safe. A simulator is never quite like the world.",
       "walk": "grid = [\"####\", \"#.G#\", \"####\"]\n\ndef step(place, move):\n    x, y = place[0] + move[0], place[1] + move[1]\n    if grid[y][x] == \"#\":\n        return place, -1, False\n    if grid[y][x] == \"G\":\n        return (x, y), 10, True\n    return (x, y), -1, False\n\nprint(step((1, 1), (0, 1)))\nprint(step((1, 1), (1, 0)))",
       "short": "`step(place, move)` gives the new place, the reward, and whether it's finished. Learn there, then drive.",
       "trace": [
@@ -37015,6 +37016,3446 @@
   ]
  },
  {
+  "id": "torch",
+  "title": "PyTorch",
+  "blurb": "The toolkit that people use to build real AI. It does the hard parts of Machine learning for you, so do that area first.",
+  "topics": [
+   {
+    "id": "tensors",
+    "title": "Tensors",
+    "glyph": "torch.tensor([1.0])",
+    "blurb": "The arrays that PyTorch works with",
+    "steps": [
+     {
+      "kind": "predict",
+      "title": "Packed or not?",
+      "id": "tensors-1",
+      "text": "",
+      "code": "import torch\nt = torch.tensor([1.0, 2.0, 3.0])\nprint(t.max())\n",
+      "options": [
+       "3.0",
+       "tensor(3.)",
+       "[3.0]",
+       "Error"
+      ],
+      "why": "The result of `max()` is a tensor with one number in it. `t.max().item()` would print 3.0.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "Get the pictures ready",
+      "id": "tensors-2",
+      "text": "`digits.load()` gives numpy arrays. Write `prepare(images, labels)`, which returns two tensors:\n\n- `X`: float32, one row of 64 numbers for each picture, from 0 to 1 (the ink goes up to 16)\n- `y`: the labels, as whole numbers\n\n`reshape` works as in numpy, and `-1` again means \"as many as you need\".",
+      "code": "import digits\nimport torch\n\ndef prepare(images, labels):\n    return None, None\n\nimages, labels = digits.load()\nX, y = prepare(images, labels)\nprint(X.shape, X.dtype, y.dtype)\n",
+      "check": "import numpy as np, torch\nf = fn(\"prepare\"); I, L = ns[\"images\"], ns[\"labels\"]\nfor n in (1797, 5):\n    got = call(f, I[:n], L[:n])\n    need(isinstance(got, (tuple, list)) and len(got) == 2, \"prepare should return two things, X and y.\")\n    X, y = got\n    need(isinstance(X, torch.Tensor) and isinstance(y, torch.Tensor), \"X and y should both be tensors. Use torch.from_numpy.\")\n    need(tuple(X.shape) == (n, 64), f\"With {n} pictures, X should have the shape ({n}, 64), and it has {tuple(X.shape)}.\")\n    need(X.dtype is torch.float32, f\"X should be float32, and it's {X.dtype}. Use .float().\")\n    need(np.allclose(X.numpy(), I[:n].reshape(n, 64) / 16, atol=1e-5), \"The numbers in X aren't right. Divide the ink by 16.\")\n    need(y.dtype is torch.int64, f\"y should hold whole numbers (int64), and it's {y.dtype}.\")\n    need(tuple(y.shape) == (n,) and np.array_equal(y.numpy(), L[:n]), \"y should be the labels, unchanged.\")",
+      "solution": "import digits\nimport torch\n\ndef prepare(images, labels):\n    X = torch.from_numpy(images).float().reshape(-1, 64) / 16\n    y = torch.from_numpy(labels).long()\n    return X, y\n\nimages, labels = digits.load()\nX, y = prepare(images, labels)\nprint(X.shape, X.dtype, y.dtype)",
+      "hints": [
+       "`torch.from_numpy(images)` first. Then `.float()`, `.reshape(-1, 64)` and `/ 16`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: on the same scale",
+      "id": "tensors-3",
+      "text": "A robot measures distance in millimetres (0 to 4000) and battery from 0 to 1. A network would think that distance matters thousands of times more! So people **scale** each column first: take away the column's mean, then divide by its standard deviation. After that every column has a mean of 0 and a spread of 1.\n\nWrite `scale(X)` for a float tensor with one row for each example. No loops.",
+      "code": "import torch\n\ndef scale(X):\n    return X\n\nX = torch.tensor([[1200.0, 0.9], [400.0, 0.5], [3800.0, 0.1], [2000.0, 0.7]])\nprint(scale(X))\nprint(scale(X).mean(dim=0))\nprint(scale(X).std(dim=0))\n",
+      "check": "import torch\nf = fn(\"scale\")\nfor X in (torch.tensor([[1200.0, 0.9], [400.0, 0.5], [3800.0, 0.1], [2000.0, 0.7]]), torch.rand(50, 3) * torch.tensor([1.0, 10.0, 100.0]) + 5):\n    got = call(f, X)\n    need(isinstance(got, torch.Tensor), f\"scale should return a tensor, not {got}.\")\n    need(got.shape == X.shape, f\"The shape should stay {tuple(X.shape)}, and it's {tuple(got.shape)}.\")\n    d = X - X.mean(dim=0)\n    a, b = d / X.std(dim=0), d / X.std(dim=0, unbiased=False)\n    need(got.mean(dim=0).abs().max() < 0.01, \"The mean of each column should be 0 afterwards. Take away X.mean(dim=0).\")\n    need(torch.allclose(got, a, atol=1e-2) or torch.allclose(got, b, atol=1e-2), \"The means are right. Now divide each column by its own spread, X.std(dim=0).\")\nneed(not loops_in(\"scale\"), \"It works. Now do it without a loop.\")",
+      "solution": "import torch\n\ndef scale(X):\n    return (X - X.mean(dim=0)) / X.std(dim=0)\n\nX = torch.tensor([[1200.0, 0.9], [400.0, 0.5], [3800.0, 0.1], [2000.0, 0.7]])\nprint(scale(X))\nprint(scale(X).mean(dim=0))\nprint(scale(X).std(dim=0))",
+      "hints": [
+       "`X.mean(dim=0)` gives one mean for each column, and `X.std(dim=0)` one spread for each column.",
+       "`X - X.mean(dim=0)` takes the right mean away from every row, all by itself."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Meet PyTorch",
+      "text": "You've built a neural network with your own hands: forward, off, blame, four changes. Nobody types that for every new network. Most AI researchers use a toolkit called **PyTorch**, and large parts of the AI you've heard of were built with it.\n\nThe real PyTorch is too big for this app. So this kit has a **small copy**, with the same commands and the same answers, but only what these lessons need. Nearly all the programs you write here also run with the real one on a computer. The last topic shows you how.\n\nPyTorch has its own array, the **tensor**. You already know nearly everything about it from numpy. Two things are new: `axis` is called `dim` (`axis` works too, but everybody writes `dim`), and a result with a single number is still a tensor, so `.item()` takes the plain number out.\n\n**When you'd use it:** with this toolkit, a network that took you a page of numpy takes ten lines, and you can change it in seconds. People use it for apps that read handwriting, understand speech, translate or spot illnesses in X-ray pictures.\n\n**When not to bother:** for a mean, a chart or nearest neighbour, numpy is simpler.\n\n**Do these topics first:** Read handwriting.",
+      "walk": "import torch\nt = torch.tensor([[1.0, 2.0], [3.0, 4.0]])\nprint(t.shape)\nprint(t * 10)\nprint(t.sum(dim=0))\nprint(t.mean())\nprint(t.mean().item())",
+      "short": "A tensor is numpy's array with another name. `dim` in place of `axis`, and `.item()` for a plain number.",
+      "trace": [
+       [
+        1,
+        [],
+        "",
+        "The module is called torch, not pytorch."
+       ],
+       [
+        2,
+        [
+         [
+          "t",
+          "[[1., 2.], [3., 4.]]"
+         ]
+        ],
+        "",
+        "Make a tensor from a list of lists."
+       ],
+       [
+        3,
+        [
+         [
+          "t",
+          "[[1., 2.], [3., 4.]]"
+         ]
+        ],
+        "torch.Size([2, 2])\n",
+        "Two rows of two, like in numpy."
+       ],
+       [
+        4,
+        [
+         [
+          "t",
+          "[[1., 2.], [3., 4.]]"
+         ]
+        ],
+        "tensor([[10., 20.],\n        [30., 40.]])\n",
+        "Every number at once, without a loop."
+       ],
+       [
+        5,
+        [
+         [
+          "t",
+          "[[1., 2.], [3., 4.]]"
+         ]
+        ],
+        "tensor([4., 6.])\n",
+        "Down each column. In numpy this was axis=0."
+       ],
+       [
+        6,
+        [
+         [
+          "t",
+          "[[1., 2.], [3., 4.]]"
+         ]
+        ],
+        "tensor(2.5000)\n",
+        "A single number, but still packed in a tensor."
+       ],
+       [
+        7,
+        [
+         [
+          "t",
+          "[[1., 2.], [3., 4.]]"
+         ]
+        ],
+        "2.5\n",
+        "item() unpacks it."
+       ]
+      ],
+      "ask": [
+       "what is pytorch",
+       "what is torch",
+       "what is a tensor",
+       "how do I use pytorch",
+       "what does item() do"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Decimals or whole numbers",
+      "text": "Sooner or later you'll see an error like \"must have the same dtype\". It means that two kinds of numbers got mixed, and this page shows you how to fix it.\n\nEvery tensor holds one kind of number, and `t.dtype` tells you which.\n\n- `torch.tensor([1.0, 2.0])` holds decimals: `float32`. **Models only work with these.**\n- `torch.tensor([1, 2])` holds whole numbers: `int64`. Labels like \"this is a 7\" are stored like this.\n\nPyTorch is strict: `@` and models don't accept the two kinds mixed together. `.float()` turns a tensor into float32, and `.long()` turns it into whole numbers.\n\n`torch.from_numpy(a)` makes a tensor from a numpy array. Numpy's decimals are `float64`, which are twice as exact, and models don't take those either. So you'll often write `torch.from_numpy(a).float()`.\n\n**When you'd use it:** the moment data comes in: from numpy, from a file or from a robot's sensors. Do it once, at the top, and forget about it.",
+      "walk": "import numpy as np\nimport torch\na = np.array([1.5, 2.5])\nt = torch.from_numpy(a)\nprint(t.dtype)\nprint(t.float().dtype)\nprint(torch.tensor([3, 7]).dtype)\nprint(torch.tensor([3, 7]).float())",
+      "short": "Models want `.float()`, labels want `.long()`. From numpy: `torch.from_numpy(a).float()`.",
+      "trace": [
+       [
+        3,
+        [
+         [
+          "a",
+          "[1.5 2.5]"
+         ]
+        ],
+        "",
+        "An array with decimals."
+       ],
+       [
+        4,
+        [
+         [
+          "a",
+          "[1.5 2.5]"
+         ],
+         [
+          "t",
+          "[1.5000, 2.5000]"
+         ]
+        ],
+        "",
+        "The same numbers as a tensor."
+       ],
+       [
+        5,
+        [
+         [
+          "a",
+          "[1.5 2.5]"
+         ],
+         [
+          "t",
+          "[1.5000, 2.5000]"
+         ]
+        ],
+        "torch.float64\n",
+        "numpy's kind of decimals."
+       ],
+       [
+        6,
+        [
+         [
+          "a",
+          "[1.5 2.5]"
+         ],
+         [
+          "t",
+          "[1.5000, 2.5000]"
+         ]
+        ],
+        "torch.float32\n",
+        "The kind that models want."
+       ],
+       [
+        7,
+        [
+         [
+          "a",
+          "[1.5 2.5]"
+         ],
+         [
+          "t",
+          "[1.5000, 2.5000]"
+         ]
+        ],
+        "torch.int64\n",
+        "No dots in the list, so whole numbers."
+       ],
+       [
+        8,
+        [
+         [
+          "a",
+          "[1.5 2.5]"
+         ],
+         [
+          "t",
+          "[1.5000, 2.5000]"
+         ]
+        ],
+        "tensor([3., 7.])\n",
+        "The dots show that these are decimals now."
+       ]
+      ],
+      "ask": [
+       "what does .float() do",
+       "what is float32",
+       "what is dtype",
+       "what does .long() do"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "autograd",
+    "title": "Slopes for free",
+    "glyph": "loss.backward()",
+    "blurb": "PyTorch passes the blame back for you",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "A slope machine",
+      "id": "autograd-1",
+      "text": "Write `slope(f, x)`, which returns the slope of **any** function `f` at the place `x`, as a plain number. For `x * x` at 3, that's 6.\n\n`f` is a function that somebody hands to yours, without brackets, like `square` in the last line. Inside `slope` you use it like any other: `f(t)`.\n\nThis would have been handy in \"Turn the knobs\"!",
+      "code": "import torch\n\ndef slope(f, x):\n    return 0\n\ndef square(x):\n    return x * x\n\nprint(slope(square, 3.0))\n",
+      "check": "import torch\nf = fn(\"slope\")\ndef square(x): return x * x\ndef wobble(x): return x ** 3 - 2 * x\ndef steep(x): return torch.exp(x) * 5\nfor g, name, x, w in [(square, \"x * x\", 3.0, 6), (square, \"x * x\", -1.5, -3), (wobble, \"x ** 3 - 2 * x\", 2.0, 10), (steep, \"torch.exp(x) * 5\", 0.0, 5)]:\n    got = call(f, g, x)\n    need(got is not None, \"slope gave nothing back. Did you forget return?\")\n    need(not isinstance(got, torch.Tensor), \"That's still packed in a tensor. Take the plain number out with .item().\")\n    need(got == w or not 0 < abs(got - w) < .01 or abs(got - w) < 1e-6, f\"Very close! {name} has the slope {w} at {x}, and I got {got}. A tiny step is never exact. Let backward() do it.\")\n    need(abs(got - w) < 1e-3, f\"The slope of {name} at {x} should be {w}. I got {got}.\")",
+      "solution": "import torch\n\ndef slope(f, x):\n    t = torch.tensor(x, requires_grad=True)\n    y = f(t)\n    y.backward()\n    return t.grad.item()\n\ndef square(x):\n    return x * x\n\nprint(slope(square, 3.0))",
+      "hints": [
+       "Make a tensor from x that's marked for learning, put it into `f`, and call `backward()` on what comes out.",
+       "`t.grad` is a tensor, so finish with `.item()`."
+      ]
+     },
+     {
+      "kind": "predict",
+      "title": "Trap 1",
+      "id": "autograd-2",
+      "text": "The slope of `x * 5` is 5, everywhere. What does this print?",
+      "code": "import torch\nx = torch.tensor(1.0, requires_grad=True)\n(x * 5).backward()\n(x * 5).backward()\nprint(x.grad.item())\n",
+      "options": [
+       "5.0",
+       "10.0",
+       "25.0",
+       "0.0"
+      ],
+      "why": "The second `backward()` adds its 5 to the 5 that's already there. That's why you empty it after each step.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: the line again",
+      "id": "autograd-3",
+      "text": "In \"Turn the knobs\" you worked out both slopes by formula. This time, let PyTorch do it.\n\nWrite `train(x, y, rate, steps)`. `x` and `y` are tensors. Start with `w` and `b` at 0.0, and in each step work out the loss for `guess = w * x + b`: the **mean** of (guess - y) squared. Return `w` and `b` as plain numbers.",
+      "code": "import torch\n\ndef train(x, y, rate, steps):\n    w = torch.tensor(0.0, requires_grad=True)\n    b = torch.tensor(0.0, requires_grad=True)\n    return w.item(), b.item()\n\npower = torch.tensor([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])\ncm = torch.tensor([9.8, 14.1, 21.0, 25.2, 31.1, 34.6, 41.2, 45.0])\nprint(train(power, cm, 0.02, 1000))\n",
+      "check": "import torch\nf = fn(\"train\")\nx, y = torch.tensor([1.0, 2.0]), torch.tensor([3.0, 5.0])\ngot = call(f, x, y, 0.1, 1)\nneed(isinstance(got, (tuple, list)) and len(got) == 2, \"train should return two numbers, w and b.\")\nneed(not any(isinstance(v, torch.Tensor) for v in got), \"Return plain numbers. Use .item().\")\nneed(got[0] != 0 or got[1] != 0, \"w and b are still 0. Take the steps.\")\nneed(abs(got[0] - 1.3) < 1e-4 and abs(got[1] - .8) < 1e-4, f\"One step with x = [1, 2], y = [3, 5] and a rate of 0.1 should give w = 1.3 and b = 0.8. I got {got[0]:.3f} and {got[1]:.3f}. Is the loss the mean of the squares?\")\ngot = call(f, x, y, 0.1, 2)\nneed(abs(got[0] - 1.71) < 1e-3 and abs(got[1] - 1.05) < 1e-3, f\"The first step is right, but after the second I got w = {got[0]:.3f} and b = {got[1]:.3f}, not 1.710 and 1.050. Do you empty both slopes after each step?\")\ngot = call(f, ns[\"power\"], ns[\"cm\"], 0.02, 1000)\nneed(abs(got[0] - 5.1024) < .05 and abs(got[1] - 4.7893) < .15, f\"For the robot it should come out near w = 5.10 and b = 4.79. I got {got[0]:.2f} and {got[1]:.2f}.\")",
+      "solution": "import torch\n\ndef train(x, y, rate, steps):\n    w = torch.tensor(0.0, requires_grad=True)\n    b = torch.tensor(0.0, requires_grad=True)\n    for step in range(steps):\n        loss = ((w * x + b - y) ** 2).mean()\n        loss.backward()\n        with torch.no_grad():\n            w -= rate * w.grad\n            b -= rate * b.grad\n        w.grad = None\n        b.grad = None\n    return w.item(), b.item()\n\npower = torch.tensor([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])\ncm = torch.tensor([9.8, 14.1, 21.0, 25.2, 31.1, 34.6, 41.2, 45.0])\nprint(train(power, cm, 0.02, 1000))",
+      "hints": [
+       "In each step: `loss = ((w * x + b - y) ** 2).mean()`, then `loss.backward()`.",
+       "Change **both** inside one `with torch.no_grad():`, then empty both."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "It remembers what you did",
+      "text": "When you gave your network a hidden layer, you had to work out new formulas for the blame. With ten layers you'd be at it all week, and one wrong sign ruins everything.\n\nTo learn, you need the slope of the loss for each weight. First you felt it with a tiny step. Then you used formulas, and passed the blame back layer by layer. PyTorch does all of that by itself.\n\nMark a tensor with `requires_grad=True`. (\"Grad\" is short for gradient, the slope.) From then on PyTorch writes down every sum you do with it. When you call `loss.backward()`, it walks back through its notes and works out the slope. You find it in `w.grad`.\n\nIf you print a tensor like this, you also see `requires_grad=True` or `grad_fn=...`. That's only PyTorch saying that it's taking notes. `.item()` gives the plain number.\n\nThis is called **autograd**, and it's the heart of PyTorch.\n\n**When you'd use it:** whenever you want to know \"which way should I turn this number to make that one smaller?\". Mostly that's training a network, but engineers also use it to find the best shape for a wing or the best swing for a robot arm.\n\n**Do these topics first:** Tensors.",
+      "walk": "import torch\nw = torch.tensor(2.0, requires_grad=True)\nguess = w * 3\nloss = (guess - 12) ** 2\nprint(loss.item())\nloss.backward()\nprint(w.grad)",
+      "short": "`requires_grad=True`, do your sums, call `.backward()` on the result, then read `.grad`.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "w",
+          "2.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ]
+        ],
+        "",
+        "One weight, marked for learning."
+       ],
+       [
+        3,
+        [
+         [
+          "w",
+          "2.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "guess",
+          "6.0"
+         ]
+        ],
+        "",
+        "One example: x is 3. PyTorch notes down \"times 3\"."
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "2.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "guess",
+          "6.0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "The truth is 12. PyTorch notes this down too."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "2.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "guess",
+          "6.0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "36.0\n",
+        "6 is 6 too low, and 6 × 6 is 36."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "2.0"
+         ],
+         [
+          "w.grad",
+          "-36.0"
+         ],
+         [
+          "guess",
+          "6.0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Walk back through the notes. Nothing is printed, but w.grad is filled in."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "2.0"
+         ],
+         [
+          "w.grad",
+          "-36.0"
+         ],
+         [
+          "guess",
+          "6.0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "tensor(-36.)\n",
+        "The slope! Your own formula says 2 × off × x, so 2 × -6 × 3. That's -36 too!"
+       ]
+      ],
+      "ask": [
+       "what does backward() do",
+       "what is autograd",
+       "what is a gradient",
+       "what does requires_grad do",
+       "what is .grad"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Two traps",
+      "text": "Now take steps down the hill with it. Everybody falls into these two traps, so look at them closely.\n\n**Trap 1: slopes pile up.** `backward()` **adds** the new slope to what's already in `w.grad`. So empty it after every step: `w.grad = None`. (None means \"nothing here\".)\n\n**Trap 2: PyTorch is always taking notes.** When you change a weight yourself, that isn't part of the guess, so it shouldn't be written down. Do it inside `with torch.no_grad():`. Everything that's pushed in below that line happens without notes. And write `w -= ...`, not `w = w - ...`. The long way makes a **new** tensor, and that one isn't marked for learning.\n\n**When you'd use it:** you'll write these lines by hand only when you do something unusual. In the next lessons PyTorch does them for you. But everybody forgets one of them some day, and then it helps to know what goes wrong.",
+      "walk": "import torch\nw = torch.tensor(0.0, requires_grad=True)\nfor step in range(2):\n    loss = (w * 2 - 6) ** 2\n    loss.backward()\n    with torch.no_grad():\n        w -= 0.1 * w.grad\n    w.grad = None\n    print(round(w.item(), 2))",
+      "short": "Each step: loss, `backward()`, change the weights inside `torch.no_grad()`, empty the `.grad`.",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ]
+        ],
+        "",
+        "You know this one from \"Turn the knobs\". The best w is 3."
+       ],
+       [
+        3,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "0"
+         ]
+        ],
+        "",
+        "Take a step."
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Guess, take away the truth, square."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "-24.0"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Now w.grad holds the slope."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "-24.0"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "No notes, please."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "-24.0"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "The step you know: down the slope."
+       ],
+       [
+        8,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Empty the slope, or the next one is added on top."
+       ],
+       [
+        9,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "2.4\n",
+        "2.4, just as when you did it by hand."
+       ],
+       [
+        3,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Take a step."
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "Guess, take away the truth, square."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "-4.8"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "Now w.grad holds the slope."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "-4.8"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "No notes, please."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "w.grad",
+          "-4.8"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "The step you know: down the slope."
+       ],
+       [
+        8,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "Empty the slope, or the next one is added on top."
+       ],
+       [
+        9,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "2.88\n",
+        "And 2.88. The same steps, without any formula of your own."
+       ],
+       [
+        3,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ],
+      "ask": [
+       "what does no_grad do",
+       "torch.no_grad",
+       "why do I empty the gradient"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "layers",
+    "title": "Layers",
+    "glyph": "nn.Linear(2, 8)",
+    "blurb": "Click a network together from ready-made parts",
+    "steps": [
+     {
+      "kind": "predict",
+      "title": "Count the knobs",
+      "id": "layers-1",
+      "text": "A layer has a weight for each value going into each neuron, and a b for each neuron. How many knobs does this one have?",
+      "code": "from torch import nn\nlayer = nn.Linear(10, 4)\nprint(sum(p.numel() for p in layer.parameters()))\n",
+      "options": [
+       "14",
+       "40",
+       "44",
+       "50"
+      ],
+      "why": "10 × 4 weights is 40, and 4 b's make 44.",
+      "answer": 2
+     },
+     {
+      "kind": "code",
+      "title": "Build to order",
+      "id": "layers-2",
+      "text": "Write `build(inputs, hidden, outputs)`. `hidden` is a **list**, so that you can make a network as deep as you like: `build(64, [32, 16], 10)` has layers from 64 to 32, from 32 to 16 and from 16 to 10. Put a ReLU after each hidden layer, but not after the last one.\n\nYou can collect the parts in a list first. `nn.Sequential(*parts)` hands them over one by one.",
+      "code": "from torch import nn\n\ndef build(inputs, hidden, outputs):\n    return nn.Sequential(nn.Linear(inputs, outputs))\n\nprint(build(64, [32, 16], 10))\n",
+      "check": "import torch\nfrom torch import nn\nf = fn(\"build\")\nfor i, h, o in [(64, [32, 16], 10), (2, [8], 1), (3, [5, 6, 7], 2), (4, [], 3)]:\n    m = call(f, i, h, o); what = f\"build({i}, {h}, {o})\"\n    need(isinstance(m, nn.Module), f\"{what} should return a model.\")\n    def flat(p): return [q for c in p for q in flat(c)] if isinstance(p, nn.Sequential) else [p]\n    parts = flat(m)\n    sizes = [(p.in_features, p.out_features) for p in parts if isinstance(p, nn.Linear)]\n    all_ = [i, *h, o]\n    need(sizes == list(zip(all_, all_[1:])), f\"{what} should have layers {list(zip(all_, all_[1:]))}, and it has {sizes}.\")\n    want = ([nn.Linear, nn.ReLU] * len(h)) + [nn.Linear]\n    need([type(p) for p in parts] == want, f\"{what} should have a ReLU after each hidden layer and none at the end. I see {', '.join(type(p).__name__ for p in parts)}.\")\n    need(tuple(m(torch.ones(2, i)).shape) == (2, o), \"The model doesn't give the right shape.\")",
+      "solution": "from torch import nn\n\ndef build(inputs, hidden, outputs):\n    parts = []\n    size = inputs\n    for h in hidden:\n        parts.append(nn.Linear(size, h))\n        parts.append(nn.ReLU())\n        size = h\n    parts.append(nn.Linear(size, outputs))\n    return nn.Sequential(*parts)\n\nprint(build(64, [32, 16], 10))",
+      "hints": [
+       "Keep the size that goes in: start with `size = inputs`. For each `h` in hidden, add `nn.Linear(size, h)` and `nn.ReLU()`, then `size = h`."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: how good is it?",
+      "id": "layers-3",
+      "text": "Write `accuracy(model, X, y)`: the part that a yes-or-no model gets right, as a plain number from 0 to 1. The model gives one **score** for each row. `y` holds the truth as 0s and 1s, and it may be a row like `[1, 0, 1]` or a column.\n\nWatch out! If you compare a column with a row, PyTorch doesn't complain. It compares each with each, and you get a grid of nonsense.",
+      "code": "import torch\nfrom torch import nn\n\ndef accuracy(model, X, y):\n    return 0\n\nmodel = nn.Linear(2, 1)\nwith torch.no_grad():               # set the weights by hand, to test it\n    model.weight[:] = torch.tensor([[1.0, -1.0]])\n    model.bias[:] = 0.0\n\nX = torch.tensor([[3.0, 1.0], [1.0, 3.0], [5.0, 2.0], [0.0, 4.0]])\nprint(accuracy(model, X, torch.tensor([1, 0, 0, 0])))\n",
+      "check": "import torch\nfrom torch import nn\nf = fn(\"accuracy\")\nm = nn.Linear(2, 1)\nwith torch.no_grad():\n    m.weight[:] = torch.tensor([[1.0, -1.0]]); m.bias[:] = 0.0\nX = torch.tensor([[3.0, 1.0], [1.0, 3.0], [5.0, 2.0], [0.0, 4.0], [0.2, 0.0]])\nfor y, w in [([1, 0, 1, 0, 1], 1.0), ([1, 0, 0, 0, 1], .8), ([0, 1, 0, 1, 0], 0.0)]:\n    for t, how in [(torch.tensor(y), \"a row\"), (torch.tensor(y).float().reshape(-1, 1), \"a column\")]:\n        got = call(f, m, X, t)\n        need(got is not None, \"accuracy gave nothing back. Did you forget return?\")\n        need(not isinstance(got, torch.Tensor), \"Return a plain number. Use .item().\")\n        need(abs(got - w) < 1e-4, f\"When y is {how} and {w:.0%} is right, accuracy should be {w}. I got {got:.3g}.\" + (\" A score above 0 means yes, also a small one like 0.2.\" if abs(got - w) < .25 else \"\"))",
+      "solution": "import torch\nfrom torch import nn\n\ndef accuracy(model, X, y):\n    yes = model(X).reshape(-1) > 0\n    truth = y.reshape(-1) == 1\n    return (yes == truth).float().mean().item()\n\nmodel = nn.Linear(2, 1)\nwith torch.no_grad():               # set the weights by hand, to test it\n    model.weight[:] = torch.tensor([[1.0, -1.0]])\n    model.bias[:] = 0.0\n\nX = torch.tensor([[3.0, 1.0], [1.0, 3.0], [5.0, 2.0], [0.0, 4.0]])\nprint(accuracy(model, X, torch.tensor([1, 0, 0, 0])))",
+      "hints": [
+       "Make both into rows first: `.reshape(-1)` does that to a row or a column.",
+       "`(yes == truth)` is True or False for each. `.float().mean().item()` turns that into the part that's True."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     "L2",
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Parts in a box",
+      "text": "Your numpy network needed two grids, two rows of b's and a line for each of them. Now you want to try three layers in place of two, or 50 neurons in place of 8. By hand, you'd change every line. With ready-made parts you change one number.\n\nYou made each layer from a grid of weights and a row of b's. PyTorch has them ready in `nn`, which stands for **n**eural **n**etwork.\n\n- `nn.Linear(2, 8)` is a layer with 2 values in and 8 neurons. It makes its own random weights and b's, already marked for learning.\n- `nn.ReLU()` is the squash you know: below 0 becomes 0.\n- `nn.Sequential(...)` puts parts in a row. What comes out of one goes into the next.\n\nYou use a model like a function: `model(X)` is the whole forward pass.\n\n**When you'd use it:** for almost every network. Trying out other sizes is most of the work in machine learning, so it has to be easy.\n\n**Do these topics first:** Slopes for free.",
+      "walk": "import torch\nfrom torch import nn\nX = torch.ones(5, 2)\nmodel = nn.Sequential(nn.Linear(2, 8), nn.ReLU(), nn.Linear(8, 1))\nprint(model[0](X).shape)\nprint(model(X).shape)\nfor p in model.parameters():\n    print(p.shape, p.numel())",
+      "short": "`nn.Sequential(nn.Linear(in, hidden), nn.ReLU(), nn.Linear(hidden, out))`, then `model(X)`.",
+      "trace": [
+       [
+        2,
+        [],
+        "",
+        "Borrow the box of parts."
+       ],
+       [
+        3,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ]
+        ],
+        "",
+        "Five examples with two features each, all ones."
+       ],
+       [
+        4,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ]
+        ],
+        "",
+        "2 in, 8 hidden neurons, 1 out. The 8's must match."
+       ],
+       [
+        5,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ]
+        ],
+        "torch.Size([5, 8])\n",
+        "After the first part alone: 8 numbers for each example."
+       ],
+       [
+        6,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ]
+        ],
+        "torch.Size([5, 1])\n",
+        "After all of it: one score for each example."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (8, 2)"
+         ]
+        ],
+        "",
+        "parameters() gives all the weights and b's. The next one."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (8, 2)"
+         ]
+        ],
+        "torch.Size([8, 2]) 16\n",
+        "The first grid, 8 by 2. PyTorch stores it lying on its side. numel() counts the numbers in it: 16."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (8,)"
+         ]
+        ],
+        "",
+        "parameters() gives all the weights and b's. The next one."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (8,)"
+         ]
+        ],
+        "torch.Size([8]) 8\n",
+        "The b's of the hidden layer."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (1, 8)"
+         ]
+        ],
+        "",
+        "parameters() gives all the weights and b's. The next one."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (1, 8)"
+         ]
+        ],
+        "torch.Size([1, 8]) 8\n",
+        "The weights of the last neuron. It listens to 8."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (1,)"
+         ]
+        ],
+        "",
+        "parameters() gives all the weights and b's. The next one."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (1,)"
+         ]
+        ],
+        "torch.Size([1]) 1\n",
+        "And its b."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.], [1., 1.], [1., 1.]]"
+         ],
+         [
+          "model",
+          "the model"
+         ],
+         [
+          "p",
+          "shape (1,)"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ],
+      "ask": [
+       "what is nn.Linear",
+       "what is nn.Sequential",
+       "what is a layer",
+       "what does nn mean",
+       "what is a parameter in a model"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A loss off the shelf",
+      "text": "A network can only get better at what you measure. Which loss you need depends on the question you're asking.\n\nThe losses are ready-made too. You make one, and then use it like a function: first the guesses, then the truth.\n\n- `nn.MSELoss()` for **numbers**, like centimetres. It's the mean of the squares. (MSE: mean squared error.)\n- `nn.BCEWithLogitsLoss()` for **yes or no**. The long name hides something handy: it does the sigmoid itself. So your model gives plain **scores**, with no squash at the end. (\"Logits\" is just another word for scores.)\n\nA score above 0 means yes, because sigmoid(0) is 0.5.\n\nFor both, the guesses and the truth must have **the same shape and be floats**. A model with one output gives a column, so make y a column too: `y.float().reshape(-1, 1)`.\n\n**When you'd use it:** \"how far will it roll?\" or \"how hot will it be?\" is a number, so `nn.MSELoss()`. \"Is this message spam?\" or \"will the robot tip over?\" is yes or no, so `nn.BCEWithLogitsLoss()`.",
+      "walk": "import torch\nfrom torch import nn\nscores = torch.tensor([[2.0], [-1.0], [0.5]])\ny = torch.tensor([1, 0, 0])\ny = y.float().reshape(-1, 1)\nprint(y)\nloss_fn = nn.BCEWithLogitsLoss()\nprint(loss_fn(scores, y))\nprint(scores > 0)",
+      "short": "`nn.MSELoss()` for numbers, `nn.BCEWithLogitsLoss()` for yes or no. Same shape, both floats.",
+      "trace": [
+       [
+        3,
+        [
+         [
+          "scores",
+          "[[ 2.0000], [-1.0000], [ 0.5000]]"
+         ]
+        ],
+        "",
+        "What a model says about three examples."
+       ],
+       [
+        4,
+        [
+         [
+          "scores",
+          "[[ 2.0000], [-1.0000], [ 0.5000]]"
+         ],
+         [
+          "y",
+          "[1, 0, 0]"
+         ]
+        ],
+        "",
+        "The truth: yes, no, no."
+       ],
+       [
+        5,
+        [
+         [
+          "scores",
+          "[[ 2.0000], [-1.0000], [ 0.5000]]"
+         ],
+         [
+          "y",
+          "[[1.], [0.], [0.]]"
+         ]
+        ],
+        "",
+        "Decimals, and a column."
+       ],
+       [
+        6,
+        [
+         [
+          "scores",
+          "[[ 2.0000], [-1.0000], [ 0.5000]]"
+         ],
+         [
+          "y",
+          "[[1.], [0.], [0.]]"
+         ]
+        ],
+        "tensor([[1.],\n        [0.],\n        [0.]])\n",
+        "Now it has the same shape as the scores."
+       ],
+       [
+        7,
+        [
+         [
+          "scores",
+          "[[ 2.0000], [-1.0000], [ 0.5000]]"
+         ],
+         [
+          "y",
+          "[[1.], [0.], [0.]]"
+         ],
+         [
+          "loss_fn",
+          "BCEWithLogitsLoss"
+         ]
+        ],
+        "",
+        "Make the loss once."
+       ],
+       [
+        8,
+        [
+         [
+          "scores",
+          "[[ 2.0000], [-1.0000], [ 0.5000]]"
+         ],
+         [
+          "y",
+          "[[1.], [0.], [0.]]"
+         ],
+         [
+          "loss_fn",
+          "BCEWithLogitsLoss"
+         ]
+        ],
+        "tensor(0.4714)\n",
+        "Use it like a function. Smaller is better."
+       ],
+       [
+        9,
+        [
+         [
+          "scores",
+          "[[ 2.0000], [-1.0000], [ 0.5000]]"
+         ],
+         [
+          "y",
+          "[[1.], [0.], [0.]]"
+         ],
+         [
+          "loss_fn",
+          "BCEWithLogitsLoss"
+         ]
+        ],
+        "tensor([[ True],\n        [False],\n        [ True]])\n",
+        "Yes, no, yes. The last one is wrong."
+       ]
+      ],
+      "ask": [
+       "what is a loss function",
+       "what is BCEWithLogitsLoss",
+       "what does sigmoid do"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "trainloop",
+    "title": "The training loop",
+    "glyph": "optimizer.step()",
+    "blurb": "Five lines that train almost anything",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Inside the circle, again",
+      "id": "trainloop-1",
+      "text": "It took you eight lines of formulas to train this network with numpy. Now write `train(model, X, y, steps)` with the five lines. Use `nn.BCEWithLogitsLoss()`, and `torch.optim.SGD` with `lr=1`.\n\nMake the loss and the optimizer once, **before** the loop.",
+      "code": "import torch\nfrom torch import nn\nimport matplotlib.pyplot as plt\n\ntorch.manual_seed(1)                              # the same luck every time\nX = torch.rand(300, 2) * 2 - 1                    # places from -1 to 1\ny = ((X ** 2).sum(dim=1) < 0.5).float().reshape(-1, 1)\n\ndef train(model, X, y, steps):\n    pass\n\nmodel = nn.Sequential(nn.Linear(2, 12), nn.ReLU(), nn.Linear(12, 1))\ntrain(model, X, y, 2000)\n\nnew = torch.rand(500, 2) * 2 - 1\ninside = model(new)[:, 0] > 0\nplt.scatter(new[:, 0], new[:, 1], c=inside.long())\nplt.title(\"Red: the network says inside\")\nplt.show()\n",
+      "check": "import torch\nfrom torch import nn\nf = fn(\"train\")\ndef fresh(): return nn.Sequential(nn.Linear(2, 12), nn.ReLU(), nn.Linear(12, 1))\ndef trained(m, X, y, n):\n    def go(): f(m, X, y, n)\n    go.__name__ = \"train\"\n    call(go); return m\ntorch.manual_seed(5); X = torch.rand(300, 2) * 2 - 1; y = ((X ** 2).sum(dim=1) < .5).float().reshape(-1, 1)\nm = fresh(); before = [p.detach().clone() for p in m.parameters()]\ntrained(m, X, y, 1)\nneed(any(not torch.equal(a, b) for a, b in zip(before, m.parameters())), \"The weights haven't changed after a step. Do you call zero_grad(), then backward(), then step(), in this order? After backward(), zero_grad() would throw the new slopes away.\")\nT = torch.rand(1000, 2) * 2 - 1; want = ((T ** 2).sum(dim=1) < .5)\nbest = 0\nfor seed in (1, 2, 3):\n    torch.manual_seed(seed)\n    best = max(best, ((trained(fresh(), X, y, 2000)(T)[:, 0] > 0) == want).float().mean().item())\n    if best >= .94: break\nneed(best >= .94, f\"On 1,000 new places it gets {int(best * 1000) / 10}% right after 2,000 steps, and it should get 94%. Are all five lines in the loop, in the right order?\")",
+      "solution": "import torch\nfrom torch import nn\nimport matplotlib.pyplot as plt\n\ntorch.manual_seed(1)                              # the same luck every time\nX = torch.rand(300, 2) * 2 - 1                    # places from -1 to 1\ny = ((X ** 2).sum(dim=1) < 0.5).float().reshape(-1, 1)\n\ndef train(model, X, y, steps):\n    loss_fn = nn.BCEWithLogitsLoss()\n    optimizer = torch.optim.SGD(model.parameters(), lr=1)\n    for step in range(steps):\n        guess = model(X)\n        loss = loss_fn(guess, y)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n\nmodel = nn.Sequential(nn.Linear(2, 12), nn.ReLU(), nn.Linear(12, 1))\ntrain(model, X, y, 2000)\n\nnew = torch.rand(500, 2) * 2 - 1\ninside = model(new)[:, 0] > 0\nplt.scatter(new[:, 0], new[:, 1], c=inside.long())\nplt.title(\"Red: the network says inside\")\nplt.show()",
+      "hints": [
+       "Before the loop: `loss_fn = nn.BCEWithLogitsLoss()` and `optimizer = torch.optim.SGD(model.parameters(), lr=1)`.",
+       "In the loop, the five lines from the lesson. The model changes by itself, so there's nothing to return."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "A race",
+      "id": "trainloop-2",
+      "text": "Run it, and see who gets down first.\n\nBut is it a fair race? They have different rates! So give **both** the same one: first 0.01, then 0.1, then 1 and then 10. For which rates does each of them learn well? Which one is fussier?",
+      "code": "import torch\nfrom torch import nn\nimport matplotlib.pyplot as plt\n\ntorch.manual_seed(1)\nX = torch.rand(300, 2) * 2 - 1\ny = ((X ** 2).sum(dim=1) < 0.5).float().reshape(-1, 1)\n\ndef race(name, make_optimizer):\n    torch.manual_seed(2)                  # both start with the same weights\n    model = nn.Sequential(nn.Linear(2, 12), nn.ReLU(), nn.Linear(12, 1))\n    optimizer = make_optimizer(model.parameters())\n    loss_fn = nn.BCEWithLogitsLoss()\n    losses = []\n    for step in range(400):\n        loss = loss_fn(model(X), y)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n        losses.append(loss.item())\n    plt.plot(losses, label=name)\n\ndef sgd(knobs):\n    return torch.optim.SGD(knobs, lr=0.1)\n\ndef adam(knobs):\n    return torch.optim.Adam(knobs, lr=0.01)\n\nrace(\"SGD\", sgd)\nrace(\"Adam\", adam)\nplt.xlabel(\"step\")\nplt.ylabel(\"loss\")\nplt.legend()\nplt.show()\n"
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: two spirals",
+      "id": "trainloop-3",
+      "text": "Two spirals are wound round each other, and your network has to tell them apart. This is a famous test, because the border between them goes round and round.\n\nThis time nobody tells you what to build. **You** choose the layers, the optimizer, the rate and the number of steps. Get at least 97% of `X` right. Everything must finish within 10 seconds.",
+      "code": "import torch\nfrom torch import nn\nimport matplotlib.pyplot as plt\n\ntorch.manual_seed(1)\nt = torch.linspace(1, 9.5, 200)                   # how far round the spiral\none = torch.stack([t * torch.cos(t), t * torch.sin(t)], dim=1) / 10\nX = torch.cat([one, -one]) + torch.randn(400, 2) * 0.02\ny = torch.cat([torch.zeros(200), torch.ones(200)]).reshape(-1, 1)\n\nmodel = nn.Sequential(nn.Linear(2, 4), nn.ReLU(), nn.Linear(4, 1))\n\n# train it here\n\n\nright = ((model(X) > 0) == (y == 1)).float().mean().item()\nprint(\"right:\", right)\n\nspots = torch.rand(1500, 2) * 2.2 - 1.1           # what does it think everywhere?\nplt.scatter(spots[:, 0], spots[:, 1], c=(model(spots)[:, 0] > 0).long(), s=20)\nplt.show()\n",
+      "check": "import torch\nfrom torch import nn\nm = ns.get(\"model\")\nneed(isinstance(m, nn.Module), \"Keep your network in a variable called model.\")\nt = torch.linspace(1, 9.5, 200)\none = torch.stack([t * torch.cos(t), t * torch.sin(t)], dim=1) / 10\nX = torch.cat([one, -one]); y = torch.cat([torch.zeros(200), torch.ones(200)])\nm.eval(); s = m(X)\nneed(s.numel() == 400, f\"The model should give one score for each place. For 400 places I got the shape {tuple(s.shape)}.\")\nacc = ((s.reshape(-1) > 0) == (y == 1)).float().mean().item()\nneed(acc >= .97, f\"It gets {int(acc * 1000) / 10}% of the two spirals right. You need 97%.\" + (\" It's no better than a coin. Have you trained it?\" if acc < .6 else \" More neurons, a second hidden layer, or more steps?\"))",
+      "solution": "import torch\nfrom torch import nn\nimport matplotlib.pyplot as plt\n\ntorch.manual_seed(1)\nt = torch.linspace(1, 9.5, 200)                   # how far round the spiral\none = torch.stack([t * torch.cos(t), t * torch.sin(t)], dim=1) / 10\nX = torch.cat([one, -one]) + torch.randn(400, 2) * 0.02\ny = torch.cat([torch.zeros(200), torch.ones(200)]).reshape(-1, 1)\n\nmodel = nn.Sequential(nn.Linear(2, 32), nn.ReLU(), nn.Linear(32, 32), nn.ReLU(), nn.Linear(32, 1))\n\nloss_fn = nn.BCEWithLogitsLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\nfor step in range(1000):\n    loss = loss_fn(model(X), y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n    if step % 100 == 0:\n        print(step, loss.item())\n\nright = ((model(X) > 0) == (y == 1)).float().mean().item()\nprint(\"right:\", right)\n\nspots = torch.rand(1500, 2) * 2.2 - 1.1           # what does it think everywhere?\nplt.scatter(spots[:, 0], spots[:, 1], c=(model(spots)[:, 0] > 0).long(), s=20)\nplt.show()",
+      "hints": [
+       "Four neurons can only make a few straight cuts. Try two hidden layers with 32 each.",
+       "Adam with `lr=0.01` and 1,000 steps is a good start. Print the loss every 100 steps to see if it's still going down."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Five lines",
+      "text": "Last time you emptied the slope and changed the weight by hand, for one weight. A small network already has four grids and rows to change. A big one has hundreds, and if you forget one, it never learns and you get no error.\n\nAn **optimizer** takes the steps for you. You hand it all the knobs once, with a rate. (`lr` means learning rate.) Then `optimizer.step()` changes every one of them, and `optimizer.zero_grad()` empties all the slopes.\n\nBefore, for just two knobs, you wrote these two lines inside `with torch.no_grad():`\n\n`w -= rate * w.grad`\n`b -= rate * b.grad`\n\nand these two after it:\n\n`w.grad = None`\n`b.grad = None`\n\nNow, for any number of knobs, it's `optimizer.step()` and `optimizer.zero_grad()`.\n\nEvery step has the same five lines, and you'll find them in nearly every PyTorch program in the world:\n\n`guess = model(X)`\n`loss = loss_fn(guess, y)`\n`optimizer.zero_grad()`\n`loss.backward()`\n`optimizer.step()`\n\n`torch.optim.SGD` is the plain step down the slope that you know.\n\n**When you'd use it:** to train anything: a yes-or-no network, one that reads handwriting, one that drives. Only the model, the loss and the data change. These lines stay.\n\n**Do these topics first:** Layers.",
+      "walk": "import torch\nw = torch.tensor(0.0, requires_grad=True)\noptimizer = torch.optim.SGD([w], lr=0.1)\nfor step in range(2):\n    loss = (w * 2 - 6) ** 2\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n    print(round(w.item(), 2))",
+      "short": "Guess, loss, `zero_grad()`, `backward()`, `step()`. Learn these five by heart!",
+      "trace": [
+       [
+        2,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ]
+        ],
+        "",
+        "The same hill as before. The best w is 3."
+       ],
+       [
+        3,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ]
+        ],
+        "",
+        "Here are all the knobs, just one, and the rate. For a model you write model.parameters()."
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "0"
+         ]
+        ],
+        "",
+        "Take a step."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "The guess and the loss, in one line here."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Empty the old slopes."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "0.0"
+         ],
+         [
+          "w.grad",
+          "-24.0"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Work out the new ones."
+       ],
+       [
+        8,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "-24.0"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Take the step."
+       ],
+       [
+        9,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "-24.0"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "0"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "2.4\n",
+        "The same 2.4 as before."
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "-24.0"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "36.0"
+         ]
+        ],
+        "",
+        "Take a step."
+       ],
+       [
+        5,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "-24.0"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "The guess and the loss, in one line here."
+       ],
+       [
+        6,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "nothing yet"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "Empty the old slopes."
+       ],
+       [
+        7,
+        [
+         [
+          "w",
+          "2.4"
+         ],
+         [
+          "w.grad",
+          "-4.8"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "Work out the new ones."
+       ],
+       [
+        8,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "w.grad",
+          "-4.8"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "Take the step."
+       ],
+       [
+        9,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "w.grad",
+          "-4.8"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "2.88\n",
+        "And 2.88."
+       ],
+       [
+        4,
+        [
+         [
+          "w",
+          "2.88"
+         ],
+         [
+          "w.grad",
+          "-4.8"
+         ],
+         [
+          "optimizer",
+          "SGD"
+         ],
+         [
+          "step",
+          "1"
+         ],
+         [
+          "loss",
+          "1.44"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ],
+      "ask": [
+       "what is an optimizer",
+       "what does optimizer.step() do",
+       "what does zero_grad do",
+       "how do I train a model in pytorch",
+       "training loop"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "A cleverer walker",
+      "text": "With SGD you often spend more time looking for a good rate than on your network. Too small, and it crawls. Too big, and it jumps about.\n\nSGD takes the same kind of step for every knob. **Adam** is cleverer. It remembers which way each knob has been going, and gives each one its own step size. So it's often much faster, and less fussy about the rate. Most people start with it: `torch.optim.Adam(model.parameters(), lr=0.01)`.\n\nHow do you see which one is better? Watch the **loss**. Collect `loss.item()` in a list, and draw it. A line that goes down means it's learning. A line that jumps up and down means your steps are too big. A flat one means it's stuck.\n\n**When you'd use it:** Adam when you start something new and don't know a good rate yet.\n\n**When not to bother:** if plain SGD already learns well, there's no need to change it. Some big picture networks are still trained with it.",
+      "short": "Try `torch.optim.Adam` with `lr=0.01` first. Draw the loss to see what's going on.",
+      "ask": [
+       "what is adam",
+       "adam or sgd",
+       "which optimizer is best"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "batches",
+    "title": "Small bites",
+    "glyph": "DataLoader",
+    "blurb": "Train on a few examples at a time, and test honestly",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Handwriting in ten seconds flat",
+      "id": "batches-1",
+      "text": "Write `train(model, X, y, epochs)`: two loops, with the five lines inside. Use batches of 64, shuffled, with `nn.CrossEntropyLoss()` and Adam with `lr=0.01`.\n\nYou need 94% right on the test pictures. Compare it with the page of numpy you wrote in \"Read handwriting\"!",
+      "code": "import digits\nimport torch\nfrom torch import nn\nfrom torch.utils.data import TensorDataset, DataLoader\n\ntorch.manual_seed(1)\nimages, labels = digits.load()\nX = torch.from_numpy(images).float().reshape(-1, 64) / 16\ny = torch.from_numpy(labels).long()\norder = torch.randperm(1797)                      # shuffle, so that both sets hold all the writers\ntrain_x, train_y = X[order[:1500]], y[order[:1500]]\ntest_x, test_y = X[order[1500:]], y[order[1500:]]\n\ndef train(model, X, y, epochs):\n    pass\n\nmodel = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))\ntrain(model, train_x, train_y, 10)\nguess = model(test_x).argmax(dim=1)\nprint(\"right on the test set:\", (guess == test_y).float().mean().item())\n",
+      "check": "import torch\nfrom torch import nn\nf = fn(\"train\")\nA, B, T, L = (ns[k] for k in (\"train_x\", \"train_y\", \"test_x\", \"test_y\"))\nseen = []\nclass Spy(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.net = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))\n    def forward(self, x):\n        probe = torch.zeros(1, requires_grad=True); seen.append((len(x), probe)); return self.net(x) + probe\ndef trained(n):\n    m = Spy()\n    def go(): f(m, A, B, n)\n    go.__name__ = \"train\"\n    call(go); return m\ntrained(2)\nneed(seen, \"train doesn't use the model yet.\")\nseen = [n for n, probe in seen if probe.grad is not None]  # only what it learned from, not what it looked at\nneed(seen, \"The model never learns from its guesses. Do you call loss.backward()?\")\nneed(max(seen) <= 64, f\"I saw the model get {max(seen)} pictures at once. Go through the batches of the loader, and give the model one batch at a time.\")\nneed(sum(seen) >= 2 * len(A) - 128, f\"In 2 epochs the model should see all {len(A)} pictures twice. It saw {sum(seen)} in all. Are there two loops?\")\nneed(sum(seen) <= 2 * len(A) + 256, f\"In 2 epochs the model should see {2 * len(A)} pictures. It saw {sum(seen)}. Does each batch go through the model once?\")\nacc = 0\nfor seed in (1, 2, 3):\n    torch.manual_seed(seed)\n    acc = max(acc, (trained(10)(T).argmax(dim=1) == L).float().mean().item())\n    if acc >= .94: break\nneed(acc >= .94, f\"After 10 epochs it gets {int(acc * 1000) / 10}% of the test pictures right. You need 94%.\")",
+      "solution": "import digits\nimport torch\nfrom torch import nn\nfrom torch.utils.data import TensorDataset, DataLoader\n\ntorch.manual_seed(1)\nimages, labels = digits.load()\nX = torch.from_numpy(images).float().reshape(-1, 64) / 16\ny = torch.from_numpy(labels).long()\norder = torch.randperm(1797)                      # shuffle, so that both sets hold all the writers\ntrain_x, train_y = X[order[:1500]], y[order[:1500]]\ntest_x, test_y = X[order[1500:]], y[order[1500:]]\n\ndef train(model, X, y, epochs):\n    loss_fn = nn.CrossEntropyLoss()\n    optimizer = torch.optim.Adam(model.parameters(), lr=0.01)\n    loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)\n    for epoch in range(epochs):\n        for some_x, some_y in loader:\n            loss = loss_fn(model(some_x), some_y)\n            optimizer.zero_grad()\n            loss.backward()\n            optimizer.step()\n\nmodel = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))\ntrain(model, train_x, train_y, 10)\nguess = model(test_x).argmax(dim=1)\nprint(\"right on the test set:\", (guess == test_y).float().mean().item())",
+      "hints": [
+       "Before the loops: the loss, the optimizer, and `loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)`.",
+       "`for epoch in range(epochs):` and inside it `for some_x, some_y in loader:`. The five lines use `some_x` and `some_y`, not X and y."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: only 100 examples",
+      "id": "batches-2",
+      "text": "Here the network gets only 100 pictures to learn from. Run it first and look at the chart: the blue line is the training set, the red one is the test set. The gap between them is overfitting.\n\nWrite `accuracy(model, X, y)` for models with ten scores. It must test **without** dropout and without taking notes, and leave the model in **training mode** afterwards. Return a plain number.\n\nThen put a `nn.Dropout(0.5)` after the ReLU. Look closely: here it changes very little. Dropout helps most in much bigger networks.\n\nWhen that works, try the best cure: more examples. Give it 500 pictures in place of 100, by changing both 100s in each of the two lines with `order`. Which one helped more?",
+      "code": "import digits\nimport torch\nfrom torch import nn\nimport matplotlib.pyplot as plt\n\ntorch.manual_seed(1)\nimages, labels = digits.load()\nX = torch.from_numpy(images).float().reshape(-1, 64) / 16\ny = torch.from_numpy(labels).long()\norder = torch.randperm(1797)\nfew_x, few_y = X[order[:100]], y[order[:100]]     # only 100!\ntest_x, test_y = X[order[100:]], y[order[100:]]\n\ndef accuracy(model, X, y):\n    return (model(X).argmax(dim=1) == y).float().mean().item()\n\nmodel = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Linear(128, 10))\nloss_fn = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.003)\non_train, on_test = [], []\nfor step in range(200):\n    loss = loss_fn(model(few_x), few_y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n    if step % 5 == 0:\n        on_train.append(accuracy(model, few_x, few_y))\n        on_test.append(accuracy(model, test_x, test_y))\n\nplt.plot(on_train, label=\"100 it knows\")\nplt.plot(on_test, label=\"new ones\")\nplt.legend()\nplt.show()\nprint(\"on new pictures:\", on_test[-1])\n",
+      "check": "import torch\nfrom torch import nn\nf = fn(\"accuracy\")\ntorch.manual_seed(3)\nX = torch.rand(400, 6); y = X.argmax(dim=1)\nclass Spy(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.drop = nn.Dropout(0.5); self.notes = []\n    def forward(self, x):\n        self.notes.append((self.drop.training, torch.is_grad_enabled())); return self.drop(x)\nm = Spy(); m.train()\ndef go(): return f(m, X, y)\ngo.__name__ = \"accuracy\"\ngot = call(go)\nneed(got is not None, \"accuracy gave nothing back. Did you forget return?\")\nneed(not isinstance(got, torch.Tensor), \"Return a plain number. Use .item().\")\nneed(m.notes, \"accuracy doesn't use the model.\")\nneed(not any(t for t, g in m.notes), \"Dropout was still on while you tested. Call model.eval() first.\")\nneed(abs(got - 1) < 1e-6, f\"This model gets everything right without dropout, so accuracy should be 1.0. I got {got}.\")\nneed(m.training and m.drop.training, \"Afterwards the model should be in training mode again. Call model.train() before you return.\")\nneed(not any(g for t, g in m.notes), \"It works. Now use the model inside `with torch.no_grad():`, so that PyTorch takes no notes.\")\ndef half(): return f(m, X, torch.where(torch.arange(400) < 100, y, (y + 1) % 6))\nhalf.__name__ = \"accuracy\"\nneed(abs(call(half) - .25) < 1e-6, \"When a quarter is right, accuracy should be 0.25.\")\nneed(any(isinstance(p, nn.Dropout) for p in ns[\"model\"].modules()), \"accuracy() works! Now add nn.Dropout(0.5) to your own model, after the ReLU.\")",
+      "solution": "import digits\nimport torch\nfrom torch import nn\nimport matplotlib.pyplot as plt\n\ntorch.manual_seed(1)\nimages, labels = digits.load()\nX = torch.from_numpy(images).float().reshape(-1, 64) / 16\ny = torch.from_numpy(labels).long()\norder = torch.randperm(1797)\nfew_x, few_y = X[order[:100]], y[order[:100]]     # only 100!\ntest_x, test_y = X[order[100:]], y[order[100:]]\n\ndef accuracy(model, X, y):\n    model.eval()\n    with torch.no_grad():\n        right = (model(X).argmax(dim=1) == y).float().mean().item()\n    model.train()\n    return right\n\nmodel = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Dropout(0.5), nn.Linear(128, 10))\nloss_fn = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.003)\non_train, on_test = [], []\nfor step in range(200):\n    loss = loss_fn(model(few_x), few_y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n    if step % 5 == 0:\n        on_train.append(accuracy(model, few_x, few_y))\n        on_test.append(accuracy(model, test_x, test_y))\n\nplt.plot(on_train, label=\"100 it knows\")\nplt.plot(on_test, label=\"new ones\")\nplt.legend()\nplt.show()\nprint(\"on new pictures:\", on_test[-1])",
+      "hints": [
+       "Keep the answer in a variable, so that you can call `model.train()` before the return.",
+       "`nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Dropout(0.5), nn.Linear(128, 10))`"
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     "L2",
+     1,
+     "L3",
+     2
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "One of ten, the easy way",
+      "text": "For ten answers you needed softmax and one-hot. PyTorch has one loss that does both: `nn.CrossEntropyLoss()`. It wants\n\n- the plain **scores**: one row for each example, one column for each answer\n- the **labels** as whole numbers, in a row: `tensor([3, 0, 9])`\n\nSo no softmax at the end of the model, and no one-hot. The guess is the column with the highest score: `scores.argmax(dim=1)`.\n\n**When you'd use it:** when there are **several** answers and only one is right: which number, which animal, or which of four moves a robot should make.\n\n**When not to bother:** for just two answers, yes or no, the loss you already know is enough.\n\n**Do these topics first:** The training loop.",
+      "walk": "import torch\nfrom torch import nn\nscores = torch.tensor([[2.0, 0.0, -1.0], [0.0, 1.0, 3.0]])\nprint(scores.argmax(dim=1))\nloss_fn = nn.CrossEntropyLoss()\ngood = loss_fn(scores, torch.tensor([0, 2]))\nbad = loss_fn(scores, torch.tensor([1, 0]))\nprint(round(good.item(), 2), round(bad.item(), 2))",
+      "short": "`nn.CrossEntropyLoss()(scores, labels)`: raw scores and whole numbers. Guess with `argmax(dim=1)`.",
+      "trace": [
+       [
+        3,
+        [
+         [
+          "scores",
+          "[[ 2., 0., -1.], [ 0., 1., 3.]]"
+         ]
+        ],
+        "",
+        "Two examples, three possible answers."
+       ],
+       [
+        4,
+        [
+         [
+          "scores",
+          "[[ 2., 0., -1.], [ 0., 1., 3.]]"
+         ]
+        ],
+        "tensor([0, 2])\n",
+        "The first says answer 0, the second says answer 2."
+       ],
+       [
+        6,
+        [
+         [
+          "scores",
+          "[[ 2., 0., -1.], [ 0., 1., 3.]]"
+         ],
+         [
+          "loss_fn",
+          "CrossEntropyLoss"
+         ],
+         [
+          "good",
+          "0.17"
+         ]
+        ],
+        "",
+        "If those were the right labels, the loss is small."
+       ],
+       [
+        7,
+        [
+         [
+          "scores",
+          "[[ 2., 0., -1.], [ 0., 1., 3.]]"
+         ],
+         [
+          "loss_fn",
+          "CrossEntropyLoss"
+         ],
+         [
+          "good",
+          "0.17"
+         ],
+         [
+          "bad",
+          "2.67"
+         ]
+        ],
+        "",
+        "If these were the right ones, it's big."
+       ],
+       [
+        8,
+        [
+         [
+          "scores",
+          "[[ 2., 0., -1.], [ 0., 1., 3.]]"
+         ],
+         [
+          "loss_fn",
+          "CrossEntropyLoss"
+         ],
+         [
+          "good",
+          "0.17"
+         ],
+         [
+          "bad",
+          "2.67"
+         ]
+        ],
+        "0.17 2.67\n",
+        "The further off, the bigger."
+       ]
+      ],
+      "ask": [
+       "what is CrossEntropyLoss",
+       "what is argmax"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Take small bites",
+      "text": "Until now every step looked at **all** the examples. With a million pictures, that's a lot of work for one single step. So take a small handful, make a step, take the next handful. Such a handful is a **batch**. The steps are a bit wobbly, but you get many more of them, so it learns faster.\n\n`TensorDataset(X, y)` keeps examples and labels together. `DataLoader` deals out the batches, and with `shuffle=True` it mixes the examples each time, like a deck of cards.\n\nGoing through all the examples once is called an **epoch**. So now you have two loops: for each epoch, for each batch.\n\n**When you'd use it:** with thousands of examples or more. Really big sets don't even fit into memory, so there's no other way.\n\n**When not to bother:** with a few hundred examples, like the circle or the spirals, give it all of them at once. It's simpler and just as good.",
+      "walk": "import torch\nfrom torch.utils.data import TensorDataset, DataLoader\nX = torch.tensor([[1.0], [2.0], [3.0], [4.0], [5.0]])\ny = torch.tensor([0, 0, 1, 1, 1])\nloader = DataLoader(TensorDataset(X, y), batch_size=2)\nprint(len(loader))\nfor some_x, some_y in loader:\n    print(some_x.shape, some_y)",
+      "short": "`for some_x, some_y in DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True):` and the five lines inside.",
+      "trace": [
+       [
+        2,
+        [],
+        "",
+        "These two live in a drawer of their own."
+       ],
+       [
+        3,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ]
+        ],
+        "",
+        "Five examples."
+       ],
+       [
+        4,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ]
+        ],
+        "",
+        "Their labels."
+       ],
+       [
+        5,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ]
+        ],
+        "",
+        "Two at a time. Not shuffled here, so that you can follow."
+       ],
+       [
+        6,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ]
+        ],
+        "3\n",
+        "Three batches: 2, 2 and the 1 that's left."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ],
+         [
+          "some_x",
+          "[[1.], [2.]]"
+         ],
+         [
+          "some_y",
+          "[0, 0]"
+         ]
+        ],
+        "",
+        "The next batch. Examples and labels come together."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ],
+         [
+          "some_x",
+          "[[1.], [2.]]"
+         ],
+         [
+          "some_y",
+          "[0, 0]"
+         ]
+        ],
+        "torch.Size([2, 1]) tensor([0, 0])\n",
+        "The first two."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ],
+         [
+          "some_x",
+          "[[3.], [4.]]"
+         ],
+         [
+          "some_y",
+          "[1, 1]"
+         ]
+        ],
+        "",
+        "The next batch. Examples and labels come together."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ],
+         [
+          "some_x",
+          "[[3.], [4.]]"
+         ],
+         [
+          "some_y",
+          "[1, 1]"
+         ]
+        ],
+        "torch.Size([2, 1]) tensor([1, 1])\n",
+        "The next two."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ],
+         [
+          "some_x",
+          "[[5.]]"
+         ],
+         [
+          "some_y",
+          "[1]"
+         ]
+        ],
+        "",
+        "The next batch. Examples and labels come together."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ],
+         [
+          "some_x",
+          "[[5.]]"
+         ],
+         [
+          "some_y",
+          "[1]"
+         ]
+        ],
+        "torch.Size([1, 1]) tensor([1])\n",
+        "And the last one."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "[[1.], [2.], [3.], [4.], [5.]]"
+         ],
+         [
+          "y",
+          "[0, 0, 1, 1, 1]"
+         ],
+         [
+          "loader",
+          "3 batches"
+         ],
+         [
+          "some_x",
+          "[[5.]]"
+         ],
+         [
+          "some_y",
+          "[1]"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ],
+      "ask": [
+       "what is an epoch",
+       "what is a batch",
+       "what is a dataloader",
+       "what does shuffle=True do"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Don't let it learn by heart",
+      "text": "Remember **overfitting**? A big network with few examples learns them by heart, and is lost when it sees something new. The best cure is more examples. If you have no more, try **dropout**.\n\n`nn.Dropout(0.5)` switches off half of the numbers that go through it, different ones each time. (The ones that stay are made twice as big, so that the sum stays about the same.) So no neuron can count on its neighbour, and each has to learn something useful itself. It's like a football team that trains with random players missing.\n\nIn a real match you want the whole team! So a model has two modes:\n\n- `model.train()`: for training, dropout is on. A new model starts like this.\n- `model.eval()`: for testing, dropout is off. (\"Eval\" is short for evaluate.)\n\nAnd when you're only testing, use `with torch.no_grad():` as well. PyTorch then takes no notes, which saves time and memory.\n\n**When you'd use it:** when your network is much better on the training set than on the test set. Think of an app that reads your handwriting perfectly and none of your friends'.\n\n**When not to bother:** if both are equally bad, dropout makes it worse. Then the network needs to be bigger or to train longer.",
+      "walk": "import torch\nfrom torch import nn\ndrop = nn.Dropout(0.5)\nx = torch.ones(1000)\nprint((drop(x) == 0).float().mean() > 0.4)\ndrop.eval()\nprint((drop(x) == 0).sum())",
+      "short": "`model.train()` before training, `model.eval()` and `torch.no_grad()` before testing.",
+      "trace": [
+       [
+        3,
+        [
+         [
+          "drop",
+          "Dropout"
+         ]
+        ],
+        "",
+        "Switch off about half."
+       ],
+       [
+        4,
+        [
+         [
+          "drop",
+          "Dropout"
+         ],
+         [
+          "x",
+          "shape (1000,)"
+         ]
+        ],
+        "",
+        "A thousand ones."
+       ],
+       [
+        5,
+        [
+         [
+          "drop",
+          "Dropout"
+         ],
+         [
+          "x",
+          "shape (1000,)"
+         ]
+        ],
+        "tensor(True)\n",
+        "Around half of them come out as 0."
+       ],
+       [
+        6,
+        [
+         [
+          "drop",
+          "Dropout"
+         ],
+         [
+          "x",
+          "shape (1000,)"
+         ]
+        ],
+        "",
+        "Now for real: everybody plays."
+       ],
+       [
+        7,
+        [
+         [
+          "drop",
+          "Dropout"
+         ],
+         [
+          "x",
+          "shape (1000,)"
+         ]
+        ],
+        "tensor(0)\n",
+        "Not a single one is switched off."
+       ]
+      ],
+      "ask": [
+       "what is dropout",
+       "what does model.eval() do",
+       "stop overfitting"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mymodel",
+    "title": "A model class",
+    "glyph": "class Net(nn.Module)",
+    "blurb": "When a plain row of layers isn't enough",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Your first model class",
+      "id": "mymodel-1",
+      "text": "Write the class `Net`, so that `Net(64, 32, 10)` is a network with 64 inputs, one hidden layer of 32 with a relu, and 10 outputs.\n\n`torch.relu(x)` does the squash.",
+      "code": "import torch\nfrom torch import nn\n\nclass Net(nn.Module):\n    def __init__(self, inputs, hidden, outputs):\n        super().__init__()\n\n    def forward(self, x):\n        return x\n\nmodel = Net(64, 32, 10)\nprint(model)\nprint(model(torch.ones(5, 64)).shape)\n",
+      "check": "import torch\nfrom torch import nn\nN = fn(\"Net\")\nneed(isinstance(N, type) and issubclass(N, nn.Module), \"Net should be a class built on nn.Module.\")\nfor i, h, o in [(64, 32, 10), (3, 7, 2)]:\n    m = call(N, i, h, o)\n    sizes = [(p.in_features, p.out_features) for p in m.modules() if isinstance(p, nn.Linear)]\n    need(sizes, \"I can't find any layers. Store them in self inside __init__, like self.first = nn.Linear(...).\")\n    need(sorted(sizes) == sorted([(i, h), (h, o)]), f\"Net({i}, {h}, {o}) should have a layer from {i} to {h} and one from {h} to {o}. I see {sizes}.\")\n    x = torch.randn(20, i); y = call(m, x)\n    need(isinstance(y, torch.Tensor), \"forward gave nothing back. Did you forget return?\")\n    need(tuple(y.shape) == (20, o), f\"For 20 examples I should get the shape (20, {o}), and it's {tuple(y.shape)}.\")\n    a, b = sorted([p for p in m.modules() if isinstance(p, nn.Linear)], key=lambda p: (p.in_features, p.out_features) != (i, h))\n    need(torch.allclose(y, b(torch.relu(a(x))), atol=1e-4), \"The layers are right, but forward doesn't do layer, relu, layer.\")",
+      "solution": "import torch\nfrom torch import nn\n\nclass Net(nn.Module):\n    def __init__(self, inputs, hidden, outputs):\n        super().__init__()\n        self.first = nn.Linear(inputs, hidden)\n        self.last = nn.Linear(hidden, outputs)\n\n    def forward(self, x):\n        x = torch.relu(self.first(x))\n        return self.last(x)\n\nmodel = Net(64, 32, 10)\nprint(model)\nprint(model(torch.ones(5, 64)).shape)",
+      "hints": [
+       "In `__init__`: `self.first = nn.Linear(inputs, hidden)` and `self.last = nn.Linear(hidden, outputs)`.",
+       "In `forward`: first layer, `torch.relu`, last layer. Then return it."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: two answers at once",
+      "id": "mymodel-2",
+      "text": "Your phone looks at a photo once and finds the face **and** the smile. One body, two **heads**. A plain row of layers can't do that, but your own class can.\n\nWrite `TwoHeads`. The body is one layer from 64 to 32 with a relu. From there, one layer gives 10 scores for **which number** it is, and another gives 1 score for **is it a big one** (5 or more). `forward` returns both, in that order.\n\nThen train it with **both** losses added up: `loss = loss1 + loss2`. You need 93% for each.",
+      "code": "import digits\nimport torch\nfrom torch import nn\n\ntorch.manual_seed(1)\nimages, labels = digits.load()\nX = torch.from_numpy(images).float().reshape(-1, 64) / 16\nwhich = torch.from_numpy(labels).long()\nbig = (which >= 5).float().reshape(-1, 1)\norder = torch.randperm(1797)\ntrain, test = order[:1500], order[1500:]          # use them like X[train] and big[test]\n\nclass TwoHeads(nn.Module):\n    def __init__(self):\n        super().__init__()\n\n    def forward(self, x):\n        return None, None\n\nmodel = TwoHeads()\n\n# train it here: 200 steps with X[train], all at once, are enough\n",
+      "check": "import torch\nfrom torch import nn\nN = fn(\"TwoHeads\"); m = ns.get(\"model\")\nneed(isinstance(m, nn.Module), \"Keep your network in a variable called model.\")\nneed(sum(isinstance(p, nn.Linear) for p in m.modules()) == 3, \"TwoHeads needs three layers: the body and two heads. Store them in self.\")\nX, t = ns[\"X\"], ns[\"test\"]\nm.eval()\ngot = call(m, X[t])\nneed(isinstance(got, (tuple, list)) and len(got) == 2 and all(isinstance(g, torch.Tensor) for g in got), \"forward should return two things: the 10 scores and the 1 score.\")\na, b = got\nneed(tuple(a.shape) == (297, 10), f\"The first answer should have the shape (297, 10) for the test pictures, and it's {tuple(a.shape)}.\")\nneed(tuple(b.shape) in ((297, 1), (297,)), f\"The second answer should have one score for each picture, and its shape is {tuple(b.shape)}.\")\nbody = [p for p in m.modules() if isinstance(p, nn.Linear) and p.in_features == 64]\nneed(len(body) == 1, \"Both heads should listen to the same body. Only one layer should look at the 64 squares.\")\nL = ns[\"which\"][t]\np, q = (a.argmax(dim=1) == L).float().mean().item(), ((b.reshape(-1) > 0) == (L >= 5)).float().mean().item()\nneed(p >= .93, f\"Which number: {int(p * 1000) / 10}% right on the test pictures. You need 93%.\")\nneed(q >= .93, f\"Which number is good at {int(p * 1000) / 10}%. Is it a big one: {int(q * 1000) / 10}% right, and you need 93%. Is loss2 part of the loss?\")",
+      "solution": "import digits\nimport torch\nfrom torch import nn\n\ntorch.manual_seed(1)\nimages, labels = digits.load()\nX = torch.from_numpy(images).float().reshape(-1, 64) / 16\nwhich = torch.from_numpy(labels).long()\nbig = (which >= 5).float().reshape(-1, 1)\norder = torch.randperm(1797)\ntrain, test = order[:1500], order[1500:]          # use them like X[train] and big[test]\n\nclass TwoHeads(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.body = nn.Linear(64, 32)\n        self.number = nn.Linear(32, 10)\n        self.big = nn.Linear(32, 1)\n\n    def forward(self, x):\n        body = torch.relu(self.body(x))\n        return self.number(body), self.big(body)\n\nmodel = TwoHeads()\nnumber_loss = nn.CrossEntropyLoss()\nbig_loss = nn.BCEWithLogitsLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\nfor step in range(200):\n    scores, is_big = model(X[train])\n    loss = number_loss(scores, which[train]) + big_loss(is_big, big[train])\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\nscores, is_big = model(X[test])\nprint(\"which number:\", (scores.argmax(dim=1) == which[test]).float().mean().item())\nprint(\"big or not:\", ((is_big > 0) == (big[test] == 1)).float().mean().item())",
+      "hints": [
+       "In `forward`: `body = torch.relu(self.body(x))`, then `return self.number(body), self.big(body)`.",
+       "`nn.CrossEntropyLoss()` for the first head, `nn.BCEWithLogitsLoss()` for the second. `backward()` on the sum passes the blame back through both."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     2
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Build on somebody else's class",
+      "text": "`nn.Sequential` is a straight line: each part feeds the next. For anything else you write your own class.\n\nYou don't start from zero. `class Net(nn.Module):` says: my class is **a kind of** `nn.Module`, so it can do everything an `nn.Module` can, and I only add what's new. This is called **inheritance**. Your class gets `parameters()`, `train()`, `eval()` and more for free.\n\nYou write two functions:\n\n- `__init__` makes the parts. Its first line must be `super().__init__()`, which lets nn.Module get itself ready first. (\"Super\" is the class you build on.) Every layer that you store in `self` is found by `parameters()`.\n- `forward` says what happens to the data. You don't call it yourself. `model(x)` does that.\n\n**When you'd use it:** when the data has to split up, come together or skip a part. For example, one network that says what a road sign is **and** where it is.\n\n**When not to bother:** if your model is a plain row of parts, stay with `nn.Sequential`. It's shorter.\n\n**Do these topics first:** Classes, and Small bites.",
+      "walk": "import torch\nfrom torch import nn\n\nclass Net(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.first = nn.Linear(2, 4)\n        self.last = nn.Linear(4, 1)\n\n    def forward(self, x):\n        hidden = torch.relu(self.first(x))\n        return self.last(hidden)\n\nmodel = Net()\nprint(model(torch.ones(3, 2)).shape)\nprint(len(list(model.parameters())))",
+      "short": "`class Net(nn.Module)`: make the layers in `__init__` after `super().__init__()`, use them in `forward`.",
+      "trace": [
+       [
+        4,
+        [],
+        "",
+        "A new kind of model, built on nn.Module."
+       ],
+       [
+        14,
+        [],
+        "",
+        "Make one. This runs __init__."
+       ],
+       [
+        6,
+        [
+         [
+          "in",
+          "__init__"
+         ],
+         [
+          "self",
+          "Net"
+         ]
+        ],
+        "",
+        "First, nn.Module gets itself ready."
+       ],
+       [
+        7,
+        [
+         [
+          "in",
+          "__init__"
+         ],
+         [
+          "self",
+          "the model"
+         ]
+        ],
+        "",
+        "Store the first layer."
+       ],
+       [
+        8,
+        [
+         [
+          "in",
+          "__init__"
+         ],
+         [
+          "self",
+          "the model"
+         ]
+        ],
+        "",
+        "And the second."
+       ],
+       [
+        14,
+        [
+         [
+          "model",
+          "the model"
+         ]
+        ],
+        "",
+        "Now model is ready."
+       ],
+       [
+        15,
+        [
+         [
+          "in",
+          "forward"
+         ],
+         [
+          "self",
+          "the model"
+         ],
+         [
+          "x",
+          "[[1. 1.] [1. 1.] [1. 1.]]"
+         ]
+        ],
+        "",
+        "Use it. This runs forward, with three examples."
+       ],
+       [
+        11,
+        [
+         [
+          "in",
+          "forward"
+         ],
+         [
+          "self",
+          "the model"
+         ],
+         [
+          "x",
+          "[[1. 1.] [1. 1.] [1. 1.]]"
+         ],
+         [
+          "hidden",
+          "shape (3, 4)"
+         ]
+        ],
+        "",
+        "x goes through the first layer and the squash."
+       ],
+       [
+        12,
+        [
+         [
+          "in",
+          "forward"
+         ],
+         [
+          "self",
+          "the model"
+         ],
+         [
+          "gives back",
+          "shape (3, 1)"
+         ]
+        ],
+        "",
+        "Then through the last layer, and out."
+       ],
+       [
+        15,
+        [
+         [
+          "model",
+          "the model"
+         ]
+        ],
+        "torch.Size([3, 1])\n",
+        "One score for each example."
+       ],
+       [
+        16,
+        [
+         [
+          "model",
+          "the model"
+         ]
+        ],
+        "4\n",
+        "Two grids of weights and two rows of b's. nn.Module found them by itself."
+       ]
+      ],
+      "ask": [
+       "what is nn.Module",
+       "how do I make my own model",
+       "what is forward"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Keep what it learned",
+      "text": "Close your program, and everything the network learned is gone. Would you want to wait for the training each time you open an app?\n\nSo save the result. `model.state_dict()` is a dictionary with all the weights and b's, each under its name. `torch.save` writes it to a file, and `torch.load` reads it back.\n\nThe file only holds the **numbers**, not your class. So to use it again, first build the same model, and then pour the numbers in with `load_state_dict`.\n\nThis is how AI models are shared: somebody trains for weeks, and everybody else downloads the file.\n\n**When you'd use it:** as soon as training takes longer than you like to wait. It also lets you train on a fast computer and use the result on a small robot.",
+      "walk": "import torch\nfrom torch import nn\nmodel = nn.Linear(2, 1)\nprint(list(model.state_dict()))\ntorch.save(model.state_dict(), \"tiny.pt\")\ncopy = nn.Linear(2, 1)\ncopy.load_state_dict(torch.load(\"tiny.pt\"))\nx = torch.ones(1, 2)\nprint(torch.equal(model(x), copy(x)))",
+      "short": "`torch.save(model.state_dict(), \"x.pt\")`, and later `model.load_state_dict(torch.load(\"x.pt\"))`.",
+      "trace": [
+       [
+        3,
+        [
+         [
+          "model",
+          "Linear"
+         ]
+        ],
+        "",
+        "A tiny model with random weights."
+       ],
+       [
+        4,
+        [
+         [
+          "model",
+          "Linear"
+         ]
+        ],
+        "['weight', 'bias']\n",
+        "The names of what's inside."
+       ],
+       [
+        5,
+        [
+         [
+          "model",
+          "Linear"
+         ]
+        ],
+        "",
+        "Write the numbers to a file. People often use .pt at the end."
+       ],
+       [
+        6,
+        [
+         [
+          "model",
+          "Linear"
+         ],
+         [
+          "copy",
+          "Linear"
+         ]
+        ],
+        "",
+        "A new one, with other random weights."
+       ],
+       [
+        7,
+        [
+         [
+          "model",
+          "Linear"
+         ],
+         [
+          "copy",
+          "Linear"
+         ]
+        ],
+        "",
+        "Pour the saved numbers in."
+       ],
+       [
+        9,
+        [
+         [
+          "model",
+          "Linear"
+         ],
+         [
+          "copy",
+          "Linear"
+         ],
+         [
+          "x",
+          "[[1., 1.]]"
+         ]
+        ],
+        "True\n",
+        "Now both give exactly the same answer."
+       ]
+      ],
+      "ask": [
+       "save a model",
+       "load a model",
+       "what is state_dict"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vision",
+    "title": "Eyes for a network",
+    "glyph": "nn.Conv2d",
+    "blurb": "Look for the same thing everywhere in a picture",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Slide it yourself",
+      "id": "vision-1",
+      "text": "Write `slide(picture, window)` with normal lists. The window can be any size. Put it at every place where it **fits completely**, from the top left, and return the new grid.\n\nSo a 4 by 5 picture with a 2 by 2 window gives a 3 by 4 grid.",
+      "code": "def slide(picture, window):\n    return []\n\npicture = [\n    [0, 0, 9, 9, 9],\n    [0, 0, 9, 9, 9],\n    [0, 0, 9, 9, 9],\n    [0, 0, 0, 0, 0],\n]\nupright = [[-1, 1], [-1, 1]]\nlying = [[1, 1], [-1, -1]]\nfor row in slide(picture, upright):\n    print(row)\nprint()\nfor row in slide(picture, lying):\n    print(row)\n",
+      "check": "f = fn(\"slide\")\ndef right(p, w):\n    H, W, h, k = len(p), len(p[0]), len(w), len(w[0])\n    return [[sum(p[y + a][x + b] * w[a][b] for a in range(h) for b in range(k)) for x in range(W - k + 1)] for y in range(H - h + 1)]\nP = [[0,0,9,9,9],[0,0,9,9,9],[0,0,9,9,9],[0,0,0,0,0]]; Q = [[1,2,3],[4,5,6],[7,8,10]]\nfor p, w in [(P, [[-1,1],[-1,1]]), (P, [[1,1],[-1,-1]]), (Q, [[2]]), (Q, [[1,0,0],[0,1,0],[0,0,1]]), (Q, [[1,2,3]]), (P, [[1],[0],[2]])]:\n    got = call(f, p, w); want = right(p, w)\n    need(got is not None, \"slide gave nothing back. Did you forget return?\")\n    got = [list(r) for r in got]\n    need(len(got) == len(want) and all(len(r) == len(want[0]) for r in got), f\"A picture of {len(p)} by {len(p[0])} with a window of {len(w)} by {len(w[0])} should give a grid of {len(want)} by {len(want[0])}. I got {len(got)} by {len(got[0]) if got else 0}.\")\n    need(got == want, f\"With the window {w} on {p} I expected {want}, and got {got}.\")",
+      "solution": "def slide(picture, window):\n    result = []\n    for y in range(len(picture) - len(window) + 1):\n        row = []\n        for x in range(len(picture[0]) - len(window[0]) + 1):\n            total = 0\n            for wy in range(len(window)):\n                for wx in range(len(window[0])):\n                    total += picture[y + wy][x + wx] * window[wy][wx]\n            row.append(total)\n        result.append(row)\n    return result\n\npicture = [\n    [0, 0, 9, 9, 9],\n    [0, 0, 9, 9, 9],\n    [0, 0, 9, 9, 9],\n    [0, 0, 0, 0, 0],\n]\nupright = [[-1, 1], [-1, 1]]\nlying = [[1, 1], [-1, -1]]\nfor row in slide(picture, upright):\n    print(row)\nprint()\nfor row in slide(picture, lying):\n    print(row)",
+      "hints": [
+       "There are `len(picture) - len(window) + 1` places going down. Think the same way for going across.",
+       "Four loops: y and x for the place of the window, then wy and wx inside the window."
+      ]
+     },
+     {
+      "kind": "predict",
+      "title": "What goes into the last layer?",
+      "id": "vision-2",
+      "text": "The pictures are 8 by 8. Which number belongs in place of the `?` in `nn.Linear(?, 10)`, after these parts?",
+      "code": "import torch\nfrom torch import nn\nparts = nn.Sequential(\n    nn.Conv2d(1, 8, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n    nn.Conv2d(8, 20, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n    nn.Flatten(),\n)\nprint(parts(torch.zeros(1, 1, 8, 8)).shape[1])\n",
+      "options": [
+       "20",
+       "80",
+       "320",
+       "1280"
+      ],
+      "why": "Each of the 20 windows looks at all 8 channels together and makes one new picture, so there are 20 channels at the end. Pooling twice makes 8 by 8 into 4 by 4 and then 2 by 2. So 20 × 2 × 2 is 80.",
+      "answer": 1
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: wherever it is",
+      "id": "vision-3",
+      "text": "`moved(X, right, down)` pushes every picture a square to the side or down. The numbers are still easy to read for you. But the network you trained in \"Small bites\" gets fewer than half of them right when they move sideways!\n\nBuild a network with **two** `nn.Conv2d`, each followed by a ReLU and a `MaxPool2d(2)`. Then train it on more kinds of pictures: the ones as they are **and** moved copies. You can put tensors one below the other with `torch.cat([a, b, c])`. Don't forget the labels!\n\nYou need 93% on the test pictures as they are, and 90% when they're moved one square to the right, and one to the left. Training must finish within 10 seconds, so keep it small: 8 windows and then 24, and a few epochs.",
+      "code": "import digits\nimport torch\nfrom torch import nn\nfrom torch.utils.data import TensorDataset, DataLoader\n\ntorch.manual_seed(1)\nimages, labels = digits.load()\nX = torch.from_numpy(images).float().reshape(-1, 1, 8, 8) / 16\ny = torch.from_numpy(labels).long()\norder = torch.randperm(1797)\ntrain_x, train_y = X[order[:1500]], y[order[:1500]]\ntest_x, test_y = X[order[1500:]], y[order[1500:]]\n\ndef moved(X, right, down):                        # right and down can be 1, 0 or -1\n    big = torch.zeros(len(X), 1, 10, 10)\n    big[:, :, 1 + down:9 + down, 1 + right:9 + right] = X\n    return big[:, :, 1:9, 1:9]\n\nmodel = nn.Sequential(\n    nn.Flatten(),\n    nn.Linear(64, 10),\n)\n\n# make more examples and train it here\n\n\ndef accuracy(X, y):\n    with torch.no_grad():\n        return (model(X).argmax(dim=1) == y).float().mean().item()\n\nprint(\"as they are:\", accuracy(test_x, test_y))\nprint(\"moved right:\", accuracy(moved(test_x, 1, 0), test_y))\nprint(\"moved left: \", accuracy(moved(test_x, -1, 0), test_y))\n",
+      "check": "import torch\nfrom torch import nn\nm = ns.get(\"model\")\nneed(isinstance(m, nn.Module), \"Keep your network in a variable called model.\")\nneed(sum(isinstance(p, nn.Conv2d) for p in m.modules()) >= 2, \"Use two nn.Conv2d in your model.\")\nm.eval()\nT, L = ns[\"test_x\"], ns[\"test_y\"]\nneed(tuple(T.shape) == (297, 1, 8, 8), \"Keep the 297 test pictures as they were, and don't train with them.\")\ndef push(X, right):\n    big = torch.zeros(len(X), 1, 8, 10); big[:, :, :, 1 + right:9 + right] = X\n    return big[:, :, :, 1:9]\ndef acc(X):\n    with torch.no_grad(): s = m(X)\n    need(tuple(s.shape) == (len(X), 10), f\"The model should give 10 scores for each picture, and the shape is {tuple(s.shape)}.\")\n    return (s.argmax(dim=1) == L).float().mean().item()\na, r, l = acc(T), acc(push(T, 1)), acc(push(T, -1))\ntold = \"As they are: %s%%, moved right: %s%%, moved left: %s%%. You need 93%%, 90%% and 90%%.\" % tuple(int(v * 1000) / 10 for v in (a, r, l))\nneed(max(a, r, l) > .3, told + \" Have you trained it?\")\nneed(min(r, l) >= .9, told + \" Are there copies moved each way in your training set? If there are, train another epoch.\")\nneed(a >= .93, told + \" Another epoch may help.\")",
+      "solution": "import digits\nimport torch\nfrom torch import nn\nfrom torch.utils.data import TensorDataset, DataLoader\n\ntorch.manual_seed(1)\nimages, labels = digits.load()\nX = torch.from_numpy(images).float().reshape(-1, 1, 8, 8) / 16\ny = torch.from_numpy(labels).long()\norder = torch.randperm(1797)\ntrain_x, train_y = X[order[:1500]], y[order[:1500]]\ntest_x, test_y = X[order[1500:]], y[order[1500:]]\n\ndef moved(X, right, down):                        # right and down can be 1, 0 or -1\n    big = torch.zeros(len(X), 1, 10, 10)\n    big[:, :, 1 + down:9 + down, 1 + right:9 + right] = X\n    return big[:, :, 1:9, 1:9]\n\nmodel = nn.Sequential(\n    nn.Conv2d(1, 8, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n    nn.Conv2d(8, 24, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n    nn.Flatten(),\n    nn.Linear(96, 10),\n)\n\nmore_x = torch.cat([train_x, moved(train_x, 1, 0), moved(train_x, -1, 0)])\nmore_y = torch.cat([train_y, train_y, train_y])\nloader = DataLoader(TensorDataset(more_x, more_y), batch_size=64, shuffle=True)\nloss_fn = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\nfor epoch in range(3):\n    for some_x, some_y in loader:\n        loss = loss_fn(model(some_x), some_y)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n    print(\"epoch\", epoch, loss.item())\n\ndef accuracy(X, y):\n    with torch.no_grad():\n        return (model(X).argmax(dim=1) == y).float().mean().item()\n\nprint(\"as they are:\", accuracy(test_x, test_y))\nprint(\"moved right:\", accuracy(moved(test_x, 1, 0), test_y))\nprint(\"moved left: \", accuracy(moved(test_x, -1, 0), test_y))",
+      "hints": [
+       "`more_x = torch.cat([train_x, moved(train_x, 1, 0), moved(train_x, -1, 0)])`, and the labels three times: `torch.cat([train_y, train_y, train_y])`.",
+       "The model: `nn.Conv2d(1, 8, 3, padding=1)`, ReLU, `MaxPool2d(2)`, `nn.Conv2d(8, 24, 3, padding=1)`, ReLU, `MaxPool2d(2)`, Flatten. How many numbers are left for the `nn.Linear`?",
+       "The training is the same as in \"Small bites\". Three or four epochs are enough, because each one has 4,500 pictures now."
+      ]
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     "L2",
+     "L3",
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "A small window",
+      "text": "Your network looks at 64 separate squares. It doesn't know which ones are neighbours! Move a 7 one square to the right, and for the network it's something completely new.\n\nPeople don't look like that. You look for **parts**, like an edge or a corner, wherever they are. So take a small **window** of weights, say 2 by 2, and slide it over the picture. At each place, multiply each square under the window with its weight, and add it all up. It's the dot product again.\n\nThe result is a new, slightly smaller picture that shows **where** the window found what it's looking for. This is called a **convolution**.\n\n**When you'd use it:** photo apps blur, sharpen and find edges with windows like these. A robot that follows a line on the floor can use one to find where the line is.\n\n**Do these topics first:** A model class.",
+      "walk": "picture = [[0, 0, 9, 9],\n           [0, 0, 9, 9]]\nwindow = [[-1, 1],\n          [-1, 1]]\nfor x in range(3):\n    total = 0\n    for wy in range(2):\n        for wx in range(2):\n            total += picture[wy][x + wx] * window[wy][wx]\n    print(x, total)",
+      "short": "Slide a small window of weights over the picture. The same weights look for the same thing everywhere.",
+      "trace": [
+       [
+        2,
+        [],
+        "",
+        "Dark on the left, bright on the right. The edge is in the middle."
+       ],
+       [
+        4,
+        [
+         [
+          "window",
+          "[[-1, 1], [-1, 1]]"
+         ]
+        ],
+        "",
+        "Minus on the left, plus on the right. It looks for \"dark, then bright\"."
+       ],
+       [
+        5,
+        [
+         [
+          "x",
+          "0"
+         ]
+        ],
+        "",
+        "Put the window at the left end."
+       ],
+       [
+        9,
+        [
+         [
+          "x",
+          "0"
+         ],
+         [
+          "total",
+          "0"
+         ]
+        ],
+        "",
+        "After all four squares: everything is 0 here."
+       ],
+       [
+        10,
+        [
+         [
+          "x",
+          "0"
+         ],
+         [
+          "total",
+          "0"
+         ]
+        ],
+        "0 0\n",
+        "Nothing found."
+       ],
+       [
+        5,
+        [
+         [
+          "x",
+          "1"
+         ],
+         [
+          "total",
+          "0"
+         ]
+        ],
+        "",
+        "One square further. Now it's right on the edge."
+       ],
+       [
+        9,
+        [
+         [
+          "x",
+          "1"
+         ],
+         [
+          "total",
+          "18"
+         ]
+        ],
+        "",
+        "-0 + 9 in the top row, and -0 + 9 in the bottom row."
+       ],
+       [
+        10,
+        [
+         [
+          "x",
+          "1"
+         ],
+         [
+          "total",
+          "18"
+         ]
+        ],
+        "1 18\n",
+        "Found an edge!"
+       ],
+       [
+        5,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "total",
+          "18"
+         ]
+        ],
+        "",
+        "One more."
+       ],
+       [
+        9,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "total",
+          "0"
+         ]
+        ],
+        "",
+        "-9 + 9, twice. Bright everywhere, so no edge."
+       ],
+       [
+        10,
+        [
+         [
+          "x",
+          "2"
+         ],
+         [
+          "total",
+          "0"
+         ]
+        ],
+        "2 0\n",
+        "Nothing here."
+       ]
+      ],
+      "ask": [
+       "what is a convolution",
+       "how does a computer see edges in a picture"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Windows that learn",
+      "text": "Choosing the weights yourself works for an edge. But which weights find an ear, or the loop of a 9? Nobody knows. So let the network find them.\n\n- `nn.Conv2d(1, 8, 3, padding=1)` has 8 windows of 3 by 3, so you get 8 new pictures out. They're called **channels**. The 1 is what comes in: one channel, because it's black and white. (A colour photo has 3: red, green and blue.) `padding=1` puts an empty border round the picture, so that it keeps its size.\n- `nn.MaxPool2d(2)` keeps only the biggest number in each block of 2 by 2. The picture gets half as wide and half as high, and it matters less exactly **where** something was.\n- `nn.Flatten()` makes one long row for each picture, ready for a `nn.Linear`.\n\nPictures need the shape (pictures, channels, rows, columns), so here that's `X.reshape(-1, 1, 8, 8)`.\n\n**When you'd use it:** for things where **neighbours** belong together: photos, X-ray pictures, video and sound.\n\n**When not to bother:** for a row of separate facts, like speed, weight and battery, a window makes no sense. Use `nn.Linear`.",
+      "walk": "import torch\nfrom torch import nn\nX = torch.zeros(5, 1, 8, 8)\nX = nn.Conv2d(1, 8, 3, padding=1)(X)\nprint(X.shape)\nX = nn.MaxPool2d(2)(X)\nprint(X.shape)\nX = nn.Flatten()(X)\nprint(X.shape)",
+      "short": "`Conv2d(in, out, 3, padding=1)`, `ReLU`, `MaxPool2d(2)`, then `Flatten` and `Linear`.",
+      "trace": [
+       [
+        3,
+        [
+         [
+          "X",
+          "shape (5, 1, 8, 8)"
+         ]
+        ],
+        "",
+        "Five empty pictures, one channel, 8 by 8."
+       ],
+       [
+        4,
+        [
+         [
+          "X",
+          "shape (5, 8, 8, 8)"
+         ]
+        ],
+        "",
+        "The first brackets make the part, the second ones use it. 8 windows look at each picture."
+       ],
+       [
+        5,
+        [
+         [
+          "X",
+          "shape (5, 8, 8, 8)"
+         ]
+        ],
+        "torch.Size([5, 8, 8, 8])\n",
+        "8 channels now, and the size is still 8 by 8."
+       ],
+       [
+        6,
+        [
+         [
+          "X",
+          "shape (5, 8, 4, 4)"
+         ]
+        ],
+        "",
+        "Keep the biggest of each 2 by 2."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "shape (5, 8, 4, 4)"
+         ]
+        ],
+        "torch.Size([5, 8, 4, 4])\n",
+        "Half as high and half as wide."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "shape (5, 128)"
+         ]
+        ],
+        "",
+        "One long row for each picture."
+       ],
+       [
+        9,
+        [
+         [
+          "X",
+          "shape (5, 128)"
+         ]
+        ],
+        "torch.Size([5, 128])\n",
+        "8 × 4 × 4 is 128. That's what the next nn.Linear gets."
+       ]
+      ],
+      "ask": [
+       "what is conv2d",
+       "what is max pooling",
+       "what is a cnn",
+       "recognise pictures"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Windows after windows",
+      "text": "The first windows find small things, like edges. But a 9 is more than edges: it's a loop with a tail. So let a second `nn.Conv2d` look at what the first one found. It can put small parts together into bigger ones.\n\nIts first number is the number of channels that come in. After `nn.Conv2d(1, 8, ...)` that's 8, so you write `nn.Conv2d(8, 16, 3, padding=1)`. Each of its 16 windows looks at **all 8** channels at once and adds everything up. So 16 channels come out, not 8 × 16.\n\n**When you'd use it:** when one layer of windows isn't good enough. Networks that find faces or cars in photos have dozens of these layers.\n\n**When not to bother:** if one is enough. Each extra layer makes training slower.",
+      "walk": "import torch\nfrom torch import nn\nX = torch.zeros(5, 1, 8, 8)\nX = nn.Conv2d(1, 8, 3, padding=1)(X)\nX = nn.MaxPool2d(2)(X)\nprint(X.shape)\nX = nn.Conv2d(8, 16, 3, padding=1)(X)\nprint(X.shape)\nX = nn.MaxPool2d(2)(X)\nprint(X.shape)",
+      "short": "The number that comes **out** of one `Conv2d` goes **in** to the next: `Conv2d(1, 8, ...)`, then `Conv2d(8, 16, ...)`.",
+      "trace": [
+       [
+        3,
+        [
+         [
+          "X",
+          "shape (5, 1, 8, 8)"
+         ]
+        ],
+        "",
+        "Five empty pictures, one channel."
+       ],
+       [
+        4,
+        [
+         [
+          "X",
+          "shape (5, 8, 8, 8)"
+         ]
+        ],
+        "",
+        "1 channel in, 8 out."
+       ],
+       [
+        5,
+        [
+         [
+          "X",
+          "shape (5, 8, 4, 4)"
+         ]
+        ],
+        "",
+        "Half as high and half as wide."
+       ],
+       [
+        6,
+        [
+         [
+          "X",
+          "shape (5, 8, 4, 4)"
+         ]
+        ],
+        "torch.Size([5, 8, 4, 4])\n",
+        "8 channels of 4 by 4."
+       ],
+       [
+        7,
+        [
+         [
+          "X",
+          "shape (5, 16, 4, 4)"
+         ]
+        ],
+        "",
+        "8 channels in, 16 out."
+       ],
+       [
+        8,
+        [
+         [
+          "X",
+          "shape (5, 16, 4, 4)"
+         ]
+        ],
+        "torch.Size([5, 16, 4, 4])\n",
+        "16 channels, not 8 × 16."
+       ],
+       [
+        9,
+        [
+         [
+          "X",
+          "shape (5, 16, 2, 2)"
+         ]
+        ],
+        "",
+        "Halve it again."
+       ],
+       [
+        10,
+        [
+         [
+          "X",
+          "shape (5, 16, 2, 2)"
+         ]
+        ],
+        "torch.Size([5, 16, 2, 2])\n",
+        "16 channels of 2 by 2. Flattened, that's 16 × 2 × 2, so 64 numbers."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "driver",
+    "title": "A robot that copies you",
+    "glyph": "model(sensors)",
+    "blurb": "Show it how to drive, and it learns the rest",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Piece 1: the good driver",
+      "id": "driver-1",
+      "text": "First you need a good driver. In \"Maze solver\" you kept your right hand on the wall. Write that as `driver(front, left, right)`, which returns the action 0, 1, 2 or 3:\n\n- Is it free on the right? Turn right.\n- If not, is it free in front? Straight on.\n- If not, is it free on the left? Turn left.\n- If not, turn round.",
+      "code": "def driver(front, left, right):\n    return 0\n\nprint(driver(3, 0, 0), driver(3, 2, 1), driver(0, 2, 0), driver(0, 0, 0))\n",
+      "check": "f = fn(\"driver\")\nfor a in range(3):\n    for b in range(3):\n        for c in range(3):\n            w = 2 if c else 0 if a else 1 if b else 3\n            got = call(f, a, b, c)\n            need(got == w, f\"With {a} free in front, {b} on the left and {c} on the right, the action should be {w}. I got {got}.\")",
+      "solution": "def driver(front, left, right):\n    if right > 0:\n        return 2\n    if front > 0:\n        return 0\n    if left > 0:\n        return 1\n    return 3\n\nprint(driver(3, 0, 0), driver(3, 2, 1), driver(0, 2, 0), driver(0, 0, 0))",
+      "hints": [
+       "Ask in this order: right, front, left. A number above 0 means free."
+      ]
+     },
+     {
+      "kind": "code",
+      "title": "Piece 2: watch and learn",
+      "id": "driver-2",
+      "text": "Now record 1,000 moments of the driver and train a network with them. Make `X` with `torch.randint(0, 5, (1000, 3))`: that's 1,000 rows of three random distances, from 0 to 4. Ask your `driver` what to do for each row, and put the answers in `y`.\n\nThen build `model` with 3 inputs and 4 outputs, and train it. It has to do the right thing in at least 99% of all situations.\n\nRemember that a model wants `.float()`. And put `import torch` and `from torch import nn` at the top.",
+      "carry": true,
+      "check": "import torch\nfrom torch import nn\nm = ns.get(\"model\")\nneed(isinstance(m, nn.Module), \"I can't find your network. Keep it in a variable called model.\")\nm.eval()\nS = [(a, b, c) for a in range(5) for b in range(5) for c in range(5)]\ns = call(m, torch.tensor(S).float())\nneed(tuple(s.shape) == (125, 4), f\"The model should take 3 numbers and give 4 scores. For 125 situations I got the shape {tuple(s.shape)}.\")\nwant = [2 if c else 0 if a else 1 if b else 3 for a, b, c in S]\ngot = s.argmax(dim=1).tolist()\nbad = [(x, g, w) for x, g, w in zip(S, got, want) if g != w]\nneed(len(bad) <= 1, f\"It does the right thing in {1 - len(bad) / 125:.1%} of the situations, and it should be 99%. For example, with front, left, right = {bad[0][0] if bad else ''} it does {bad[0][1] if bad else ''}, and the driver does {bad[0][2] if bad else ''}.\")\nneed(got[0] == 3, \"It doesn't know what to do in a dead end (0, 0, 0). That's rare in the recording. Train longer, or record more.\")",
+      "solution": "import torch\nfrom torch import nn\n\ndef driver(front, left, right):\n    if right > 0:\n        return 2\n    if front > 0:\n        return 0\n    if left > 0:\n        return 1\n    return 3\n\ntorch.manual_seed(1)\nX = torch.randint(0, 5, (1000, 3))\ny = torch.tensor([driver(*row) for row in X.tolist()])\nX = X.float()\n\nmodel = nn.Sequential(nn.Linear(3, 32), nn.ReLU(), nn.Linear(32, 32), nn.ReLU(), nn.Linear(32, 4))\nloss_fn = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\nfor step in range(300):\n    loss = loss_fn(model(X), y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\nprint(\"copies the driver:\", (model(X).argmax(dim=1) == y).float().mean().item())",
+      "hints": [
+       "`y = torch.tensor([driver(*row) for row in X.tolist()])` asks the driver about each row. The `*` hands over the three numbers one by one.",
+       "Two hidden layers of 32 and Adam with `lr=0.01` work well. You can give it all 1,000 examples in each step, without a DataLoader. Try 300 steps."
+      ],
+      "code": "def driver(front, left, right):\n    if right > 0:\n        return 2\n    if front > 0:\n        return 0\n    if left > 0:\n        return 1\n    return 3\n\nprint(driver(3, 0, 0), driver(3, 2, 1), driver(0, 2, 0), driver(0, 0, 0))\n"
+     },
+     {
+      "kind": "code",
+      "title": "Final challenge: let it drive",
+      "id": "driver-3",
+      "text": "Now the network drives a real robot through a maze it has never seen. There's no `if` about walls in this part: only the network decides.\n\nWrite `sense()`, which returns the free squares in front, on the left and on the right. `robot.distance()` only looks ahead, so the robot has to turn its head: turn, look, and turn back.\n\nThen loop until `robot.at_goal()`: sense, ask the model, do the action. You'll need `import robot` too. I'll also try it in other mazes.",
+      "world": "###########\n#>....#...#\n#.###.#.#.#\n#...#...#.#\n###.#####.#\n#...#..G..#\n###########",
+      "carry": true,
+      "check": "need(world.at_goal, \"The robot isn't at the flag yet.\")\nneed(\"torch\" in code and \"argmax\" in code, \"Let the network decide: take the argmax of its scores.\")\nimport ast\nloop = [n for n in ast.walk(ast.parse(code)) if isinstance(n, ast.While)]\nneed(loop, \"Drive in a loop: while not robot.at_goal().\")\nfor maze in [\"#######\\n#>#...#\\n#...#.#\\n#####.#\\n#G....#\\n#######\", \"########\\n#>.....#\\n####.#.#\\n#G...#.#\\n########\"]:\n    r = run_src(src, world=maze)\n    need(not r.error, f\"In another maze it went wrong. {r.error and (r.error['help'] or r.error['raw'])}\")\n    need(r.world.at_goal, \"In another maze it didn't reach the flag.\")",
+      "solution": "import robot\nimport torch\nfrom torch import nn\n\ndef driver(front, left, right):\n    if right > 0:\n        return 2\n    if front > 0:\n        return 0\n    if left > 0:\n        return 1\n    return 3\n\ntorch.manual_seed(1)\nX = torch.randint(0, 5, (1000, 3))\ny = torch.tensor([driver(*row) for row in X.tolist()])\nX = X.float()\n\nmodel = nn.Sequential(nn.Linear(3, 32), nn.ReLU(), nn.Linear(32, 32), nn.ReLU(), nn.Linear(32, 4))\nloss_fn = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\nfor step in range(300):\n    loss = loss_fn(model(X), y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\ndef sense():\n    front = robot.distance()\n    robot.left()\n    left = robot.distance()\n    robot.right()\n    robot.right()\n    right = robot.distance()\n    robot.left()\n    return front, left, right\n\nwhile not robot.at_goal():\n    scores = model(torch.tensor([sense()]).float())\n    action = scores.argmax().item()\n    if action == 1:\n        robot.left()\n    elif action == 2:\n        robot.right()\n    elif action == 3:\n        robot.left()\n        robot.left()\n    robot.forward()",
+      "hints": [
+       "`sense`: `front = robot.distance()`, then `robot.left()`, look, `robot.right()` twice, look, `robot.left()`.",
+       "`scores = model(torch.tensor([[front, left, right]]).float())` asks about one situation. The double brackets make a grid with one row. Then `scores.argmax().item()`.",
+       "For action 1: `robot.left()` and `robot.forward()`. Every action ends with going forward one square."
+      ],
+      "code": "import torch\nfrom torch import nn\n\ndef driver(front, left, right):\n    if right > 0:\n        return 2\n    if front > 0:\n        return 0\n    if left > 0:\n        return 1\n    return 3\n\ntorch.manual_seed(1)\nX = torch.randint(0, 5, (1000, 3))\ny = torch.tensor([driver(*row) for row in X.tolist()])\nX = X.float()\n\nmodel = nn.Sequential(nn.Linear(3, 32), nn.ReLU(), nn.Linear(32, 32), nn.ReLU(), nn.Linear(32, 4))\nloss_fn = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\nfor step in range(300):\n    loss = loss_fn(model(X), y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\nprint(\"copies the driver:\", (model(X).argmax(dim=1) == y).float().mean().item())\n"
+     }
+    ],
+    "flow": [
+     "L1",
+     1,
+     2,
+     3
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "Learn by watching",
+      "text": "Your maze rules fit in four lines. But try to write the rules for driving a car, or for folding a T-shirt! You can do it, and yet you can't say how.\n\nYou learned some things by watching somebody who could do it. Robots can too. Record what a good driver **sees** and what they **do** at that moment. Those are examples with labels! Then train a network to do the same. It's called **imitation learning**, and it was used in some of the first cars that drove themselves.\n\nOur robot sees three numbers: how many free squares there are in **front**, on the **left** and on the **right**. It can do four things:\n\n- 0: straight on\n- 1: turn left, then go\n- 2: turn right, then go\n- 3: turn round, then go\n\nThere's a weak spot, and it's the same as always: the robot only knows what it was shown. If the driver never got stuck in a dead end, the robot has no idea what to do there.\n\n**When you'd use it:** when showing is easier than explaining. Robot arms in labs learn to pick things up and tidy like this.\n\n**When not to bother:** if you **can** write the rule in a few lines, like for this maze, the rule is better. We use the maze because you can see if the network got it right.\n\n**Do these topics first:** Small bites, and Maze solver.",
+      "walk": "seen = []\ndef record(front, left, right, action):\n    seen.append(([front, left, right], action))\n\nrecord(4, 0, 0, 0)\nrecord(0, 0, 3, 2)\nrecord(0, 0, 0, 3)\nfor sensors, action in seen:\n    print(sensors, \"->\", action)",
+      "short": "What the driver saw is X, what the driver did is y. After that it's the training you know.",
+      "trace": [
+       [
+        1,
+        [
+         [
+          "seen",
+          "[]"
+         ]
+        ],
+        "",
+        "The recording starts empty."
+       ],
+       [
+        2,
+        [
+         [
+          "seen",
+          "[]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        5,
+        [
+         [
+          "seen",
+          "[]"
+         ]
+        ],
+        "",
+        "A corridor: straight on."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "record"
+         ],
+         [
+          "seen",
+          "[([4, 0, 0], 0)]"
+         ],
+         [
+          "front",
+          "4"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "0"
+         ],
+         [
+          "action",
+          "0"
+         ]
+        ],
+        "",
+        "Store what the driver saw, and what they did."
+       ],
+       [
+        5,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0)]"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        6,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0)]"
+         ]
+        ],
+        "",
+        "A wall in front, free on the right: turn right."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "record"
+         ],
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2)]"
+         ],
+         [
+          "front",
+          "0"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "3"
+         ],
+         [
+          "action",
+          "2"
+         ]
+        ],
+        "",
+        "Store what the driver saw, and what they did."
+       ],
+       [
+        6,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2)]"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        7,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2)]"
+         ]
+        ],
+        "",
+        "A dead end: turn round."
+       ],
+       [
+        3,
+        [
+         [
+          "in",
+          "record"
+         ],
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ],
+         [
+          "front",
+          "0"
+         ],
+         [
+          "left",
+          "0"
+         ],
+         [
+          "right",
+          "0"
+         ],
+         [
+          "action",
+          "3"
+         ]
+        ],
+        "",
+        "Store what the driver saw, and what they did."
+       ],
+       [
+        7,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ]
+        ],
+        "",
+        "Back on this line, now that the function has finished."
+       ],
+       [
+        8,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ],
+         [
+          "sensors",
+          "[4, 0, 0]"
+         ],
+         [
+          "action",
+          "0"
+         ]
+        ],
+        "",
+        "Look at the recording."
+       ],
+       [
+        9,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ],
+         [
+          "sensors",
+          "[4, 0, 0]"
+         ],
+         [
+          "action",
+          "0"
+         ]
+        ],
+        "[4, 0, 0] -> 0\n",
+        "Sensors and an action. Just like a picture and its label."
+       ],
+       [
+        8,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ],
+         [
+          "sensors",
+          "[0, 0, 3]"
+         ],
+         [
+          "action",
+          "2"
+         ]
+        ],
+        "",
+        "Look at the recording."
+       ],
+       [
+        9,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ],
+         [
+          "sensors",
+          "[0, 0, 3]"
+         ],
+         [
+          "action",
+          "2"
+         ]
+        ],
+        "[0, 0, 3] -> 2\n",
+        "Sensors and an action. Just like a picture and its label."
+       ],
+       [
+        8,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ],
+         [
+          "sensors",
+          "[0, 0, 0]"
+         ],
+         [
+          "action",
+          "3"
+         ]
+        ],
+        "",
+        "Look at the recording."
+       ],
+       [
+        9,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ],
+         [
+          "sensors",
+          "[0, 0, 0]"
+         ],
+         [
+          "action",
+          "3"
+         ]
+        ],
+        "[0, 0, 0] -> 3\n",
+        "Sensors and an action. Just like a picture and its label."
+       ],
+       [
+        8,
+        [
+         [
+          "seen",
+          "[([4, 0, 0], 0), ([0, 0, 3], 2), ([0, 0, 0], 3)]"
+         ],
+         [
+          "sensors",
+          "[0, 0, 0]"
+         ],
+         [
+          "action",
+          "3"
+         ]
+        ],
+        "",
+        "Nothing left, so this loop ends."
+       ]
+      ],
+      "ask": [
+       "self driving car",
+       "how do self driving cars work",
+       "imitation learning",
+       "make a robot learn from me"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "computer",
+    "title": "On a real computer",
+    "glyph": "pip install torch",
+    "blurb": "Take your programs out of this app",
+    "steps": [
+     {
+      "kind": "code",
+      "title": "Final challenge: ready to travel",
+      "id": "computer-1",
+      "text": "This program is ready for the big world: it runs here, and on a computer with or without a GPU. Run it and read it line by line. There's nothing in it that you don't know.\n\nThen make it yours. Can you get above 98%? Try more windows, dropout, moved copies or more epochs. And if you have a computer with Python, take it there!",
+      "code": "import torch\nfrom torch import nn\nfrom torch.utils.data import TensorDataset, DataLoader\n\ntry:                                              # on a computer\n    from sklearn.datasets import load_digits\n    images, labels = load_digits().images, load_digits().target\nexcept ImportError:                               # in this app\n    import digits\n    images, labels = digits.load()\n\ndevice = \"cpu\"\nif torch.cuda.is_available():\n    device = \"cuda\"\n\nX = torch.from_numpy(images).float().reshape(-1, 1, 8, 8) / 16\ny = torch.from_numpy(labels).long()\norder = torch.randperm(1797)\ntrain = TensorDataset(X[order[:1500]], y[order[:1500]])\ntest_x, test_y = X[order[1500:]].to(device), y[order[1500:]].to(device)\n\nmodel = nn.Sequential(\n    nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n    nn.Flatten(), nn.Linear(256, 10),\n).to(device)\nloss_fn = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.01)\n\nfor epoch in range(5):\n    for some_x, some_y in DataLoader(train, batch_size=64, shuffle=True):\n        loss = loss_fn(model(some_x.to(device)), some_y.to(device))\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n    model.eval()\n    with torch.no_grad():\n        right = (model(test_x).argmax(dim=1) == test_y).float().mean().item()\n    model.train()\n    print(\"epoch\", epoch, \"right:\", round(right, 3))\n\ntorch.save(model.state_dict(), \"reader.pt\")\nprint(\"saved, on the\", device)\n"
+     }
+    ],
+    "flow": [
+     "L1",
+     "L2",
+     1
+    ],
+    "learn": [
+     {
+      "kind": "learn",
+      "title": "The real thing",
+      "text": "This app is for learning. When you want bigger pictures, your own data or a project to show others, you need the real thing.\n\nYour PyTorch programs also run on a Windows, Mac or Linux computer, with the real PyTorch. Ask a grown-up to help you install Python first, if it isn't there yet. Then type this in the terminal, the window where you type commands to the computer:\n\n`pip install torch matplotlib scikit-learn`\n\n(If it says that pip isn't found, start with `python3 -m pip install` on a Mac, or `py -m pip install` on Windows.)\n\nIt's a big download, often more than a gigabyte. After that, copy a program from here and run it. What's different there:\n\n- **The pictures.** The module `digits` only exists in this kit. The same 1,797 pictures come with scikit-learn. Write `from sklearn.datasets import load_digits`, and then `images, labels = load_digits().images, load_digits().target`.\n- **The robot.** The module `robot` only exists in this app too. Training the driver works on a computer, but the maze doesn't.\n- **The luck.** Random numbers come out differently, also with the same seed. So your accuracy won't be exactly the same.\n- **Much more of everything.** The real PyTorch has hundreds of layers and functions, and `torchvision` has bigger sets of pictures. A good next one is `MNIST`: 70,000 handwritten numbers of 28 by 28.\n\n**Do these topics first:** Eyes for a network.",
+      "short": "`pip install torch matplotlib scikit-learn`, swap `digits` for `load_digits`, and nearly everything else stays.",
+      "ask": [
+       "install pytorch",
+       "pip install torch",
+       "run my code on a real computer",
+       "use pytorch on my laptop",
+       "what is mnist"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Thousands of helpers",
+      "text": "Games need to work out millions of dots at once, so they use a special chip: the **GPU**. It has thousands of small workers that all do the same kind of sum at the same time. That's just what a neural network needs. It's why big AI is trained on them.\n\nIn PyTorch you choose where the work happens. `torch.cuda.is_available()` tells you if there's a GPU that PyTorch can use (one made by NVIDIA). Then you move the model **and** the data there with `.to(device)`. Both must be in the same place!\n\nThis iPad app only has the normal chip, called the `cpu`. But programs written like this run on both.\n\n**When you'd use it:** when training takes minutes or hours. Then a GPU can be ten times faster, or more.\n\n**When not to bother:** for the small networks in these lessons. Moving the numbers to the GPU and back takes longer than the sums.",
+      "walk": "import torch\nfrom torch import nn\ndevice = \"cpu\"\nif torch.cuda.is_available():\n    device = \"cuda\"\nmodel = nn.Linear(2, 1).to(device)\nX = torch.ones(3, 2).to(device)\nprint(device, model(X).shape)",
+      "short": "Pick a `device` once, then `.to(device)` for the model and for every tensor you give it.",
+      "trace": [
+       [
+        3,
+        [
+         [
+          "device",
+          "'cpu'"
+         ]
+        ],
+        "",
+        "Every computer has this one."
+       ],
+       [
+        4,
+        [
+         [
+          "device",
+          "'cpu'"
+         ]
+        ],
+        "",
+        "Is there a GPU? Not here."
+       ],
+       [
+        6,
+        [
+         [
+          "device",
+          "'cpu'"
+         ],
+         [
+          "model",
+          "Linear"
+         ]
+        ],
+        "",
+        "Move the model there."
+       ],
+       [
+        7,
+        [
+         [
+          "device",
+          "'cpu'"
+         ],
+         [
+          "model",
+          "Linear"
+         ],
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.]]"
+         ]
+        ],
+        "",
+        "Move the data to the same place."
+       ],
+       [
+        8,
+        [
+         [
+          "device",
+          "'cpu'"
+         ],
+         [
+          "model",
+          "Linear"
+         ],
+         [
+          "X",
+          "[[1., 1.], [1., 1.], [1., 1.]]"
+         ]
+        ],
+        "cpu torch.Size([3, 1])\n",
+        "The rest of the program doesn't change."
+       ]
+      ],
+      "ask": [
+       "what is a gpu",
+       "what is cuda",
+       "why does ai need a graphics card"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "projects",
   "title": "Projects",
   "blurb": "Build something whole, one piece at a time. Each piece starts with the code from the last one. The first lesson tells you which topics to do before it.",
@@ -37076,7 +40517,7 @@
      {
       "kind": "learn",
       "title": "Too big, too small, or right",
-      "text": "A guess can only be one of three things. So you need three paths: one `if`, one `elif`, and an `else` for whatever is left.\n\nThe secret comes from `random.randint(1, 100)`, a whole number from 1 to 100. The guess comes from `input()`, so it needs `int()`. Below, both are filled in to keep it simple.\n\n**Do these topics first:** Decisions, While loops, Functions and Lists.",
+      "text": "A guess can only be one of three things. So you need three paths: one `if`, one `elif`, and an `else` for whatever is left.\n\nThe secret comes from `random.randint(1, 100)`, a whole number from 1 to 100. The guess comes from `input()`, so it needs `int()`. Below, both are filled in to keep it simple.\n\n**When you'd use it:** \"Warmer, colder\" games, a heater that's too cold, too hot or just right, and any time a program compares what it has with what it wants.\n\n**Do these topics first:** Decisions, While loops, Functions and Lists.",
       "walk": "weight = 40\nlimit = 25\nif weight < limit:\n    print(\"light\")\nelif weight > limit:\n    print(\"heavy\")\nelse:\n    print(\"exactly right\")",
       "short": "Smaller, bigger, or else the same.",
       "trace": [
@@ -37162,7 +40603,7 @@
      {
       "kind": "learn",
       "title": "Loop until it's right",
-      "text": "When you don't know how many tries it takes, use `while True` and leave with `break`. Count each try with a variable that starts at 0 **before** the loop.",
+      "text": "When you don't know how many tries it takes, use `while True` and leave with `break`. Count each try with a variable that starts at 0 **before** the loop.\n\n**When you'd use it:** asking for a password until it's right, throwing a dice until you get a 6, or trying to connect to Wi-Fi until it works.",
       "walk": "locks = [\"closed\", \"closed\", \"open\"]\ntries = 0\nwhile True:\n    door = locks[tries]\n    tries += 1\n    if door == \"open\":\n        break\nprint(f\"open after {tries}\")",
       "short": "Counter before the loop, add 1 inside, `break` when it's right.",
       "trace": [
@@ -37464,7 +40905,7 @@
      {
       "kind": "learn",
       "title": "Halving to win",
-      "text": "Someone picks a number from 1 to 100. If you guess 1, 2, 3 and so on, it could take 100 tries. If you always guess the **middle**, every answer throws away half of what's left: 100, 50, 25, 12, 6, 3, 1. That's 7 guesses at most.",
+      "text": "Someone picks a number from 1 to 100. If you guess 1, 2, 3 and so on, it could take 100 tries. If you always guess the **middle**, every answer throws away half of what's left: 100, 50, 25, 12, 6, 3, 1. That's 7 guesses at most.\n\n**When you'd use it:** any time somebody can only tell you \"higher\" or \"lower\": guessing a price, finding a page in a book, or setting a robot's speed so that it's as fast as possible without falling over.\n\n**When not to bother:** it only works if the answers are in order. You can't halve your way to somebody's favourite colour.",
       "walk": "secret = 6\nlow, high = 1, 8\nwhile True:\n    guess = (low + high) // 2\n    if guess == secret:\n        break\n    if guess < secret:\n        low = guess + 1\n    else:\n        high = guess - 1\nprint(\"found\", guess)",
       "short": "Guess the middle, then keep only the half that can still be right.",
       "trace": [
@@ -37791,7 +41232,7 @@
      {
       "kind": "learn",
       "title": "Letters are numbers",
-      "text": "A computer stores each letter as a number. `ord(\"a\")` tells you the number, and `chr()` goes back. In small letters a is 97, b is 98, and so on to z.\n\nTo count from a = 0, take away 97. Then you can add, and use `% 26` to go round from z back to a.\n\n**Do these topics first:** Functions and Text tricks.",
+      "text": "You want to move every letter three places along, so that `a` becomes `d`. But you can't add 3 to a letter. You need a number first.\n\nA computer stores each letter as a number. `ord(\"a\")` tells you the number, and `chr()` goes back. In small letters a is 97, b is 98, and so on to z.\n\nTo count from a = 0, take away 97. Then you can add, and use `% 26` to go round from z back to a.\n\n**When you'd use it:** secret codes, putting words in ABC order, and sending text over a wire. Everything in a computer is numbers in the end: letters, pictures and music.\n\n**Do these topics first:** Functions and Text tricks.",
       "walk": "letter = \"y\"\nplace = ord(letter) - 97\nplace = (place + 3) % 26\nnew = chr(place + 97)\nprint(new)",
       "short": "`ord()` letter to number, `chr()` number to letter, `% 26` to wrap round the alphabet.",
       "trace": [
@@ -37886,7 +41327,7 @@
      {
       "kind": "learn",
       "title": "One letter at a time",
-      "text": "A `for` loop can go through text, one letter at a time. Decide for each letter: change it, or leave it alone. Stick the result onto a new piece of text.\n\nLetters can be compared like numbers, so `\"a\" <= letter <= \"z\"` asks \"is it a small letter?\"",
+      "text": "A `for` loop can go through text, one letter at a time. Decide for each letter: change it, or leave it alone. Stick the result onto a new piece of text.\n\nLetters can be compared like numbers, so `\"a\" <= letter <= \"z\"` asks \"is it a small letter?\"\n\n**When you'd use it:** secret codes, counting the vowels in a poem, hiding a password behind stars, or checking that a name has only letters in it.",
       "walk": "new = \"\"\nfor letter in \"h i!\":\n    if \"a\" <= letter <= \"z\":\n        new += letter.upper()\n    else:\n        new += letter\nprint(new)",
       "short": "Loop over the text, change what you want, keep the rest.",
       "trace": [
@@ -38125,7 +41566,7 @@
      {
       "kind": "learn",
       "title": "Try them all",
-      "text": "To open a bike lock with 25 numbers, you could simply try them all. For a person that's boring. For a computer it takes no time. This is called **brute force**.\n\nTo undo a code that moved letters forward by n, move them back: use `-n`.",
+      "text": "To open a bike lock with 25 numbers, you could simply try them all. For a person that's boring. For a computer it takes no time. This is called **brute force**.\n\nTo undo a code that moved letters forward by n, move them back: use `-n`.\n\n**When you'd use it:** when there aren't many choices: the 25 keys of this code, a lock with 3 digits, or every pair of shirts and trousers.\n\n**When not to bother:** it stops working when there are too many choices. That's why a long password is safer: a computer would need years to try them all.",
       "walk": "locked = 17\nfor key in range(1, 4):\n    print(key, locked - key)\nprint(5 + -2)",
       "short": "Loop over every key, print each result, and look for the one that makes sense.",
       "trace": [
@@ -38327,7 +41768,7 @@
      {
       "kind": "learn",
       "title": "A list of dictionaries",
-      "text": "One quiz question has parts: the question and its answer. A dictionary keeps those together. A quiz has many questions, so put the dictionaries in a list. This shape, a list of dictionaries, is everywhere: contacts, songs, high scores.\n\n**Do these topics first:** Functions, Dictionaries and Modules.",
+      "text": "One quiz question has parts: the question and its answer. A dictionary keeps those together. A quiz has many questions, so put the dictionaries in a list. This shape, a list of dictionaries, is everywhere: contacts, songs, high scores.\n\n```Without dictionaries\n# take one out, and they no longer match\nquestions = [\"2+2\", \"3*3\"]\nanswers = [\"4\", \"9\"]\n```With dictionaries\nquiz = [\n    {\"q\": \"2+2\", \"a\": \"4\"},\n    {\"q\": \"3*3\", \"a\": \"9\"},\n]\n```\n\n**When you'd use it:** when you have many things and each has a few facts: songs with a title and a length, contacts with a name and a number, or monsters with a name and lives.\n\n**Do these topics first:** Functions, Dictionaries and Modules.",
       "walk": "quiz = [{\"q\": \"2+2\", \"a\": \"4\"}, {\"q\": \"3*3\", \"a\": \"9\"}]\nfor item in quiz:\n    print(item[\"q\"], \"is\", item[\"a\"])",
       "short": "`for item in list:` gives you one dictionary. Then `item[\"q\"]` gives you one part.",
       "trace": [
@@ -38427,7 +41868,7 @@
      {
       "kind": "learn",
       "title": "Be kind about answers",
-      "text": "People type spaces and capitals without noticing. `.strip()` takes spaces off both ends, and `.lower()` makes small letters. Clean what they typed **and** the right answer, and small slips don't matter.",
+      "text": "`Blue`, `blue` and ` blue` all mean the same to you. To a program they're three different answers, and your little brother just lost a point for a space.\n\nPeople type spaces and capitals without noticing. `.strip()` takes spaces off both ends, and `.lower()` makes small letters. Clean what they typed **and** the right answer, and small slips don't matter.\n\n**When you'd use it:** anywhere that people type: quizzes, search boxes, commands in a game, or names in a form.",
       "walk": "typed = \"  Blue \"\nright = \"blue\"\nprint(typed == right)\nclean = typed.strip().lower()\nprint(clean == right)",
       "short": "`answer.strip().lower()` before you compare.",
       "trace": [
@@ -38522,7 +41963,7 @@
      {
       "kind": "learn",
       "title": "Mix it up and go again",
-      "text": "`random.shuffle(list)` mixes a list, like a pack of cards. It changes the list itself and gives nothing back. Remember `import random` at the top.\n\nTo play more than once, put the whole round in a function. Then call it inside a loop until the person has had enough. Below, the list stands for what they type.",
+      "text": "If the questions always come in the same order, people learn the order and not the answers.\n\n`random.shuffle(list)` mixes a list, like a pack of cards. It changes the list itself and gives nothing back. Remember `import random` at the top.\n\nTo play more than once, put the whole round in a function. Then call it inside a loop until the person has had enough. Below, the list stands for what they type.\n\n**When you'd use it:** shuffle a pack of cards, a playlist, or the order in which players take turns. \"Play again?\" is at the end of nearly every game.\n\n**When not to bother:** if you need the old order later, shuffle a copy.",
       "walk": "answers = [\"y\", \"n\"]\n\ndef play():\n    print(\"a round\")\n\nwhile True:\n    play()\n    if answers.pop(0) != \"y\":\n        break\nprint(\"bye\")",
       "short": "A round in a function, a `while True` around it, and `break` when they don't say yes.",
       "trace": [
@@ -38728,7 +42169,7 @@
      {
       "kind": "learn",
       "title": "A dictionary inside a dictionary",
-      "text": "A game map answers questions like \"what's north of the hall?\". Do it in two steps: look up the room, then look up the direction inside it. So each room's value is another dictionary.\n\n**Do these topics first:** While loops, Dictionaries and Text tricks.",
+      "text": "A game map answers questions like \"what's north of the hall?\". Do it in two steps: look up the room, then look up the direction inside it. So each room's value is another dictionary.\n\n**When you'd use it:** whenever you look something up in two steps: which room and then which door, which player and then their score, or which class and then which child.\n\n**When not to bother:** if you find yourself going four or five levels deep, it's time for a class.\n\n**Do these topics first:** While loops, Dictionaries and Text tricks.",
       "walk": "rooms = {\"hall\": {\"north\": \"lab\"}, \"lab\": {\"south\": \"hall\"}}\nhere = \"hall\"\nexits = rooms[here]\nhere = exits[\"north\"]\nprint(here)\nprint(\"east\" in rooms[here])",
       "short": "`rooms[here][\"north\"]` looks up the room, then the direction.",
       "trace": [
@@ -38846,7 +42287,7 @@
      {
       "kind": "learn",
       "title": "From one list to another",
-      "text": "Picking something up means two things: take it **out** of one list, and put it **into** another. Check that it's there first, because removing something that isn't in the list is an error.\n\nFor a command with two words, `.startswith(\"eat \")` checks the first, and a slice gives you the rest.",
+      "text": "Picking something up means two things: take it **out** of one list, and put it **into** another. Check that it's there first, because removing something that isn't in the list is an error.\n\nFor a command with two words, `.startswith(\"eat \")` checks the first, and a slice gives you the rest.\n\n**When you'd use it:** picking things up in a game, moving a task from \"to do\" to \"done\", or dealing cards from the pack to a player.",
       "walk": "plate = [\"egg\", \"roll\"]\neaten = []\norder = \"eat egg\"\nif order.startswith(\"eat \"):\n    food = order[4:]\n    if food in plate:\n        plate.remove(food)\n        eaten.append(food)\nprint(plate, eaten)",
       "short": "Check with `in`, then `.remove()` from one list and `.append()` to the other.",
       "trace": [
@@ -39042,7 +42483,7 @@
      {
       "kind": "learn",
       "title": "Two things must be true",
-      "text": "A win usually needs two things at the same moment: you have the thing, **and** you're in the place. Check after every move, and leave the loop when both are true.",
+      "text": "A win usually needs two things at the same moment: you have the thing, **and** you're in the place. Check after every move, and leave the loop when both are true.\n\n**When you'd use it:** opening a door with the right key, winning only when all the coins are collected **and** you're at the exit, or a robot that stops when it's home **and** its hands are empty.",
       "walk": "bag = [\"key\"]\nwant, door = \"key\", \"gate\"\nfor here in [\"path\", \"gate\"]:\n    if here == door and want in bag:\n        print(\"open!\")\n        break",
       "short": "`if place == goal and item in bag:` then say so and `break`.",
       "trace": [
@@ -39283,7 +42724,7 @@
      {
       "kind": "learn",
       "title": "Codes that mean something",
-      "text": "`f3` is a tiny language: a letter for what to do, then a number for how much. To read it, cut it in two and turn the second part into a number.\n\n**Do these topics first:** Functions, Text tricks, and Sensors in the Robot lab.",
+      "text": "Typing `robot.forward(3)` for every move is slow. `f3` is quick to type, and quick to send to a robot over the air.\n\n`f3` is a tiny language: a letter for what to do, then a number for how much. To read it, cut it in two and turn the second part into a number.\n\n**When you'd use it:** short codes are everywhere. A 3D printer gets lines like `G1 X10`, which means \"go to 10 on the x line\". Chess players write `e4`.\n\n**When not to bother:** for people who don't know your code, whole words like `forward 3` are kinder.\n\n**Do these topics first:** Functions, Text tricks, and Sensors in the Robot lab.",
       "walk": "command = \"f3\"\nwhat = command[0]\nrest = command[1:]\nsteps = int(rest)\nprint(what, steps)",
       "short": "`text[0]` is the first letter, `text[1:]` is everything after it.",
       "trace": [
@@ -39388,7 +42829,7 @@
      {
       "kind": "learn",
       "title": "Split the work",
-      "text": "You have a function that does **one** command. To do many, cut the text at the spaces and hand the pieces over one by one. The new function is short, because the old one does the hard part.",
+      "text": "You have a function that does **one** command. To do many, cut the text at the spaces and hand the pieces over one by one. The new function is short, because the old one does the hard part.\n\n**When you'd use it:** get it right for one, and then do it for many: one message and then the whole chat, one card and then the whole pack. It's easier to test as well, because you can try the small function by itself.",
       "walk": "def wash(thing):\n    print(\"washing\", thing)\n\ndef wash_all(text):\n    for thing in text.split():\n        wash(thing)\n\nwash_all(\"cup fork\")",
       "short": "`for code in text.split():` and call the function you already have.",
       "trace": [
@@ -39545,7 +42986,7 @@
      {
       "kind": "learn",
       "title": "Expect rubbish",
-      "text": "People make typing mistakes, so check before you act. `\"r7\"[1:]` gives `\"7\"`, and `.isdigit()` asks \"is this all digits?\" If a command makes no sense, say so and carry on.\n\n`min(a, b)` gives the smaller of two numbers. It's a neat way to say \"this far, but no further\".",
+      "text": "Your robot is driving, and somebody types `fx` by mistake. Should the whole program crash, with the robot still moving?\n\nPeople make typing mistakes, so check before you act. `\"r7\"[1:]` gives `\"7\"`, and `.isdigit()` asks \"is this all digits?\" If a command makes no sense, say so and carry on.\n\n`min(a, b)` gives the smaller of two numbers. It's a neat way to say \"this far, but no further\".\n\n**When you'd use it:** anything that comes from outside your program: typed text, a file from somebody else, or a message over the air.",
       "walk": "for typed in [\"7\", \"x\"]:\n    if typed.isdigit():\n        print(int(typed))\n    else:\n        print(\"?\")\nprint(min(9, 4))",
       "short": "Check with `.isdigit()` before `int()`. `min(wanted, room)` stops you going too far.",
       "trace": [
@@ -39705,7 +43146,7 @@
      {
       "kind": "learn",
       "title": "Drawing with letters",
-      "text": "A picture on the screen can be made of letters: rows going down, and places going across. So use two loops. The outer one goes down the rows (y). The inner one goes across (x) and builds up one line of text.\n\n**Do these topics first:** Functions, and Sets and tuples.",
+      "text": "A picture on the screen can be made of letters: rows going down, and places going across. So use two loops. The outer one goes down the rows (y). The inner one goes across (x) and builds up one line of text.\n\n**When you'd use it:** boards for noughts and crosses or battleships, a map in a text game, or a quick look at data without any drawing tools. Some famous early games, like Rogue, were made this way.\n\n**When not to bother:** for smooth moving pictures you need a real drawing tool, like the turtle.\n\n**Do these topics first:** Functions, and Sets and tuples.",
       "walk": "stars = {(1, 0)}\nfor y in range(2):\n    line = \"\"\n    for x in range(2):\n        if (x, y) in stars:\n            line += \"*\"\n        else:\n            line += \" \"\n    print(line + \"|\")",
       "short": "Rows outside, places inside, print once per row.",
       "trace": [
@@ -40202,7 +43643,7 @@
      {
       "kind": "learn",
       "title": "A world of cells",
-      "text": "In 1970 a mathematician, John Conway, made up a world with only two rules. Each square is a cell that is alive or dead. Each turn, count its 8 neighbours:\n\n- A **live** cell stays alive with 2 or 3 live neighbours. With fewer it's lonely, with more it's crowded, and it dies.\n- A **dead** cell comes alive with exactly 3.\n\nFrom those rules you get blinkers, gliders that crawl across the screen, and patterns nobody expected.\n\nIt's enough to remember the live cells, as a set of `(x, y)`.",
+      "text": "How can something complicated, like a flock of birds or a forest fire, come from simple parts? Each bird only looks at the birds near it. This project shows how that works.\n\nIn 1970 a mathematician, John Conway, made up a world with only two rules. Each square is a cell that is alive or dead. Each turn, count its 8 neighbours:\n\n- A **live** cell stays alive with 2 or 3 live neighbours. With fewer it's lonely, with more it's crowded, and it dies.\n- A **dead** cell comes alive with exactly 3.\n\nFrom those rules you get blinkers, gliders that crawl across the screen, and patterns nobody expected.\n\nIt's enough to remember the live cells, as a set of `(x, y)`.\n\n**When you'd use it:** programs with little squares and simple rules like these are used to study how fires spread, how traffic jams start, and how crowds move.",
       "walk": "alive = {(0, 0), (1, 0), (2, 0)}\nx, y = 1, 1\ncount = 0\nfor dx in [-1, 0, 1]:\n    if (x + dx, y - 1) in alive:\n        count += 1\nprint(count)",
       "short": "Live cells stay with 2 or 3 neighbours. Dead cells start with exactly 3.",
       "trace": [
@@ -40566,7 +44007,7 @@
      {
       "kind": "learn",
       "title": "Everyone at the same moment",
-      "text": "In this world all cells change **at once**. If you changed them one by one, the later ones would count neighbours that have already changed.\n\nSo read from the old world and write into a **new** one. When it's finished, the new one takes over.",
+      "text": "In this world all cells change **at once**. If you changed them one by one, the later ones would count neighbours that have already changed.\n\nSo read from the old world and write into a **new** one. When it's finished, the new one takes over.\n\n**When you'd use it:** whenever everything has to change at the same moment: a game where all the pieces move together, or blurring a picture, where every dot depends on the **old** dots around it.\n\n**When not to bother:** if things happen one after another, like turns in chess, change them one by one.",
       "walk": "old = {1, 2}\nnew = set()\nfor spot in range(4):\n    if spot - 1 in old:\n        new.add(spot)\nold = new\nprint(old)",
       "short": "Read from old, write to new, then swap.",
       "trace": [
@@ -40909,7 +44350,7 @@
      {
       "kind": "learn",
       "title": "Asking questions of data",
-      "text": "Robots, games and websites write down what happens. That's a log. Nobody reads thousands of lines, so you write a program that asks questions: how many? which is biggest? when did it start?\n\nMost answers follow the same three steps: **split** each line, **keep** the ones you want, **sum up**.\n\n**Do these topics first:** Dictionaries, and Files and saving.",
+      "text": "Robots, games and websites write down what happens. That's a log. Nobody reads thousands of lines, so you write a program that asks questions: how many? which is biggest? when did it start?\n\nMost answers follow the same three steps: **split** each line, **keep** the ones you want, **sum up**.\n\n**When you'd use it:** \"Why did the robot stop at 9:14?\" \"Which level do most players give up on?\" \"Which day did I walk the most?\" People who look after big websites read logs like this every day.\n\n**When not to bother:** if the log has ten lines, just read it.\n\n**Do these topics first:** Dictionaries, and Files and saving.",
       "walk": "log = [\"09:10,ok\", \"09:14,fault\", \"09:20,fault\"]\nfaults = []\nfor line in log:\n    time, what = line.split(\",\")\n    if what == \"fault\":\n        faults.append(time)\nprint(len(faults), \"first at\", faults[0])",
       "short": "Split, keep, sum up.",
       "trace": [
@@ -41291,7 +44732,7 @@
      {
       "kind": "learn",
       "title": "The biggest for each name",
-      "text": "You have a pile of results and want the best for each person. Keep a dictionary with the best so far. For each result there are two reasons to write it down: it's the first for that name, or it beats the old one.",
+      "text": "You have a pile of results and want the best for each person. Keep a dictionary with the best so far. For each result there are two reasons to write it down: it's the first for that name, or it beats the old one.\n\n**When you'd use it:** every runner's best time, the highest score of each player, the hottest day of each month, or the last message from each friend.\n\n**When not to bother:** if you want one winner out of everybody, `max()` is enough.",
       "walk": "best = {}\nfor name, jump in [(\"Al\", 3), (\"Al\", 2), (\"Bo\", 1)]:\n    if name not in best or jump > best[name]:\n        best[name] = jump\nprint(best)",
       "short": "`if name not in best or value > best[name]:` then store it.",
       "trace": [
@@ -41509,7 +44950,7 @@
      {
       "kind": "learn",
       "title": "Stop at the first one",
-      "text": "Looking for the first red car, you stop as soon as you see it. In a function, `return` inside the loop does that.\n\nWhat if there isn't one? You only know after looking at everything. So `return None`, which means \"nothing\", comes **after** the loop.",
+      "text": "The log has a million lines, and the fault is on line 12. Why read the other 999,988?\n\nLooking for the first red car, you stop as soon as you see it. In a function, `return` inside the loop does that.\n\nWhat if there isn't one? You only know after looking at everything. So `return None`, which means \"nothing\", comes **after** the loop.\n\n**When you'd use it:** the first free seat, the first robot with enough battery, or the first time that something went wrong.\n\n**When not to bother:** if you want **all** of them, don't stop. Collect them in a list.",
       "walk": "def first_long(words):\n    for word in words:\n        if len(word) > 4:\n            return word\n    return None\n\nprint(first_long([\"cat\", \"horse\", \"tiger\"]))\nprint(first_long([\"cat\"]))",
       "short": "`return` the first match inside the loop. `return None` after it.",
       "trace": [
@@ -41837,7 +45278,7 @@
      {
       "kind": "learn",
       "title": "How a language works",
-      "text": "Python is a program too. Somebody wrote it. In this project you write a small language of your own, with loops, variables and new words, and your robot will obey it:\n\n`repeat 4 [ forward 2 left ]`\n\nEvery language does three jobs, one after the other:\n\n- **Split** the text into words. Programmers call them tokens.\n- **Build** the meaning: what belongs inside what?\n- **Run** it.\n\nYou'll build them in that order, in six pieces. This is a long project, with fewer hints than the others. Take a few days if you like.\n\n**Do these topics first:** Recursion, Dictionaries, Drive, and Class design, for `raise`.",
+      "text": "Python is a program too. Somebody wrote it. In this project you write a small language of your own, with loops, variables and new words, and your robot will obey it:\n\n`repeat 4 [ forward 2 left ]`\n\nEvery language does three jobs, one after the other:\n\n- **Split** the text into words. Programmers call them tokens.\n- **Build** the meaning: what belongs inside what?\n- **Run** it.\n\nYou'll build them in that order, in six pieces. This is a long project, with fewer hints than the others. Take a few days if you like.\n\n**When you'd use it:** small languages are everywhere: commands typed in a chat (`/kick Bob`), the levels of a game in a text file, or a list of moves for a robot. A friend who can't program can then use your robot.\n\n**When not to bother:** if only you use the program, plain Python functions like `forward(2)` are less work.\n\n**Do these topics first:** Recursion, Dictionaries, Drive, and Class design, for `raise`.",
       "walk": "text = \"forward 3 left\"\nwords = text.split()\ni = 0\nwhile i < len(words):\n    if words[i] == \"forward\":\n        print(\"drive\", int(words[i + 1]))\n        i += 2\n    else:\n        print(\"turn\")\n        i += 1",
       "short": "Split, build, run. `i` is your finger on the word you're reading.",
       "trace": [
@@ -42067,7 +45508,7 @@
      {
       "kind": "learn",
       "title": "Lists inside lists, from brackets",
-      "text": "Now the meaning. We want a list of commands, and each command is a small list too:\n\n`[\"forward\", 2]` or `[\"left\"]` or `[\"repeat\", 4, [ ... more commands ... ]]`\n\nWhat's inside a repeat is a program itself, so recursion fits perfectly. One question is left: when the inner call is finished, how does the outer one know where to go on? Use **one** list of words that everybody shares, and take words off the front with `pop(0)`. What's gone is done.",
+      "text": "Now the meaning. We want a list of commands, and each command is a small list too:\n\n`[\"forward\", 2]` or `[\"left\"]` or `[\"repeat\", 4, [ ... more commands ... ]]`\n\nWhat's inside a repeat is a program itself, so recursion fits perfectly. One question is left: when the inner call is finished, how does the outer one know where to go on? Use **one** list of words that everybody shares, and take words off the front with `pop(0)`. What's gone is done.\n\n**When you'd use it:** when text has parts inside parts: web pages, sums with brackets, saved games. Python does this with your own programs each time you press Run.",
       "walk": "words = [\"a\", \"[\", \"b\", \"]\", \"c\"]\n\ndef build():\n    parts = []\n    while words and words[0] != \"]\":\n        w = words.pop(0)\n        if w == \"[\":\n            parts.append(build())\n            words.pop(0)\n        else:\n            parts.append(w)\n    return parts\n\nprint(build())",
       "short": "A shared list, `pop(0)` to read, and a new call for each opening bracket.",
       "trace": [
@@ -43070,7 +46511,7 @@
      {
       "kind": "learn",
       "title": "Boxes for your language",
-      "text": "A variable is a name with a value, and a dictionary holds exactly that. So **your** language's variables live in one of **Python's** dictionaries.\n\nNow a number in a program can be a real number like `3`, or a name like `n`. Write one small function that takes a word and gives its value. Then nothing else has to care which it is.\n\n`word.isdigit()` is True when a text has only digits.",
+      "text": "`repeat 4 [ forward 2 left ]` always draws the same size. If someone wants a big square and a small one, they have to write everything twice.\n\nA variable is a name with a value, and a dictionary holds exactly that. So **your** language's variables live in one of **Python's** dictionaries.\n\nNow a number in a program can be a real number like `3`, or a name like `n`. Write one small function that takes a word and gives its value. Then nothing else has to care which it is.\n\n`word.isdigit()` is True when a text has only digits.",
       "walk": "boxes = {\"n\": 5}\n\ndef value(word):\n    if word.isdigit():\n        return int(word)\n    return boxes[word]\n\nprint(value(\"3\") + value(\"n\"))\nboxes[\"n\"] = value(\"n\") + 1\nprint(boxes)",
       "short": "Variables are a dictionary. `value(word)` hides whether it's a number or a name.",
       "trace": [
@@ -43282,7 +46723,7 @@
      {
       "kind": "learn",
       "title": "A language that can grow",
-      "text": "The best thing about Python is `def`: you can teach it new words. Yours can do that too, and it's less work than you'd think.\n\n`to square [ repeat 4 [ forward 2 left ] ]` means \"from now on, this is what square means\". Put the list of commands in a dictionary under its name. When a command comes that you don't know, look there.",
+      "text": "Without new words, every program in your language gets longer and longer, and the same moves are typed again and again.\n\nThe best thing about Python is `def`: you can teach it new words. Yours can do that too, and it's less work than you'd think.\n\n`to square [ repeat 4 [ forward 2 left ] ]` means \"from now on, this is what square means\". Put the list of commands in a dictionary under its name. When a command comes that you don't know, look there.",
       "walk": "known = {}\nknown[\"square\"] = [\"go\", \"turn\", \"go\", \"turn\"]\nfor word in [\"go\", \"square\"]:\n    if word in known:\n        for step in known[word]:\n            print(step, end=\" \")\n    else:\n        print(word, end=\" \")",
       "short": "A new word is a name with a list of commands. To use it, run its list.",
       "trace": [
@@ -43578,7 +47019,7 @@
      {
       "kind": "learn",
       "title": "Kind error messages",
-      "text": "Try a program with a mistake, like `forwrd 3`. Right now your language says nothing, or it stops with a Python error that makes no sense to someone who only knows **your** language.\n\nGood languages are kind. They say what's wrong in their own words. You know `raise` from Class design. Raise an error of your own, and catch it in one place, where the program starts.",
+      "text": "Try a program with a mistake, like `forwrd 3`. Right now your language says nothing, or it stops with a Python error that makes no sense to someone who only knows **your** language.\n\nGood languages are kind. They say what's wrong in their own words. You know `raise` from Class design. Raise an error of your own, and catch it in one place, where the program starts.\n\n**When you'd use it:** in everything other people use. A good message says what's wrong **and** what they can do about it. Remember how it feels to get a bad one!",
       "walk": "def speed(word):\n    if not word.isdigit():\n        raise ValueError(f\"{word} isn't a number\")\n    return int(word)\n\nfor word in [\"7\", \"fast\"]:\n    try:\n        print(speed(word))\n    except ValueError as problem:\n        print(\"Sorry:\", problem)",
       "short": "`raise ValueError(\"what's wrong\")` where you notice it. `except ValueError as problem:` where you can tell the person.",
       "trace": [
@@ -43980,7 +47421,7 @@
      {
       "kind": "learn",
       "title": "Think like both players",
-      "text": "How good is a board for the player whose turn it is? Give it a number: **1** if they can win, **0** if it will be a draw, **-1** if they'll lose.\n\nTry each move. After it, it's the **other** player's turn, so ask the same question for them. What's good for them is bad for you, so put a **minus** in front. Then take the best of all your moves. This is called minimax, and early chess computers used it.\n\nYou'll need to know who the other player is. An `if` in one line does it: `other = \"O\" if me == \"X\" else \"X\"`.\n\nTo see it work, here's a tiny game. There are some stones. You take 1 or 2. Whoever takes the last one wins.",
+      "text": "How good is a board for the player whose turn it is? Give it a number: **1** if they can win, **0** if it will be a draw, **-1** if they'll lose.\n\nTry each move. After it, it's the **other** player's turn, so ask the same question for them. What's good for them is bad for you, so put a **minus** in front. Then take the best of all your moves. This is called minimax, and early chess computers used it.\n\nYou'll need to know who the other player is. An `if` in one line does it: `other = \"O\" if me == \"X\" else \"X\"`.\n\n**When you'd use it:** for games where two players take turns and both see everything, like chess or draughts. For those the game is too long to look at right to the end, so programs stop after some moves and guess how good the board is.\n\n**When not to bother:** if there's luck or a hidden hand of cards, this doesn't work as it is. And a player who can never be beaten isn't much fun, so games often make mistakes on purpose.\n\nTo see it work, here's a tiny game. There are some stones. You take 1 or 2. Whoever takes the last one wins.",
       "walk": "def score(stones):\n    if stones == 0:\n        return -1\n    results = []\n    for take in [1, 2]:\n        if take <= stones:\n            results.append(-score(stones - take))\n    return max(results)\n\nprint(score(2))",
       "short": "`score = the biggest of -score(board after my move)`. Game over is the easy case.",
       "trace": [
@@ -44577,6 +48018,48 @@
 (window.ASKS ??= {})["python"] = {
  "errors": [
   [
+   "shapes cannot be multiplied|size mismatch, got input",
+   "layers",
+   "Parts in a box",
+   "The numbers in the middle must be the same: what one layer gives out, the next one takes in. Print .shape of each one."
+  ],
+  [
+   "Target size \\(|must match the size of tensor b",
+   "layers",
+   "A loss off the shelf",
+   "The two shapes are different. Print .shape of both. y.reshape(-1, 1) makes a column of y."
+  ],
+  [
+   "must have the same dtype|to have the same dtype|target dtype to be Long|desired output type Long|but expected Float",
+   "tensors",
+   "Decimals or whole numbers",
+   "The numbers are of the wrong kind. A model wants decimals, so put .float() after what goes in. Labels for CrossEntropyLoss are whole numbers, with .long()."
+  ],
+  [
+   "a second time|does not require grad|in-place operation|only for scalar outputs",
+   "autograd",
+   "Two traps",
+   "backward() works once for each loss, and only when a tensor with requires_grad=True was used. Work out the loss again in every step, and change the weights inside torch.no_grad()."
+  ],
+  [
+   "Module\\.__init__\\(\\)|missing the required \"forward\"",
+   "mymodel",
+   "Build on somebody else's class",
+   "A model class needs super().__init__() as the first line in __init__, and a function called forward(self, x)."
+  ],
+  [
+   "channels, but got",
+   "vision",
+   "Windows that learn",
+   "The first number of nn.Conv2d must be the number of channels that come in. For the first one that's 1, and the pictures need the shape (pictures, 1, 8, 8). For the next one it's what the Conv2d before gives out."
+  ],
+  [
+   "kit's small PyTorch",
+   "tensors",
+   "Meet PyTorch",
+   "The real PyTorch may have that, but the small copy in this app only has what the lessons need."
+  ],
+  [
    "Did you forget to import '(\\w+)'",
    "modules",
    "Borrowing tools",
@@ -44922,13 +48405,13 @@
    "No module named '?([\\w.]+)",
    "modules",
    "Borrowing tools",
-   "$1 isn't in this kit. Check the spelling first. Python's own modules, like random, math and time, work here, and so do robot and turtle."
+   "$1 isn't in this kit. Check the spelling first. Python's own modules, like random, math and time, work here, and so do numpy, torch, matplotlib.pyplot, robot and turtle."
   ],
   [
    "isn't in this kit|ModuleNotFoundError",
    "modules",
    "Borrowing tools",
-   "That module isn't in this kit. Check the spelling first. Python's own modules, like random, math and time, work here, and so do robot and turtle."
+   "That module isn't in this kit. Check the spelling first. Python's own modules, like random, math and time, work here, and so do numpy, torch, matplotlib.pyplot, robot and turtle."
   ],
   [
    "cannot import name",

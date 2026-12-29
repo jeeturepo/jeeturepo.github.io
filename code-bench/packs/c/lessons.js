@@ -84,7 +84,7 @@
      {
       "kind": "learn",
       "title": "The shape of a C program",
-      "text": "In Python you can write one line and run it. C needs a little frame around your code.\n\n`#include <stdio.h>` brings in the tools for printing. `int main(void) { }` is where every C program starts. Your code goes between the curly brackets `{ }`.\n\nPython's `print` starts a new line every time. `printf` doesn't. You ask for it with `\\n`. Leave it out, and the next thing you print carries on in the same line.\n\nTwo more differences. Every statement ends with a semicolon `;`. And C doesn't care about spaces at the start of a line, because the curly brackets show what's inside. We still indent, so people can read it.\n\nC is also **compiled**. The whole program is translated into machine code before it starts. If there's one mistake, nothing runs at all.",
+      "text": "You already know Python, so why learn C? Many robot boards are far too small to run normal Python. C is turned into the chip's own language before it starts, so it's small and very fast. Python itself is written in C!\n\nThe price is a bit more typing. In Python you can write one line and run it. C needs a little frame around your code.\n\n`#include <stdio.h>` brings in the tools for printing. `int main(void) { }` is where every C program starts. Your code goes between the curly brackets `{ }`.\n\nPython's `print` starts a new line every time. `printf` doesn't. You ask for it with `\\n`. Leave it out, and the next thing you print carries on in the same line.\n\nTwo more differences. Every statement ends with a semicolon `;`. And C doesn't care about spaces at the start of a line, because the curly brackets show what's inside. We still indent, so people can read it.\n\nTurning your code into the chip's language is called **compiling**. The whole program is done first, before it starts. So if there's one mistake, nothing runs at all.\n\n**When you'd use it:** C is a good choice for robot boards, for parts of games that must be fast, and for the insides of phones and computers.\n\n**When not to bother:** For a quick sum or a small helper program, Python needs less typing.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello\\n\");\n    printf(\"robot\\n\");\n    return 0;\n}",
       "short": "Code lives inside `main`, between `{ }`. Each statement ends with `;`. `\\n` starts a new line.",
       "trace": [
@@ -207,7 +207,7 @@
      {
       "kind": "learn",
       "title": "Types: what kind of box?",
-      "text": "In Python a variable can hold anything. In C you choose the kind of box first, and it never changes.\n\n- `int` holds a whole number, like `5`\n- `double` holds a decimal number, like `2.5`\n- `char` holds one character, like `'A'`\n\nYou write the type once, when you make the variable. After that you just use the name.\n\nC wants to know because each type takes a different amount of memory. On a small robot board there isn't much, so it matters.",
+      "text": "A program has to remember things: a speed, a battery level, a gear. Python makes boxes that can hold anything, and that takes a lot of memory. A classic Arduino Uno has room for only about 2,000 letters in total. So in C you choose the kind of box first, just big enough, and it never changes.\n\n- `int` holds a whole number, like `5`\n- `double` holds a decimal number, like `2.5`\n- `char` holds one character, like `'A'`\n\nYou write the type once, when you make the variable. After that you just use the name.\n\nIt also catches mistakes. If you put text into a speed by accident, C tells you before the robot moves.\n\n**When you'd use it:** Pick `int` for things you **count**, like laps or bolts. Pick `double` for things you **measure**, like volts or centimetres. Pick `char` for one letter, like a gear or a key somebody pressed.\n\n**When not to bother:** Don't use `double` for counting \"to be safe\". Sums with decimals like 0.1 can be off by a tiny bit, and there's no such thing as 2.5 laps.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int speed = 50;\n    double volts = 7.4;\n    char gear = 'B';\n    speed = speed + 10;\n    printf(\"%d\\n\", speed);\n    return 0;\n}",
       "short": "Say the type once, when you make the variable: `int` for whole numbers, `double` for decimals, `char` for one character.",
       "trace": [
@@ -311,7 +311,7 @@
      {
       "kind": "learn",
       "title": "Printing values with %",
-      "text": "`printf` works like filling in a form. The text has gaps, and the values after it fill the gaps in order.\n\n- `%d` is a gap for an `int`\n- `%f` is a gap for a `double`, and `%.2f` shows two digits after the dot\n- `%c` is a gap for one `char`\n- `%s` is a gap for text\n\nIt's a bit like an f-string, but the names go at the end instead of inside the braces.",
+      "text": "If your program prints `42`, is that the speed or the battery? `Speed: 42 cm/s` is much clearer. So you need a way to put values **inside** a sentence.\n\n`printf` works like filling in a form. The text has gaps, and the values after it fill the gaps in order.\n\n- `%d` is a gap for an `int`\n- `%f` is a gap for a `double`, and `%.2f` shows two digits after the dot\n- `%c` is a gap for one `char`\n- `%s` is a gap for text\n\nIt's a bit like an f-string, but the names go at the end instead of inside the braces.\n\n**When you'd use it:** Use it to show scores, prices (`%.2f` is just right) and sensor readings. It's also the best way to find a bug: print a variable in the middle of the program and see what's really in it.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int wheels = 4;\n    double cm = 12.345;\n    printf(\"%d wheels\\n\", wheels);\n    printf(\"%.1f cm\\n\", cm);\n    printf(\"%d and %d\\n\", wheels, wheels * 2);\n    return 0;\n}",
       "short": "Put a gap in the text and the value after it: `printf(\"%d\", speed);`. Use `%d` for int, `%f` for double, `%c` for char, `%s` for text.",
       "trace": [
@@ -480,7 +480,7 @@
      {
       "kind": "learn",
       "title": "Whole number division",
-      "text": "In Python, `7 / 2` is `3.5`. In C it's `3`.\n\nC looks at the types. When **both** sides are ints, the answer is an int too, and everything after the dot is cut off. It isn't rounded. `7 % 2` gives what was left over.\n\nC works out the sum first and stores it afterwards. So `double d = 7 / 2;` stores 3.0. The .5 was gone before it got to the box.\n\nIf either side is a double, you get a double. When you have two int variables, put `(double)` in front of one of them. That's called a **cast**, and it hands C a decimal copy.",
+      "text": "Share 7 bolts between 2 boxes. Each box gets 3, and 1 is left over. Nobody gets half a bolt. C does exactly that sum: `7 / 2` is `3`, and `7 % 2` is the `1` left over. In Python, `7 / 2` would be `3.5`.\n\nC looks at the types. When **both** sides are ints, the answer is an int too, and everything after the dot is cut off. It isn't rounded.\n\nC works out the sum first and stores it afterwards. So `double d = 7 / 2;` stores 3.0. The .5 was gone before it got to the box.\n\nIf either side is a double, you get a double. When you have two int variables, put `(double)` in front of one of them. That's called a **cast**, and it hands C a decimal copy.\n\n**When you'd use it:** `/` and `%` are great as a pair. 130 seconds is `130 / 60` = 2 minutes and `130 % 60` = 10 seconds. Also, `n % 2` is 0 for every even number. Use the cast for averages, where the .5 matters.\n\n**When not to bother:** Leave the cast out when you're counting whole things, like full boxes or minutes.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int a = 7;\n    int b = 2;\n    int whole = a / b;\n    int left = a % b;\n    double exact = (double)a / b;\n    printf(\"%d %d %.1f\\n\", whole, left, exact);\n    return 0;\n}",
       "short": "int / int cuts off the decimals. Write `(double)a / b` when you want them.",
       "trace": [
@@ -685,7 +685,7 @@
      {
       "kind": "learn",
       "title": "scanf and the & sign",
-      "text": "Python's `input()` gives you text, and you turn it into a number. C's `scanf` does it the other way round. You say what kind of thing to read, and which box to put it in.\n\n`scanf(\"%d\", &age);` means: read a whole number, and store it in `age`.\n\nThe `&` means \"the address of\". `scanf` needs to know **where** the box is, so it can put something in it. Without `&` it would only get a copy of what's inside.\n\n- `%d` reads an int\n- `%lf` reads a double (that's a letter L)\n- `%19s` reads one word of up to 19 letters into a `char name[20]`. Text is the exception: no `&`\n\nIf someone types letters when you asked for a number, `scanf` gives up and leaves the box as it was. So type numbers when a program wants numbers.",
+      "text": "A trip planner that only knows one trip isn't much use. If the program **asks** for the distance, it works for every trip, and nobody has to change the code.\n\nPython's `input()` gives you text, and you turn it into a number. C's `scanf` does it the other way round. You say what kind of thing to read, and which box to put it in.\n\n`scanf(\"%d\", &age);` means: read a whole number, and store it in `age`.\n\nThe `&` means \"the address of\". `scanf` needs to know **where** the box is, so it can put something in it. Without `&` it would only get a copy of what's inside.\n\n- `%d` reads an int\n- `%lf` reads a double (that's a letter L)\n- `%19s` reads one word of up to 19 letters into a `char name[20]`. Text is the exception: no `&`\n\nIf someone types letters when you asked for a number, `scanf` gives up and leaves the box as it was. So type numbers when a program wants numbers.\n\n**When you'd use it:** Use it for games, calculators and anything that's different for every person.\n\n**When not to bother:** While you're still testing, write the number straight into the code. Typing the same answers in every run gets boring.",
       "short": "`scanf(\"%d\", &x);` reads a number into x. Don't forget the `&`. For text there is no `&`.",
       "ask": [
        "get input",
@@ -777,7 +777,7 @@
      {
       "kind": "learn",
       "title": "if in C",
-      "text": "It works like Python's `if`. It's only written differently:\n\n- The test goes in brackets: `if (d < 10)`\n- Curly brackets take the place of the colon and the indenting\n- `elif` is two words: `else if`\n- `and`, `or` and `not` are signs: `&&`, `||` and `!`\n\nA `bool` variable holds `true` or `false`, like in Python but with small letters. It needs `#include <stdbool.h>`.\n\nThe curly brackets matter. Without them, `if` only looks after the **one** statement that comes next, whatever the spaces look like. So always write them. In other people's code you'll see a short `if` on one line, like `if (x > 100) x = 100;`. It means the same as with brackets.\n\nOne trap is worth knowing. `=` stores and `==` compares. In C, `if (d = 10)` is allowed. It stores 10 in d, and then counts as true. This kit stops you, but other compilers may not.",
+      "text": "A robot that drives on whatever the battery says will stop in the middle of the room. It has to check, and then choose. That's what `if` is for, just like in Python. It's only written differently:\n\n- The test goes in brackets: `if (d < 10)`\n- Curly brackets take the place of the colon and the indenting\n- `elif` is two words: `else if`\n- `and`, `or` and `not` are signs: `&&`, `||` and `!`\n\nA `bool` variable holds `true` or `false`, like in Python but with small letters. It needs `#include <stdbool.h>`.\n\nThe curly brackets matter. Without them, `if` only looks after the **one** statement that comes next, whatever the spaces look like. So always write them. In other people's code you'll see a short `if` on one line, like `if (x > 100) x = 100;`. It means the same as with brackets.\n\nOne trap is worth knowing. `=` stores and `==` compares. In C, `if (d = 10)` is allowed. It stores 10 in d, and then counts as true. This kit stops you, but other compilers may not.\n\n**When you'd use it:** Use `if` when your program should do **different things** at different times: slow down near a wall, warn when the battery is low, let someone in when the password is right.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int battery = 15;\n    if (battery > 50) {\n        printf(\"full\\n\");\n    } else if (battery > 10) {\n        printf(\"low\\n\");\n    } else {\n        printf(\"empty\\n\");\n    }\n    return 0;\n}",
       "short": "`if (test) { } else if (test) { } else { }`. Use `&&` for and, `||` for or, `!` for not.",
       "trace": [
@@ -925,7 +925,7 @@
      {
       "kind": "learn",
       "title": "The three parts of a for loop",
-      "text": "Python's `for i in range(5)` hides the counting. C shows you all of it, in three parts:\n\n`for (int i = 0; i < 5; i++)`\n\n- **Start:** `int i = 0` runs once\n- **Test:** `i < 5` is checked before every round. When it's false, the loop is over\n- **Step:** `i++` runs after every round. It's the short way to write `i = i + 1`\n\nYou can change any part. `i--` counts down, and `i += 10` jumps in tens.",
+      "text": "To print the numbers 1 to 5 you could write five lines. But what about 1 to 500? You want to write the work once, and only say how often.\n\nPython's `for i in range(5)` does that, but hides the counting. C shows you all of it, in three parts:\n\n`for (int i = 0; i < 5; i++)`\n\n- **Start:** `int i = 0` runs once\n- **Test:** `i < 5` is checked before every round. When it's false, the loop is over\n- **Step:** `i++` runs after every round. It's the short way to write `i = i + 1`\n\nYou can change any part. `i--` counts down, and `i += 10` jumps in tens.\n\n**When you'd use it:** Use `for` when you can say **how many times** before you start: 10 laps, a countdown from 5, every sensor from 0 to 7.\n\n**When not to bother:** If you're waiting for something to happen, you don't know how many rounds it takes. That's a job for `while`, in the next topic.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    for (int i = 1; i <= 3; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
       "short": "`for (start; test; step)`. `i++` adds 1. The loop stops when the test is false.",
       "trace": [
@@ -1068,7 +1068,7 @@
      {
       "kind": "learn",
       "title": "A loop inside a loop",
-      "text": "You can put a loop inside another loop. For **each** round of the outside loop, the inside loop runs from start to finish.\n\nIt's like a robot mowing a field. For each row, it drives over all the columns. Then it goes to the next row and does all the columns again.\n\nGive them different names, like `row` and `col`. The inside loop may use the outside number too. `col <= row` makes the inside loop longer in every row.",
+      "text": "One loop can print one row of stars. But a chessboard, a picture or a field has **many** rows, and you don't want to write a new loop for each of them.\n\nSo put a loop inside another loop. For **each** round of the outside loop, the inside loop runs from start to finish.\n\nIt's like a robot mowing a field. For each row, it drives over all the columns. Then it goes to the next row and does all the columns again.\n\nGive them different names, like `row` and `col`. The inside loop may use the outside number too. `col <= row` makes the inside loop longer in every row.\n\n**When you'd use it:** Use it for anything with rows and columns: game boards, maps, times tables, the dots of a picture.\n\n**When not to bother:** Don't nest loops if one is enough. The rounds are multiplied: 1,000 rows of 1,000 columns is a million rounds.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    for (int row = 1; row <= 2; row++) {\n        for (int col = 1; col <= 3; col++) {\n            printf(\"%d\", col);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
       "short": "The inside loop runs completely for each round of the outside one: rows outside, columns inside.",
       "trace": [
@@ -1406,7 +1406,7 @@
      {
       "kind": "learn",
       "title": "while and break",
-      "text": "A `for` loop is best when you know how many times. A `while` loop is best when you're waiting for something to happen.\n\n`while (test) { }` checks the test before each round. `while (true) { }` goes on forever, until a `break` jumps out of it. Real robot programs nearly always have a loop like that at the heart of them.\n\nThere's also `do { } while (test);`. It checks at the **end**, so the inside always runs at least once.",
+      "text": "How many steps is it to the wall? How many guesses until someone wins? You can't know before you start, so you can't count with a `for` loop. A `while` loop doesn't count. It just goes on as long as its test is true.\n\n`while (test) { }` checks the test before each round. `while (true) { }` goes on forever, until a `break` jumps out of it. Real robot programs nearly always have a loop like that at the heart of them.\n\nThere's also `do { } while (test);`. It checks at the **end**, so the inside always runs at least once.\n\n**When you'd use it:** Use `while` to wait for something: drive until there's a wall, or play until somebody wins. Use `do while` when the first round must always happen, like showing a menu before you can choose.\n\n**When not to bother:** If you're only counting to 10, `for` is better. It keeps the start, the test and the step on one line, so you can't forget one.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int battery = 50;\n    int laps = 0;\n    while (battery >= 20) {\n        battery -= 20;\n        laps++;\n    }\n    printf(\"%d laps\\n\", laps);\n    return 0;\n}",
       "short": "`while (test) { }` repeats as long as the test is true. `break;` leaves the loop at once.",
       "trace": [
@@ -1568,7 +1568,7 @@
      {
       "kind": "learn",
       "title": "Jump out with break",
-      "text": "Sometimes you only know in the **middle** of a round that it's time to stop. `break;` leaves the loop at once. The rest of that round is skipped.\n\nIt goes well with `while (true)`, a loop that would never stop by itself. `true` and `false` need `#include <stdbool.h>` at the top.\n\nThis is how you keep asking until someone types 0: ask, check for 0, `break`, and only then use the number.",
+      "text": "Sometimes you only know in the **middle** of a round that it's time to stop. `break;` leaves the loop at once. The rest of that round is skipped.\n\nIt goes well with `while (true)`, a loop that would never stop by itself. `true` and `false` need `#include <stdbool.h>` at the top.\n\nThis is how you keep asking until someone types 0: ask, check for 0, `break`, and only then use the number.\n\n**When you'd use it:** Use it when the thing you check only turns up inside the loop, like a number someone just typed. It's also good for searching: once you've found your key, you stop looking.\n\n**When not to bother:** If you can test at the top, write `while (battery > 20)`. Then everybody sees at once when the loop ends.",
       "walk": "#include <stdio.h>\n#include <stdbool.h>\n\nint main(void) {\n    int n = 10;\n    while (true) {\n        n = n - 4;\n        if (n < 3) {\n            break;\n        }\n        printf(\"%d\\n\", n);\n    }\n    printf(\"out\\n\");\n    return 0;\n}",
       "short": "`while (true) { ... if (test) { break; } ... }` loops until the `break`. Check first, then use the value.",
       "trace": [
@@ -1692,7 +1692,7 @@
      {
       "kind": "learn",
       "title": "The biggest so far",
-      "text": "How do you find the biggest of many numbers, when you only see one at a time?\n\nDo what you'd do with a pile of cards. Keep the best card in your hand. Look at the next one. If it's bigger, swap. At the end, the card in your hand is the biggest.\n\nIn code that's one box called `biggest`, and one `if` in the loop:\n\n`if (n > biggest) { biggest = n; }`\n\nDistances are never below 0, so `biggest` can start at 0.",
+      "text": "Your robot measures a distance 1,000 times and you want the biggest number. Do you have to keep all 1,000 numbers? No, one box is enough.\n\nDo what you'd do with a pile of cards. Keep the best card in your hand. Look at the next one. If it's bigger, swap. At the end, the card in your hand is the biggest.\n\nIn code that's one box called `biggest`, and one `if` in the loop:\n\n`if (n > biggest) { biggest = n; }`\n\nDistances are never below 0, so `biggest` can start at 0.\n\n**When you'd use it:** Use it for high scores, the hottest day or the fastest lap. Turn the sign round, `n < smallest`, and you find the nearest wall. Then start with the first number instead of 0, because nothing would ever be below 0.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int biggest = 0;\n    int n = 4;\n    if (n > biggest) {\n        biggest = n;\n    }\n    n = 9;\n    if (n > biggest) {\n        biggest = n;\n    }\n    n = 6;\n    if (n > biggest) {\n        biggest = n;\n    }\n    printf(\"%d\\n\", biggest);\n    return 0;\n}",
       "short": "Keep the best one so far in a box. For each number: `if (n > biggest) { biggest = n; }`.",
       "trace": [
@@ -1945,7 +1945,7 @@
      {
       "kind": "learn",
       "title": "Functions with types",
-      "text": "Python: `def add(a, b):`. C: `int add(int a, int b)`.\n\nIt says three things. The first `int` is the type it **gives back**. `add` is the name. In the brackets is every input, each with its own type.\n\nIf a function gives nothing back, write `void` in front. If it takes nothing, write `(void)` after the name.\n\nC reads your file from the top, so write a function **above** the place where you use it. That's why `main` usually comes last.",
+      "text": "Say you work out an area in three places. You copy the sum three times. Then you find a mistake in it, and now you have three places to repair. Put the sum in a **function**, and there's only one place.\n\nPython: `def add(a, b):`. C: `int add(int a, int b)`.\n\nIt says three things. The first `int` is the type it **gives back**. `add` is the name. In the brackets is every input, each with its own type.\n\nIf a function gives nothing back, write `void` in front. If it takes nothing, write `(void)` after the name.\n\nC reads your file from the top, so write a function **above** the place where you use it. That's why `main` usually comes last.\n\n**When you'd use it:** Make a function when you're about to copy code, or when a few lines do one job that has a good name. Then `main` reads like a plan: `find_wall(); turn(); go_home();`.\n\n**When not to bother:** A single clear line that you use once doesn't need its own function.",
       "walk": "#include <stdio.h>\n\nint square(int n) {\n    int answer = n * n;\n    return answer;\n}\n\nint main(void) {\n    int side = 4;\n    int area = square(side);\n    printf(\"%d\\n\", area);\n    return 0;\n}",
       "short": "`type name(type input) { return value; }`. Use `void` for \"nothing\". Write it above the place that uses it.",
       "trace": [
@@ -2074,7 +2074,7 @@
      {
       "kind": "learn",
       "title": "A function gets copies",
-      "text": "When you call `rest(power)`, C doesn't hand over the box called power. It makes a **new** box and copies the number into it. The function works on its own box. When it ends, that box is gone.\n\nSo a function can't change your variable by accident. If you want the new number, let the function `return` it, and store it yourself: `power = rest(power);`.",
+      "text": "Imagine that any function could change your variables without telling you. If `power` was suddenly wrong, you'd have to search every function in the program. C protects you from that. (Arrays are different. You'll see why in \"Pointers and arrays\".)\n\nWhen you call `rest(power)`, C doesn't hand over the box called power. It makes a **new** box and copies the number into it. The function works on its own box. When it ends, that box is gone.\n\nSo a function can't change your variable by accident. If you want the new number, let the function `return` it, and store it yourself: `power = rest(power);`.\n\n**When you'd use it:** Let a function `return` its answer whenever there's **one** answer, like a safe speed or an average. Whoever reads `power = rest(power);` can see that power changes.\n\n**When not to bother:** If a function has to change two or three variables, `return` isn't enough. That's what pointers are for, in \"Under the hood\".",
       "walk": "#include <stdio.h>\n\nint rest(int power) {\n    power = power + 1;\n    return power;\n}\n\nint main(void) {\n    int power = 5;\n    rest(power);\n    printf(\"%d\\n\", power);\n    power = rest(power);\n    printf(\"%d\\n\", power);\n    return 0;\n}",
       "short": "A function works on copies. To keep its answer, store it: `x = f(x);`.",
       "trace": [
@@ -2342,7 +2342,7 @@
      {
       "kind": "learn",
       "title": "Arrays can't grow",
-      "text": "A Python list can grow, shrink and mix types. A C array can't. It's a row of boxes, side by side in memory. You choose the type and the size when you make it.\n\n`int speeds[4] = {10, 20, 30, 40};` makes 4 ints. They are numbered 0 to 3.\n\nAn array doesn't know how long it is. There's no `len()`. So C programmers keep the size in a variable or a name, and pass it along with the array.\n\nWhat about `speeds[4]`? That box doesn't exist. This kit can usually stop you with a message. Most compilers let it through, and your program quietly reads or breaks whatever is next in memory. That's one of the most famous bugs in C.",
+      "text": "You want to remember 4 speeds. You could make `s1`, `s2`, `s3` and `s4`. But no loop can walk over four different names, and with 100 speeds you'd give up.\n\nAn **array** is one name for a whole row of boxes, side by side in memory. You choose the type and the size when you make it. A Python list can grow, shrink and mix types. A C array can't.\n\n`int speeds[4] = {10, 20, 30, 40};` makes 4 ints. They are numbered 0 to 3.\n\nAn array doesn't know how long it is. There's no `len()`. So C programmers keep the size in a variable or a name, and pass it along with the array.\n\nWhat about `speeds[4]`? That box doesn't exist. This kit can usually stop you with a message. Most compilers let it through, and your program quietly reads or breaks whatever is next in memory. That's one of the most famous bugs in C.\n\n**When you'd use it:** Use an array for many things of the **same kind** when you know how many: 7 days, 8 sensors, 9 squares of a board.\n\n**When not to bother:** A speed and a battery level are different things, so two variables are clearer. If you can't know the size, you'll need memory that you borrow. That comes later, in \"Under the hood\".",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int a[3] = {5, 8, 2};\n    int most = a[0];\n    for (int i = 1; i < 3; i++) {\n        if (a[i] > most) {\n            most = a[i];\n        }\n    }\n    printf(\"%d\\n\", most);\n    return 0;\n}",
       "short": "`int a[3] = {5, 8, 2};` makes boxes `a[0]`, `a[1]` and `a[2]`. The size never changes, and you have to remember it yourself.",
       "trace": [
@@ -2510,7 +2510,7 @@
      {
       "kind": "learn",
       "title": "Give an array to a function",
-      "text": "A function can work on a whole array. Write empty square brackets after the name, and take the size as a second input:\n\n`int total(int values[], int size)`\n\nThe size is needed because the function can't find it out. For the same reason, this kit can't stop you there if you go one box too far. You just get a strange number, so check your loop. When you call it, use only the array's name: `total(laps, 3)`.\n\nOne more handy thing. If you fill only some of the boxes, like `int a[4] = {5};`, C puts 0 in the others. With no `{ }` at all, they could hold anything.",
+      "text": "Your loop adds up 3 laps. Next you need the same for 5 speeds. You could copy the loop and change the names, or write **one** function that adds up any row of ints, however long it is.\n\nWrite empty square brackets after the name, and take the size as a second input:\n\n`int total(int values[], int size)`\n\nThe size is needed because the function can't find it out. For the same reason, this kit can't stop you there if you go one box too far. You just get a strange number, so check your loop. When you call it, use only the array's name: `total(laps, 3)`.\n\nOne more handy thing. If you fill only some of the boxes, like `int a[4] = {5};`, C puts 0 in the others. With no `{ }` at all, they could hold anything.\n\n**When you'd use it:** Use it for jobs you do with lots of lists: total, average, biggest, print them all.",
       "walk": "#include <stdio.h>\n\nint total(int values[], int size) {\n    int sum = 0;\n    for (int i = 0; i < size; i++) {\n        sum += values[i];\n    }\n    return sum;\n}\n\nint main(void) {\n    int laps[3] = {4, 6};\n    int all = total(laps, 3);\n    printf(\"%d\\n\", all);\n    return 0;\n}",
       "short": "`int f(int values[], int size)`, called with `f(laps, 3)`. Boxes you don't fill in `{ }` become 0.",
       "trace": [
@@ -2874,7 +2874,7 @@
      {
       "kind": "learn",
       "title": "The hidden zero",
-      "text": "C has no string type. Text is an array of `char`, one character in each box.\n\nSo how does `printf` know where the text ends? There's a hidden character after the last letter. It's written `'\\0'` and it means \"stop here\". `\"Bot\"` has 3 letters but needs **4** boxes.\n\nThat's why you leave room: `char name[20]` can hold up to 19 letters.\n\nThe helpers live in `<string.h>`:\n\n- `strlen(s)` counts the letters\n- `strcmp(a, b)` gives 0 when two texts are the same. `==` doesn't work on text\n- `strcpy(to, from)` copies text into an array",
+      "text": "A robot should say its name, and a remote control sends the word `left`. So how do you keep a word in C? There's no string type. Text is an array of `char`, one character in each box.\n\nSo how does `printf` know where the text ends? There's a hidden character after the last letter. It's written `'\\0'` and it means \"stop here\". `\"Bot\"` has 3 letters but needs **4** boxes.\n\nThat's why you leave room: `char name[20]` can hold up to 19 letters.\n\nThe helpers live in `<string.h>`:\n\n- `strlen(s)` counts the letters\n- `strcmp(a, b)` gives 0 when two texts are the same. `==` doesn't work on text\n- `strcpy(to, from)` copies text into an array\n\n**When you'd use it:** Use it for names, messages and commands that people type.\n\n**When not to bother:** If there are only a few choices, like stop, drive and turn, don't store them as words. Numbers with names are faster and easier to compare. You'll meet them in the topic \"Switch and enum\".",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    char s[4] = \"Bot\";\n    int n = 0;\n    while (s[n] != '\\0') {\n        n++;\n    }\n    printf(\"%d\\n\", n);\n    return 0;\n}",
       "short": "Text is a `char` array with a hidden `'\\0'` at the end. Leave one extra box for it. Compare with `strcmp(a, b) == 0`.",
       "trace": [
@@ -3038,7 +3038,7 @@
      {
       "kind": "learn",
       "title": "Letters are numbers",
-      "text": "A computer can only store numbers. So every character has a number: `'A'` is 65, `'B'` is 66, and so on. `'a'` is 97, and the small letters follow it in order.\n\nA `char` holds that number. `%c` shows it as a letter and `%d` shows the number.\n\nThat means you can do sums with letters. `'A' + 1` is `'B'`. You can compare them too: `c >= 'a' && c <= 'z'` asks if c is a small letter.\n\nUse single quotes for one character, `'a'`, and double quotes for text, `\"a\"`.",
+      "text": "How do you check that something is a small letter? You could compare it with a, then b, then c, 26 times. There's a much shorter way, because to a computer letters **are** numbers.\n\nEvery character has one: `'A'` is 65, `'B'` is 66, and so on. `'a'` is 97, and the small letters follow it in order.\n\nA `char` holds that number. `%c` shows it as a letter and `%d` shows the number.\n\nThat means you can do sums with letters. `'A' + 1` is `'B'`. You can compare them too: `c >= 'a' && c <= 'z'` asks if c is a small letter.\n\nUse single quotes for one character, `'a'`, and double quotes for text, `\"a\"`.\n\n**When you'd use it:** Use it for secret codes, for counting how often each letter appears, or to turn the character `'7'` into the number 7 with `'7' - '0'`.\n\n**When not to bother:** Don't learn the numbers by heart, and don't write 97 in your code. `'a'` means the same, and everybody can read it.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    char c = 'D';\n    printf(\"%c %d\\n\", c, c);\n    c = c - 1;\n    printf(\"%c %d\\n\", c, c);\n    return 0;\n}",
       "short": "A `char` is a small number. `%c` shows the letter and `%d` the number. `c + 1` is the next letter.",
       "trace": [
@@ -3160,7 +3160,7 @@
      {
       "kind": "learn",
       "title": "Make your own type",
-      "text": "A robot has a name, a speed and a battery. You could use three loose variables. A **struct** puts them in one box with labelled parts.\n\nFirst describe the type, above `main`. Nothing is made yet. It's a plan:\n\n`typedef struct { int speed; int battery; } Robot;`\n\nThen make as many as you like: `Robot r = {50, 100};`. Use a dot to reach a part: `r.speed`.\n\nIt's a bit like a Python class with no functions in it. The semicolon after `Robot` is easy to forget.",
+      "text": "A robot has a name, a speed and a battery. With loose variables, three robots need nine: `name1`, `speed1`, `battery1`, `name2` and so on. It's easy to mix up whose battery is whose. A **struct** puts everything about one robot in one box with labelled parts.\n\nFirst describe the type, above `main`. Nothing is made yet. It's a plan:\n\n`typedef struct { int speed; int battery; } Robot;`\n\nThen make as many as you like: `Robot r = {50, 100};`. Use a dot to reach a part: `r.speed`.\n\nIt's a bit like a Python class with no functions in it. The semicolon after `Robot` is easy to forget.\n\n**When you'd use it:** Use a struct when several values describe **one thing**: a player with lives and a score, a point with x and y, a date with day, month and year.\n\n**When not to bother:** One value on its own doesn't need a struct. And many values of the same kind, like 7 temperatures, fit better in an array.",
       "walk": "#include <stdio.h>\n\ntypedef struct {\n    int speed;\n    int battery;\n} Robot;\n\nint main(void) {\n    Robot a = {50, 100};\n    Robot b = {80, 60};\n    a.battery -= 30;\n    b.speed = a.speed;\n    printf(\"%d %d\\n\", a.battery, b.speed);\n    return 0;\n}",
       "short": "`typedef struct { int x; int y; } Point;` makes a new type. Make one with `Point p = {3, 4};` and use `p.x`.",
       "trace": [
@@ -3283,7 +3283,7 @@
      {
       "kind": "learn",
       "title": "Structs in functions and arrays",
-      "text": "Your own type works everywhere an `int` works.\n\n- As an input: `int power(Robot r)`. The function gets a copy, and reaches the parts with a dot\n- In an array: `Robot team[2] = {{50, 100}, {80, 60}};`. Each robot has its own `{ }`\n\n`team[1]` is a whole robot, so `team[1].speed` is the speed of robot number 1. Read it from left to right: team, box 1, speed.",
+      "text": "Now you have a whole team. You could keep one array of speeds and another of batteries. But if you move a robot in one array and forget the other, robot 1 suddenly has someone else's battery. With **one array of structs**, everything about a robot stays together.\n\nThat works because your own type can go everywhere an `int` can go.\n\n- As an input: `int power(Robot r)`. The function gets a copy, and reaches the parts with a dot\n- In an array: `Robot team[2] = {{50, 100}, {80, 60}};`. Each robot has its own `{ }`\n\n`team[1]` is a whole robot, so `team[1].speed` is the speed of robot number 1. Read it from left to right: team, box 1, speed.\n\n**When you'd use it:** Use it for a list of things that each have parts: a high score table, the enemies in a game, the parts in a shop.",
       "walk": "#include <stdio.h>\n\ntypedef struct {\n    int speed;\n    int battery;\n} Robot;\n\nint power(Robot r) {\n    return r.speed + r.battery;\n}\n\nint main(void) {\n    Robot team[2] = {{50, 100}, {80, 60}};\n    for (int i = 0; i < 2; i++) {\n        printf(\"%d\\n\", power(team[i]));\n    }\n    return 0;\n}",
       "short": "`team[i].speed` is the speed of robot number i. A function takes a struct like any other type: `int power(Robot r)`.",
       "trace": [
@@ -3553,7 +3553,7 @@
      {
       "kind": "learn",
       "title": "Names for modes",
-      "text": "A robot is often in one **mode** at a time: stopped, driving or turning. You could use 0, 1 and 2, but nobody remembers what 2 meant.\n\nAn `enum` gives the numbers names: `typedef enum { STOPPED, DRIVING, TURNING } Mode;`. C numbers them 0, 1, 2 for you.\n\n`switch` picks one block by value. It's tidier than a long line of `else if`. Each case needs a `break;` at the end, or it runs on into the next one. `default:` catches everything else.",
+      "text": "A robot is often in one **mode** at a time: stopped, driving or turning. You could use 0, 1 and 2, but nobody remembers what 2 meant.\n\nAn `enum` gives the numbers names: `typedef enum { STOPPED, DRIVING, TURNING } Mode;`. C numbers them 0, 1, 2 for you.\n\n`switch` picks one block by value. It's tidier than a long line of `else if`. Each case needs a `break;` at the end, or it runs on into the next one. `default:` catches everything else.\n\n**When you'd use it:** Use an enum when there's a short, fixed list of choices: the directions, the screens of a game, the gears of a robot. Use `switch` when one value decides what happens.\n\n**When not to bother:** `switch` can only look for exact values. For a test like `distance < 10`, use `if`. And for just yes or no, a `bool` is enough.",
       "walk": "#include <stdio.h>\n\ntypedef enum { STOPPED, DRIVING, TURNING } Mode;\n\nint main(void) {\n    Mode mode = DRIVING;\n    switch (mode) {\n        case STOPPED:\n            printf(\"zzz\\n\");\n            break;\n        case DRIVING:\n            printf(\"vroom\\n\");\n            break;\n        default:\n            printf(\"hmm\\n\");\n    }\n    return 0;\n}",
       "short": "`enum` gives names to numbers. `switch` jumps to the matching `case`. End each case with `break;`.",
       "trace": [
@@ -3709,7 +3709,7 @@
      {
       "kind": "learn",
       "title": "Giving the robot orders",
-      "text": "`#include \"robot.h\"` brings in the robot. Quotes instead of `< >` mean it's a file from this project, not one of C's own.\n\nC has no `robot.forward(3)`, because it has no objects. So C programmers put the name of the thing at the front of each function: `robot_forward(3)`.\n\n- `robot_forward(3)` drives 3 squares, and `robot_back(1)` reverses\n- `robot_left()` and `robot_right()` turn on the spot\n- `robot_pick_up()` picks up a bolt\n- `robot_say(\"Hi %d\", 5)` works just like `printf`, in a speech bubble\n\nEven with nothing inside, the brackets have to be there. `robot_left;` does nothing at all.",
+      "text": "To drive one square, a real robot has to power two motors, count how far the wheels turn and stop at the right moment. You don't want to write that every time. Somebody puts it in functions with clear names, and you just give the orders.\n\n`#include \"robot.h\"` brings in the robot. Quotes instead of `< >` mean it's a file from this project, not one of C's own.\n\nC has no `robot.forward(3)`, because it has no objects. So C programmers put the name of the thing at the front of each function: `robot_forward(3)`.\n\n- `robot_forward(3)` drives 3 squares, and `robot_back(1)` reverses\n- `robot_left()` and `robot_right()` turn on the spot\n- `robot_pick_up()` picks up a bolt\n- `robot_say(\"Hi %d\", 5)` works just like `printf`, in a speech bubble\n\nEven with nothing inside, the brackets have to be there. `robot_left;` does nothing at all.\n\n**When you'd use it:** Real robot kits work like this too: you include a file and call its functions. When you write your own functions for one thing, put its name in front as well, like `arm_up` and `arm_down`. Then `robot_back` and `turtle_back` never get mixed up.",
       "short": "`#include \"robot.h\"`, then `robot_forward(3);`, `robot_left();`, `robot_right();`. Always write the brackets.",
       "ask": [
        "move the robot",
@@ -3775,7 +3775,7 @@
      {
       "kind": "learn",
       "title": "Functions that answer",
-      "text": "Some robot functions give something back:\n\n- `robot_distance()` is an int: how many clear squares are ahead\n- `robot_at_goal()` and `robot_on_bolt()` are true or false\n- `robot_colour()` is `RED`, `GREEN`, `BLUE` or `NONE`. Those names come from an enum\n\nThe usual pattern is a loop: look, decide, move a little, look again. If you move far without looking, you crash. Real robots do this hundreds of times a second.",
+      "text": "`robot_forward(5)` works in one room. Move the wall a little, and the robot crashes. If it **looks** first, the same program works in every room.\n\nSo some robot functions give something back:\n\n- `robot_distance()` is an int: how many clear squares are ahead\n- `robot_at_goal()` and `robot_on_bolt()` are true or false\n- `robot_colour()` is `RED`, `GREEN`, `BLUE` or `NONE`. Those names come from an enum\n\nThe usual pattern is a loop: look, decide, move a little, look again. If you move far without looking, you crash. Real robots do this hundreds of times a second.\n\n**When you'd use it:** Use sensors when you can't be sure what's ahead. Robot vacuum cleaners, line followers and cars that park themselves all work like this.\n\n**When not to bother:** If nothing ever moves, like in the first drive on our map, fixed steps are fine and shorter.",
       "short": "Look, decide, take a small step, look again. `while (robot_distance() > 0) { robot_forward(1); }`",
       "ask": [
        "stop before the wall",
@@ -3846,7 +3846,7 @@
      {
       "kind": "learn",
       "title": "One job at a time",
-      "text": "Big robot programs get messy fast. A **state machine** keeps them tidy.\n\nThe robot is always in exactly one state. In a loop, it does a small bit of that job. Then it asks: is it time to change state?\n\nIn C that's an enum, a `while` loop and a `switch`. To add a new behaviour, you add a new state. The others don't change. This pattern runs lifts, washing machines and Mars rovers.",
+      "text": "Your robot should search for a bolt, grab it and bring it home. With lots of `if`s you soon need boxes like `searching`, `has_bolt` and `going_home`. Then two of them are true at once, and nobody knows what the robot will do. A **state machine** keeps this tidy.\n\nThe robot is always in exactly one state. In a loop, it does a small bit of that job. Then it asks: is it time to change state?\n\nIn C that's an enum, a `while` loop and a `switch`. To add a new behaviour, you add a new state. The others don't change. This pattern runs lifts, washing machines and Mars rovers.\n\n**When you'd use it:** Use it when something has clear **modes** and the next step depends on the mode: a traffic light, a game with a menu, a robot that searches and then goes home.\n\n**When not to bother:** If the robot does the same things in the same order every time, just write the orders one after the other.",
       "walk": "#include <stdio.h>\n\ntypedef enum { SEARCH, GRAB, DONE } State;\n\nint main(void) {\n    State state = SEARCH;\n    int distance = 1;\n    while (state != DONE) {\n        switch (state) {\n            case SEARCH:\n                distance--;\n                if (distance == 0) state = GRAB;\n                break;\n            case GRAB:\n                printf(\"got it\\n\");\n                state = DONE;\n                break;\n            case DONE:\n                break;\n        }\n    }\n    return 0;\n}",
       "short": "An enum for the states, a loop, and a `switch`. Each case does a little work and decides if it's time to change state.",
       "trace": [
@@ -4099,7 +4099,7 @@
      {
       "kind": "learn",
       "title": "A pen that follows orders",
-      "text": "The turtle carries a pen. When it moves, it draws a line.\n\n- `turtle_forward(100)` draws, and `turtle_left(90)` turns\n- `turtle_colour(\"tomato\")` and `turtle_pensize(4)` change the pen\n- `turtle_penup()` lifts the pen, and `turtle_pendown()` puts it back\n- `turtle_circle(50)`, `turtle_dot(10)` and `turtle_goto(x, y)` do what they say\n\nSome colour names to try: `tomato`, `gold`, `orange`, `seagreen`, `teal`, `skyblue`, `royalblue`, `purple`, `hotpink` and `black`.\n\nTo close a shape, the turns have to add up to 360. So for a shape with n sides, turn `360.0 / n` each time. Write `360.0` and not `360`. Otherwise C divides two ints and cuts off the decimals, and shapes with 7 sides won't close.",
+      "text": "To draw a star with a list of points, you'd have to work out where every corner goes. That's hard. A **turtle** is easier: it carries a pen, and you only say how far to walk and how much to turn.\n\n- `turtle_forward(100)` draws, and `turtle_left(90)` turns\n- `turtle_colour(\"tomato\")` and `turtle_pensize(4)` change the pen\n- `turtle_penup()` lifts the pen, and `turtle_pendown()` puts it back\n- `turtle_circle(50)`, `turtle_dot(10)` and `turtle_goto(x, y)` do what they say\n\nSome colour names to try: `tomato`, `gold`, `orange`, `seagreen`, `teal`, `skyblue`, `royalblue`, `purple`, `hotpink` and `black`.\n\nTo close a shape, the turns have to add up to 360. So for a shape with n sides, turn `360.0 / n` each time. Write `360.0` and not `360`. Otherwise C divides two ints and cuts off the decimals, and shapes with 7 sides won't close.\n\n**When you'd use it:** Use a turtle for shapes and patterns where the same move repeats: squares, stars, flowers, snowflakes. Robots that draw with a real pen get the same kind of orders.\n\n**When not to bother:** If you already know the exact place, `turtle_goto(x, y)` is quicker than working out turns.",
       "short": "For a closed shape with n sides, turn `360.0 / n` at each corner. The `.0` matters.",
       "ask": [
        "draw a square",
@@ -4151,7 +4151,7 @@
       "kind": "code",
       "title": "Change it from far away",
       "id": "address-3",
-      "text": "Without writing `speed =` anywhere new, use the pointer to add 25 to `speed`. It should print 75.",
+      "text": "In the next topic a function will do this, and a function can't see `speed` at all. So practise it here first.\n\nWithout writing `speed =` anywhere new, use the pointer to add 25 to `speed`. It should print 75.",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int speed = 50;\n    int *p = &speed;\n\n    printf(\"%d\\n\", speed);\n    return 0;\n}\n",
       "check": "need(numbers(out).at(-1) === 75, `speed should end up as 75. You printed: ${out.trim()}`);\nneed(numbers(withValues({speed: 10}).out).at(-1) === 35, \"When speed starts at 10, I wanted 35. Add 25 to what's already there.\");\nneed(!/\\bspeed\\s*(\\+=|=[^=]|\\+\\+)/.test(bare.replace(/\\bint\\s+speed\\s*=/, \"\")), \"Leave speed alone and go through the pointer.\");",
       "solution": "#include <stdio.h>\n\nint main(void) {\n    int speed = 50;\n    int *p = &speed;\n    *p += 25;\n    printf(\"%d\\n\", speed);\n    return 0;\n}",
@@ -4164,7 +4164,7 @@
       "kind": "code",
       "title": "Final challenge: point at the bigger one",
       "id": "address-4",
-      "text": "Make `p` point at whichever of `a` and `b` is bigger. Then set that one to 0, **through the pointer**.\n\nWith 3 and 9 it prints `3 0`. If they're equal, either one is fine.",
+      "text": "Two robots have collected bolts, `a` and `b`. The one with more empties its box. Make `p` point at the bigger number. Then set that one to 0, **through the pointer**.\n\nWith 3 and 9 it prints `3 0`. If they're equal, either one is fine.",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 3;\n    int b = 9;\n    int *p = &a;\n\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n",
       "check": "const t = (a, b) => withValues({a, b}).lines.at(-1);\nneed(t(3, 9) === \"3 0\", `With 3 and 9 I want 3 0. I got: ${t(3, 9)}`);\nneed(t(8, 2) === \"0 2\", `With 8 and 2 I want 0 2. I got: ${t(8, 2)}`);\nneed(/\\*\\s*p\\s*=[^=]/.test(bare.replace(/int\\s*\\*\\s*p\\s*=/, \"\")), \"Set it to 0 through the pointer, with *p.\");",
       "solution": "#include <stdio.h>\n\nint main(void) {\n    int a = 3;\n    int b = 9;\n    int *p = &a;\n    if (b > a) {\n        p = &b;\n    }\n    *p = 0;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
@@ -4199,7 +4199,7 @@
      {
       "kind": "learn",
       "title": "Boxes have addresses",
-      "text": "Think of memory as a very long street of houses. Every house has a number, and that number is its **address**. When you write `int x = 5;`, C picks a house, calls it x, and puts 5 inside.\n\nA **pointer** is a variable that holds an address. It's a note that says \"look in house 1000\".\n\nThere are two signs to learn:\n\n- `&x` means **the address of** x. Which house is it?\n- `*p` means **go to** the address in p. Open that house.\n\n`int *p = &x;` makes a pointer called p, and writes down where x lives. The `int` says what kind of thing lives there.\n\nThe star makes a big difference:\n\n- `*p = 8;` changes what's **in the house**\n- `p = &y;` changes the **note**. Now p leads to another house, and nothing in the houses has changed\n\nLook at line 7 in the walkthrough. We never write `x =`, but x changes anyway.",
+      "text": "If you want a friend to water your plants, you don't build them a copy of your house. You give them your **address**. Programs do the same. Sometimes another part of the program should work on the real thing, not on a copy. Then you tell it where the thing is.\n\nSo think of memory as a very long street of houses. Every house has a number, and that number is its **address**. When you write `int x = 5;`, C picks a house, calls it x, and puts 5 inside.\n\nA **pointer** is a variable that holds an address. It's a note that says \"look in house 1000\".\n\nThere are two signs to learn:\n\n- `&x` means **the address of** x. Which house is it?\n- `*p` means **go to** the address in p. Open that house.\n\n`int *p = &x;` makes a pointer called p, and writes down where x lives. The `int` says what kind of thing lives there.\n\nThe star makes a big difference:\n\n- `*p = 8;` changes what's **in the house**\n- `p = &y;` changes the **note**. Now p leads to another house, and nothing in the houses has changed\n\nLook at line 7 in the walkthrough. We never write `x =`, but x changes anyway.\n\n**When you'd use it:** You need a pointer to let a function change your variable, to share something big without copying it, and to use memory that you borrow while the program runs. The next topics show all three.\n\n**When not to bother:** Inside one function, where you can simply write `x = 8;`, do that. The programs here are only practice.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int x = 5;\n    int y = 7;\n    int *p = &x;\n    *p = 8;\n    p = &y;\n    printf(\"%d\\n\", x);\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
       "short": "`&x` is the address of x. `*p` goes to the address in p. If p holds `&x`, then `*p` and `x` are the same box. `p = &y` makes p lead somewhere else.",
       "trace": [
@@ -4405,7 +4405,7 @@
      {
       "kind": "learn",
       "title": "Hand over the address",
-      "text": "A function gets **copies** of its inputs. So how can it change something in main?\n\nGive it the address. The function still gets a copy, but it's a copy of the address, and a copied address leads to the same house.\n\nThat's why `scanf(\"%d\", &x)` needs the `&`. It has to know which house to put the answer in.\n\nIt's also how a C function gives back more than one thing. `return` hands back only one value, but a function can fill as many boxes as you point it at.",
+      "text": "You want a function that swaps two scores. But a function gets **copies** of its inputs, so it only swaps the copies, and nothing changes in main.\n\nGive it the address. The function still gets a copy, but it's a copy of the address, and a copied address leads to the same house.\n\nThat's why `scanf(\"%d\", &x)` needs the `&`. It has to know which house to put the answer in.\n\nIt's also how a C function gives back more than one thing. `return` hands back only one value, but a function can fill as many boxes as you point it at.\n\n**When you'd use it:** Use it when a function should change your variable, or has to give back **more than one** thing, like the smallest and the biggest.\n\n**When not to bother:** If there's just one answer, use `return`. `x = add_ten(x);` is easier to read than `add_ten(&x);`.",
       "walk": "#include <stdio.h>\n\nvoid add_ten(int *p) {\n    *p = *p + 10;\n}\n\nint main(void) {\n    int x = 5;\n    add_ten(&x);\n    printf(\"%d\\n\", x);\n    return 0;\n}",
       "short": "Write `int *p` in the function, call it with `&x`, and use `*p` inside. Then the function can change x.",
       "trace": [
@@ -4521,7 +4521,7 @@
      {
       "kind": "learn",
       "title": "Arrows: a pointer to a struct",
-      "text": "A function that should change a struct needs its address too: `void drain(Robot *r)`, called with `drain(&bolt)`.\n\nInside, `*r` is the robot, so its battery is `(*r).battery`. That's ugly, and C programmers write it all the time. So there's a shortcut that looks like an arrow:\n\n`r->battery` means \"follow r, then take battery\".\n\nUse the dot when you have the struct itself. Use the arrow when you have a pointer to it.",
+      "text": "`void drain(Robot r)` gets a copy of the robot. It empties the copy's battery, and the real robot is still full. A function that should change a struct needs its address too: `void drain(Robot *r)`, called with `drain(&bolt)`.\n\nInside, `*r` is the robot, so its battery is `(*r).battery`. That's ugly, and C programmers write it all the time. So there's a shortcut that looks like an arrow:\n\n`r->battery` means \"follow r, then take battery\".\n\nUse the dot when you have the struct itself. Use the arrow when you have a pointer to it.\n\n**When you'd use it:** Use it for every function that **changes** a struct: charge a robot, move a player, take a life away. It's also used for very big structs, because copying them takes time.\n\n**When not to bother:** If a function only reads a small struct, a copy is fine. It's even safer, because nothing can go wrong with the real one.",
       "walk": "#include <stdio.h>\n\ntypedef struct {\n    int speed;\n    int battery;\n} Robot;\n\nvoid drain(Robot *r) {\n    r->battery = r->battery - 5;\n}\n\nint main(void) {\n    Robot bolt = {50, 40};\n    drain(&bolt);\n    printf(\"%d\\n\", bolt.battery);\n    return 0;\n}",
       "short": "`r->battery` is short for `(*r).battery`. Dot for a struct, arrow for a pointer to one.",
       "trace": [
@@ -4712,7 +4712,7 @@
      {
       "kind": "learn",
       "title": "An array is a row of houses",
-      "text": "The boxes of an array are next door to each other. When you use the array's name on its own, you get the address of the **first** box. So `int *p = a;` needs no `&`.\n\nNow `p + 1` is the next box, and `p + 2` is the one after. C knows how big an int is, so it always jumps exactly one box.\n\nThat means `a[2]` and `*(a + 2)` are the same thing. The square brackets are a shortcut for \"start here, go 2 along, open it\". Now you know why counting starts at 0: the first box is 0 steps away.\n\nThis is also why a function can change an array you give it. It gets the address of the real boxes, not a copy.",
+      "text": "Copying an array of 10,000 numbers each time you call a function would be slow. So C doesn't. It only says where the **first** box is, and the rest are next door.\n\nWhen you use the array's name on its own, you get the address of that first box. So `int *p = a;` needs no `&`.\n\nNow `p + 1` is the next box, and `p + 2` is the one after. C knows how big an int is, so it always jumps exactly one box.\n\nThat means `a[2]` and `*(a + 2)` are the same thing. The square brackets are a shortcut for \"start here, go 2 along, open it\". Now you know why counting starts at 0: the first box is 0 steps away.\n\nThis is also why a function can change an array you give it. It gets the address of the real boxes, not a copy.\n\n**When you'd use it:** Walking with a pointer is handy for text, where you go on until the hidden zero. You can also hand over only part of an array: `f(a + 3)` starts at box 3.\n\n**When not to bother:** Most of the time `a[i]` is easier to read, and it's just as fast.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int a[3] = {10, 20, 30};\n    int *p = a;\n    int total = 0;\n    while (p < a + 3) {\n        total += *p;\n        p++;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
       "short": "An array's name is the address of its first box. `a[i]` is short for `*(a + i)`.",
       "trace": [
@@ -5045,7 +5045,7 @@
      {
       "kind": "learn",
       "title": "Borrow it, then give it back",
-      "text": "Normal variables disappear when their function ends. And an array's size is usually fixed when you write the program. What if you only find out later how much you need?\n\n`malloc` borrows a block of memory and gives you its address:\n\n`int *a = malloc(5 * sizeof(int));` means \"5 ints, please\". `sizeof(int)` is how many bytes one int takes. Now use `a[0]` to `a[4]` like an array.\n\nThe block is yours until you give it back with `free(a);`. Python does this for you, all the time. In C it's your job, and there are three rules:\n\n- Free every block **once**. Forgetting is called a **leak**, and freeing twice is a crash\n- Don't touch it after you've freed it\n- Fresh memory is full of old rubbish, so fill it before you read it\n\nC never tells you about a leak. The program just uses more and more memory. A small robot with a leak runs well for an hour, and then stops. In the exercises, this kit counts your blocks for you.",
+      "text": "Your program asks \"How many laps?\" and someone types 6. Or 6,000. How big should the array be? An array's size is usually fixed when you write the program. If it's too small, it breaks. If it's huge, it wastes memory. So you ask for the right amount **while the program runs**.\n\n`malloc` borrows a block of memory and gives you its address:\n\n`int *a = malloc(5 * sizeof(int));` means \"5 ints, please\". `sizeof(int)` is how many bytes one int takes. Now use `a[0]` to `a[4]` like an array.\n\nThe block is yours until you give it back with `free(a);`. Python does this for you, all the time. In C it's your job, and there are three rules:\n\n- Free every block **once**. Forgetting is called a **leak**, and freeing twice is a crash\n- Don't touch it after you've freed it\n- Fresh memory is full of old rubbish, so fill it before you read it\n\nC never tells you about a leak. The program just uses more and more memory. A small robot with a leak runs well for an hour, and then stops. In the exercises, this kit counts your blocks for you.\n\n**When you'd use it:** Use `malloc` when you only find out the size later: a photo, a list that someone types in, the levels of a game.\n\n**When not to bother:** If you know the size and it's small, like 7 days, use a normal array. It cleans up after itself, so you can't forget anything.",
       "walk": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n = 3;\n    int *a = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) {\n        a[i] = i * 10;\n    }\n    printf(\"%d\\n\", a[2]);\n    free(a);\n    return 0;\n}",
       "short": "`int *a = malloc(n * sizeof(int));` borrows n ints. `free(a);` gives them back. One malloc, one free.",
       "trace": [
@@ -5283,7 +5283,7 @@
      {
       "kind": "learn",
       "title": "Memory that outlives a function",
-      "text": "A normal variable is gone when its function ends. A borrowed block isn't. It stays until someone frees it, and that's why a function can make something and hand back its address.\n\nThe type `int *` in front of the function says that it gives back an address: `int *make(int value)`. Whoever gets the address now has the job of freeing the block.\n\nWhat if the block gets too small? `a = realloc(a, 20 * sizeof(int));` gives you a bigger one. It copies the old values over and frees the old block for you. The address may change, so always store the answer.",
+      "text": "You want a function that **makes** something, like a new list, and gives it to main. But normal variables are gone when their function ends. If you handed back the address of one, it would lead to an empty house.\n\nA borrowed block isn't gone. It stays until someone frees it, so a function can make something and hand back its address.\n\nThe type `int *` in front of the function says that it gives back an address: `int *make(int value)`. Whoever gets the address now has the job of freeing the block.\n\nWhat if the block gets too small? `a = realloc(a, 20 * sizeof(int));` gives you a bigger one. It copies the old values over and frees the old block for you. The address may change, so always store the answer.\n\n**When you'd use it:** Use it when a function builds something that others will use, and use `realloc` for a list that keeps growing, like the messages in a chat.\n\n**When not to bother:** If the answer is one number, just `return` the number. Then there's nothing to free.",
       "walk": "#include <stdio.h>\n#include <stdlib.h>\n\nint *make(int value) {\n    int *p = malloc(sizeof(int));\n    *p = value;\n    return p;\n}\n\nint main(void) {\n    int *a = make(7);\n    *a = *a + 1;\n    printf(\"%d\\n\", *a);\n    free(a);\n    return 0;\n}",
       "short": "A borrowed block stays after the function ends. `return` its address, and free it when you're done. `a = realloc(a, size);` makes it bigger.",
       "trace": [
@@ -5503,6 +5503,7 @@
     ],
     "flow": [
      "L1",
+     "L2",
      1,
      2,
      3
@@ -5525,7 +5526,83 @@
      {
       "kind": "learn",
       "title": "Eight switches in one number",
-      "text": "Inside a chip everything is on or off. A `uint8_t` is a number made of 8 bits, which means 8 tiny switches. Robot boards use them to control pins: bit 0 might be an LED and bit 3 a motor.\n\nThe switches are numbered from the **right**, starting at 0. Each one is worth twice as much as the one on its right:\n\n- bits 0 to 3 are worth 1, 2, 4 and 8\n- bits 4 to 7 are worth 16, 32, 64 and 128\n\nTo read the whole number, add up the switches that are on. `00001000` is 8. `00001001` has bit 3 and bit 0 on, so it's 8 + 1 = 9.\n\n`1 << 3` makes `00001000` for you. It's a 1, pushed 3 places to the left. It's called a **mask**, because it picks out one switch.\n\n- `port |= (1 << 3)` turns bit 3 **on** (`|` means or)\n- `port &= ~(1 << 3)` turns it **off** (`~` flips every bit of the mask)\n- `port ^= (1 << 3)` **flips** it\n- `if (port & (1 << 3))` asks: is it on?\n\nAll the other switches stay as they were. You'll see lines just like these in real Arduino code.",
+      "text": "A robot board has 8 lamps, and each one is on or off. Eight `int`s would take 32 bytes, for something that needs only 8 tiny switches. Chips do it better: they put all 8 in **one** number.\n\nA `uint8_t` is a number made of 8 bits, which means 8 switches. Bit 0 might be an LED and bit 3 a motor.\n\nThe switches are numbered from the **right**, starting at 0. Each one is worth twice as much as the one on its right:\n\n- bits 0 to 3 are worth 1, 2, 4 and 8\n- bits 4 to 7 are worth 16, 32, 64 and 128\n\nTo read the whole number, add up the switches that are on. `00001000` is 8. `00001001` has bit 3 and bit 0 on, so it's 8 + 1 = 9.\n\n**When you'd use it:** Use bits to talk to a chip about its pins, or to pack lots of yes/no answers into very little room.\n\n**When not to bother:** In a normal program with three yes/no settings, use three `bool`s. They're much easier to read.",
+      "walk": "#include <stdio.h>\n#include <stdint.h>\n\nint main(void) {\n    uint8_t lamps = 0;\n    lamps = lamps + 1;\n    lamps = lamps + 4;\n    printf(\"%d\\n\", lamps);\n    return 0;\n}",
+      "short": "8 switches in one number. From the right they're worth 1, 2, 4, 8, 16, 32, 64 and 128. Add up the ones that are on.",
+      "trace": [
+       [
+        5,
+        [
+         [
+          "lamps",
+          "0"
+         ],
+         [
+          "switches",
+          "00000000"
+         ]
+        ],
+        "",
+        "All lamps are off."
+       ],
+       [
+        6,
+        [
+         [
+          "lamps",
+          "1"
+         ],
+         [
+          "switches",
+          "00000001"
+         ]
+        ],
+        "",
+        "Bit 0 is worth 1. That's the first lamp from the right."
+       ],
+       [
+        7,
+        [
+         [
+          "lamps",
+          "5"
+         ],
+         [
+          "switches",
+          "00000101"
+         ]
+        ],
+        "",
+        "Bit 2 is worth 4. Now two lamps are on."
+       ],
+       [
+        8,
+        [
+         [
+          "lamps",
+          "5"
+         ],
+         [
+          "switches",
+          "00000101"
+         ]
+        ],
+        "5\n",
+        "4 + 1 is 5. One number, eight lamps."
+       ]
+      ],
+      "ask": [
+       "what are bits",
+       "bits",
+       "binary",
+       "hex",
+       "read a binary number"
+      ]
+     },
+     {
+      "kind": "learn",
+      "title": "Change just one switch",
+      "text": "Now switch on lamp 3 and leave the other seven alone. You could add 8. But if lamp 3 was already on, adding 8 again would turn it off and mess up its neighbour. You need a way to say \"only this one\".\n\n`1 << 3` makes `00001000` for you. It's a 1, pushed 3 places to the left. It's called a **mask**, because it picks out one switch.\n\n- `port |= (1 << 3)` turns bit 3 **on** (`|` means or)\n- `port &= ~(1 << 3)` turns it **off** (`~` flips every bit of the mask)\n- `port ^= (1 << 3)` **flips** it\n- `if (port & (1 << 3))` asks: is it on? For an answer that's exactly 1 or 0, push the switch down to the end first: `(port >> 3) & 1`\n\nAll the other switches stay as they were.\n\n**When you'd use it:** Use a mask to switch one LED or motor on a board. You'll see lines just like these in real Arduino code.\n\n**When not to bother:** To change all 8 at once, just store a new number: `port = 0;` turns everything off.",
       "walk": "#include <stdio.h>\n#include <stdint.h>\n\nint main(void) {\n    uint8_t port = 0;\n    port |= (1 << 3);\n    port |= (1 << 0);\n    port &= ~(1 << 3);\n    printf(\"%d\\n\", port);\n    return 0;\n}",
       "short": "Mask: `1 << n`. On: `port |= mask`. Off: `port &= ~mask`. Flip: `port ^= mask`. Ask: `port & mask`.",
       "trace": [
@@ -5606,14 +5683,12 @@
        ]
       ],
       "ask": [
-       "what are bits",
-       "bits",
-       "binary",
        "what does << do",
        "mask",
        "turn a bit on",
+       "turn a bit off",
        "what does | do",
-       "hex"
+       "what does >> do"
       ]
      }
     ]
@@ -5711,7 +5786,7 @@
      {
       "kind": "learn",
       "title": "Random numbers",
-      "text": "`rand()` gives you a big number that's hard to guess. It comes from `<stdlib.h>`.\n\nYou want a small one, like a dice roll. `% 6` gives what's left after dividing by 6, so that's always 0, 1, 2, 3, 4 or 5. Add 1 and you have 1 to 6:\n\n`int dice = rand() % 6 + 1;`\n\nOn its own, `rand()` gives the same numbers in every run. Write `srand(time(NULL));` **once**, at the start of main. It mixes in the time from the clock, so every game is different. It needs `<time.h>`.",
+      "text": "A guessing game with the same secret number every time is only fun once. You want a number that **nobody** knows, not even the person who wrote the game.\n\n`rand()` gives you a big number that looks random. It comes from `<stdlib.h>`.\n\nYou want a small one, like a dice roll. `% 6` gives what's left after dividing by 6, so that's always 0, 1, 2, 3, 4 or 5. Add 1 and you have 1 to 6:\n\n`int dice = rand() % 6 + 1;`\n\nOn its own, `rand()` gives the same numbers in every run. Write `srand(time(NULL));` **once**, at the start of main. It mixes in the time from the clock, so every game is different. It needs `<time.h>`.\n\n**When you'd use it:** Use it for dice, shuffled cards, enemies that move by surprise, or a robot that turns a random way when it's stuck.\n\n**When not to bother:** While you're looking for a bug, leave `srand` out. Then every run is the same, and you can make the bug happen again. And never use `rand()` for real passwords, because it can be worked out.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int big = 20;\n    int left = big % 6;\n    int dice = left + 1;\n    printf(\"%d\\n\", dice);\n    return 0;\n}",
       "short": "`rand() % n + 1` is a random number from 1 to n. Call `srand(time(NULL));` once at the start.",
       "trace": [
@@ -5792,7 +5867,7 @@
      {
       "kind": "learn",
       "title": "Guess the middle",
-      "text": "Think of a number from 1 to 100. If I guess 50 and you say \"too high\", half of the numbers are out at once. That's much better than trying 1, 2, 3 and so on.\n\nKeep two boxes, `low` and `high`. The answer is always somewhere between them. Guess the middle, then move one of them:\n\n- Too high: `high = guess - 1`\n- Too low: `low = guess + 1`\n\nThis is called **binary search**. It finds one number in a million in 20 guesses.",
+      "text": "Think of a number from 1 to 100. If I guess 50 and you say \"too high\", half of the numbers are out at once. That's much better than trying 1, 2, 3 and so on.\n\nKeep two boxes, `low` and `high`. The answer is always somewhere between them. Guess the middle, then move one of them:\n\n- Too high: `high = guess - 1`\n- Too low: `low = guess + 1`\n\nThis is called **binary search**. It finds one number in a million in 20 guesses.\n\n**When you'd use it:** It works whenever things are **in order**: a word in a dictionary, a name in a sorted list, or a page number in a thick book.\n\n**When not to bother:** If the list isn't in order, \"too high\" tells you nothing. Then you have to look at everything, one by one. For 10 things that's quick enough anyway.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int secret = 6;\n    int low = 1;\n    int high = 10;\n    int guess = 0;\n    while (guess != secret) {\n        guess = (low + high) / 2;\n        printf(\"%d\\n\", guess);\n        if (guess > secret) {\n            high = guess - 1;\n        } else if (guess < secret) {\n            low = guess + 1;\n        }\n    }\n    return 0;\n}",
       "short": "Guess `(low + high) / 2`. Too high: `high = guess - 1`. Too low: `low = guess + 1`.",
       "trace": [
@@ -6115,7 +6190,7 @@
      {
       "kind": "learn",
       "title": "Round and round the alphabet",
-      "text": "To move a letter, turn it into a number from 0 to 25 first. `c - 'a'` does that: a is 0, b is 1, and z is 25.\n\nNow add the key. But z plus 3 is 28, and there's no letter 28. It should start again at a. `% 26` does exactly that, because 28 % 26 is 2, and that's c. It works like a clock, where 3 hours after 11 is 2.\n\nAt the end, add `'a'` again to turn the number back into a letter.",
+      "text": "You want to send your friend a message that nobody else can read. Move every letter 3 places along, and `hi` becomes `kl`. Julius Caesar did this 2,000 years ago. But what comes 3 places after z?\n\nFirst, turn the letter into a number from 0 to 25. `c - 'a'` does that: a is 0, b is 1, and z is 25.\n\nNow add the key. z plus 3 is 28, and there's no letter 28. It should start again at a. `% 26` does exactly that, because 28 % 26 is 2, and that's c. It works like a clock, where 3 hours after 11 is 2.\n\nAt the end, add `'a'` again to turn the number back into a letter.\n\n**When you'd use it:** Use `%` whenever something goes **round**: the hours on a clock, the days of the week, or whose turn it is. With 4 players, `(player + 1) % 4` goes 0, 1, 2, 3 and back to 0.\n\n**When not to bother:** Don't use this code for real secrets. There are only 26 keys, and key 0 changes nothing. In piece 3 you'll crack it yourself.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    char c = 'y';\n    int place = c - 'a';\n    place = place + 5;\n    place = place % 26;\n    c = 'a' + place;\n    printf(\"%c\\n\", c);\n    return 0;\n}",
       "short": "`c - 'a'` makes a number from 0 to 25. `% 26` wraps it round. `'a' + n` makes it a letter again.",
       "trace": [
@@ -6269,7 +6344,7 @@
      {
       "kind": "learn",
       "title": "Pull a command apart",
-      "text": "The command `f12` is text, so it's a row of characters: `'f'`, `'1'`, `'2'` and the hidden zero.\n\n`word[0]` is the first character, so that's the letter.\n\nThe rest is a number, but still written as text. `atoi` from `<stdlib.h>` turns text into an int, like Python's `int()`. We don't want it to see the `f`, so we start one box further along: `atoi(word + 1)`. An array's name is the address of box 0, so `word + 1` is the address of box 1.",
+      "text": "You type `f12` on the remote control. It means \"forward 12\". But the robot can't drive a piece of text. It needs to know **what** to do and **how much**, so you have to take the command apart.\n\nThe command is a row of characters: `'f'`, `'1'`, `'2'` and the hidden zero.\n\n`word[0]` is the first character, so that's the letter.\n\nThe rest is a number, but still written as text. `atoi` from `<stdlib.h>` turns text into an int, like Python's `int()`. We don't want it to see the `f`, so we start one box further along: `atoi(word + 1)`. An array's name is the address of box 0, so `word + 1` is the address of box 1.\n\n**When you'd use it:** Use it when a letter and a number arrive glued together. 3D printers get orders like `X50`, and lots of robots are driven by short commands like `f12`.\n\n**When not to bother:** If you ask for just a number, let `scanf(\"%d\", &n)` do the work.",
       "walk": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    char word[10] = \"f12\";\n    char letter = word[0];\n    int number = atoi(word + 1);\n    printf(\"%c and %d\\n\", letter, number);\n    return 0;\n}",
       "short": "`word[0]` is the letter. `atoi(word + 1)` is the number after it.",
       "trace": [
@@ -6406,7 +6481,7 @@
      {
       "kind": "learn",
       "title": "An array of rows",
-      "text": "A map has rows and columns, so give the array two sizes: `int map[2][3]` is 2 rows of 3 boxes.\n\nUse two numbers to reach a box: first the row, then the column. For a robot map that's `map[y][x]`. The y comes first, which is easy to mix up.\n\nTo visit every box, put one loop inside another.\n\nAn array made **outside** main starts full of zeros. Inside main it needs `= {0}`.",
+      "text": "You want to count how often the robot stood on each square. With one long row of boxes, you'd have to work out which box belongs to which square. It's much nicer if the array has the same shape as the map.\n\nA map has rows and columns, so give the array two sizes: `int map[2][3]` is 2 rows of 3 boxes.\n\nUse two numbers to reach a box: first the row, then the column. For a robot map that's `map[y][x]`. The y comes first, which is easy to mix up.\n\nTo visit every box, put one loop inside another.\n\nAn array made **outside** main starts full of zeros. Inside main it needs `= {0}`.\n\n**When you'd use it:** Use it for anything flat: a chessboard, a maze, seats in a cinema, the dots of a picture.\n\n**When not to bother:** If you only need one number to find your thing, like the lap or the day, a plain array will do.",
       "walk": "#include <stdio.h>\n\nint map[2][3];\n\nint main(void) {\n    int x = 2;\n    int y = 1;\n    map[y][x]++;\n    map[0][1] = 5;\n    printf(\"%d %d\\n\", map[1][2], map[0][1]);\n    return 0;\n}",
       "short": "`int map[rows][columns];` and then `map[y][x]`. Row first.",
       "trace": [
@@ -6547,7 +6622,7 @@
      {
       "kind": "learn",
       "title": "Which way am I facing?",
-      "text": "To know where the robot is, you need to know which way a step goes. Keep that in two boxes: `dx` is how much x changes in one step, and `dy` is how much y changes. y goes **down** the screen.\n\n- Facing right: dx is 1, dy is 0\n- Facing down: dx is 0, dy is 1\n- Facing left: dx is -1, dy is 0\n- Facing up: dx is 0, dy is -1\n\nA step is then always the same two lines: `x += dx;` and `y += dy;`.\n\nA turn to the right makes the new dx from the old dy, with the sign flipped, and the new dy from the old dx. You need a spare box, just like in a swap. A turn to the left flips the other one.",
+      "text": "The robot takes a step. Which square is it on now? That depends on the way it's facing. You could write four `if`s for every step, one for each direction. There's a trick that needs none.\n\nKeep the direction in two boxes: `dx` is how much x changes in one step, and `dy` is how much y changes. y goes **down** the screen.\n\n- Facing right: dx is 1, dy is 0\n- Facing down: dx is 0, dy is 1\n- Facing left: dx is -1, dy is 0\n- Facing up: dx is 0, dy is -1\n\nA step is then always the same two lines: `x += dx;` and `y += dy;`.\n\nA turn to the right makes the new dx from the old dy, with the sign flipped, and the new dy from the old dx. You need a spare box, just like in a swap. A turn to the left flips the other one.\n\n**When you'd use it:** Use it for anything that moves on a grid and turns: a snake game, a robot that keeps its own map, a ball that bounces off a wall (just flip the sign of `dx`).\n\n**When not to bother:** If something can only go left and right, one box is enough.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int x = 1, y = 1;\n    int dx = 1, dy = 0;\n    x += dx;\n    y += dy;\n    int spare = dx;\n    dx = -dy;\n    dy = spare;\n    x += dx;\n    y += dy;\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
       "short": "Step: `x += dx; y += dy;`. Turn right: `spare = dx; dx = -dy; dy = spare;`. Turn left: `spare = dx; dx = dy; dy = -spare;`.",
       "trace": [

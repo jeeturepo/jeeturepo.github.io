@@ -1,6 +1,6 @@
 # Runs a learner's program inside Pyodide and checks it. Talks to the page through
 # two functions the worker provides: kit_emit(text) and kit_need(prompt).
-import ast, builtins, copy, io, json, math, os, random, re, shutil, sys, tempfile, time, traceback, types
+import ast, builtins, copy, gc, io, json, math, os, random, re, shutil, sys, tempfile, time, traceback, types
 
 import js
 
@@ -9,6 +9,8 @@ MAX_OUT = 30000
 MAX_EVENTS = 12000
 MAX_SECONDS = 10  # of work, not counting sleep
 sys.setrecursionlimit(320)
+os.makedirs("/kit", exist_ok=True)
+sys.path.append("/kit")  # torch.py goes here
 
 
 class NeedInput(BaseException):
@@ -538,7 +540,7 @@ class Chart:
         """One colour for each of n things. values: a list of numbers means groups, not red, green and blue."""
         if colour is None or isinstance(colour, str):
             return [self.ink(colour)] * max(1, n)
-        many = list(colour)
+        many = list(colour.numpy() if hasattr(colour, "detach") else colour)
         if any(hasattr(v, "__iter__") for v in many):  # names, or (r, g, b)s
             many = [self.ink(v) for v in many]
             return [many[i % len(many)] for i in range(max(1, n))]
@@ -699,6 +701,8 @@ def make_pyplot():
                 raise TypeError(f"plt.{name} in this kit doesn't know {k}")
 
     def floats(values, what):
+        if hasattr(values, "detach"):
+            values = values.numpy()  # a tensor. Like the real one, it refuses one that is still learning
         if isinstance(values, str):
             raise TypeError(f"{what} should be a list of numbers, not {values!r}")
         try:
@@ -712,7 +716,8 @@ def make_pyplot():
 
     def pair(x, y):
         """Returns the names (or None), and both as numbers."""
-        x = [x] if isinstance(x, str) or not hasattr(x, "__iter__") else list(x)
+        x = x.numpy() if hasattr(x, "detach") else x
+        x = [x] if isinstance(x, str) or not hasattr(x, "__iter__") else [str(v) if isinstance(v, str) else v for v in x]
         names, y = None, floats(y, "y")
         if any(isinstance(v, str) for v in x):
             names, x = chart().places(x)
@@ -789,7 +794,7 @@ def make_pyplot():
 
     def imshow(grid, cmap="Blues", vmin=None, vmax=None, **options):
         known("imshow", options)
-        rows = [floats(r, "each row") for r in grid]
+        rows = [floats(r, "each row") for r in (grid.numpy() if hasattr(grid, "detach") else grid)]
         if not rows or not rows[0] or any(len(r) != len(rows[0]) for r in rows):
             raise ValueError("imshow needs a grid: a list of rows that are all equally long")
         if len(rows) * len(rows[0]) > 5000:
@@ -866,7 +871,7 @@ def make_digits():
         """Returns the pictures and their labels."""
         import numpy as np
         raw = np.fromfile("/digits.bin", dtype=np.uint8).reshape(-1, 65)
-        return raw[:, :64].reshape(-1, 8, 8).astype(float), raw[:, 64].astype(int)
+        return raw[:, :64].reshape(-1, 8, 8).astype(float), raw[:, 64].astype("int64")
 
     m.load = load
     return m
@@ -958,6 +963,13 @@ def execute_here(src, r):
     pyplot, matplotlib = make_pyplot(), types.ModuleType("matplotlib")
     matplotlib.pyplot, matplotlib.__path__ = pyplot, []
     sys.modules["matplotlib"], sys.modules["matplotlib.pyplot"] = matplotlib, pyplot
+    if "torch" not in sys.modules and re.search(r"^[ \t]*(import|from)\s.*\btorch\b", src, re.M):
+        try:
+            import torch
+        except ImportError:
+            pass  # the program's own import then explains it
+    if "torch" in sys.modules:
+        sys.modules["torch"]._fresh(r.seed)
     if r.seed is not None:
         random.seed(r.seed)
         if "numpy" in sys.modules:
@@ -985,10 +997,79 @@ def execute_here(src, r):
     return r
 
 
+TORCH_HELP = [  # part of PyTorch's message -> what to do about it
+    ("shapes cannot be multiplied", "The two shapes don't fit together: the numbers in the middle must be the same. Print .shape of each one."),
+    ("size mismatch, got input", "The two shapes don't fit together. Print .shape of each one."),
+    ("must match the size of tensor b", "These two tensors have different shapes. Print .shape of each one."),
+    ("Expected input batch_size", "There must be one label for each row of scores. Print .shape of both."),
+    ("Target size (", "The guesses and the truth have different shapes. y.reshape(-1, 1) makes a column of y."),
+    ("must have the same dtype", "One of them isn't float32, which is what a model works with. Put .float() after it."),
+    ("to have the same dtype", "One of them isn't float32, which is what a model works with. Put .float() after it."),
+    ("vectors to have same dtype", "They hold different kinds of numbers. Put .float() after the one with whole numbers."),
+    ("bias type (", "The input isn't float32, which is what a model works with. Put .float() after it."),
+    ("can't be cast to the desired", "This tensor holds whole numbers, and decimals are needed here. Put .float() after it."),
+    ("but expected Float", "The truth has whole numbers here, and this needs decimals. Put .float() after it."),
+    ("must be Tensor, not", ""),  # see tensor_help
+    ("target dtype to be Long", "The labels must be whole numbers here. Put .long() after them."),
+    ("is out of bounds.", "There's a label that's bigger than the number of scores in a row. The last layer needs one output for each kind of answer."),
+    ("could not infer output dtype", "You can't take the mean of whole numbers here. Put .float() before it."),
+    ("a second time", "backward() works once for each calculation. Work out the guess and the loss again in every step, inside the loop."),
+    ("does not require grad", "Nothing in this calculation is marked for learning. Did you forget requires_grad=True, or is it inside torch.no_grad()? Or did you write w = w - ...? That makes a new tensor. Use w -= ... instead."),
+    ("modified by an inplace operation", "A tensor that backward() still needs was changed. Make a new one, like y = y * 2, and not y *= 2."),
+    ("in-place operation", "Change a tensor that's learning inside `with torch.no_grad():`, so that PyTorch doesn't try to follow the change."),
+    ("only for scalar outputs", "backward() starts from one single number. Use .mean() or .sum() to make one."),
+    ("Can't call numpy()", "This tensor still remembers how it was made. Put .detach() in front: t.detach().numpy()."),
+    ("floating point and complex dtype can require", "Only decimal numbers can learn. Write 3.0 in place of 3."),
+    ("more than one value is ambiguous", "This compares every number in a tensor, so there are many answers. Use .all() or .any() to make it one."),
+    ("cannot be converted to Scalar", "item() is for a tensor with a single number. Use tolist() for more."),
+    ("Module.__init__() call", "The first line in __init__ must be super().__init__()."),
+    ("super().__init__()", "The first line in __init__ must be super().__init__()."),
+    ('missing the required "forward"', "Your model needs a function called forward(self, x). Check the spelling, and that it's inside the class."),
+    ("channels, but got", "The first number of nn.Conv2d must be the number of channels that come in. For the first one that's 1, and X needs the shape (pictures, 1, 8, 8). For the next one it's what the Conv2d before gives out."),
+    ("loading state_dict", "The saved weights are from a model with other layers. Build the same model first."),
+    ("list is not a Module subclass", "nn.Sequential wants the parts one by one, not in a list. Put a * in front of the list: nn.Sequential(*parts)."),
+    ("optimizer can only optimize", "The optimizer needs the weights, not the model: write model.parameters()."),
+    ("Size mismatch between tensors", "TensorDataset needs as many labels as examples. Print .shape of both."),
+    ("dropout probability", "Dropout takes a part from 0 to 1. For half, write nn.Dropout(0.5)."),
+    ("between 0 and 1", "BCELoss wants chances from 0 to 1. Put nn.Sigmoid() at the end of the model, or use nn.BCEWithLogitsLoss()."),
+    ("Dimension out of range", "This tensor doesn't have that many dimensions. Print its .shape. The first one is dim=0."),
+    ("with a bool tensor", "This tensor holds True and False. Put .float() or .long() after it before you calculate with it."),
+    ("with two bool", "These tensors hold True and False. Put .float() or .long() after them before you calculate."),
+    ("view size is not compatible", "Use .reshape() in place of .view() here."),
+    ("size of the tensor doesn't match", "The value has another shape than the place you put it in. Print .shape of both."),
+    ("kit's small PyTorch", "The real PyTorch may have it. This small copy only has what the lessons need."),
+]
+
+
 def suggest(name, options):
     import difflib
     m = difflib.get_close_matches(name, [o for o in options if not o.startswith("_")], 1, 0.7)
     return m[0] if m else None
+
+
+def tensor_help(e, msg):
+    """What to do about an error that came from inside torch."""
+    if isinstance(e, ImportError) and "from 'torch" in msg and "partially" not in msg:
+        return "The real PyTorch may have it. This small copy only has what the lessons need. Check the spelling first."
+    where = e.__traceback__
+    while where and where.tb_next:
+        where = where.tb_next
+    if not where or os.path.basename(where.tb_frame.f_code.co_filename) != "torch.py":
+        return ""
+    if "kit's small PyTorch" in msg and isinstance(e, AttributeError) and getattr(e, "obj", None) is not None:
+        near = suggest(e.name, dir(e.obj)) or next((n for n in dir(e.obj) if n.lower() == e.name.lower()), None)
+        if near:
+            return f"There's no {e.name} here. Did you mean {near}?"
+    m = re.search(r"must be Tensor, not (\w+)", msg)
+    if m:
+        what = m[1]
+        return ("Your model gives back two things. Take both, like a, b = model(X)." if what == "tuple" else
+                "This is None. Often that means a function forgot to return something. Does forward end with return?" if what == "NoneType" else
+                f"This is a normal {'list' if what == 'list' else 'number'}, and a tensor is needed here. Use torch.tensor( )." if what in ("list", "int", "float") else
+                "This is a numpy array, and a tensor is needed here. Use torch.from_numpy( )." if what == "ndarray" else
+                f"nn.{what}( ) only makes the part. Make it first, like part = nn.{what}(), and then use it: part(x). For ReLU, torch.relu(x) does both at once." if what in ("ReLU", "Sigmoid", "Tanh") else
+                "This isn't a tensor, and a tensor is needed here.")
+    return next((text for part, text in TORCH_HELP if part in msg), "")
 
 
 def explain(e, src):
@@ -1004,6 +1085,10 @@ def explain(e, src):
                 line = n
     raw = f"{kind}: {msg}" if msg else kind
     if isinstance(e, KeyboardInterrupt):
+        if js.kit_why() == "memory":
+            return dict(line=line, raw="", help="The program filled up the memory, so I stopped it. Is there a list that keeps growing, or something very big?")
+        if "torch" in sys.modules and ".backward(" in src:
+            return dict(line=line, raw="", help=f"This took longer than {MAX_SECONDS} seconds, so I stopped it. For training, take fewer steps or a smaller network. Or is there a loop that never ends?")
         return dict(line=line, raw="", help="This went on and on, so I stopped it. Is there a loop that never ends, or a function that calls itself far too often?")
     if isinstance(e, StopRun):
         return dict(line=None, raw="", help=msg)
@@ -1011,9 +1096,11 @@ def explain(e, src):
         return dict(line=line, raw="", help=msg)
     if isinstance(e, MemoryError):
         return dict(line=line, raw=raw, help="The program filled up all the memory. Is there a list that never stops growing?")
-    h = ""
     low = msg.lower()
-    if isinstance(e, TabError) or "unindent" in low:
+    h = tensor_help(e, msg)
+    if h:
+        pass
+    elif isinstance(e, TabError) or "unindent" in low:
         h = "The spaces at the start of this line don't match the lines around it. Line them up."
     elif isinstance(e, IndentationError):
         h = ("The line before this ends with a colon, so this line needs to be pushed in with Tab."
@@ -1065,13 +1152,17 @@ def explain(e, src):
     elif isinstance(e, KeyError):
         h = f"The dictionary has no key {msg}. Check the spelling, or use .get()."
     elif isinstance(e, ModuleNotFoundError):
-        h = ("numpy didn't load. Connect to the internet, then close the app and open it again." if e.name == "numpy" else
-             "That module isn't in this kit. Python's own modules work, and so do numpy, matplotlib.pyplot, robot, turtle and digits.")
+        h = (f"{e.name} didn't load. Connect to the internet, then close the app and open it again." if e.name in ("numpy", "torch") else
+             "That module isn't in this kit. Python's own modules work, and so do numpy, torch, matplotlib.pyplot, robot, turtle and digits.")
     elif isinstance(e, OverflowError):
         h = "A number got far too big for Python to work with."
     elif isinstance(e, TypeError):
         if "in this kit doesn't know" in low:
             h = "The real matplotlib has that option, but this small one doesn't. Leave it out."
+        elif "unsupported operand" in low and "nonetype" in low:
+            h = ("A .grad is None until backward() has filled it in. And only the tensor you marked with requires_grad gets one, not a new tensor made from it."
+                 if line and ".grad" in src.split("\n")[line - 1] else
+                 "One of these is None. Often that means a function forgot to return something.")
         elif "concatenate" in low or "unsupported operand" in low:
             h = "You're mixing types that don't go together, like text and a number. Use int() or str(), or an f-string."
         elif "positional argument" in low:
@@ -1095,7 +1186,7 @@ def explain(e, src):
         s = getattr(e, "name", None)
         obj = getattr(e, "obj", None)
         near = suggest(s, dir(obj)) if s and obj is not None else None
-        h = f"There's no {s} on this. Did you mean {near}?" if near else "This kind of thing doesn't have that ability. Check the name after the dot."
+        h = "This is None. Often that means a function forgot to return something." if msg.startswith("'NoneType'") else f"There's no {s} on this. Did you mean {near}?" if near else "This kind of thing doesn't have that ability. Check the name after the dot."
     elif isinstance(e, RecursionError):
         h = "A function kept calling itself and never stopped. It needs an if that ends it."
     elif isinstance(e, AssertionError):
@@ -1104,6 +1195,11 @@ def explain(e, src):
 
 
 # ---------------------------------------------------------------- checking
+
+def brief(v):
+    """A value for a message. Functions and models go by their name."""
+    return v.__name__ if callable(v) and hasattr(v, "__name__") else "model" if type(v).__module__ != "builtins" and hasattr(v, "state_dict") else repr(v)
+
 
 def check_step(src, r, check, world):
     """Runs the step's check. Returns None if it passes, or a message."""
@@ -1198,11 +1294,11 @@ def check_step(src, r, check, world):
             js.kit_limit(0)
             if seconds:
                 raise CheckFail("The answers are right for small ones, but on a big one it's too slow. Which work is done again and again?")
-            raise CheckFail(f"{getattr(f, '__name__', 'It')}({', '.join(map(repr, a))}) never finished. Is there a loop that never ends?")
+            raise CheckFail(f"{getattr(f, '__name__', 'It')}({', '.join(map(brief, a))}) never finished. Is there a loop that never ends?")
         except Exception as e:
             x = explain(e, src)
             name = getattr(f, "__name__", "It")
-            raise CheckFail(f"{name}({', '.join(map(repr, a))}) crashed. {x['raw'] or x['help']}")
+            raise CheckFail(f"{name}({', '.join(map(brief, a))}) crashed. {x['raw'] or x['help']}")
         finally:
             js.kit_limit(0)
             NOW = before
@@ -1274,6 +1370,11 @@ def check_step(src, r, check, world):
 
 
 def kit_run(job_json):
+    """Runs the learner's program, then the step's check."""
+    if hasattr(sys.modules.get("torch"), "_gone"):  # the kit's own one: a program may have broken it, like torch.tensor = 5
+        for name in [n for n in sys.modules if n.split(".")[0] == "torch"]:
+            del sys.modules[name]
+    gc.collect()  # Python's memory never shrinks here, so use what the last program left
     job = json.loads(job_json)
     src, world = job["code"], job.get("world")
     r = execute(src, Run(job.get("inputs", []), world, live=True, seed=job.get("seed")))

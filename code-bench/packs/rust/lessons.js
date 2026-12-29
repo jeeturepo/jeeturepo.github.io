@@ -72,7 +72,7 @@
      {
       "kind": "learn",
       "title": "What every Rust program looks like",
-      "text": "Python starts at the top of the file. Rust starts at a function called `main`, so your code goes between its curly brackets `{ }`.\n\n`println!` prints one line. The `!` means it's a macro, which is code that writes code. For now, just remember to type it.\n\nEach instruction ends with a semicolon `;`. Spaces at the start of a line are only there to help people. The brackets do the real work.\n\nWhere you see `{}` in the text, Rust puts in the next thing after the comma.",
+      "text": "A big program can have hundreds of pieces of code in many files. The computer has to know where to begin, and which code belongs together. Rust makes you say both.\n\nPython starts at the top of the file. Rust always starts at a function called `main`, so your code goes between its curly brackets `{ }`.\n\n`println!` prints one line. The `!` means it's a macro, which is code that writes code. For now, just remember to type it.\n\nEach instruction ends with a semicolon `;`. Spaces at the start of a line are only there to help people. The brackets do the real work.\n\nWhere you see `{}` in the text, Rust puts in the next thing after the comma.\n\nPrinting is how a program talks to you. A robot program prints its battery level, and a game prints the score. You'll also use it to find out what your own code is doing.",
       "walk": "fn main() {\n    // A note. Rust skips it.\n    println!(\"Robot on\");\n    println!(\"Wheels: {}\", 4);\n}",
       "short": "Code goes inside `fn main() { }`. Print with `println!(\"...\")`, and end each instruction with `;`.",
       "trace": [
@@ -114,7 +114,7 @@
      {
       "kind": "learn",
       "title": "When Rust says no",
-      "text": "Rust reads your whole program before it runs a single line. If it finds a mistake, nothing runs at all, not even the lines above it.\n\nThat sounds strict, but the message is there to help. It has three parts worth reading:\n\n- the **line number**, which is where to look first\n- what Rust **expected** there, such as a `;`\n- sometimes a line that starts with `help`, which shows the fix\n\nFix the first mistake and run it again. The next one may go away by itself.\n\nThe two slips everyone makes at the start are a missing `;` at the end of a line, and `println` without its `!`.",
+      "text": "Imagine a robot that drives for ten minutes and then stops in the road, because of a typo near the end of the program. Python can do that to you. Rust tries to find such mistakes while the robot is still on the table.\n\nIt reads your whole program before it runs a single line. If it finds a mistake, nothing runs at all, not even the lines above it.\n\nThe message is there to help. It has three parts worth reading:\n\n- the **line number**, which is where to look first\n- what Rust **expected** there, such as a `;`\n- sometimes a line that starts with `help`, which shows the fix\n\nFix the first mistake and run it again. The next one may go away by itself.\n\nThe two slips everyone makes at the start are a missing `;` at the end of a line, and `println` without its `!`.",
       "short": "Go to the line in the message, fix one thing, and run it again.",
       "ask": [
        "what does this error mean",
@@ -126,7 +126,7 @@
      {
       "kind": "learn",
       "title": "More than one gap",
-      "text": "You can have as many `{}` as you like. The first gap gets the first thing after the comma, the second gap gets the second thing, and so on.\n\nA thing after the comma can be a sum. Rust works it out first and prints the answer.",
+      "text": "A score line like `3 of 10` mixes words with numbers that change. You can't type the numbers into the text, because they'll be different next time. So you leave gaps, and Rust fills them in when it prints.\n\nYou can have as many `{}` as you like. The first gap gets the first thing after the comma, the second gap gets the second thing, and so on.\n\nA thing after the comma can be a sum. Rust works it out first and prints the answer.",
       "walk": "fn main() {\n    println!(\"{} of {}\", 3, 10);\n    println!(\"Left: {}\", 10 - 3);\n}",
       "short": "Gaps are filled in order. Sums are worked out before they're printed.",
       "trace": [
@@ -233,7 +233,7 @@
      {
       "kind": "learn",
       "title": "let makes a variable",
-      "text": "In Python you write `speed = 50`. In Rust you write `let speed = 50;`. The word `let` makes a new variable.\n\nTo print it, put its name inside the curly brackets, like an f-string in Python.",
+      "text": "Say your robot's speed is used in ten places. Type `50` ten times, and you have to find and change all ten when you want it faster. Give it a name, and you change one line. The name also tells the reader what the 50 is **for**.\n\nIn Python you write `speed = 50`. In Rust you write `let speed = 50;`. The word `let` makes a new variable.\n\nTo print it, put its name inside the curly brackets, like an f-string in Python.",
       "walk": "fn main() {\n    let wheels = 4;\n    let name = \"Bolt\";\n    println!(\"{name} has {wheels} wheels\");\n}",
       "short": "`let name = value;` makes a variable, and `{name}` prints it.",
       "trace": [
@@ -289,7 +289,7 @@
      {
       "kind": "learn",
       "title": "let mut makes one you can change",
-      "text": "A Rust variable can't change once it's made. It sounds odd, but it stops a whole kind of bug: nothing can change your value behind your back.\n\nWhen you do want it to change, say so with `mut`, short for mutable, which means changeable.\n\nYou only write `let` once. After that, use the name on its own, as in Python.",
+      "text": "A score goes up. A battery runs down. A program needs values that change, but most values in it never should: the number of wheels, or the size of the screen.\n\nSo a Rust variable can't change unless you say so. That stops a whole kind of bug: nothing can change the number of wheels by accident.\n\nTo let it change, write `mut`, short for mutable, which means changeable.\n\nYou only write `let` once. After that, use the name on its own, as in Python.\n\n**Use it for** scores, counters, totals and lives. **Leave it out** for everything else. Then anyone reading your code knows that only the `mut` ones can move.",
       "walk": "fn main() {\n    let mut battery = 100;\n    battery = battery - 30;\n    battery -= 10;\n    battery += 5;\n    println!(\"{battery}%\");\n}",
       "short": "`let` makes a variable that stays the same. `let mut` makes one you can change.",
       "trace": [
@@ -360,7 +360,7 @@
      {
       "kind": "learn",
       "title": "The same name again",
-      "text": "You can use `let` a second time with a name you already have. That makes a **new** variable with the same name, and the old one is hidden behind it. Rust people call it shadowing.\n\nThe new one can be made from the old one. Nothing was changed, so it doesn't need `mut`.",
+      "text": "Sometimes a value goes through a few steps, and you only care about the last one. Think of a name someone typed, and then the same name tidied up. Calling them `name1` and `name2` is a trap: sooner or later you use the wrong one.\n\nSo Rust lets you use `let` a second time with a name you already have. That makes a **new** variable with the same name, and the old one is hidden behind it. Rust people call it shadowing.\n\nThe new one can be made from the old one. Nothing was changed, so it doesn't need `mut`.\n\n**Use it for** cleaning up or converting a value once. **Not for** something that keeps changing, like a score. That's a job for `mut`.",
       "walk": "fn main() {\n    let width = 6;\n    let width = width + 4;\n    println!(\"{width}\");\n}",
       "short": "A second `let` with the same name makes a new variable from the old one.",
       "trace": [
@@ -487,7 +487,7 @@
      {
       "kind": "learn",
       "title": "Dividing whole numbers",
-      "text": "`+`, `-` and `*` work as in Python. Dividing is different.\n\nWhen both numbers are whole, the answer is whole too, and the rest is thrown away. It's what `//` does in Python. `%` gives you the rest.\n\nWith decimal points in both numbers, you get the exact answer.\n\nThere's no `**` for powers. Write `5_i32.pow(2)` for 5 squared. `i32` is Rust's name for a normal whole number.",
+      "text": "Share 7 sweets between 2 friends. Nobody gets half a sweet: it's 3 each, and 1 left over. But 7 metres of rope cut in 2 is 3.5 metres each. Those are two different kinds of dividing, and you choose which one you need.\n\n`+`, `-` and `*` work as in Python. For dividing, look at the numbers.\n\nWhen both numbers are whole, the answer is whole too, and the rest is thrown away. It's what `//` does in Python. `%` gives you the rest.\n\nWith decimal points in both numbers, you get the exact answer.\n\nThere's no `**` for powers. Write `5_i32.pow(2)` for 5 squared. `i32` is Rust's name for a normal whole number.\n\n**Use `%` for** things that go round or come in groups. 75 minutes is `75 / 60` hours and `75 % 60` minutes, so 1 hour 15. It also tells you if a number is even.",
       "walk": "fn main() {\n    let sweets = 7;\n    let each = sweets / 2;\n    let spare = sweets % 2;\n    println!(\"{each} each, {spare} spare\");\n    println!(\"{}\", 7.0 / 2.0);\n    println!(\"{}\", 3_i32.pow(2));\n}",
       "short": "Whole number `/` whole number drops the rest. `%` gives you the rest.",
       "trace": [
@@ -605,7 +605,7 @@
      {
       "kind": "learn",
       "title": "Two families of numbers",
-      "text": "Python swaps between whole numbers and decimals without asking. Rust keeps them apart and won't do sums with one of each.\n\n- `i32` is a whole number, like 7 or -40\n- `f64` is a number with a decimal point, like 7.0 or 2.5\n\nTo use a whole number in a decimal sum, write `as f64` after it. That makes a decimal copy. `as i32` goes the other way and cuts off the decimals.",
+      "text": "You can have 4 people, but never 4.5. You can walk 4.5 km. So whole numbers are for things you **count**, and decimals are for things you **measure**.\n\nPython swaps between the two without asking. Rust keeps them apart and won't do sums with one of each, so nothing gets rounded without you knowing.\n\n- `i32` is a whole number, like 7 or -40\n- `f64` is a number with a decimal point, like 7.0 or 2.5\n\nTo use a whole number in a decimal sum, write `as f64` after it. That makes a decimal copy. `as i32` goes the other way and cuts off the decimals.\n\n**Which one?** Lives, laps and points are `i32`. Speed, weight and an average are `f64`.",
       "walk": "fn main() {\n    let people = 4;\n    let price = 2.5;\n    let total = people as f64 * price;\n    println!(\"{total}\");\n}",
       "short": "Whole numbers and decimals don't mix. `as f64` makes a decimal copy.",
       "trace": [
@@ -685,7 +685,7 @@
      {
       "kind": "learn",
       "title": "Big and small boxes for numbers",
-      "text": "Every number type has a size. An `i32` goes up to about 2 billion. A `u8` only holds 0 to 255. The `u` means unsigned: no minus sign.\n\nIf an answer doesn't fit, your program stops with a message. That's better than carrying on with a wrong number.\n\nYou can say which type you want after a colon.",
+      "text": "A small robot may have less memory than a single photo needs. If it stores thousands of sensor readings, it matters how much room each one takes. That's why there are small and big number types.\n\nAn `i32` goes up to about 2 billion. A `u8` only holds 0 to 255. The `u` means unsigned: no minus sign.\n\nIf an answer doesn't fit, your program stops with a message. That's better than carrying on with a wrong number.\n\nYou can say which type you want after a colon.\n\n**Use `u8` for** things that really are 0 to 255, like the red, green and blue of a colour. **Otherwise** take `i32` and don't worry about size.",
       "walk": "fn main() {\n    let red: u8 = 250;\n    let more = red + 5;\n    println!(\"{more}\");\n}",
       "short": "Write the type after a colon, like `let red: u8 = 250;`. A number that doesn't fit stops the program.",
       "trace": [
@@ -713,7 +713,7 @@
          ]
         ],
         "",
-        "255 just fits. Adding 6 would have stopped the program."
+        "255 just fits. Adding 6 wouldn't, and Rust would say so."
        ],
        [
         4,
@@ -821,7 +821,7 @@
      {
       "kind": "learn",
       "title": "Text tools use a dot",
-      "text": "Text can do things for you. Write a dot, the name of the tool and brackets, as in Python. Some names are different.\n\n- `.to_uppercase()` gives you a copy in capitals\n- `.len()` tells you how long it is\n- `.contains(\"x\")` is `true` if x is somewhere inside\n- `.repeat(3)` gives you the text three times over\n\nOnly a plain name fits inside `{ }`. Anything with a dot goes after a comma instead.",
+      "text": "Someone types `BOLT`, someone else types `bolt`, and your program should treat them the same. You could go through the text letter by letter, but others have solved that already. Text comes with ready-made tools.\n\nTo use one, write a dot, the name of the tool and brackets, as in Python. Some names are different.\n\n- `.to_uppercase()` gives you a copy in capitals\n- `.len()` tells you how long it is\n- `.contains(\"x\")` is `true` if x is somewhere inside\n- `.repeat(3)` gives you the text three times over\n\nOnly a plain name fits inside `{ }`. Anything with a dot goes after a comma instead.\n\n**Use them for** comparing names without minding capitals (turn both into capitals first), checking that a password is long enough with `.len()`, looking for a word in a message with `.contains()`, or drawing a line under a title with `.repeat()`.",
       "walk": "fn main() {\n    let name = \"Bolt\";\n    let loud = name.to_uppercase();\n    println!(\"{loud}\");\n    println!(\"{name}: {}\", name.len());\n    println!(\"{}\", name.contains(\"ol\"));\n    println!(\"{}\", \"-\".repeat(5));\n}",
       "short": "Use text tools with a dot, like `name.len()`. Put them after the comma in `println!`.\nGood to know: `.len()` is right for A to Z. An é or an emoji counts as more than one. `.chars().count()` counts every letter as one.",
       "trace": [
@@ -922,7 +922,7 @@
      {
       "kind": "learn",
       "title": "&str and String",
-      "text": "Rust has two types for text.\n\n- `\"hello\"` in your code is a `&str`, said \"string slice\". It's fixed. You can read it but not make it longer.\n- A `String` is text you own. It can grow.\n\n`\"hello\".to_string()` makes a `String` from a `&str`.\n\nThe `format!` macro works just like `println!`, but gives you a new `String` instead of printing it. It's the easy way to join things.",
+      "text": "Some text never changes, like the word `Score` on a screen. Other text is made while the program runs, like a label with the player's name in it. Keeping fixed text is quick and simple. Text that can grow needs its own space in memory, and more space when it gets longer. Rust has a type for each.\n\n- `\"hello\"` in your code is a `&str`, said \"string slice\". It's fixed. You can read it but not make it longer.\n- A `String` is text you own. It can grow.\n\n`\"hello\".to_string()` makes a `String` from a `&str`.\n\nThe `format!` macro works just like `println!`, but gives you a new `String` instead of printing it. It's the easy way to join things.\n\n**Which one?** Text you just print or compare can stay a `&str`. Make a `String` when you build new text, or want to change it.",
       "walk": "fn main() {\n    let name = \"Bolt\";\n    let owned = name.to_string();\n    let label = format!(\"<{owned}> no. {}\", 7);\n    println!(\"{label}\");\n}",
       "short": "Text in quotes is a fixed `&str`. `.to_string()` or `format!` gives you a `String`.",
       "trace": [
@@ -1001,7 +1001,7 @@
      {
       "kind": "learn",
       "title": "Growing a String",
-      "text": "A `String` marked `mut` can grow.\n\n- `String::new()` makes an empty one\n- `.push('A')` adds one letter. One letter goes in **single** quotes\n- `.push_str(\"BC\")` adds text. Text goes in **double** quotes\n\nNo space is added for you.",
+      "text": "Sometimes you don't have all the text at once. A secret message is decoded one letter at a time. A robot writes down its route move by move. You need text that you can add to as you go.\n\nThat's a `String` marked `mut`.\n\n- `String::new()` makes an empty one\n- `.push('A')` adds one letter. One letter goes in **single** quotes\n- `.push_str(\"BC\")` adds text. Text goes in **double** quotes\n\nNo space is added for you.\n\n**Not worth it** when you already have all the parts. Then one `format!` is shorter.",
       "walk": "fn main() {\n    let mut word = String::new();\n    word.push('g');\n    word.push_str(\"ear\");\n    println!(\"{word}\");\n}",
       "short": "`push` adds one letter in single quotes. `push_str` adds text in double quotes.",
       "trace": [
@@ -1124,7 +1124,7 @@
      {
       "kind": "learn",
       "title": "Asking takes four steps",
-      "text": "Python has `input()`. Rust makes you do each part yourself:\n\n- print the question with `println!`\n- make an empty `String` for the answer\n- `io::stdin().read_line(&mut name).unwrap();` waits for someone to type, and puts the line into `name`\n- `.trim()` it, because the Enter key gets stored too\n\n`&mut name` lends your String to `read_line` so that it can write inside. `.unwrap()` means \"if that goes wrong, just stop the program\". Both get their own lesson later. For now, copy the line as it is.\n\n`use std::io;` at the very top brings in Rust's tools for typing and printing.",
+      "text": "A program that never asks anything does the same thing every time. A quiz, a calculator or a game needs to hear from the person using it.\n\nPython has `input()`. Rust makes you do each part yourself:\n\n- print the question with `println!`\n- make an empty `String` for the answer\n- `io::stdin().read_line(&mut name).unwrap();` waits for someone to type, and puts the line into `name`\n- `.trim()` it, because the Enter key gets stored too\n\n`&mut name` lends your String to `read_line` so that it can write inside. `.unwrap()` means \"if that goes wrong, just stop the program\". Both get their own lesson later. For now, copy the line as it is.\n\n`use std::io;` at the very top brings in Rust's tools for typing and printing.",
       "walk": "fn main() {\n    let typed = \"Asha\\n\".to_string();\n    let name = typed.trim();\n    println!(\"Hi, {name}!\");\n}",
       "short": "Read with `io::stdin().read_line(&mut text).unwrap();` and clean up with `.trim()`.",
       "trace": [
@@ -1180,7 +1180,7 @@
      {
       "kind": "learn",
       "title": "From text to a number",
-      "text": "Whatever someone types is **text**, even if it looks like a number. You can't do sums with it yet.\n\n`.parse()` turns text into a number. You have to say which kind you want, with a type after the variable's name: `i32` for whole numbers, `f64` for decimals.\n\nText might not be a number at all, so `.parse()` can go wrong. `.unwrap()` means \"just stop the program if it does\". You'll learn a kinder way later.",
+      "text": "Ask for someone's age, and they type 12. You'd like to work out how old they'll be next year. But the keyboard only sends letters and signs, so your program gets the text `\"12\"`, not the number.\n\nYou can't do sums with text, even if it looks like a number.\n\n`.parse()` turns text into a number. You have to say which kind you want, with a type after the variable's name: `i32` for whole numbers, `f64` for decimals.\n\nText might not be a number at all, so `.parse()` can go wrong. `.unwrap()` means \"just stop the program if it does\". You'll learn a kinder way later.\n\n**Leave it as text** if you'll never do sums with it. A phone number is the classic case: as a number, it would lose the 0 at the front.",
       "walk": "fn main() {\n    let typed = \"12\";\n    let age: i32 = typed.parse().unwrap();\n    println!(\"Next year: {}\", age + 1);\n    let metres: f64 = \"2.5\".parse().unwrap();\n    println!(\"{}\", metres * 2.0);\n}",
       "short": "`let n: i32 = text.parse().unwrap();` turns text into a whole number. Use `f64` for decimals.",
       "trace": [
@@ -1274,7 +1274,7 @@
      {
       "kind": "learn",
       "title": "A helper called ask",
-      "text": "Four steps for every question is a lot of typing. The next programs come with a helper function called `ask` that does them all.\n\nYou don't need to understand the inside of it yet. Functions have their own lesson soon. Use it like `input()` in Python:\n\n- `ask(\"How old are you?\")` prints the question, waits, and gives you the answer as text\n- `ask(\"How old are you?\").parse().unwrap()` turns that answer straight into a number\n\nSo one whole question fits on one line:\n\n`let age: i32 = ask(\"How old are you?\").parse().unwrap();`",
+      "text": "Four steps for every question is a lot of typing, and in a quiz with ten questions you'd write them ten times. When you need the same steps again and again, put them in one place and give them a name. The next programs come with a helper function called `ask` that does them all.\n\nYou don't need to understand the inside of it yet. Functions have their own lesson soon. Use it like `input()` in Python:\n\n- `ask(\"How old are you?\")` prints the question, waits, and gives you the answer as text\n- `ask(\"How old are you?\").parse().unwrap()` turns that answer straight into a number\n\nSo one whole question fits on one line:\n\n`let age: i32 = ask(\"How old are you?\").parse().unwrap();`",
       "short": "`let n: i32 = ask(\"...\").parse().unwrap();` asks a question and gives you a number.",
       "ask": [
        "ask function",
@@ -1350,7 +1350,7 @@
      {
       "kind": "learn",
       "title": "if, else if, else",
-      "text": "It's the same idea as Python with different clothes on. The code for each choice goes in curly brackets, and `elif` is written `else if`.\n\nYou compare with `<`, `>`, `==` (the same), `!=` (not the same), `<=` (this much or less) and `>=` (this much or more).\n\nRust checks from the top and takes the **first** choice that's true. The rest are skipped, even if they're true as well.",
+      "text": "A robot that always does the same thing drives straight into the wall. To be useful it has to choose: too close, stop. Getting near, slow down. Nothing ahead, go.\n\nThat's `if`, the same idea as in Python with different clothes on. The code for each choice goes in curly brackets, and `elif` is written `else if`.\n\nYou compare with `<`, `>`, `==` (the same), `!=` (not the same), `<=` (this much or less) and `>=` (this much or more).\n\nRust checks from the top and takes the **first** choice that's true. The rest are skipped, even if they're true as well.\n\n**Use it for** anything that depends on a value: is the password right, who won, which ticket price fits this age.",
       "walk": "fn main() {\n    let distance = 8;\n    if distance < 5 {\n        println!(\"Stop\");\n    } else if distance < 20 {\n        println!(\"Slow down\");\n    } else {\n        println!(\"Full speed\");\n    }\n}",
       "short": "`if test { } else if test { } else { }`. The first true one wins.",
       "trace": [
@@ -1410,7 +1410,7 @@
      {
       "kind": "learn",
       "title": "and, or, not",
-      "text": "A variable can hold `true` or `false`, with small letters. The type is called `bool`.\n\nJoin two questions like this:\n\n- `a && b` is and: both must be true\n- `a || b` is or: one is enough\n- `!a` is not: it swaps true and false",
+      "text": "A roller coaster lets you on if you're tall enough **and** have a ticket. A robot stops if it sees a wall **or** the battery is empty. One question isn't always enough.\n\nA variable can hold `true` or `false`, with small letters. The type is called `bool`.\n\nYou could put one `if` inside another, but joining the questions is shorter:\n\n- `a && b` is and: both must be true\n- `a || b` is or: one is enough\n- `!a` is not: it swaps true and false",
       "walk": "fn main() {\n    let speed = 40;\n    let raining = true;\n    if speed > 30 && raining {\n        println!(\"Brake early\");\n    }\n    if speed > 90 || !raining {\n        println!(\"Not printed\");\n    }\n}",
       "short": "`&&` means and, `||` means or, `!` means not.",
       "trace": [
@@ -1495,7 +1495,7 @@
      {
       "kind": "learn",
       "title": "An if can give you a value",
-      "text": "In Rust, an `if` can hand back a value, and you can store it with `let`. The last thing in each pair of brackets is the value, with **no semicolon** after it.\n\nYou can use this in the challenge that comes next, or write it the long way. Both are fine.",
+      "text": "Often an `if` has just one job: to pick which value goes into a variable. The long way is to make a `mut` variable first, and then set it in each choice. That's more lines, and the variable stays changeable for no reason.\n\nIn Rust, an `if` can hand back a value, and you can store it with `let`. The last thing in each pair of brackets is the value, with **no semicolon** after it.\n\nYou can use this in the challenge that comes next, or write it the long way. Both are fine.\n\n**Use it when** you're choosing between two short values, like `\"win\"` or `\"lose\"`. **Stick with a normal if** when each choice does several things.",
       "walk": "fn main() {\n    let battery = 15;\n    let light = if battery < 20 { \"red\" } else { \"green\" };\n    println!(\"{light}\");\n}",
       "short": "`let light = if test { \"red\" } else { \"green\" };`",
       "trace": [
@@ -1625,7 +1625,7 @@
      {
       "kind": "learn",
       "title": "Counting with a range",
-      "text": "`0..5` is a range, like `range(5)` in Python: 0, 1, 2, 3, 4. The end isn't included.\n\nWant the end too? Write `1..=5`. Read the `=` as \"up to and including\".\n\nThe code to repeat goes in curly brackets. `print!` without the `ln` prints without starting a new line.",
+      "text": "You could print ten lines by writing `println!` ten times. But what about a thousand? Or a number that the player chooses? A `for` loop says it once and repeats it.\n\n`0..5` is a range, like `range(5)` in Python: 0, 1, 2, 3, 4. The end isn't included.\n\nWant the end too? Write `1..=5`. Read the `=` as \"up to and including\".\n\nThe code to repeat goes in curly brackets. `print!` without the `ln` prints without starting a new line.\n\n**Use `for`** when you know how many times: 10 laps, 5 questions, every seat in a row.",
       "walk": "fn main() {\n    for lap in 0..2 {\n        println!(\"Lap {lap}\");\n    }\n    for n in 1..=2 {\n        println!(\"Gate {n}\");\n    }\n}",
       "short": "`0..5` stops before 5. `1..=5` includes 5.",
       "trace": [
@@ -1733,7 +1733,7 @@
      {
       "kind": "learn",
       "title": "Backwards, and in jumps",
-      "text": "A range can do more than count up. Put brackets round it, then a dot and what you want:\n\n- `(1..=3).rev()` goes backwards: 3, 2, 1\n- `(0..10).step_by(5)` jumps: 0, 5\n\nAlways write the range from small to big. `.rev()` does the turning round.",
+      "text": "A rocket counts down. A ruler has a big mark every 5. You could work those numbers out from a normal loop with a sum, but it's easy to be one off. It's safer to ask for exactly the numbers you want.\n\nA range can do more than count up. Put brackets round it, then a dot and what you want:\n\n- `(1..=3).rev()` goes backwards: 3, 2, 1\n- `(0..10).step_by(5)` jumps: 0, 5\n\nAlways write the range from small to big. `.rev()` does the turning round.",
       "walk": "fn main() {\n    for n in (1..=2).rev() {\n        println!(\"{n}\");\n    }\n    for n in (0..10).step_by(5) {\n        println!(\"{n}\");\n    }\n}",
       "short": "`(1..=5).rev()` counts down. `(0..10).step_by(2)` counts in twos.",
       "trace": [
@@ -1835,7 +1835,7 @@
      {
       "kind": "learn",
       "title": "Use the counter inside the loop",
-      "text": "The loop's variable is a normal number, so you can use it in the work.\n\nYou've seen `\"-\".repeat(5)`, which gives you five dashes. With the loop's number inside, every line can be different.",
+      "text": "If a loop does exactly the same thing each time, you get ten equal lines. Real jobs are mostly **nearly** the same each time: question 1, question 2, question 3, or a times table.\n\nWhat's different is the loop's variable. It's a normal number, so you can use it in the work.\n\nYou've seen `\"-\".repeat(5)`, which gives you five dashes. With the loop's number inside, every line can be different. That's how you draw a bar chart with text: a bigger number gets a longer bar.",
       "walk": "fn main() {\n    for n in 2..=3 {\n        println!(\"{n} {}\", \"=\".repeat(n));\n    }\n}",
       "short": "`\"*\".repeat(n)` gives you n stars.",
       "trace": [
@@ -1859,7 +1859,7 @@
          ]
         ],
         "2 ==\n",
-        "Two signs, because n is 2."
+        "A bar of two signs, because n is 2."
        ],
        [
         2,
@@ -1893,7 +1893,7 @@
      {
       "kind": "learn",
       "title": "Adding up in a loop",
-      "text": "To add things up, make a `mut` variable **before** the loop and add to it **inside**. Print it after the loop, when it's finished.\n\nAn `if` inside the loop picks which numbers count. `n % 2 == 0` asks \"is nothing left over when I divide n by 2?\", so it's true for even numbers.",
+      "text": "How many points did you get in the whole game? How far did the robot drive today? The numbers come one at a time, and you want one answer at the end. So keep a running total, as you would on paper.\n\nMake a `mut` variable **before** the loop and add to it **inside**. Print it after the loop, when it's finished.\n\nAn `if` inside the loop picks which numbers count. `n % 2 == 0` asks \"is nothing left over when I divide n by 2?\", so it's true for even numbers.\n\n**The same pattern works for** counting: add 1 instead of `n`. You'll meet it in nearly every program you write.",
       "walk": "fn main() {\n    let mut total = 0;\n    for n in 1..=4 {\n        if n % 2 == 0 {\n            total += n;\n        }\n    }\n    println!(\"{total}\");\n}",
       "short": "Make the total before the loop, add to it inside, and print it after.",
       "trace": [
@@ -2157,7 +2157,7 @@
      {
       "kind": "learn",
       "title": "while",
-      "text": "`while` keeps going round as long as its test is true, as in Python. The test is checked before each time round.\n\nSomething inside the loop has to change, or the test stays true for ever and the program never ends.",
+      "text": "Fill a glass from the tap. You don't say \"pour for 7 seconds\". You pour **until** it's full. When you don't know how many times something will take, a `for` loop doesn't fit.\n\n`while` keeps going round as long as its test is true, as in Python. The test is checked before each time round.\n\nSomething inside the loop has to change, or the test stays true for ever and the program never ends.\n\n**Use `while` for** \"until something happens\": the battery is low, the player has no lives left. **Use `for`** when you can count the rounds before you start.",
       "walk": "fn main() {\n    let mut fuel = 5;\n    while fuel > 0 {\n        fuel -= 3;\n        println!(\"{fuel} left\");\n    }\n    println!(\"Done\");\n}",
       "short": "`while test { }` repeats while the test is true. Change something inside, so that it can end.",
       "trace": [
@@ -2271,7 +2271,7 @@
      {
       "kind": "learn",
       "title": "loop and break",
-      "text": "Rust also has `loop`, which goes round for ever until it meets `break`. It's the same as `while True:` in Python, but clearer.\n\nHere's the clever part: `break` can hand back a value, and `let` can store it.",
+      "text": "Sometimes you only find out in the **middle** of a round that you're done. Someone types a password: you have to ask first, and only then can you check it. A `while` checks at the top, before anything has been typed.\n\nSo Rust also has `loop`, which goes round for ever until it meets `break`. It's the same as `while True:` in Python, but clearer.\n\nOften a loop is looking for something. So `break` can hand back what it found, and `let` can store it.\n\n**Use it for** menus, games and asking until the answer is good. **If the test fits at the top**, `while` is easier to read.",
       "walk": "fn main() {\n    let mut size = 1;\n    let answer = loop {\n        size *= 2;\n        if size > 5 {\n            break size;\n        }\n    };\n    println!(\"{answer}\");\n}",
       "short": "`loop { }` repeats until `break`. `break value;` hands a value back.",
       "trace": [
@@ -2495,7 +2495,7 @@
      {
       "kind": "learn",
       "title": "Give an input a type",
-      "text": "In Python you write `def beep(times):`. In Rust it's `fn beep(times: i32) { }`. After each input's name you say what **type** it has.\n\nYou know three types already: `i32` for whole numbers, `f64` for decimals and `&str` for text in quotes.\n\nThat's a bit more typing. In return, Rust checks every call before the program runs, so nobody can pass text where a number belongs.",
+      "text": "Your program prints a cheer for Bolt, and then nearly the same cheer for Zip. If you copy the lines, you also copy the bugs, and you have to fix them twice. A function lets you write it once and use it with different values.\n\nIn Python you write `def beep(times):`. In Rust it's `fn beep(times: i32) { }`. After each input's name you say what **type** it has.\n\nYou know three types already: `i32` for whole numbers, `f64` for decimals and `&str` for text in quotes.\n\nThe types are a bit more typing. In return, Rust checks every call before the program runs, so nobody can pass text where a number belongs.\n\n**Make a function when** you're about to copy and paste code, or when a group of lines deserves a name. **Don't bother** for one short line that you use once.",
       "walk": "fn cheer(name: &str, times: i32) {\n    println!(\"{name} wins {times} times\");\n}\n\nfn main() {\n    cheer(\"Bolt\", 3);\n    cheer(\"Zip\", 1);\n}",
       "short": "`fn name(input: type) { }`. Every input needs its type.",
       "trace": [
@@ -2608,8 +2608,8 @@
      },
      {
       "kind": "learn",
-      "title": "Types on the door",
-      "text": "A function can give something back. Say which type comes back after an arrow `->`.\n\nThe last line of the function is the answer, with **no semicolon**. A semicolon would turn it into an instruction, and then nothing comes back. You can also write `return n * 2;`.\n\nIn the exercises you'll see `todo!()`. It means \"I haven't written this yet\". Replace it with your own code.",
+      "title": "Get an answer back",
+      "text": "A function that prints its answer can only show it. You can't add to it, compare it or store it. If you want to **use** the answer, the function has to hand it back.\n\nSay which type comes back after an arrow `->`.\n\nThe last line of the function is the answer, with **no semicolon**. A semicolon would turn it into an instruction, and then nothing comes back. You can also write `return n * 2;`.\n\nIn the exercises you'll see `todo!()`. It means \"I haven't written this yet\". Replace it with your own code.\n\n**Example:** `price(age)` hands back a number. One part of the program can print it, another can add up the whole family.",
       "walk": "fn double(n: i32) -> i32 {\n    n * 2\n}\n\nfn main() {\n    let a = double(4);\n    let b = double(a);\n    println!(\"{b}\");\n}",
       "short": "`fn name(input: type) -> type { answer }`. Leave the semicolon off the answer.",
       "trace": [
@@ -2756,8 +2756,8 @@
      {
       "kind": "learn",
       "title": "Two answers at once",
-      "text": "A function can give back several values in brackets. That's called a tuple. Its type is written the same way: `(i32, i32)` is two whole numbers.\n\n`let (a, b) = ...` takes a tuple apart into two variables, in order.",
-      "walk": "fn both(n: i32) -> (i32, i32) {\n    (n + 1, n * 10)\n}\n\nfn main() {\n    let (next, big) = both(4);\n    println!(\"{next} and {big}\");\n}",
+      "text": "Where is the robot? You need two numbers, across and up. What are the lowest and highest scores? Two again. You could write two functions that both do the same work, or give back both answers together.\n\nPut them in brackets. That's called a tuple. Its type is written the same way: `(i32, i32)` is two whole numbers.\n\n`let (a, b) = ...` takes a tuple apart into two variables, in order.\n\n**Good for** two or three things that are easy to tell apart. With more than that, it gets hard to remember which is which. Then a struct is better, and you'll meet it soon.",
+      "walk": "fn step_up(x: i32, y: i32) -> (i32, i32) {\n    (x, y + 1)\n}\n\nfn main() {\n    let (across, up) = step_up(4, 5);\n    println!(\"{across} across, {up} up\");\n}",
       "short": "`(a, b)` is a tuple. `let (x, y) = f();` takes it apart.",
       "trace": [
        [
@@ -2776,11 +2776,15 @@
         [
          [
           "in",
-          "both"
+          "step_up"
          ],
          [
-          "n",
+          "x",
           "4"
+         ],
+         [
+          "y",
+          "5"
          ]
         ],
         "",
@@ -2791,15 +2795,19 @@
         [
          [
           "in",
-          "both"
+          "step_up"
          ],
          [
-          "n",
+          "x",
           "4"
          ],
          [
+          "y",
+          "5"
+         ],
+         [
           "gives back",
-          "(5, 40)"
+          "(4, 6)"
          ]
         ],
         "",
@@ -2813,16 +2821,16 @@
           "main"
          ],
          [
-          "next",
-          "5"
+          "across",
+          "4"
          ],
          [
-          "big",
-          "40"
+          "up",
+          "6"
          ]
         ],
         "",
-        "The first goes into next, the second into big."
+        "The first goes into across, the second into up."
        ],
        [
         7,
@@ -2832,15 +2840,15 @@
           "main"
          ],
          [
-          "next",
-          "5"
+          "across",
+          "4"
          ],
          [
-          "big",
-          "40"
+          "up",
+          "6"
          ]
         ],
-        "5 and 40\n",
+        "4 across, 6 up\n",
         ""
        ]
       ],
@@ -2852,7 +2860,7 @@
      {
       "kind": "learn",
       "title": "An if can be the answer",
-      "text": "You saw that an `if` can give you a value. That works at the end of a function too. Each pair of brackets holds just a value, with no semicolon, and the one that's chosen is the answer.",
+      "text": "Lots of functions only choose: which ticket price, which medal, which grade. You could store the choice in a variable and then give back the variable, but there's no need for the extra step.\n\nYou saw that an `if` can give you a value, and that works at the end of a function too. Each pair of brackets holds just a value, with no semicolon, and the one that's chosen is the answer.",
       "walk": "fn price(age: i32) -> i32 {\n    if age < 5 {\n        0\n    } else if age < 18 {\n        4\n    } else {\n        9\n    }\n}\n\nfn main() {\n    println!(\"{}\", price(12));\n}",
       "short": "End a function with `if`, and put a plain value in each pair of brackets.",
       "trace": [
@@ -3033,7 +3041,7 @@
      {
       "kind": "learn",
       "title": "Vec, Rust's list",
-      "text": "A `Vec` (say \"vek\", short for vector) is like a Python list. Make one with `vec![3, 1, 2]`.\n\n- `.push(5)` adds to the end, like `append`. The list has to be `mut`\n- `list[0]` is the first item. Positions start at 0\n- `.len()` is how many there are\n\nA plain `{}` can't show a whole list. `{:?}` can. The `?` means \"show it to a programmer\".\n\nEverything in a Vec has the **same type**. All numbers, or all text, never a mix.",
+      "text": "A race has 3 runners. You could make `time1`, `time2` and `time3`. But next week there are 30, and you can't write a loop over thirty names. A list keeps them all under **one** name, however many there are.\n\nA `Vec` (say \"vek\", short for vector) is like a Python list. Make one with `vec![3, 1, 2]`.\n\n- `.push(5)` adds to the end, like `append`. The list has to be `mut`\n- `list[0]` is the first item. Positions start at 0\n- `.len()` is how many there are\n\nA plain `{}` can't show a whole list. `{:?}` can. The `?` means \"show it to a programmer\".\n\nEverything in a Vec has the **same type**. All numbers, or all text, never a mix.\n\n**Use it for** things of the same kind: scores, sensor readings, names in a queue. **Not for** facts about one thing, like a robot's name and its battery. That's what a struct is for.",
       "walk": "fn main() {\n    let mut list = vec![4, 7];\n    list.push(1);\n    println!(\"{:?}\", list);\n    println!(\"{} of {}\", list[0], list.len());\n}",
       "short": "`vec![...]` makes a list, `.push()` adds, `list[0]` is the first item, and `{:?}` shows it all.",
       "trace": [
@@ -3097,7 +3105,7 @@
      {
       "kind": "learn",
       "title": "Visit every item",
-      "text": "`for n in &list` goes through a list, one item at a time. The `&` means \"just looking\", so you still have the list afterwards.\n\nYou can keep a variable outside the loop and update it on the way, as you did with ranges.",
+      "text": "You have a list of 30 lap times and want the total, or want to print them all. `list[0]`, `list[1]`, `list[2]` and so on would take all day, and it breaks as soon as the list has a different length.\n\n`for n in &list` goes through a list, one item at a time. The `&` means \"just looking\", so you still have the list afterwards.\n\nYou can keep a variable outside the loop and update it on the way, as you did with ranges.",
       "walk": "fn main() {\n    let list = vec![4, 7];\n    let mut total = 0;\n    for n in &list {\n        total += n;\n    }\n    println!(\"{} items, total {total}\", list.len());\n}",
       "short": "`for x in &list { }` looks at each item and leaves the list alone.",
       "trace": [
@@ -3227,7 +3235,7 @@
      {
       "kind": "learn",
       "title": "The star gets the number",
-      "text": "In `for n in &list`, `n` isn't quite a number. It's a **borrow** of one: a way to look at the number inside the list.\n\nPrinting and adding work anyway. To compare it with a plain number, or to store it, put a star in front. `*n` means \"the number that n is looking at\".\n\nTo find the best of something, keep the best one so far in a variable, and swap it when you meet a better one. Here is the **lowest** number.",
+      "text": "Copying a whole list just to look through it would be a waste. So `for n in &list` doesn't hand you copies. It lets you look at each number where it is.\n\nThat means `n` isn't quite a number. It's a **borrow** of one: a way to look at the number inside the list.\n\nPrinting and adding work anyway. To compare it with a plain number, or to store it, put a star in front. `*n` means \"the number that n is looking at\".\n\n**You need it for** jobs like finding the fastest lap or the highest score. Keep the best one so far in a variable, and swap it when you meet a better one. Here is the **lowest** number.",
       "walk": "fn main() {\n    let list = vec![6, 9, 2];\n    let mut lowest = 100;\n    for n in &list {\n        if *n < lowest {\n            lowest = *n;\n        }\n    }\n    println!(\"{lowest}\");\n}",
       "short": "In `for n in &list`, write `*n` when you compare or store the number.",
       "trace": [
@@ -3433,7 +3441,7 @@
      {
       "kind": "learn",
       "title": "Lend a list to a function",
-      "text": "`&Vec<i32>` is the type of a borrowed list of whole numbers. A function with `list: &Vec<i32>` can look at your list, and you still own it afterwards. Call it with an `&` too: `f(&list)`.\n\nInside the function, `list` **is** a borrow already. So a loop is just `for n in list`, without another `&`.\n\nTwo more things you'll want:\n\n- `.len()` is a kind of whole number called `usize`. For an exact division, write `list.len() as f64`\n- `return` leaves the function at once. It's handy for odd cases, like an empty list, before the real work starts",
+      "text": "You want the average of today's temperatures, and tomorrow's, and last week's. That's one function used on many lists. But you don't want to give your list away. You only want the function to look at it.\n\n`&Vec<i32>` is the type of a borrowed list of whole numbers. A function with `list: &Vec<i32>` can look at your list, and you still own it afterwards. Call it with an `&` too: `f(&list)`.\n\nInside the function, `list` **is** a borrow already. So a loop is just `for n in list`, without another `&`.\n\nTwo more things you'll want:\n\n- `.len()` is a kind of whole number called `usize`. For an exact division, write `list.len() as f64`\n- `return` leaves the function at once. It's handy for odd cases, like an empty list, before the real work starts\n\nThe example does two small jobs with one borrowed list: it counts the tall kids, and it shares out some sweets. The same pieces will work for an average.",
       "walk": "fn share_tall(sweets: i32, kids: &Vec<i32>) -> f64 {\n    if kids.len() == 0 {\n        return 0.0;\n    }\n    let mut tall = 0;\n    for cm in kids {\n        if *cm > 150 {\n            tall += 1;\n        }\n    }\n    println!(\"{tall} tall\");\n    sweets as f64 / kids.len() as f64\n}\n\nfn main() {\n    let kids = vec![140, 160];\n    println!(\"{}\", share_tall(5, &kids));\n    println!(\"{}\", share_tall(5, &vec![]));\n}",
       "short": "Take `list: &Vec<i32>`, loop with `for n in list`, call with `&list`, and use `return` for the odd cases first.",
       "trace": [
@@ -3820,7 +3828,7 @@
      {
       "kind": "learn",
       "title": "Your own type",
-      "text": "A `struct` is a type that you design yourself. It keeps values that belong together, and each one has a name. Those named parts are called fields.\n\n- First say what every robot **has**: a name for each field and its type, with commas between\n- Then **make** one, with a value for every field\n- Reach a field with a dot, like `r.battery`. To change it, the variable must be `mut`\n\n`#[derive(Debug)]` above a struct asks Rust to write the code that lets `{:?}` show it.",
+      "text": "Say you have three robots, each with a name and a battery. With loose variables that's `name1`, `battery1`, `name2`, `battery2` and so on. It's easy to drive robot 1 and drain the battery of robot 2. You want one thing called a robot, with its own name and battery inside.\n\nThat's a `struct`, a type that you design yourself. It keeps values that belong together, and each one has a name. Those named parts are called fields.\n\n- First say what every robot **has**: a name for each field and its type, with commas between\n- Then **make** one, with a value for every field\n- Reach a field with a dot, like `r.battery`. To change it, the variable must be `mut`\n\n`#[derive(Debug)]` above a struct asks Rust to write the code that lets `{:?}` show it.\n\n**Use it for** facts that describe one thing: a player, a book, a level. **Skip it** for a single value, or for a list of things of the same kind.",
       "walk": "#[derive(Debug)]\nstruct Lamp {\n    colour: String,\n    watts: i32,\n}\n\nfn main() {\n    let mut l = Lamp { colour: \"red\".to_string(), watts: 5 };\n    l.watts += 2;\n    println!(\"{} {}\", l.colour, l.watts);\n    println!(\"{:?}\", l);\n}",
       "short": "`struct Name { field: type }` designs it. `Name { field: value }` makes one. A dot reaches a field.",
       "trace": [
@@ -3895,7 +3903,7 @@
      {
       "kind": "learn",
       "title": "Give it abilities",
-      "text": "Functions that belong to a struct are called methods. They go in a separate `impl` block, short for implementation. You call one with a dot: `r.drive()`.\n\nInside a method, `self` is the robot that was asked. The first input says what the method may do with it:\n\n- `&self` means it only looks\n- `&mut self` means it may change something\n\nAfter that come normal inputs. A method can give something back too, with `->`. A test like `self.battery < 20` is already `true` or `false`, so it can be the whole answer of a method that gives back a `bool`.",
+      "text": "You could change the battery with `r.battery -= 30` wherever the robot drives. But one day you decide that driving should cost twice as much power, and you have to find and change every one of those lines. It's safer to write the rule **once** and always use that. It's also the place for a check, like never going above 100.\n\nFunctions that belong to a struct are called methods. The rules for a robot live next to the robot. Methods go in a separate `impl` block, short for implementation. You call one with a dot: `r.drive()`.\n\nInside a method, `self` is the robot that was asked. The first input says what the method may do with it:\n\n- `&self` means it only looks\n- `&mut self` means it may change something\n\nAfter that come normal inputs. A method can give something back too, with `->`. A test like `self.battery < 20` is already `true` or `false`, so it can be the whole answer of a method that gives back a `bool`.\n\n**Use a method** for something the thing itself does, like `r.drive(30)` or `player.jump()`. **Use a plain function** for work that doesn't belong to one thing.",
       "walk": "struct Robot {\n    battery: i32,\n}\n\nimpl Robot {\n    fn drive(&mut self, metres: i32) {\n        self.battery -= metres;\n    }\n\n    fn is_full(&self) -> bool {\n        self.battery == 100\n    }\n}\n\nfn main() {\n    let mut r = Robot { battery: 100 };\n    r.drive(30);\n    println!(\"{} {}\", r.battery, r.is_full());\n}",
       "short": "Methods go in `impl`. `&self` looks, `&mut self` changes. Call them with a dot.",
       "trace": [
@@ -4026,7 +4034,7 @@
      {
       "kind": "learn",
       "title": "new makes a fresh one",
-      "text": "Filling in every field by hand gets boring. So people write a function called `new` in the `impl` block that makes one for you.\n\nIt has no `self`, because there's no robot yet when you call it. That's why you call it with the type's name and two colons: `Robot::new()`.\n\n`new` isn't a special word in Rust. Everybody just uses that name.",
+      "text": "Every new player starts with 3 lives, 0 points and level 1. If you fill those in by hand in five places, and later want 5 lives, you have to change all five. One will be forgotten.\n\nSo people write a function called `new` in the `impl` block that knows how a fresh one starts.\n\nIt has no `self`, because there's no robot yet when you call it. That's why you call it with the type's name and two colons: `Robot::new()`.\n\n`new` isn't a special word in Rust. Everybody just uses that name.\n\n**Don't bother** for a small struct with nothing to decide, like a point with an x and a y. Filling in the fields is clear enough.",
       "walk": "struct Lap {\n    number: i32,\n}\n\nimpl Lap {\n    fn new() -> Lap {\n        Lap { number: 1 }\n    }\n\n    fn next(&mut self) {\n        self.number += 1;\n    }\n}\n\nfn main() {\n    let mut lap = Lap::new();\n    lap.next();\n    println!(\"{}\", lap.number);\n}",
       "short": "`Type::new()` makes one, with two colons. `thing.method()` uses one, with a dot.",
       "trace": [
@@ -4221,7 +4229,7 @@
      {
       "kind": "learn",
       "title": "match picks one",
-      "text": "`match` looks at a value and picks the first line that fits. It's a tidy way to write a long row of `if` and `else if`. Each line is called an arm: what to look for, `=>`, then what you get.\n\n- `3` fits only 3\n- `1 | 2` fits 1 or 2\n- `5..=9` fits 5 to 9\n- `_` fits anything else. It goes last\n\nEvery arm ends with a comma. (After a `}` you can leave it out.) Like `if`, a `match` can give you a value to store.",
+      "text": "A lift has a button for each floor. A game has a key for each move. With `if floor == 0`, `else if floor == 1`, `else if floor == 2` you write `floor ==` again and again, and the interesting part gets lost.\n\n`match` says the value once, then picks the first line that fits. Each line is called an arm: what to look for, `=>`, then what you get.\n\n- `3` fits only 3\n- `1 | 2` fits 1 or 2\n- `5..=9` fits 5 to 9\n- `_` fits anything else. It goes last\n\nEvery arm ends with a comma. (After a `}` you can leave it out.) Like `if`, a `match` can give you a value to store.\n\n**Use it when** one value has several possible answers. **Use `if`** for a yes or no question, or when you compare different things.",
       "walk": "fn main() {\n    let floor = 7;\n    let button = match floor {\n        0 => \"ground\",\n        1 | 2 => \"shops\",\n        3..=8 => \"offices\",\n        _ => \"roof\",\n    };\n    println!(\"{button}\");\n}",
       "short": "`match value { fits => answer, _ => anything else }`. The first arm that fits wins.",
       "trace": [
@@ -4310,7 +4318,7 @@
      {
       "kind": "learn",
       "title": "A value that's one of a few choices",
-      "text": "Say a light is red, orange or green. In Python you might store `\"red\"`, but nothing stops you from typing `\"rde\"` by mistake.\n\nAn `enum` lists every choice there is. Anything else won't even compile.\n\n`match` then says what to do for each choice. It has a superpower: if you forget a choice, Rust tells you before the program runs. So you don't need a `_` arm here.",
+      "text": "Say a self-driving car sees a light that's red, orange or green. In Python you might store `\"red\"`, but nothing stops you from typing `\"rde\"` by mistake.\n\nThen the car doesn't know what to do, and you only find out on the road. An `enum` lists every choice there is, so anything else won't even compile.\n\n`match` then says what to do for each choice. It has a superpower: if you forget a choice, Rust tells you before the program runs. So you don't need a `_` arm here.\n\n**Use it when** you can write the whole list of choices: directions, card suits, easy, medium or hard. **Not for** things with endless choices, like names. Those are text.",
       "walk": "enum Light {\n    Red,\n    Orange,\n    Green,\n}\n\nfn main() {\n    let now = Light::Green;\n    let speed = match now {\n        Light::Red => 0,\n        Light::Orange => 20,\n        Light::Green => 100,\n    };\n    println!(\"{speed}\");\n}",
       "short": "`enum` lists the choices. `match` says what to do for each one, and must cover them all.",
       "trace": [
@@ -4397,7 +4405,7 @@
      {
       "kind": "learn",
       "title": "Choices that carry something",
-      "text": "A choice can hold extra data. `Go(3)` means \"go, and here's how far\". When you match it, you give the data a name, and that name works inside the arm.\n\nA choice can hold more than one thing, like `Jump(i32, i32)`. Then you give two names: `Move::Jump(x, y) =>`.\n\nAn arm doesn't have to give a value. It can do something instead, like printing or changing a variable.",
+      "text": "A robot's orders are \"stop\" or \"go 3 squares\". Stop needs no number, but go does. With a plain enum you'd have to keep the number somewhere else, and remember which order it belongs to. It's better to keep it **inside** the choice.\n\nA choice can hold extra data. `Go(3)` means \"go, and here's how far\". When you match it, you give the data a name, and that name works inside the arm.\n\nA choice can hold more than one thing, like `Jump(i32, i32)`. Then you give two names: `Move::Jump(x, y) =>`.\n\nAn arm doesn't have to give a value. It can do something instead, like printing or changing a variable.\n\n**Use it for** things like shapes in a drawing: `Circle(5)` needs one number, and `Rect(3, 4)` needs two.",
       "walk": "enum Move {\n    Go(i32),\n    Stop,\n}\n\nfn main() {\n    let plan = vec![Move::Go(3), Move::Stop];\n    let mut steps = 0;\n    for m in &plan {\n        match m {\n            Move::Go(n) => steps += n,\n            Move::Stop => println!(\"stop\"),\n        }\n    }\n    println!(\"{steps} steps\");\n}",
       "short": "`Go(i32)` holds a number. `Move::Go(n) =>` takes it out again.",
       "trace": [
@@ -4594,7 +4602,7 @@
      {
       "kind": "learn",
       "title": "Rust's dictionary",
-      "text": "A `HashMap` is Rust's version of a Python dictionary. It keeps values under keys. You bring it in with `use std::collections::HashMap;` on the first line.\n\n- `HashMap::new()` makes an empty one. It must be `mut` if you want to add to it\n- `.insert(key, value)` stores something. If the key is already there, its value is replaced\n- `map[key]` looks it up, and stops the program if it isn't there\n- `.contains_key(key)` tells you first whether it's there\n- `.len()` is how many keys there are",
+      "text": "What's Leo's score? If names are in one list and scores in another, you have to search the first list for Leo, remember the position, and look there in the second. You want to ask with the name itself.\n\nThat's a `HashMap`, Rust's version of a Python dictionary. It keeps values under keys: here, a score under each name. You bring it in with `use std::collections::HashMap;` on the first line.\n\n- `HashMap::new()` makes an empty one. It must be `mut` if you want to add to it\n- `.insert(key, value)` stores something. If the key is already there, its value is replaced\n- `map[key]` looks it up, and stops the program if it isn't there\n- `.contains_key(key)` tells you first whether it's there\n- `.len()` is how many keys there are\n\n**Use it for** looking things up: a price for each snack, a phone number for each friend. **Use a Vec** when the order matters, or when you just go through everything.",
       "walk": "use std::collections::HashMap;\n\nfn main() {\n    let mut ages = HashMap::new();\n    ages.insert(\"Mia\", 11);\n    ages.insert(\"Leo\", 9);\n    ages.insert(\"Leo\", 10);\n    println!(\"{} {}\", ages[\"Leo\"], ages.len());\n    println!(\"{}\", ages.contains_key(\"Zoe\"));\n}",
       "short": "`insert` to store, `map[key]` to look up, `contains_key` to check first.",
       "trace": [
@@ -4675,7 +4683,7 @@
      {
       "kind": "learn",
       "title": "Go through a map",
-      "text": "`for (name, age) in &ages` visits every entry and gives you the key and the value together. The `&` means \"just looking\", as with lists.\n\nA HashMap has **no order**, so the entries can come out in any order.\n\n`HashMap::from([(\"a\", 1), (\"b\", 2)])` makes a map that's already filled.",
+      "text": "Looking up one score is easy, if you know the name. But to print the whole score table, or to find out who's winning, you need everyone, and you may not know who's in there.\n\n`for (name, age) in &ages` visits every entry and gives you the key and the value together. The `&` means \"just looking\", as with lists.\n\nA HashMap has **no order**, so the entries can come out in any order. Don't use one for a queue.\n\n`HashMap::from([(\"a\", 1), (\"b\", 2)])` makes a map that's already filled.",
       "walk": "use std::collections::HashMap;\n\nfn main() {\n    let ages = HashMap::from([(\"Mia\", 11)]);\n    for (name, age) in &ages {\n        println!(\"{name} is {age}\");\n    }\n}",
       "short": "`for (key, value) in &map { }` visits every entry, in no special order.",
       "trace": [
@@ -4736,7 +4744,7 @@
      {
       "kind": "learn",
       "title": "The counting line",
-      "text": "Counting things is what maps are famous for. This line does it all:\n\n`*votes.entry(name).or_insert(0) += 1;`\n\nRead it from left to right: find the **entry** for this name. If it's new, **insert** 0 first. Then add 1 to the number that's there. The star is the one you know from lists: it means the number itself.\n\nText can be counted letter by letter. `for letter in text.chars()` goes through text one letter at a time. A single letter has the type `char`, so a map from letters to numbers is a `HashMap<char, i32>`.",
+      "text": "The class votes for a pet, and you want to know how many votes each one got. For every vote you'd have to ask: have I seen this pet before? If not, start at 0. Then add 1. That's an `if`, an `insert` and a sum, every time.\n\nCounting is such a common job that it fits on one line:\n\n`*votes.entry(name).or_insert(0) += 1;`\n\nRead it from left to right: find the **entry** for this name. If it's new, **insert** 0 first. Then add 1 to the number that's there. The star is the one you know from lists: it means the number itself.\n\nText can be counted letter by letter. `for letter in text.chars()` goes through text one letter at a time. A single letter has the type `char`, so a map from letters to numbers is a `HashMap<char, i32>`.\n\n**Use it for** any \"how many of each?\": letters in a secret message, birds in the garden, goals per player.",
       "walk": "use std::collections::HashMap;\n\nfn main() {\n    let mut seen = HashMap::new();\n    for letter in \"aba\".chars() {\n        *seen.entry(letter).or_insert(0) += 1;\n    }\n    println!(\"a: {}\", seen[&'a']);\n}",
       "short": "`*map.entry(key).or_insert(0) += 1;` counts. `text.chars()` gives you the letters.",
       "trace": [
@@ -4937,7 +4945,7 @@
      {
       "kind": "learn",
       "title": "A conveyor belt",
-      "text": "Picture a list moving along a conveyor belt. Each step does one job and passes things on.\n\n- `.iter()` puts the list on the belt\n- `.map(|x| ...)` changes each item\n- `.collect()` at the end packs what arrives into a new list. Say what you want with a type: `Vec<i32>`\n- `.sum()` at the end adds up what arrives instead. It needs a type too, like `i32`\n\nThe `|x| x * 2` part is a tiny function with no name, called a closure. What's between the bars is its input, and what comes after is its answer.",
+      "text": "You often want a new list made from an old one: every price with tax, every speed doubled. With a loop you need an empty `mut` list, a `for` and a `push`. That's a lot of code, and only one bit of it, the doubling, is about your problem.\n\n- With a loop: `for s in &speeds { doubled.push(s * 2); }`, plus the empty list before it\n- With an iterator: `speeds.iter().map(|s| s * 2).collect()`\n\nThe second way is an iterator. Picture a list moving along a conveyor belt. Each step does one job and passes things on.\n\n- `.iter()` puts the list on the belt\n- `.map(|x| ...)` changes each item\n- `.collect()` at the end packs what arrives into a new list. Say what you want with a type: `Vec<i32>`\n- `.sum()` at the end adds up what arrives instead. It needs a type too, like `i32`\n\nThe `|x| x * 2` part is a tiny function with no name, called a closure. What's between the bars is its input, and what comes after is its answer.\n\n**A plain loop is just as good**, and it's easier when each round does several things or prints. Pick the one you can read best.",
       "walk": "fn main() {\n    let speeds = vec![5, 20, 30];\n    let doubled: Vec<i32> = speeds.iter().map(|s| s * 2).collect();\n    let total: i32 = doubled.iter().sum();\n    println!(\"{:?} {total}\", doubled);\n}",
       "short": "Start with `.iter()`, change with `.map(|x| ...)`, finish with `.collect()` or `.sum()`.",
       "trace": [
@@ -5016,7 +5024,7 @@
      {
       "kind": "learn",
       "title": "filter keeps some",
-      "text": "`.filter(|x| ...)` is a gate on the belt. It asks a yes or no question about each item. Only a yes gets through.\n\nThere's one odd thing. `.iter()` lends you each item, and `.filter()` lends it once more. So you need **two** stars to get to the number: `**x`. If you forget them, the types don't match and Rust tells you.\n\n`.count()` at the end says how many got through.\n\nA long chain can go over several lines. Each new line starts with the dot, and only the last one ends with a semicolon. If the belt carries Strings, the list at the end is a `Vec<String>`.",
+      "text": "Which players scored more than 100? Which sensor readings look wrong? You have many, and want only the ones that pass a test.\n\nFor that, put a gate on the belt: `.filter(|x| ...)`. It asks a yes or no question about each item. Only a yes gets through.\n\nThere's one odd thing. `.iter()` lends you each item, and `.filter()` lends it once more. So you need **two** stars to get to the number: `**x`. If you forget them, the types don't match and Rust tells you.\n\n`.count()` at the end says how many got through.\n\nA long chain can go over several lines. Each new line starts with the dot, and only the last one ends with a semicolon. `.filter()` only passes on what was lent, so for a list of `i32`, the list at the end is a `Vec<&i32>`. If a `.map()` makes new text on the way, like `.map(|n| n.to_uppercase())`, you get a `Vec<String>`.",
       "walk": "fn main() {\n    let ages = vec![8, 13, 15];\n    let teens: Vec<&i32> = ages.iter().filter(|a| **a > 12).collect();\n    println!(\"{:?}\", teens);\n    println!(\"{}\", ages.iter().filter(|a| **a < 10).count());\n}",
       "short": "`.filter(|x| **x > 5)` keeps the items that answer yes.",
       "trace": [
@@ -5087,7 +5095,7 @@
      {
       "kind": "learn",
       "title": "Several jobs in a row",
-      "text": "The belt can have as many steps as you like. They run in the order you write them, and each one gets what the last one let through.\n\nFirst choose, then change, then finish. It reads like a sentence: take the list, keep the long ones, make them shorter, add them up.",
+      "text": "\"How many points did the players over 12 get together?\" That's one question, but three jobs: choose, change, add up. One loop can do it, but then all three jobs are mixed together inside it, and the reader has to pick them apart.\n\nOn a belt, each job is its own step. You can add, remove or swap one without touching the others, and have as many as you like. They run in the order you write them, and each one gets what the last one let through.\n\nFirst choose, then change, then finish. It reads like a sentence. For the planks below: take the list, keep the long ones, make them shorter, add them up.\n\n**Stop at about three or four steps.** If you can't say the chain as one sentence, a loop with good names is kinder to the reader.",
       "walk": "fn main() {\n    let planks = vec![2, 9, 12];\n    let left: i32 = planks.iter().filter(|p| **p > 5).map(|p| p - 5).sum();\n    println!(\"{left}\");\n}",
       "short": "Chain the steps: `.iter().filter(...).map(...).sum()`.",
       "trace": [
@@ -5230,7 +5238,7 @@
      {
       "kind": "learn",
       "title": "How to read a Rust error",
-      "text": "Rust checks everything before it runs, so you'll see error messages a lot. Everyone does. They're written to help.\n\nA message has these parts:\n\n- `error[E0308]: mismatched types` is what kind of problem it is\n- `--> main.rs:3:20` is where: line 3, letter 20\n- `^^^^` points at the exact spot\n- `help:` often shows the fix\n\nIf there are many errors, fix the **first** one and run again. The others often disappear.\n\nSome words you'll meet: **expected** is what Rust wanted, **found** is what you gave it, and **not found in this scope** means it doesn't know that name, often because of a typo.",
+      "text": "You change one line, and Rust answers with ten lines of red. It's tempting to change things at random until it goes away. That takes longer. The answer is mostly in the message, if you know where to look.\n\nYou'll see these messages a lot. Everyone does, because Rust checks everything before it runs.\n\nA message has these parts:\n\n- `error[E0308]: mismatched types` is what kind of problem it is\n- `--> main.rs:3:20` is where: line 3, letter 20\n- `^^^^` points at the exact spot\n- `help:` often shows the fix\n\nIf there are many errors, fix the **first** one and run again. The others often disappear.\n\nSome words you'll meet: **expected** is what Rust wanted, **found** is what you gave it, and **not found in this scope** means it doesn't know that name, often because of a typo.",
       "short": "Fix the first error first. Look for the `^^^^` and the `help:`.",
       "ask": [
        "read an error",
@@ -5242,7 +5250,7 @@
      {
       "kind": "learn",
       "title": "Peek with dbg!",
-      "text": "When a program runs but gives the wrong answer, Rust can't help. You have to look at the values yourself.\n\n`dbg!(x)` prints the line, the name and the value. Put it inside a loop to see a value change each time round. Take it out again when you've found the bug.",
+      "text": "When a program runs but gives the wrong answer, Rust can't help, because it doesn't know what you wanted. You have to look at the values yourself. Guessing is slow. Looking shows you the exact round where things go wrong.\n\nYou could write a `println!` with a label for each value. `dbg!(x)` is quicker: it prints the line, the name and the value. Put it inside a loop to see a value change each time round. Take it out again when you've found the bug.\n\n**Use `println!`** for what your user should see, and **`dbg!`** for what only you should see.",
       "walk": "fn main() {\n    let mut water = 10;\n    for cup in 1..=2 {\n        water -= cup;\n        dbg!(water);\n    }\n    println!(\"{water}\");\n}",
       "short": "`dbg!(x)` shows you a value while the program runs.",
       "trace": [
@@ -5368,7 +5376,7 @@
      {
       "kind": "learn",
       "title": "Two kinds of trouble",
-      "text": "Some mistakes Rust finds by reading: a wrong type, a missing bracket, a name it doesn't know. Then **nothing** runs.\n\nOthers only show up while the program is running: a position that isn't in the list, dividing by 0, an `.unwrap()` that goes wrong. Everything before that line has already happened. Then Rust stops the program on purpose. That's called a **panic**.",
+      "text": "When something goes wrong, first ask **when** it went wrong. The answer tells you where to look: at how the code is written, or at the values it was working with.\n\nSome mistakes Rust finds by reading: a wrong type, a missing bracket, a name it doesn't know. Then **nothing** runs.\n\nOthers only show up while the program is running: a position that isn't in the list, dividing by 0, an `.unwrap()` that goes wrong. Everything before that line has already happened. Then Rust stops the program on purpose. That's called a **panic**. It sounds bad, but going on with a wrong value could be worse. Think of a robot arm.",
       "walk": "fn main() {\n    let list = vec![5, 6];\n    let last = list.len() - 1;\n    println!(\"{}\", list[last]);\n}",
       "short": "A compile error stops the program before it starts. A panic stops it halfway.",
       "trace": [
@@ -5423,7 +5431,7 @@
      {
       "kind": "learn",
       "title": "Let the computer check",
-      "text": "`assert_eq!(a, b)` stops the program if two things are different, and does nothing if they're the same. Programmers write a few after each function, with answers they worked out by hand. Then they can change the code and see straight away if they broke it.\n\nWhen one fails, the message shows the line, what your code gave (`left`) and what you wanted (`right`).",
+      "text": "You fix one thing in a function and break another without noticing. You could test everything by hand after each change, but nobody keeps that up. So let the program do the checking.\n\n`assert_eq!(a, b)` stops the program if two things are different, and does nothing if they're the same. Programmers write a few after each function, with answers they worked out by hand. Then they can change the code and see straight away if they broke it.\n\nWhen one fails, the message shows the line, what your code gave (`left`) and what you wanted (`right`).\n\n**Use it for** functions that work something out, and try the odd cases: 0, an empty list, two equal numbers. **You don't need it** for a line that only prints. You can see that yourself.",
       "walk": "fn bigger(a: i32, b: i32) -> i32 {\n    if a > b { a } else { b }\n}\n\nfn main() {\n    assert_eq!(bigger(3, 8), 8);\n    assert_eq!(bigger(9, 2), 9);\n    println!(\"All good\");\n}",
       "short": "`assert_eq!(your_answer, right_answer);` is a tiny test.",
       "trace": [
@@ -5560,7 +5568,7 @@
      {
       "kind": "learn",
       "title": "One owner at a time",
-      "text": "In Python, two names can point to the same list. Change it through one name, and the other sees the change too. That causes surprising bugs.\n\nIn Rust, every value has exactly **one owner**, like a real thing can only be in one pocket. When you write `let b = a;` for a String or a Vec, the value **moves** to `b`. The name `a` can't be used any more.\n\nNumbers, true and false, and single letters are small, so Rust just copies them. They never move.\n\nIf you really want two, make a copy yourself with `.clone()`.",
+      "text": "In Python, two names can point to the same list. Change it through one name, and the other sees the change too. Imagine you \"copy\" a list of high scores, clear the copy, and the real scores are gone too.\n\nRust doesn't let that happen. Every value has exactly **one owner**, like a real thing can only be in one pocket. When you write `let b = a;` for a String or a Vec, the value **moves** to `b`. The name `a` can't be used any more.\n\nNumbers, true and false, and single letters are small, so Rust just copies them. They never move.\n\nIf you really want two, make a copy yourself with `.clone()`.\n\n**What it's good for:** Rust always knows who's still using a value, so it can clear it from memory at the right moment. Many languages need a helper running in the background for that. Browsers and small robots use Rust partly because it doesn't need one.",
       "walk": "fn main() {\n    let a = \"map\".to_string();\n    let b = a;\n    let c = b.clone();\n    let n = 5;\n    let m = n;\n    println!(\"{b} {c} {n} {m}\");\n}",
       "short": "`let b = a;` moves a String or Vec to `b`, and `a` is gone. Numbers are copied. `.clone()` makes a real copy.",
       "trace": [
@@ -5679,7 +5687,7 @@
      {
       "kind": "learn",
       "title": "Into a function and back",
-      "text": "Giving a String or a Vec to a function moves it too. The function's input is the new owner. When the function ends, its variables are thrown away, and the value goes with them.\n\nUnless the function hands it back. End with the name on its own and say `-> String`. In `main`, catch it with `let`. You can use the same name again, as you saw with shadowing.",
+      "text": "Give a friend your only copy of a letter, and it's theirs now. If you want it back, they have to hand it to you. Functions work the same way, and this is the first thing that surprises people in Rust.\n\nGiving a String or a Vec to a function moves it too. The function's input is the new owner. When the function ends, its variables are thrown away, and the value goes with them.\n\nUnless the function hands it back. End with the name on its own and say `-> String`. In `main`, catch it with `let`. You can use the same name again, as you saw with shadowing.\n\n**Hand a value over when** you're done with it, or when the function turns it into something new. **If the function only needs to look**, don't. There's an easier way in the next topic.",
       "walk": "fn wrap(gift: String) -> String {\n    println!(\"Wrapping {gift}\");\n    gift\n}\n\nfn main() {\n    let toy = \"yo-yo\".to_string();\n    let toy = wrap(toy);\n    println!(\"Here is my {toy}\");\n}",
       "short": "A function that takes a `String` keeps it, unless it gives it back.",
       "trace": [
@@ -5786,7 +5794,7 @@
      {
       "kind": "learn",
       "title": "Your own, so you may change it",
-      "text": "A function that owns something may change it, just like you. It needs `mut` for that, written in front of the input's name: `fn stamp(mut list: Vec<i32>)`.\n\n`Vec<i32>` is the type of a list of whole numbers. A list of Strings is a `Vec<String>`. To put text in quotes into one, turn it into a String first with `.to_string()`.",
+      "text": "A birthday card goes round the class. While Zoe is signing it, nobody else can write on it or take it away half finished. A function can work like that: you hand it a list, it adds a name or takes out the empty lines, and you get the finished list back.\n\nThe function owns the list now, so it may change it, just like you. It needs `mut` for that, written in front of the input's name: `fn stamp(mut list: Vec<i32>)`.\n\n`Vec<i32>` is the type of a list of whole numbers. A list of Strings is a `Vec<String>`. To put text in quotes into one, turn it into a String first with `.to_string()`.\n\n**Use it when** the function should keep the list, or turn it into something new. If it should only change your list where it is, there's a shorter way, `&mut`, which you'll meet soon.",
       "walk": "fn sign(mut names: Vec<String>) -> Vec<String> {\n    names.push(\"Zoe\".to_string());\n    names\n}\n\nfn main() {\n    let card = vec![\"Mia\".to_string()];\n    let card = sign(card);\n    println!(\"{:?}\", card);\n}",
       "short": "`fn f(mut list: Vec<String>) -> Vec<String>` takes a list, changes it and gives it back.",
       "trace": [
@@ -5963,7 +5971,7 @@
      {
       "kind": "learn",
       "title": "Lend it with &",
-      "text": "Handing a value over and getting it back each time would be tiring. Usually a function only needs to **look**.\n\nPut `&` in front to lend it. The function gets a **borrow**: it can read the value, but it doesn't own it. When the function ends, the borrow ends, and you still have your value.\n\nThe type gets an `&` as well: `&Vec<i32>` is a borrowed list. For text, a function that only looks should take `&str`. That works for both `\"text\"` and `&some_string`.",
+      "text": "You want to count the words in a letter, then print the letter. If you hand it to the counting function, you've lost it. You could make a copy with `.clone()`, but copying a whole book just to count its words is a waste. The function only needs to **look**.\n\nPut `&` in front to lend it. The function gets a **borrow**: it can read the value, but it doesn't own it. When the function ends, the borrow ends, and you still have your value.\n\nThe type gets an `&` as well: `&Vec<i32>` is a borrowed list. For text, a function that only looks should take `&str`. That works for both `\"text\"` and `&some_string`.\n\n**Lend by default.** Most functions only read what they get: count it, print it, search it. **Hand the value over** only when the function should keep it.",
       "walk": "fn count(list: &Vec<i32>) -> usize {\n    list.len()\n}\n\nfn main() {\n    let steps = vec![3, 5, 2];\n    let n = count(&steps);\n    println!(\"{n} steps, first {}\", steps[0]);\n}",
       "short": "`&value` lends it. The function can look, and you keep it.",
       "trace": [
@@ -6065,7 +6073,7 @@
      {
       "kind": "learn",
       "title": "Go through a list you borrowed",
-      "text": "Inside a function, a borrowed list works as usual. `for n in names` visits each item. You don't need another `&`, because `names` is a borrow already.\n\nTools with a dot work on a borrow too, so `n.len()` needs no star.\n\nA length is always a `usize`: a whole number that can't be negative. Say so if your function gives one back.",
+      "text": "Most work on lists only reads them: how many names are short, is Zoe in the class, which word is longest. So this is the kind of function you'll write most often.\n\nInside a function, a borrowed list works as usual. `for n in names` visits each item. You don't need another `&`, because `names` is a borrow already.\n\nTools with a dot work on a borrow too, so `n.len()` needs no star.\n\nA length is always a `usize`: a whole number that can't be negative. Say so if your function gives one back.",
       "walk": "fn count_short(words: &Vec<String>) -> usize {\n    let mut found = 0;\n    for w in words {\n        if w.len() < 4 {\n            found += 1;\n        }\n    }\n    found\n}\n\nfn main() {\n    let words = vec![\"sun\".to_string(), \"rocket\".to_string()];\n    println!(\"{}\", count_short(&words));\n}",
       "short": "In a function with `list: &Vec<String>`, write `for x in list` and use `x.len()`.",
       "trace": [
@@ -6337,7 +6345,7 @@
      {
       "kind": "learn",
       "title": "Lending with permission to change",
-      "text": "A plain `&` is look-only. `&mut` lends a value **and** lets the borrower change it. You write it in two places: in the function's input, and in the call.\n\nTo get from the borrow to the value itself, write `*`. So `*n += 10` means \"add 10 to the thing that `n` is looking at\", and `*n = 0` sets it to 0. For tools with a dot, like `list.push(5)`, you can leave the `*` out.",
+      "text": "A robot hits a rock and loses 10 power. You could hand the number over, change it and hand it back, but the call `power = hit(power)` is easy to get wrong. If you forget the `power =`, nothing changes. It's simpler to let the function change your value where it is.\n\nA plain `&` is look-only. `&mut` lends a value **and** lets the borrower change it. You write it in two places: in the function's input, and in the call.\n\nTo get from the borrow to the value itself, write `*`. So `*n += 10` means \"add 10 to the thing that `n` is looking at\", and `*n = 0` sets it to 0. For tools with a dot, like `list.push(5)`, you can leave the `*` out.\n\n**Use it for** functions whose whole job is to change something: add a point, charge a battery, sort a list. For one small number, giving back the new value is fine too. **Use a plain `&`** if it only looks. Then whoever reads the call can see at once that their value is safe.",
       "walk": "fn boost(power: &mut i32) {\n    *power += 10;\n}\n\nfn main() {\n    let mut p = 50;\n    boost(&mut p);\n    boost(&mut p);\n    println!(\"{p}\");\n}",
       "short": "`&mut x` lends `x` and lets it be changed. Use `*` to reach the value.",
       "trace": [
@@ -6479,7 +6487,7 @@
      {
       "kind": "learn",
       "title": "One writer, or many readers",
-      "text": "There's one big rule: you can have **many readers or one writer**, never both at once.\n\nThink of a whiteboard. Lots of people can read it together. But if someone is rubbing it out while you read, you get nonsense.\n\n`let first = &list[0];` is a reader: it looks at one item inside the list. As long as you still need `first`, nobody may change the list. After you've used it for the last time, changing is fine again.",
+      "text": "You're reading a list aloud while someone else crosses things out. Which item comes next? Programs have the same trouble, and those bugs are hard to find, because they only show up now and then.\n\nSo Rust has one big rule: you can have **many readers or one writer**, never both at once.\n\n`let first = &list[0];` is a reader: it looks at one item inside the list. As long as you still need `first`, nobody may change the list. After you've used it for the last time, changing is fine again.\n\n**Where it helps most:** big programs do several things at the same time, like a game that draws and moves together. This rule stops the parts from spoiling each other's data. In small programs you'll mostly notice it as an error, and the fix is usually to finish reading first.",
       "walk": "fn main() {\n    let mut list = vec![5, 6];\n    let last = &list[1];\n    println!(\"Last: {last}\");\n    list.push(7);\n    println!(\"{:?}\", list);\n}",
       "short": "Many readers or one writer, never both. Finish reading first, then change.",
       "trace": [
@@ -6555,7 +6563,7 @@
      {
       "kind": "learn",
       "title": "Change every item",
-      "text": "`for n in &list` only looks at the items. To change them, ask for a loop with permission: `for n in list.iter_mut()`.\n\nNow `n` is an `&mut` to one item at a time, so `*n` is the number in the list itself.",
+      "text": "Everyone in the game gets 5 bonus points. You could build a whole new list and throw the old one away. But if you only want to change the numbers, you can do it where they are.\n\n`for n in &list` only looks at the items. To change them, ask for a loop with permission: `for n in list.iter_mut()`.\n\nNow `n` is an `&mut` to one item at a time, so `*n` is the number in the list itself.\n\n**Use it when** the old values aren't needed any more. **If you want to keep both** lists, make a new one with `.map()`.",
       "walk": "fn main() {\n    let mut list = vec![1, 5];\n    for n in list.iter_mut() {\n        *n += 100;\n    }\n    println!(\"{:?}\", list);\n}",
       "short": "`for n in list.iter_mut() { *n += 1; }` changes every item in place.",
       "trace": [
@@ -6732,7 +6740,7 @@
      {
       "kind": "learn",
       "title": "Option: something or nothing",
-      "text": "In Python, a function might give back `None`. If you forget to check, your program crashes later on.\n\nRust has no hidden None. If a value might be missing, its **type** says so: `Option<i32>`. It's like a box that holds either `Some(5)` or `None`. You have to open the box before you can use what's inside, so you can't forget to check.\n\n`list[7]` stops the program if there's no position 7. `list.get(7)` gives you an Option instead.\n\n`match` opens the box and handles both cases.",
+      "text": "You search a list for a player called Zoe, and she isn't there. What should the answer be? Giving back 0 or -1 is risky, because someone will use it as if it were a real answer.\n\nIn Python you'd give back `None`. If someone forgets to check, the program crashes later on.\n\nRust has no hidden None. If a value might be missing, its **type** says so: `Option<i32>`. It's like a box that holds either `Some(5)` or `None`. You have to open the box before you can use what's inside, so you can't forget to check.\n\n`list[7]` stops the program if there's no position 7. `list.get(7)` gives you an Option instead.\n\n`match` opens the box and handles both cases.\n\n**Use it for** anything that may be missing: a search, the first item of a list that could be empty, a high score before the first game. **Don't use it** when there's always an answer. It only adds work.",
       "walk": "fn main() {\n    let list = vec![8, 9];\n    let a = list.get(0);\n    println!(\"{:?}\", a);\n    match list.get(7) {\n        Some(n) => println!(\"Found {n}\"),\n        None => println!(\"Nothing there\"),\n    }\n}",
       "short": "An `Option` is `Some(value)` or `None`. Open it with `match`.",
       "trace": [
@@ -6819,7 +6827,7 @@
      {
       "kind": "learn",
       "title": "Give back an Option",
-      "text": "Your own functions can say \"maybe\" too. Write `-> Option<i32>`, and give back `Some(value)` when you have one or `None` when you don't.\n\n`return` leaves the function straight away, even in the middle of a loop. So a search can stop at the first thing it finds. If the loop ends without finding anything, the last line is `None`.",
+      "text": "Look for the first empty seat in a cinema. Maybe there's one, maybe it's sold out. If your function always has to give back a number, it must invent one when there's no seat. Then somebody gets sent to seat 0.\n\nYour own functions can say \"maybe\" instead. Write `-> Option<i32>`, and give back `Some(value)` when you have one or `None` when you don't.\n\n`return` leaves the function straight away, even in the middle of a loop. So a search can stop at the first thing it finds. If the loop ends without finding anything, the last line is `None`.",
       "walk": "fn first_even(list: &Vec<i32>) -> Option<i32> {\n    for n in list {\n        if *n % 2 == 0 {\n            return Some(*n);\n        }\n    }\n    None\n}\n\nfn main() {\n    println!(\"{:?}\", first_even(&vec![3, 8, 10]));\n}",
       "short": "Give back `Some(value)` when you found it, and `None` at the end.",
       "trace": [
@@ -6968,7 +6976,7 @@
      {
       "kind": "learn",
       "title": "if let: only when it's there",
-      "text": "Often you only care when there **is** something. Then `match` is a bit long.\n\n`if let Some(n) = maybe { }` does it in one go: if there's something inside, take it out, call it `n`, and run the code. If it's `None`, skip it. You can add an `else` as well.",
+      "text": "If there's a saved high score, show it. If not, do nothing. With `match` you'd still have to write an arm for `None` that does nothing at all.\n\n`if let Some(n) = maybe { }` does it in one go: if there's something inside, take it out, call it `n`, and run the code. If it's `None`, skip it. You can add an `else` as well.\n\n**Use `match`** when both cases need real work. It also makes sure you don't forget one.",
       "walk": "fn main() {\n    let list = vec![4];\n    if let Some(n) = list.get(0) {\n        println!(\"First is {n}\");\n    }\n    if let Some(n) = list.get(1) {\n        println!(\"Second is {n}\");\n    }\n}",
       "short": "`if let Some(x) = maybe { }` runs only when there's something inside.",
       "trace": [
@@ -7032,7 +7040,7 @@
      {
       "kind": "learn",
       "title": "A spare value",
-      "text": "The shortest way to open an Option is `.unwrap_or(0)`. It gives you what's inside, or the spare value in the brackets if there's nothing.\n\nYou can `match` on text as well, one arm for each word. Anything might be typed, so you need a `_` arm at the end.",
+      "text": "Nobody has set the volume yet, so use 5. No name typed? Then it's `Player`. Often there's a sensible value for \"nothing there\", and you don't want to write four lines for it.\n\n`.unwrap_or(0)` does it in one go. It gives you what's inside, or the spare value in the brackets if there's nothing.\n\nYou can `match` on text as well, one arm for each word. Anything might be typed, so you need a `_` arm at the end.\n\n**Take care:** a spare value hides that something was missing. If the thermometer is broken, showing 0 degrees is a lie. Then use `match` and say so.",
       "walk": "fn legs(animal: &str) -> Option<i32> {\n    match animal {\n        \"cat\" => Some(4),\n        \"bird\" => Some(2),\n        _ => None,\n    }\n}\n\nfn main() {\n    let a = legs(\"bird\").unwrap_or(0);\n    let b = legs(\"cloud\").unwrap_or(0);\n    println!(\"{a} {b}\");\n}",
       "short": "`.unwrap_or(0)` gives the value, or 0 if there is none.",
       "trace": [
@@ -7227,7 +7235,7 @@
      {
       "kind": "learn",
       "title": "Result: it worked, or here's why not",
-      "text": "`Option` says \"nothing there\". `Result` goes further and says **what went wrong**. It's either `Ok(value)` or `Err(problem)`.\n\nPython uses `try` and `except`, and you have to guess what might fail. In Rust the type tells you.\n\n`.parse()` gives back a Result, because the text might not be a number. Until now you used `.unwrap()`, which crashes if it went wrong. With `match` you can say what to do instead.\n\n`for text in [\"12\", \"cat\"]` goes through a short list in plain `[ ]`. That's an array: like a Vec, but its size is fixed.\n\nThere's no variable here to put `: i32` on, so the type goes inside the call: `text.parse::<i32>()`.",
+      "text": "You ask for an age, and someone types `twelve`. Until now your program crashed. A real one says \"please type a number\" and asks again. For that, it has to know that something went wrong, without falling over.\n\n`Option` says \"nothing there\". `Result` goes further and can say **what went wrong**. It's either `Ok(value)` or `Err(problem)`.\n\nPython uses `try` and `except`, and you have to guess what might fail. In Rust the type tells you.\n\n`.parse()` gives back a Result, because the text might not be a number. `.unwrap()` crashes if it went wrong. With `match` you can say what to do instead.\n\n`for text in [\"12\", \"cat\"]` goes through a short list in plain `[ ]`. That's an array: like a Vec, but its size is fixed.\n\nThere's no variable here to put `: i32` on, so the type goes inside the call: `text.parse::<i32>()`.\n\n**Use it for** things outside your control: what people type, a file that may be gone, a lost internet connection. **`.unwrap()` is fine** in a quick test that only you will run.",
       "walk": "fn main() {\n    for text in [\"12\", \"cat\"] {\n        match text.parse::<i32>() {\n            Ok(n) => println!(\"{}\", n + 1),\n            Err(_) => println!(\"not a number\"),\n        }\n    }\n}",
       "short": "`Result` is `Ok(value)` or `Err(problem)`. Use `match` to handle both. `.unwrap_or(0)` works too.",
       "trace": [
@@ -7313,7 +7321,7 @@
      {
       "kind": "learn",
       "title": "? passes a problem on",
-      "text": "A `match` for every line that might fail gets long. In a function that gives back a Result, you can write `?` after such a line instead:\n\n- if it worked, you get the value and carry on\n- if it went wrong, the function stops there and gives the `Err` to whoever called it\n\nAt the end, wrap the good answer in `Ok(...)`.\n\nThe type needs both halves: `Result<i32, ParseIntError>` is a whole number, or the problem that `parse` had. That second type comes from `use std::num::ParseIntError;`.",
+      "text": "A function reads three numbers from text, and each one might be wrong. That's three `match` blocks for one small sum, and the sum gets lost between them. Often the function can't fix the problem anyway. It can only tell whoever called it.\n\n- Without `?`: `let n: i32 = match text.parse() { Ok(n) => n, Err(e) => return Err(e) };`\n- With `?`: `let n: i32 = text.parse()?;`\n\nBoth lines do the same thing. You can use `?` in a function that gives back a Result:\n\n- if it worked, you get the value and carry on\n- if it went wrong, the function stops there and gives the `Err` to whoever called it\n\nAt the end, wrap the good answer in `Ok(...)`.\n\nThe type needs both halves: `Result<i32, ParseIntError>` is a whole number, or the problem that `parse` had. That second type comes from `use std::num::ParseIntError;`.\n\n**Use it when** someone further up can deal with the problem better. **Use `match`** in the place where you really do something about it, like asking again.",
       "walk": "use std::num::ParseIntError;\n\nfn twice(text: &str) -> Result<i32, ParseIntError> {\n    let n: i32 = text.parse()?;\n    Ok(n * 2)\n}\n\nfn main() {\n    println!(\"{:?}\", twice(\"6\"));\n    println!(\"{}\", twice(\"six\").is_err());\n}",
       "short": "`let n: i32 = text.parse()?;` gives you the number, or leaves the function with the problem.",
       "trace": [
@@ -7451,7 +7459,7 @@
      {
       "kind": "learn",
       "title": "Make your own Result",
-      "text": "Your own function can say what went wrong, in your own words. `Result<i32, String>` means \"a whole number, or some text about the problem\".\n\n- `Ok(n)` when all is well\n- `Err(\"too hot\".to_string())` when it isn't. The text has to be a String\n\nAn arm of a `match` can hold a whole `{ }` block, and there can be an `if` in it.",
+      "text": "An oven set to 300 degrees is a perfectly good number, but a bad idea. `.parse()` can't know that. Only you know the rules of your program, so sometimes you have to say no yourself, and say why.\n\nYour own function can say what went wrong, in your own words. `Result<i32, String>` means \"a whole number, or some text about the problem\".\n\n- `Ok(n)` when all is well\n- `Err(\"too hot\".to_string())` when it isn't. The text has to be a String\n\nAn arm of a `match` can hold a whole `{ }` block, and there can be an `if` in it.\n\n**Use it when** the reason matters to someone: \"too hot\" and \"not a number\" need different answers. **If there's only one way to fail**, like not finding something, an Option is enough.",
       "walk": "fn oven(typed: &str) -> Result<i32, String> {\n    match typed.parse::<i32>() {\n        Ok(n) => {\n            if n > 250 {\n                Err(\"too hot\".to_string())\n            } else {\n                Ok(n)\n            }\n        }\n        Err(_) => Err(\"no idea\".to_string()),\n    }\n}\n\nfn main() {\n    match oven(\"300\") {\n        Ok(n) => println!(\"Set to {n}\"),\n        Err(why) => println!(\"No: {why}\"),\n    }\n}",
       "short": "Give back `Ok(value)` or `Err(\"what went wrong\".to_string())`.",
       "trace": [
@@ -7635,7 +7643,7 @@
      {
       "kind": "learn",
       "title": "A shared promise",
-      "text": "A dog and a robot are very different, but both can make a sound. A `trait` is a list of things a type **promises** it can do.\n\n- `trait Speak { fn sound(&self) -> String; }` lists what's promised. There's only a `;` where the code would be\n- `impl Speak for Dog { ... }` keeps the promise, in the Dog's own way\n\nA struct doesn't need any fields. `struct Dog;` with a semicolon is fine.",
+      "text": "Your game has dogs, robots and doors, and all of them can make a sound. If each has its own name for it, like `bark`, `beep` and `creak`, the rest of the game has to know them all.\n\nSo agree on one name. A `trait` is a list of things a type **promises** it can do.\n\n- `trait Speak { fn sound(&self) -> String; }` lists what's promised. There's only a `;` where the code would be\n- `impl Speak for Dog { ... }` keeps the promise, in the Dog's own way\n\nA struct doesn't need any fields. `struct Dog;` with a semicolon is fine.\n\n**Use it when** different types should be used in the same way. Real robots do this too: a `Sensor` trait can let the same program work with a sonar or a laser. **Don't bother** when you only have one type. A plain method is enough.",
       "walk": "trait Speak {\n    fn sound(&self) -> String;\n}\n\nstruct Dog;\n\nimpl Speak for Dog {\n    fn sound(&self) -> String {\n        \"Woof\".to_string()\n    }\n}\n\nstruct Robot {\n    id: i32,\n}\n\nimpl Speak for Robot {\n    fn sound(&self) -> String {\n        format!(\"Beep {}\", self.id)\n    }\n}\n\nfn main() {\n    println!(\"{}\", Dog.sound());\n    println!(\"{}\", Robot { id: 7 }.sound());\n}",
       "short": "A `trait` lists methods. `impl Trait for Type { }` writes them for one type.",
       "trace": [
@@ -7743,7 +7751,7 @@
      {
       "kind": "learn",
       "title": "Anything that keeps the promise",
-      "text": "Now a function can ask for \"anything that can speak\". Write the type as `&impl Speak`. It doesn't care whether it gets a Dog or a Robot. It only knows that `.sound()` will work.\n\nThat's the point of traits: write the function once, and use it for types that don't even exist yet.\n\nYou've used a trait already. `#[derive(Debug)]` keeps the promise that `{:?}` needs.",
+      "text": "Say you want to print a line about each vehicle. Without traits you'd write `check_bike`, `check_car` and `check_truck`, all with the same code inside. With every new vehicle you'd write one more.\n\nWith a trait, one function can ask for \"anything that has wheels\". Write the type as `&impl Wheels`. It doesn't care whether it gets a Bike or a Truck. It only knows that `.count()` will work.\n\nThat's the point of traits: write the function once, and use it for types that don't even exist yet.\n\nYou've used a trait already. `#[derive(Debug)]` keeps the promise that `{:?}` needs.",
       "walk": "trait Wheels {\n    fn count(&self) -> i32;\n}\n\nstruct Bike;\n\nimpl Wheels for Bike {\n    fn count(&self) -> i32 {\n        2\n    }\n}\n\nfn check(thing: &impl Wheels) {\n    println!(\"{} wheels\", thing.count());\n}\n\nfn main() {\n    check(&Bike);\n}",
       "short": "`fn f(thing: &impl Trait)` accepts any type that keeps the promise.",
       "trace": [
@@ -7919,7 +7927,7 @@
      {
       "kind": "learn",
       "title": "Talking to the robot",
-      "text": "This kit gives you a `robot` module with functions that drive the robot on screen. Two colons mean \"inside\": `robot::forward` is the function `forward` inside `robot`.\n\n- `robot::forward(3)` drives 3 squares, and `robot::back(1)` reverses\n- `robot::left()` and `robot::right()` turn on the spot\n\nLeft and right are from the **robot's** point of view. If it hits a wall, the program stops.",
+      "text": "You can't see a mistake in a list of numbers very easily. You can see a robot driving into a wall. It's also how real robots are programmed: someone wrote functions that turn the motors, and you call them by name.\n\nThis kit gives you a `robot` module with functions that drive the robot on screen. Two colons mean \"inside\": `robot::forward` is the function `forward` inside `robot`.\n\n- `robot::forward(3)` drives 3 squares, and `robot::back(1)` reverses\n- `robot::left()` and `robot::right()` turn on the spot\n\nLeft and right are from the **robot's** point of view. If it hits a wall, the program stops.",
       "walk": "fn main() {\n    for side in 1..=2 {\n        robot::forward(3);\n        robot::left();\n    }\n}",
       "short": "`robot::forward(n)`, `robot::back(n)`, `robot::left()` and `robot::right()`.",
       "trace": [
@@ -8034,7 +8042,7 @@
      {
       "kind": "learn",
       "title": "Bolts, and moves that repeat",
-      "text": "Some maps have bolts lying around. Drive **onto** a bolt, then call `robot::pick_up()`. If there's no bolt on that square, the program stops.\n\nWhen the same moves come back again and again, put them in a loop. Write down one round first, and check that the robot is ready for the next round: it has to end up facing the right way.",
+      "text": "A robot that mows a lawn drives the same strip over and over. You wouldn't write down every strip. You'd describe one, and say how many.\n\nSome maps have bolts lying around. Drive **onto** a bolt, then call `robot::pick_up()`. If there's no bolt on that square, the program stops.\n\nWhen the same moves come back, put them in a loop. Write down one round first, and check that the robot is ready for the next round: it has to end up facing the right way.",
       "walk": "fn main() {\n    for _ in 0..2 {\n        robot::forward(2);\n        robot::left();\n        robot::forward(1);\n        robot::right();\n    }\n}",
       "short": "Find the part that repeats, make sure it ends ready for the next round, and put it in a loop.",
       "trace": [
@@ -8157,7 +8165,7 @@
      {
       "kind": "learn",
       "title": "Teach the robot a move",
-      "text": "A function is a good home for moves that you need in several places. It can have no inputs at all, with empty brackets: `fn turn_round() { }`. Or it takes a number, so that each call can be a little different.",
+      "text": "`left, left` in the middle of a long program: what was that for? `turn_round()` tells you. A name saves the next reader from working it out, and that reader is often you.\n\nA function is a good home for moves that you need in several places. It can have no inputs at all, with empty brackets: `fn turn_round() { }`. Or it takes a number, so that each call can be a little different.",
       "walk": "fn turn_round() {\n    robot::left();\n    robot::left();\n}\n\nfn there_and_back(squares: i32) {\n    robot::forward(squares);\n    turn_round();\n    robot::forward(squares);\n}\n\nfn main() {\n    there_and_back(3);\n}",
       "short": "`fn my_move(squares: i32) { }` gives a name to a group of moves.",
       "trace": [
@@ -8342,7 +8350,7 @@
      {
       "kind": "learn",
       "title": "Ask, then act",
-      "text": "Real robots don't know the map. They measure, decide, move a little, and measure again. That's called a sense and act loop.\n\n- `robot::distance()` is how many clear squares are ahead. 0 means there's a wall right in front\n- `robot::colour()` is the colour of the floor: `\"red\"`, `\"blue\"`, `\"green\"` or `\"none\"`\n- `robot::at_goal()` is true on the flag\n- `robot::on_bolt()` is true on a bolt",
+      "text": "Suppose you program `forward(5)`, and then somebody moves a chair. A robot with a fixed plan drives into it. A robot vacuum works in every home, because it doesn't need to know the room before it starts.\n\nSuch robots measure, decide, move a little, and measure again. That's called a sense and act loop.\n\n- `robot::distance()` is how many clear squares are ahead. 0 means there's a wall right in front\n- `robot::colour()` is the colour of the floor: `\"red\"`, `\"blue\"`, `\"green\"` or `\"none\"`\n- `robot::at_goal()` is true on the flag\n- `robot::on_bolt()` is true on a bolt\n\n**A fixed plan is fine** when nothing ever changes, like a machine that always puts the same lid on the same jar.",
       "walk": "fn main() {\n    while robot::distance() > 7 {\n        robot::forward(1);\n    }\n    println!(\"Stopped\");\n}",
       "short": "Measure, decide, move a little, measure again.",
       "trace": [
@@ -8424,7 +8432,7 @@
      {
       "kind": "learn",
       "title": "Choose by colour",
-      "text": "`robot::colour()` gives you text, and `match` can choose by text.\n\nIf you only want to **do** something for a few colours, the other colours still need an arm. `_ => {}` is for \"anything else\", and the empty brackets mean \"do nothing\".",
+      "text": "In some warehouses, robots follow marks on the floor. The marks tell them where to turn. If someone wants a different route, they change the marks, not the program.\n\nYour robot can do that too. `robot::colour()` gives you text, and `match` can choose by text.\n\nIf you only want to **do** something for a few colours, the other colours still need an arm. `_ => {}` is for \"anything else\", and the empty brackets mean \"do nothing\".",
       "walk": "fn main() {\n    for floor in [\"red\", \"none\", \"blue\"] {\n        match floor {\n            \"red\" => println!(\"right\"),\n            \"blue\" => println!(\"left\"),\n            _ => {}\n        }\n    }\n}",
       "short": "`match robot::colour() { \"red\" => ..., _ => {} }`. The `{}` does nothing.",
       "trace": [
@@ -8503,7 +8511,7 @@
      {
       "kind": "learn",
       "title": "Look before you choose",
-      "text": "The robot only sees what's straight ahead. To find out if the left is open, turn left and measure. If it's blocked, turn back.\n\nFrom facing left, one right points it ahead again, and a second right points it to the other side.",
+      "text": "At a crossing you look left and right before you go. Your robot has only one sensor, and it points forward. Many cheap robots are like that, so they turn to look.\n\nTo find out if the left is open, turn left and measure. If it's blocked, turn back.\n\nFrom facing left, one right points it ahead again, and a second right points it to the other side.",
       "walk": "fn main() {\n    robot::left();\n    println!(\"Left: {}\", robot::distance());\n    robot::right();\n    robot::right();\n    println!(\"Right: {}\", robot::distance());\n}",
       "short": "Turn, measure, and turn back if it's blocked.",
       "trace": [
@@ -8640,7 +8648,7 @@
      {
       "kind": "learn",
       "title": "Give back a whole report",
-      "text": "If you measured three things, you could give them back as a tuple. But then it's easy to mix them up. In a struct, each number has a name.\n\nWhen a variable has the same name as the field, you can write it once: `Report { left, right }` is short for `Report { left: left, right: right }`.\n\nAfter looking around, leave the robot facing the way it was. Then whoever called the function doesn't get a surprise.",
+      "text": "Looking around takes several moves. If you need the result in three places, you don't want to do all that turning three times. Look once, keep the answers, and pass them round.\n\nYou could give back three numbers as a tuple. But then it's easy to mix up left and right. In a struct, each number has a name.\n\nWhen a variable has the same name as the field, you can write it once: `Report { left, right }` is short for `Report { left: left, right: right }`.\n\nAfter looking around, leave the robot facing the way it was. Then whoever called the function doesn't get a surprise.\n\n**Real robots send reports like this** all the time, with the battery level, the position and every sensor in one struct.",
       "walk": "#[derive(Debug)]\nstruct Report {\n    ahead: i32,\n    left: i32,\n}\n\nfn check() -> Report {\n    let ahead = robot::distance();\n    robot::left();\n    let left = robot::distance();\n    robot::right();\n    Report { ahead, left }\n}\n\nfn main() {\n    let r = check();\n    println!(\"{:?} {}\", r, r.left);\n}",
       "short": "Pack several answers into a struct. `Report { ahead, left }` uses variables with the same names.",
       "trace": [
@@ -8785,7 +8793,7 @@
      {
       "kind": "learn",
       "title": "Keep your hand on the wall",
-      "text": "In many mazes you can always get out by keeping your right hand on the wall. At every square, try these in order:\n\n- if the right is open, turn right and go\n- if not, and ahead is open, go\n- if not, turn left\n\nIt's a plain set of rules, yet it solves mazes it has never seen. A plan like that is called an algorithm.",
+      "text": "You could write down the way through one maze, turn by turn. But that's no use in the next maze. A set of **rules** can work in mazes that nobody has shown you.\n\nIn many mazes you can always get out by keeping your right hand on the wall. At every square, try these in order:\n\n- if the right is open, turn right and go\n- if not, and ahead is open, go\n- if not, turn left\n\nA plan made of clear rules like that is called an algorithm.\n\n**It doesn't always work.** If the goal stands in the middle of a room, away from the walls you're following, you can go round for ever. It's simple, though, and it needs no map and no memory.",
       "walk": "fn choose(right_open: bool, ahead_open: bool) {\n    if right_open {\n        println!(\"turn right and go\");\n    } else if ahead_open {\n        println!(\"go\");\n    } else {\n        println!(\"turn left\");\n    }\n}\n\nfn main() {\n    choose(false, true);\n    choose(false, false);\n}",
       "short": "Right if you can, else ahead if you can, else turn left. Repeat.",
       "trace": [
@@ -8983,7 +8991,7 @@
      {
       "kind": "learn",
       "title": "Always in one state",
-      "text": "Robots, traffic lights and game characters are often built as state machines. At any moment they're in exactly **one** state, and there are rules for moving to the next.\n\nAn `enum` is perfect for this. The robot can't be in a state that doesn't exist, and `match` makes sure that you have a plan for every one.\n\n`state = match state { ... }` looks at the old state and stores the new one.",
+      "text": "You could describe a robot with a row of bools: `is_driving`, `is_charging`, `is_done`. But what if two of them are true at once? Driving while plugged in is a bug that a row of bools lets through.\n\nSo robots, traffic lights and game characters are often built as state machines. At any moment they're in exactly **one** state, and there are rules for moving to the next.\n\nAn `enum` is perfect for this. The robot can't be in a state that doesn't exist, and `match` makes sure that you have a plan for every one.\n\n`state = match state { ... }` looks at the old state and stores the new one.\n\n**Use it when** the right thing to do depends on what's going on now. A washing machine has filling, washing and spinning. **Don't bother** for a plain yes or no, like a lamp that's on or off. One bool does that.",
       "walk": "#[derive(Debug)]\nenum State {\n    Resting,\n    Driving,\n    Done,\n}\n\nfn main() {\n    let mut state = State::Resting;\n    for _ in 0..3 {\n        state = match state {\n            State::Resting => State::Driving,\n            State::Driving => State::Done,\n            State::Done => State::Done,\n        };\n        println!(\"{:?}\", state);\n    }\n}",
       "short": "Put the states in an `enum`, and use `match` to choose the next one.",
       "trace": [
@@ -9073,16 +9081,31 @@
      {
       "kind": "learn",
       "title": "Catch all the rest, by name",
-      "text": "`_` fits anything, but throws it away. If you want to **use** what you caught, write a name instead. Any name works. People often write `other`.\n\nSo `other => other` means \"whatever it was, give it back as it is\".",
-      "walk": "fn fix(speed: i32) -> i32 {\n    match speed {\n        0 => 1,\n        other => other,\n    }\n}\n\nfn main() {\n    println!(\"{} {}\", fix(0), fix(60));\n}",
+      "text": "A volume button goes up by 1, except at 10, where it stays. There's one special case, and for all the others you need the number itself.\n\n`_` fits anything, but throws it away. If you want to **use** what you caught, write a name instead. Any name works. People often write `other`.\n\nSo `other => other + 1` means \"whatever it was, give back one more\". And `other => other` gives it back as it is.",
+      "walk": "fn louder(volume: i32) -> i32 {\n    match volume {\n        10 => 10,\n        other => other + 1,\n    }\n}\n\nfn main() {\n    println!(\"{} {}\", louder(10), louder(6));\n}",
       "short": "A name in a `match` arm catches anything, and you can use it.",
       "trace": [
        [
-        9,
+        8,
         [
          [
           "in",
           "main"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        1,
+        [
+         [
+          "in",
+          "louder"
+         ],
+         [
+          "volume",
+          "10"
          ]
         ],
         "",
@@ -9093,42 +9116,57 @@
         [
          [
           "in",
-          "fix"
+          "louder"
          ],
          [
-          "speed",
-          "0"
+          "volume",
+          "10"
          ],
          [
           "gives back",
-          "1"
+          "10"
          ]
         ],
         "",
-        "0 fits the first arm."
+        "Already at the top, so it stays."
+       ],
+       [
+        1,
+        [
+         [
+          "in",
+          "louder"
+         ],
+         [
+          "volume",
+          "6"
+         ]
+        ],
+        "",
+        ""
        ],
        [
         4,
         [
          [
           "in",
-          "fix"
+          "louder"
          ],
          [
-          "speed",
-          "60"
+          "volume",
+          "6"
          ],
          [
           "other",
-          "60"
+          "6"
          ],
          [
           "gives back",
-          "60"
+          "7"
          ]
         ],
         "",
-        "Anything else is caught in other, and given back."
+        "Anything else is caught in other, so we can add 1 to it."
        ],
        [
         9,
@@ -9138,7 +9176,7 @@
           "main"
          ]
         ],
-        "1 60\n",
+        "10 7\n",
         ""
        ]
       ]
@@ -9146,7 +9184,7 @@
      {
       "kind": "learn",
       "title": "States that do things",
-      "text": "In a real robot, each state does some work **and** picks the next state. Put both in a `{ }` block. The work comes first, with semicolons. The next state is the last line, without one.\n\nThere can be an `if` in a block too, to choose between several next states.",
+      "text": "Changing a word from `Go` to `Turn` doesn't move a robot. The states only become useful when each one also **does** something.\n\nSo each state does some work **and** picks the next state. Put both in a `{ }` block. The work comes first, with semicolons. The next state is the last line, without one.\n\nThere can be an `if` in a block too, to choose between several next states.\n\n**The good part:** when the robot turns at the wrong time, you know where to look. Everything about turning is in one arm.",
       "walk": "enum State {\n    Go,\n    Turn,\n}\n\nfn main() {\n    let mut state = State::Go;\n    for _ in 0..2 {\n        state = match state {\n            State::Go => {\n                robot::forward(2);\n                State::Turn\n            }\n            State::Turn => {\n                robot::right();\n                State::Go\n            }\n        };\n    }\n}",
       "short": "An arm can be `State::Go => { do things; State::Next }`. The last line is the next state.",
       "trace": [
@@ -9294,7 +9332,7 @@
      {
       "kind": "learn",
       "title": "A pen that you drive",
-      "text": "Bring the turtle in with `use turtle::Turtle;` and make one with `Turtle::new()`. It draws a line wherever it goes.\n\nIt starts in the middle, facing right. All its numbers are `f64`, so write `50.0`, not `50`. It also needs `mut`, because moving changes it.\n\n- `t.forward(50.0)` and `t.backward(50.0)`\n- `t.left(90.0)` and `t.right(90.0)` turn by that many degrees\n- `t.set_pen_color(\"red\")`, `t.set_pen_size(4.0)`\n- `t.pen_up()`, `t.pen_down()`, `t.circle(40.0)`",
+      "text": "Text can tell you that your loop ran six times. A drawing shows you whether you got the corner right. You also see what a small change does, straight away.\n\nThe turtle is a pen that you drive. Bring it in with `use turtle::Turtle;` and make one with `Turtle::new()`. It draws a line wherever it goes.\n\nIt starts in the middle, facing right. All its numbers are `f64`, so write `50.0`, not `50`. It also needs `mut`, because moving changes it.\n\n- `t.forward(50.0)` and `t.backward(50.0)`\n- `t.left(90.0)` and `t.right(90.0)` turn by that many degrees\n- `t.set_pen_color(\"red\")`, `t.set_pen_size(4.0)`\n- `t.pen_up()`, `t.pen_down()`, `t.circle(40.0)`\n\n**The same idea in real life:** plotters, laser cutters and 3D printers also follow a list of small moves, like \"pen up, go there, pen down\".",
       "walk": "use turtle::Turtle;\n\nfn main() {\n    let mut t = Turtle::new();\n    t.forward(50.0);\n    t.left(90.0);\n    t.forward(20.0);\n}",
       "short": "`let mut t = Turtle::new();` then `t.forward(50.0)` and `t.left(90.0)`. Remember the `.0`.",
       "trace": [
@@ -9369,7 +9407,7 @@
      {
       "kind": "learn",
       "title": "Once round is 360",
-      "text": "When a shape is finished, the turtle has turned all the way round once. That's 360 degrees. So each corner is 360 divided by the number of sides: 90 for a square, 120 for a triangle.\n\nThe turtle wants decimals, so a whole number of sides needs `as f64` in the sum.\n\nTo let a function draw, lend it the turtle with `&mut`, because moving changes it: `fn draw(t: &mut Turtle)`, called with `draw(&mut t)`.",
+      "text": "You could try out numbers until a shape closes, and do it again for each new shape. Or you can find the rule, and then one function draws them all, even one with 50 sides.\n\nHere's the rule. When a shape is finished, the turtle has turned all the way round once. That's 360 degrees. So each corner is 360 divided by the number of sides: 90 for a square, 120 for a triangle.\n\nThe turtle wants decimals, so a whole number of sides needs `as f64` in the sum.\n\nTo let a function draw, lend it the turtle with `&mut`, because moving changes it: `fn draw(t: &mut Turtle)`, called with `draw(&mut t)`.",
       "walk": "use turtle::Turtle;\n\nfn corner(t: &mut Turtle, sides: i32) {\n    let turn = 360.0 / sides as f64;\n    println!(\"Turn {turn}\");\n    t.forward(60.0);\n    t.left(turn);\n}\n\nfn main() {\n    let mut t = Turtle::new();\n    corner(&mut t, 3);\n}",
       "short": "Each turn is `360.0 / sides as f64`. Lend the turtle with `&mut t`.",
       "trace": [
@@ -9490,7 +9528,7 @@
      {
       "kind": "learn",
       "title": "A loop inside a loop",
-      "text": "Put a loop inside another loop, and the inner one runs all the way through each time the outer one goes round once.\n\nThat's how patterns are made: the inner loop draws one shape, and the outer loop draws it again and again, turned a little each time.\n\nTo swap between two colours, ask if the outer number is even: `i % 2 == 0`.",
+      "text": "A cinema has rows, and each row has seats. A week has days, and each day has hours. To visit every seat, you go through all the seats of row 1, then all the seats of row 2, and so on. One loop can't easily do that.\n\nSo put a loop inside another loop. Then the inner one runs all the way through each time the outer one goes round once.\n\nThat's how patterns are made: the inner loop draws one shape, and the outer loop draws it again and again, turned a little each time.\n\nTo swap between two colours, ask if the outer number is even: `i % 2 == 0`.\n\n**Use it for** grids, tables, pixels in a picture, and patterns. **Watch the numbers:** 1,000 rounds inside 1,000 rounds is a million, and that takes time.",
       "walk": "fn main() {\n    for i in 0..2 {\n        let colour = if i % 2 == 0 { \"red\" } else { \"blue\" };\n        for side in 1..=2 {\n            println!(\"{colour} {side}\");\n        }\n    }\n}",
       "short": "The inner loop runs fully for each round of the outer loop.",
       "trace": [
@@ -9810,7 +9848,7 @@
      {
       "kind": "learn",
       "title": "Plan it before you build it",
-      "text": "A big program is easier if you say the plan in plain words first:\n\n- the computer picks a secret number\n- ask for a guess\n- say higher or lower\n- repeat until it's right\n\nEach line becomes a few lines of code. Get one working, run it, and only then start the next.\n\nRandom numbers come from `rand::random_range(1..=20)`. On a real computer, `rand` is an extra package that you add to your project. In this kit it's built in.",
+      "text": "If you type a whole game in one go and it doesn't work, the mistake could be anywhere. If you add one small part and it stops working, you know where the mistake is.\n\nSo say the plan in plain words first:\n\n- the computer picks a secret number\n- ask for a guess\n- say higher or lower\n- repeat until it's right\n\nEach line becomes a few lines of code. Get one working, run it, and only then start the next.\n\nRandom numbers come from `rand::random_range(1..=20)`. On a real computer, `rand` is an extra package that you add to your project. In this kit it's built in.\n\n**You don't need a plan** for five lines. As soon as you can't hold the whole program in your head, you do. Professional programmers do this too.",
       "walk": "fn main() {\n    let secret = 12;\n    for guess in [10, 15, 12] {\n        if guess < secret {\n            println!(\"Higher\");\n        } else if guess > secret {\n            println!(\"Lower\");\n        } else {\n            println!(\"Got it\");\n        }\n    }\n}",
       "short": "Write the plan in words, then build and test one line of it at a time.",
       "trace": [
@@ -9956,7 +9994,7 @@
      {
       "kind": "learn",
       "title": "Go round until it's right",
-      "text": "`loop` goes round until it meets `break`. In a game, `break` goes in the choice that ends the game.\n\nThink about what belongs where. Whatever should happen **once**, like picking the secret, goes before the loop. Whatever should happen **every time**, like asking, goes inside.",
+      "text": "How many guesses will the player need? Maybe one, maybe nine. You can't know, so you can't count the rounds before you start.\n\nThat's a job for `loop`, which goes round until it meets `break`. In a game, `break` goes in the choice that ends the game.\n\nThink about what belongs where. Whatever should happen **once**, like picking the secret, goes before the loop. Whatever should happen **every time**, like asking, goes inside.",
       "walk": "fn main() {\n    let target = 3;\n    let mut jump = 1;\n    loop {\n        println!(\"Jump {jump}\");\n        if jump < target {\n            jump += 1;\n        } else {\n            println!(\"Made it\");\n            break;\n        }\n    }\n}",
       "short": "Once: before the loop. Every time: inside. `break` in the choice that ends it.",
       "trace": [
@@ -10100,7 +10138,7 @@
      {
       "kind": "learn",
       "title": "Skip a bad answer",
-      "text": "`continue` jumps straight back to the top of a loop and skips whatever comes after it. It's the other half of `break`.\n\nTogether with `match` it makes a good guard. `match` gives you the number when the text is fine. When it isn't, that arm says something and jumps back, so the rest of the loop only ever sees real numbers.",
+      "text": "One typing mistake shouldn't end the whole game, or count as a guess. You want to say \"that's not a number\" and just ask again.\n\nThat's what `continue` is for. It jumps straight back to the top of a loop and skips whatever comes after it. It's the other half of `break`.\n\nTogether with `match` it makes a good guard. `match` gives you the number when the text is fine. When it isn't, that arm says something and jumps back, so the rest of the loop only ever sees real numbers.\n\n**Use it to** get odd cases out of the way first. **Without it**, the rest of the loop would have to sit inside one more pair of brackets.",
       "walk": "fn main() {\n    let mut total = 0;\n    for text in [\"5\", \"cat\", \"2\"] {\n        let n: i32 = match text.parse() {\n            Ok(n) => n,\n            Err(_) => {\n                println!(\"Skip {text}\");\n                continue;\n            }\n        };\n        total += n;\n    }\n    println!(\"{total}\");\n}",
       "short": "`Err(_) => { println!(\"...\"); continue; }` skips a bad answer. Don't forget the `;` after the match.",
       "trace": [
@@ -10360,7 +10398,7 @@
      {
       "kind": "learn",
       "title": "Letters are numbers",
-      "text": "Inside a computer, every letter is a number. `a` is 97, `b` is 98, and so on up to `z`, which is 122.\n\n`b'a'` is the number for the letter a, stored as a `u8`. You can do maths with it and turn it back with `as char`.\n\nTo shift a letter and stay in the alphabet: take away 97 so that a is 0, add the shift, and use `% 26` so that z wraps round to a. Then add 97 again.",
+      "text": "How do you move a letter three places on? You could write 26 arms: a becomes d, b becomes e, and so on. And then 26 more for the next secret code. Adding 3 would be much easier, if letters were numbers.\n\nInside a computer, they are. `a` is 97, `b` is 98, and so on up to `z`, which is 122.\n\n`b'a'` is the number for the letter a, stored as a `u8`. You can do maths with it and turn it back with `as char`.\n\nTo shift a letter and stay in the alphabet: take away 97 so that a is 0, add the shift, and use `% 26` so that z wraps round to a. Then add 97 again.\n\n**This is also how** a computer can sort words: it compares the numbers. Capitals have smaller numbers, so `Zoe` comes before `adam`.",
       "walk": "fn main() {\n    let letter = 'y';\n    let place = letter as u8 - b'a';\n    let moved = (place + 3) % 26;\n    let secret = (moved + b'a') as char;\n    println!(\"{secret}\");\n}",
       "short": "`letter as u8 - b'a'` gives 0 to 25. Add the shift, `% 26`, then go back with `+ b'a'` and `as char`.",
       "trace": [
@@ -10466,7 +10504,7 @@
      {
       "kind": "learn",
       "title": "Build new text, letter by letter",
-      "text": "To change a whole message, start with an empty String and go through the old text. Look at each letter, and push something onto the new String.\n\n`c.is_ascii_lowercase()` is true for the small letters a to z. Everything else, like spaces, `!` and capitals, can be pushed as it is.",
+      "text": "A chat app hides bad words with stars. A secret code swaps every letter. In both, each letter of the old text decides what goes into the new one.\n\nTo do that, start with an empty String and go through the old text. Look at each letter, and push something onto the new String. The old message stays as it was, in case you still need it.\n\n`c.is_ascii_lowercase()` is true for the small letters a to z. Everything else, like spaces, `!` and capitals, can be pushed as it is.",
       "walk": "fn hide(text: &str) -> String {\n    let mut out = String::new();\n    for c in text.chars() {\n        if c.is_ascii_lowercase() {\n            out.push('x');\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}\n\nfn main() {\n    println!(\"{}\", hide(\"Hi!\"));\n}",
       "short": "Start with `String::new()`, loop over `text.chars()`, and `push` each new letter.",
       "trace": [
@@ -10683,7 +10721,7 @@
      {
       "kind": "learn",
       "title": "Once round the alphabet",
-      "text": "The alphabet is a circle with 26 letters. Move 26 steps, and you're back where you started.\n\nSo there are two ways back. After 3 steps forward you could go 3 steps back, or go on for another 23, because 3 + 23 = 26.\n\nThat's handy: you already have a function that goes forward, so you can use it to go back as well.",
+      "text": "A secret message is only useful if your friend can read it. So you need a way back. You could write a second function that does everything in reverse, but then you have two functions to test and keep the same.\n\nThere's a trick. The alphabet is a circle with 26 letters. Move 26 steps, and you're back where you started.\n\nSo there are two ways back. After 3 steps forward you could go 3 steps back, or go on for another 23, because 3 + 23 = 26.\n\nYou already have a function that goes forward, so you can use it to go back as well.\n\n**Clocks work like this too.** 3 hours before 1 o'clock is the same as 9 hours after it.",
       "walk": "fn main() {\n    let start = 24;\n    let secret = (start + 3) % 26;\n    let back = (secret + 23) % 26;\n    println!(\"{start} {secret} {back}\");\n}",
       "short": "Going `n` forward and then `26 - n` forward brings you back to the start.",
       "trace": [
@@ -10824,7 +10862,7 @@
      {
       "kind": "learn",
       "title": "From text to meaning",
-      "text": "A remote control sends short codes, like `f3` for \"forward 3\". The program has to turn that text into something it understands. This is called parsing.\n\nIt works in two clean steps:\n\n- turn the text into an `enum` value, or say that it makes no sense\n- `match` on the enum and do it\n\nKeeping the steps apart means that the robot code never has to deal with bad text.\n\n`&code[1..]` is the text from position 1 to the end: everything but the first letter.",
+      "text": "Real robots often get their orders as text, over a cable or by radio. A remote control might send short codes, like `f3` for \"forward 3\". The program has to turn that text into something it understands. This is called parsing.\n\nIt works in two clean steps:\n\n- turn the text into an `enum` value, or say that it makes no sense\n- `match` on the enum and do it\n\nKeeping the steps apart means that the robot code never has to deal with bad text.\n\n`&code[1..]` is the text from position 1 to the end: everything but the first letter.\n\n**You use parsing all day.** A web page, a search and the Rust code you type here all start out as plain text that a program has to understand.\n\nThe example only does the number part. The next page builds the enum.",
       "walk": "fn main() {\n    let code = \"f3\";\n    let rest = &code[1..];\n    let n: Option<i32> = rest.parse().ok();\n    match n {\n        Some(n) => println!(\"forward {n}\"),\n        None => println!(\"what?\"),\n    }\n}",
       "short": "Text first becomes an enum. Then `match` on the enum does the work.",
       "trace": [
@@ -10901,7 +10939,7 @@
      {
       "kind": "learn",
       "title": "Maybe a command",
-      "text": "Someone could type nonsense, so the function that reads a code gives back an Option: `Some(command)` if it understood, and `None` if not.\n\nTest the easy codes with `==`. For a code with a number, look at how it starts, and then try to parse the rest. `if let Ok(n) = ...` only goes in when the rest really is a number.",
+      "text": "What should a robot do with the code `fx`? Guessing is dangerous, and crashing isn't much better. It should say that it doesn't understand, and wait. So the function that reads a code gives back an Option: `Some(command)` if it understood, and `None` if not.\n\nTest the easy codes with `==`. For a code with a number, look at how it starts, and then try to parse the rest. `if let Ok(n) = ...` only goes in when the rest really is a number.",
       "walk": "#[derive(Debug)]\nenum Light {\n    Off,\n    Level(i32),\n}\n\nfn read(code: &str) -> Option<Light> {\n    if code == \"off\" {\n        return Some(Light::Off);\n    }\n    if code.starts_with(\"v\") {\n        if let Ok(n) = code[1..].parse() {\n            return Some(Light::Level(n));\n        }\n    }\n    None\n}\n\nfn main() {\n    println!(\"{:?}\", read(\"v40\"));\n    println!(\"{:?}\", read(\"vx\"));\n}",
       "short": "`if let Ok(n) = code[1..].parse() { return Some(...); }`, and `None` at the end.",
       "trace": [
@@ -11067,7 +11105,7 @@
      {
       "kind": "learn",
       "title": "One line, many commands",
-      "text": "`line.split_whitespace()` cuts text at the spaces and gives you the pieces, one at a time. It's like `.split()` in Python.\n\nOne arm of a `match` can look inside two boxes at once. `Some(Light::Level(n)) =>` fits when there **is** a command and that command is a Level, and it takes out the number too.",
+      "text": "Sending one order and waiting for the next is slow. You'd rather send the whole trip at once: `f3 r f2`. Then the program has to find out where one order ends and the next begins.\n\n`line.split_whitespace()` cuts text at the spaces and gives you the pieces, one at a time. It's like `.split()` in Python.\n\nOne arm of a `match` can look inside two boxes at once. `Some(Light::Level(n)) =>` fits when there **is** a command and that command is a Level, and it takes out the number too.\n\n**The same trick** counts the words in a story, or splits a full name into its parts.",
       "walk": "enum Step {\n    Up(i32),\n    Rest,\n}\n\nfn read(code: &str) -> Option<Step> {\n    if code == \"z\" {\n        return Some(Step::Rest);\n    }\n    if let Ok(n) = code.parse() {\n        return Some(Step::Up(n));\n    }\n    None\n}\n\nfn main() {\n    for code in \"5 z hm\".split_whitespace() {\n        match read(code) {\n            Some(Step::Up(n)) => println!(\"up {n}\"),\n            Some(Step::Rest) => println!(\"rest\"),\n            None => println!(\"{code}?\"),\n        }\n    }\n}",
       "short": "`for code in line.split_whitespace()` visits each word. `Some(Kind::Name(n)) =>` opens both boxes.",
       "trace": [
@@ -11161,7 +11199,7 @@
      {
       "kind": "learn",
       "title": "Ask again and again",
-      "text": "In a live program, asking goes inside the loop. Make a **new** empty String each time, or the next line is added after the old one.\n\nThere are two ways to end: the test of the `while`, and a `break` when someone types a special word. The four steps for asking are the ones from the Input topic, with `use std::io;` on the first line.\n\nA line you've read still has its Enter key at the end. `.trim()` it before you compare it with a word.",
+      "text": "You wouldn't want to start a remote control again after each button. It should do what you say, then wait for the next order, until you switch it off.\n\nSo in a live program, asking goes inside the loop. Make a **new** empty String each time, or the next line is added after the old one.\n\nThere are two ways to end: the test of the `while`, and a `break` when someone types a special word. The four steps for asking are the ones from the Input topic, with `use std::io;` on the first line.\n\nA line you've read still has its Enter key at the end. `.trim()` it before you compare it with a word.",
       "walk": "fn main() {\n    let mut energy = 2;\n    for typed in [\"run\\n\", \"stop\\n\", \"run\\n\"] {\n        if typed.trim() == \"stop\" {\n            break;\n        }\n        energy -= 1;\n        println!(\"{} left\", energy);\n    }\n    println!(\"Bye\");\n}",
       "short": "Read a fresh line inside the loop, `.trim()` it, and `break` on the word that ends the program.",
       "trace": [
@@ -11361,7 +11399,7 @@
      {
       "kind": "learn",
       "title": "A world made of types",
-      "text": "A text adventure is a state machine. The state is the room you're in, and what you type decides the next room.\n\nAn `enum Room` lists every room. `match` can look at **two things at once** if you put them in brackets: the room and the word.\n\n`#[derive(Clone, Copy, PartialEq)]` makes three promises about Room. Clone and Copy mean it's copied like a number instead of moving. PartialEq lets you compare rooms with `==`.",
+      "text": "You could number the rooms: 0 is the hall, 1 is the lab. Then one day your code sends the player to room 7, which doesn't exist. With names in an enum, that can't happen.\n\nA text adventure is a state machine, like your robot. The state is the room you're in, and what you type decides the next room.\n\nThe new room depends on two things: where you are and what you type. `match` can look at **two things at once** if you put them in brackets: the room and the word.\n\n`#[derive(Clone, Copy, PartialEq)]` makes three promises about Room. Clone and Copy mean it's copied like a number instead of moving. PartialEq lets you compare rooms with `==`.",
       "walk": "#[derive(Clone, Copy, PartialEq, Debug)]\nenum Room {\n    Hall,\n    Lab,\n}\n\nfn go(room: Room, word: &str) -> Room {\n    match (room, word) {\n        (Room::Hall, \"north\") => Room::Lab,\n        (Room::Lab, \"south\") => Room::Hall,\n        _ => room,\n    }\n}\n\nfn main() {\n    let a = go(Room::Hall, \"north\");\n    let b = go(a, \"west\");\n    println!(\"{:?} {:?}\", a, b);\n}",
       "short": "`match (room, word)` picks the next room from where you are and what you typed.",
       "trace": [
@@ -11512,7 +11550,7 @@
      {
       "kind": "learn",
       "title": "Text for every room",
-      "text": "A function that gives back text from a `match` needs a type for it. For text that's written in the program itself, that's `&'static str`. It looks odd, but it only means \"text that's always there\".\n\n`&str` alone isn't enough here, because Rust wants to know that the text won't disappear when the function ends.",
+      "text": "You could print the description in every place where the player enters a room. Then a small change to the hall means a hunt through the whole program. One function that knows all the texts is easier to look after.\n\nA function that gives back text from a `match` needs a type for it. For text that's written in the program itself, that's `&'static str`. It looks odd, but it only means \"text that's always there\".\n\n`&str` alone isn't enough here, because Rust wants to know that the text won't disappear when the function ends.",
       "walk": "fn sign(floor: i32) -> &'static str {\n    match floor {\n        0 => \"Way out\",\n        1 => \"Toys\",\n        _ => \"Staff only\",\n    }\n}\n\nfn main() {\n    println!(\"{}\", sign(1));\n}",
       "short": "`fn describe(room: Room) -> &'static str` gives back text that's written in the program.",
       "trace": [
@@ -11562,7 +11600,7 @@
      {
       "kind": "learn",
       "title": "The game loop",
-      "text": "Nearly every game has the same loop in the middle:\n\n- show where you are\n- read what the player types\n- change the world\n\nThen round again. The state lives in a `mut` variable **before** the loop, so that it's remembered from one round to the next. One word, like `quit`, breaks out.",
+      "text": "A program that runs from top to bottom is over in a blink. A game has to stay alive: it waits for you, reacts, and waits again.\n\nSo nearly every game has the same loop in the middle:\n\n- show where you are\n- read what the player types\n- change the world\n\nThen round again. The state lives in a `mut` variable **before** the loop, so that it's remembered from one round to the next. One word, like `quit`, breaks out.\n\n**It's not only for text games.** A racing game does the same thing about 60 times a second: read the buttons, move the cars, draw the picture.",
       "walk": "fn main() {\n    let mut floor = 0;\n    for word in [\"up\", \"sing\", \"quit\"] {\n        println!(\"Floor {floor}\");\n        if word == \"quit\" {\n            break;\n        }\n        floor = match word {\n            \"up\" => floor + 1,\n            _ => floor,\n        };\n    }\n}",
       "short": "Show, read, change, and round again. The state lives before the loop.",
       "trace": [
@@ -11717,7 +11755,7 @@
      {
       "kind": "learn",
       "title": "Remember what happened",
-      "text": "A game remembers things in variables. A `bool` that starts as `false` is good for \"has the player got it yet?\".\n\nBecause Room has `PartialEq`, you can ask `room == Room::Lab`, and join it to other questions with `&&`.",
+      "text": "You pick up a key in the lab. Later, in the hall, the door should open. By then the lab is long gone from the screen, so the program has to remember the key itself.\n\nA program remembers things in variables. A `bool` that starts as `false` is good for \"has the player got it yet?\".\n\nBecause Room has `PartialEq`, you can ask `room == Room::Lab`, and join it to other questions with `&&`.\n\n**Use a `bool`** for one thing with yes or no. **If the player can carry lots of things**, use a Vec of what's in the bag.",
       "walk": "#[derive(Clone, Copy, PartialEq)]\nenum Room {\n    Hall,\n    Cave,\n}\n\nfn main() {\n    let mut has_lamp = false;\n    let mut room = Room::Hall;\n    if room == Room::Hall {\n        has_lamp = true;\n    }\n    room = Room::Cave;\n    if room == Room::Cave && has_lamp {\n        println!(\"You can see!\");\n    }\n}",
       "short": "`let mut has_key = false;` remembers. `if room == Room::Lab && has_key { }` asks.",
       "trace": [
@@ -11972,7 +12010,7 @@
   [
    "overflowed its stack",
    "functions",
-   "Types on the door",
+   "Get an answer back",
    "A function kept calling itself and never stopped. It needs an if that ends it."
   ],
   [
@@ -12002,7 +12040,7 @@
   [
    "call stack|kept calling itself",
    "functions",
-   "Types on the door",
+   "Get an answer back",
    "A function kept calling itself and never stopped. It needs an if that ends it."
   ],
   [

@@ -56,7 +56,7 @@
      {
       "kind": "learn",
       "title": "Labels on the boxes",
-      "text": "In JavaScript, any box can hold anything. That's easy, but nobody warns you when you put text where a number should go.\n\nTypeScript lets you put a label on the box: `let power: number`. The label comes after a colon, and it says what kind of thing belongs inside.\n\nBefore the program starts, TypeScript reads all of it and checks the labels. If something doesn't fit, it tells you the line, and nothing runs. If it all fits, the program runs just like JavaScript.",
+      "text": "In JavaScript, `\"40\" + 5` is `\"405\"`, and nobody warns you. You find out when the robot shoots across the room. In a long program, it can take hours to find the line where the text got in.\n\nTypeScript finds it before the robot moves. You put a label on the box: `let power: number`. The label comes after a colon, and it says what kind of thing belongs inside.\n\nBefore the program starts, TypeScript reads all of it and checks the labels. If something doesn't fit, it tells you the line, and nothing runs. If it all fits, the program runs just like JavaScript.\n\n**Use it for** long programs, programs you write with other people, and anything where a mistake costs something.\n\n**You don't need it** to try out an idea in ten lines. JavaScript is quicker for that.",
       "walk": "let power: number = 40;\npower = power + 5;\nconst name: string = \"Bolt\";\nconsole.log(name, power);",
       "short": "`let name: type = value;` The type says what may go in the box, and it's checked before the program runs.",
       "trace": [
@@ -122,7 +122,10 @@
        "why use typescript",
        "what does the colon do",
        "difference between javascript and typescript",
-       "make a variable"
+       "make a variable",
+       "what is the point of typescript",
+       "why do i need types",
+       "when is typescript better than javascript"
       ]
      }
     ]
@@ -144,7 +147,7 @@
       "kind": "code",
       "title": "Label them",
       "id": "basic-2",
-      "text": "Replace every `any` with the right type. `any` means \"don't check this\", so it switches the helper off.",
+      "text": "Replace every `any` with the right type. `any` means \"don't check this\", so it switches the helper off. People use it when they turn an old JavaScript program into TypeScript bit by bit. In a new program, it only hides mistakes.",
       "code": "const owner: any = \"Mira\";\nconst battery: any = 87.5;\nconst charging: any = false;\nconst route: any = [\"left\", \"right\", \"left\"];\n\nconsole.log(owner, battery, charging, route);\n",
       "check": "need(!usesAny(), \"There's still an any.\");\nneed(!/:\\s*(String|Number|Boolean)\\b/.test(src), \"Type names start with a small letter: string, number, boolean.\");\nfor (const [name, type] of [[\"owner\", \"string\"], [\"battery\", \"number\"], [\"charging\", \"boolean\"], [\"route\", \"string[]\"]])\n  need(!problems(src + `\\nconst kitTest1: ${type} = ${name};`).length && new RegExp(`${name}\\\\s*:`).test(src), `${name} should be marked ${type}.`);\nneed(lines.length === 1, \"Keep the line that prints them.\");",
       "solution": "const owner: string = \"Mira\";\nconst battery: number = 87.5;\nconst charging: boolean = false;\nconst route: string[] = [\"left\", \"right\", \"left\"];\n\nconsole.log(owner, battery, charging, route);",
@@ -205,7 +208,7 @@
      {
       "kind": "learn",
       "title": "The words for types",
-      "text": "There are three small types you'll use all the time. `number` is for numbers. `string` is for text, because it's a string of letters. `boolean` is for `true` or `false`.\n\nPut `[]` after a type and it means \"a list of those\". So `number[]` is a list of numbers.\n\nYou don't always need the label. If you write `let count = 3`, TypeScript sees the 3 and works out that it's a number.",
+      "text": "A label only helps if it says exactly what fits. If one piece of text gets into a list of speeds, the sum at the end is nonsense, so you want to say \"only numbers in here\".\n\nThere are three small types you'll use all the time. `number` is for numbers. `string` is for text, because it's a string of letters. `boolean` is for `true` or `false`. Put `[]` after a type and it means \"a list of those\". So `number[]` is a list of numbers.\n\n**You don't always need the label.** If you write `let count = 3`, TypeScript sees the 3 and works out that it's a number.\n\n**Do write it** when TypeScript can't see enough. With `const parts: string[] = [];` the list is still empty, so the label says what you're going to put in.",
       "walk": "const owner: string = \"Mira\";\nconst ready: boolean = true;\nconst speeds: number[] = [10, 20];\nspeeds.push(30);\nlet count = speeds.length;\nconsole.log(owner, ready, count);",
       "short": "`number`, `string`, `boolean`, and `number[]` for a list of numbers.",
       "trace": [
@@ -375,7 +378,7 @@
       "kind": "code",
       "title": "Final challenge: speed",
       "id": "funcs-4",
-      "text": "Write `speed(distance, seconds)`. Both are numbers, and it returns a number. If `seconds` is 0, return 0.\n\nThen write `show(name, value)`. It takes text and a number, prints `Bolt: 5 cm/s`, and returns nothing.",
+      "text": "Write `speed(distance, seconds)`. Both are numbers, and it returns a number. If `seconds` is 0, the robot hasn't started yet, so return 0.\n\nThen write `show(name, value)`. It takes text and a number, prints `Bolt: 5 cm/s`, and returns nothing.",
       "code": "function speed() {\n}\n\nconsole.log(speed());\n",
       "check": "const a = fn(\"speed\"), b = fn(\"show\");\nneed(call(a, 9, 2) !== undefined, \"speed gives nothing back. Use return, not console.log.\");\nneed(call(a, 100, 20) === 5 && call(a, 9, 2) === 4.5, \"speed(100, 20) should return 5.\");\nneed(call(a, 10, 0) === 0, `speed(10, 0) should return 0. I got ${show(call(a, 10, 0))}.`);\nneed(shown(b, \"Bolt\", 5) === \"Bolt: 5 cm/s\", `show(\"Bolt\", 5) should print Bolt: 5 cm/s. I got ${shown(b, \"Bolt\", 5) || \"nothing\"}.`);\nneed(!usesAny() && problems(src + '\\nspeed(\"1\", 2);').length && problems(src + '\\nspeed(1, \"2\");').length, \"speed should only accept numbers.\");\nneed(problems(src + '\\nshow(1, 2);').length && problems(src + '\\nshow(\"a\", \"b\");').length, \"show should only accept text and then a number.\");\nneed(problems(src + '\\nconst kitTestV: number = show(\"a\", 1);').length, \"show should give nothing back. Its type is void.\");\nneed(!problems(src + '\\nconst kitTest2: number = speed(1, 2);').length, \"speed should say it returns a number.\");",
       "solution": "function speed(distance: number, seconds: number): number {\n  if (seconds === 0) {\n    return 0;\n  }\n  return distance / seconds;\n}\n\nfunction show(name: string, value: number): void {\n  console.log(`${name}: ${value} cm/s`);\n}\n\nshow(\"Bolt\", speed(100, 20));",
@@ -411,7 +414,7 @@
      {
       "kind": "learn",
       "title": "What goes in, what comes out",
-      "text": "Think of a juice machine. The sign on the front says \"put fruit in here\", and the one at the bottom says \"juice comes out here\".\n\nA function in TypeScript has the same two signs. Each input has its type after a colon. The type after the brackets says what comes back. If nothing comes back, write `void`, which means \"empty\".",
+      "text": "Your friend wrote a function called `area`. Does it want numbers or text? Does it give the answer back or only print it? Without types you have to read all the code inside. With types, the first line tells you, and TypeScript checks every line that calls it.\n\nThink of a juice machine. The sign on the front says \"put fruit in here\", and the one at the bottom says \"juice comes out here\".\n\nA function in TypeScript has the same two signs. Each input has its type after a colon. The type after the brackets says what comes back. If nothing comes back, write `void`, which means \"empty\".\n\n**Write a type for every input** of a function like this. TypeScript can often work out what comes back by itself, but write it anyway: if you forget a `return`, it will tell you.",
       "walk": "function area(width: number, height: number): number {\n  return width * height;\n}\nfunction show(size: number): void {\n  console.log(\"Size:\", size);\n}\nconst floor = area(3, 4);\nshow(floor);",
       "short": "`function name(input: type): type { }` The first types go in, and the last one comes out. `void` means nothing comes back.",
       "trace": [
@@ -493,7 +496,7 @@
      {
       "kind": "learn",
       "title": "An input you can leave out",
-      "text": "An input can have a normal value to fall back on, like a pizza that comes with cheese unless you ask for something else.\n\nWrite it after the type: `seconds: number = 5`. If you give a number, it's used. If the brackets are empty, it's 5.",
+      "text": "You write a function called `pause`, and nearly everybody who calls it wants 5 seconds. Why should they all have to write the 5?\n\nAn input can have a normal value to fall back on, like a pizza that comes with cheese unless you ask for something else. Write it after the type: `seconds: number = 5`. If you give a number, it's used. If the brackets are empty, it's 5.\n\n**Use it:**\n\n- when one value is right most of the time, like a volume or a speed\n- when a function that's already used in 20 places gets a new input at the end. The old calls keep working\n\n**Don't use it** when there's no normal value. A function that sends a message can't guess who it's for.",
       "walk": "function pause(seconds: number = 5): string {\n  return `Waiting ${seconds} seconds`;\n}\nconsole.log(pause(2));\nconsole.log(pause());",
       "short": "`name: type = value` in the brackets means people can leave that input out.",
       "trace": [
@@ -632,7 +635,7 @@
      {
       "kind": "learn",
       "title": "Only these will do",
-      "text": "A light switch can be on or off. It can't be \"banana\". With `|`, which means **or**, you can say exactly that.\n\n`type Light = \"on\" | \"off\";` makes a new type with only two allowed values. If you misspell one of them, TypeScript catches it before the program starts.",
+      "text": "You write `turn(\"lefft\")`. That's perfectly good text, so the label `string` lets it through. The robot doesn't know the word, and drives into the wall.\n\n`string` allows too much here. A light switch can be on or off. It can't be \"banana\". With `|`, which means **or**, you can say exactly that.\n\n`type Light = \"on\" | \"off\";` makes a new type with only two allowed values. If you misspell one of them, TypeScript catches it before the program starts.\n\n**Use it for** a short list of choices: small, medium or large, or a game that is playing, paused or over.\n\n**Don't use it** when anything is allowed, like a person's name. Then `string` is right.",
       "walk": "type Light = \"on\" | \"off\";\nlet lamp: Light = \"off\";\nif (lamp === \"off\") {\n  lamp = \"on\";\n}\nconsole.log(\"The lamp is\", lamp);",
       "short": "`type Name = \"a\" | \"b\";` allows only those values.",
       "trace": [
@@ -686,13 +689,14 @@
        "what does | do",
        "union type",
        "pick from a few choices",
-       "type alias"
+       "type alias",
+       "why is string not enough"
       ]
      },
      {
       "kind": "learn",
       "title": "Text or number?",
-      "text": "Sometimes a box may hold two kinds of things: `string | number`. Then you have to look before you use it, like feeling a parcel before you open it.\n\n`typeof` tells you what's inside, as text: `\"string\"` or `\"number\"`. After you've checked with an `if`, TypeScript knows as well, and lets you use it that way.",
+      "text": "People write a length as `50` or as `\"2 m\"`. If your function takes both, they don't have to change it first. But you can't multiply text, so the function has to know which one it got. The program below keeps it simple and takes text like `\"2\"`, for 2 metres. In the next step, you'll teach it `\"2 m\"`.\n\n`string | number` allows the two kinds. Then you have to look before you use it, like feeling a parcel before you open it.\n\n`typeof` tells you what's inside, as text: `\"string\"` or `\"number\"`. After you've checked with an `if`, TypeScript knows as well, and lets you use it that way.\n\n**Use it for** things that come from other people or other programs, where you can't choose.\n\n**Don't use it** if you can choose. With one type, you never have to check.",
       "walk": "function toCm(length: string | number): number {\n  if (typeof length === \"number\") {\n    return length;\n  }\n  return Number(length) * 100;\n}\nconst a = toCm(50);\nconst b = toCm(\"2\");\nconsole.log(a, b);",
       "short": "Check with `if (typeof x === \"number\")` before you use something that could be two types.",
       "trace": [
@@ -880,7 +884,7 @@
       "kind": "code",
       "title": "Final challenge: a safe route",
       "id": "interfaces-4",
-      "text": "A route is a list of steps, and each step is an object.\n\n- Make an interface `Step` with `action`, which is `\"forward\"`, `\"left\"` or `\"right\"`, and `amount`, a number\n- Write `drive(route)` that does every step. For a turn, ignore the amount\n\nA fact can have a list of allowed values too, like `size: \"big\" | \"small\";`.\n\nThen get to the flag.",
+      "text": "A robot that follows a wrong step can hit something, so it's good to check the whole route before it moves. A route is a list of steps, and each step is an object.\n\n- Make an interface `Step` with `action`, which is `\"forward\"`, `\"left\"` or `\"right\"`, and `amount`, a number\n- Write `drive(route)` that does every step. For a turn, ignore the amount\n\nA fact can have a list of allowed values too, like `size: \"big\" | \"small\";`.\n\nThen get to the flag.",
       "world": "#######\n#>....#\n#####.#\n#####.#\n#####G#\n#######",
       "code": "function drive(route) {\n}\n\ndrive([\n  { action: \"forward\", amount: 4 },\n  { action: \"right\", amount: 0 },\n  { action: \"forward\", amount: 3 },\n]);\n",
       "check": "need(world.atGoal, \"Not at the flag yet.\");\nfn(\"drive\");\nneed(!usesAny(), \"Do it without any.\");\nneed(problems(src + '\\ndrive([{ action: \"jump\", amount: 1 }]);').length > 0, 'An action called \"jump\" should be an error.');\nneed(problems(src + '\\ndrive([{ action: \"left\", amount: \"1\" }]);').length > 0, \"amount should be a number.\");\nneed(!problems(src + '\\nconst kitTest7: Step = { action: \"left\", amount: 1 };').length, \"I can't find a type called Step.\");\nconst w = runWorld(\"####\\n#.G#\\n#^##\\n####\", 'drive([{ action: \"forward\", amount: 1 }, { action: \"right\", amount: 0 }, { action: \"forward\", amount: 1 }]);');\nneed(!w.error && w.world.atGoal, \"It works here, but not with another route.\");",
@@ -916,7 +920,7 @@
      {
       "kind": "learn",
       "title": "A checklist for objects",
-      "text": "When you pack for a trip, a checklist tells you what must be in the bag. An **interface** is a checklist for an object. It says which facts must be there, and what type each one is.\n\nIt doesn't make anything by itself. It's only the list. When you write `const bolt: Robot`, TypeScript checks the object against the list: is anything missing, misspelled, or the wrong type?",
+      "text": "Write `bolt.batery` in JavaScript, with one t missing, and nothing complains. You get `undefined`, and the robot never charges.\n\nWhen you pack for a trip, a checklist tells you what must be in the bag. An **interface** is a checklist for an object. It says which facts must be there, and what type each one is.\n\nIt doesn't make anything by itself. It's only the list. When you write `const bolt: Robot`, TypeScript checks the object against the list: is anything missing, misspelled, or the wrong type?\n\n**Use it for** objects that turn up in many places, like the players in a game or the parts in a shop. You write the list once, and it's checked everywhere.\n\n**You don't need it** for an object you make and use in the same few lines. TypeScript works out what's in it by itself.",
       "walk": "interface Robot {\n  name: string;\n  battery: number;\n}\nconst bolt: Robot = { name: \"Bolt\", battery: 80 };\nbolt.battery = 60;\nconst team: Robot[] = [bolt];\nconsole.log(team.length, bolt.battery);",
       "short": "`interface Name { fact: type; }` lists what an object must have.",
       "trace": [
@@ -1044,7 +1048,7 @@
      {
       "kind": "learn",
       "title": "It might not be there",
-      "text": "Some books have a second title in small letters, and some don't. A `?` after a name in an interface means \"this may be missing\".\n\nIf it's missing, you get `undefined`, which means \"nothing here\". Many crashes happen when a program uses something that isn't there. So TypeScript makes you ask first, with an `if`.",
+      "text": "Not everybody in your contacts has a second phone number. If the checklist says they must, people make something up, like `\"none\"`, and one day your program tries to call \"none\".\n\nIt's better to say honestly that it may be missing. A `?` after a name in an interface means just that. Some books have a second title in small letters, for example, and some don't.\n\nIf it's missing, you get `undefined`, which means \"nothing here\". Many crashes happen when a program uses something that isn't there. So TypeScript makes you ask first, with an `if`, before you do things like count its letters.\n\n**Use it** only for facts that can really be missing.\n\n**Don't put it everywhere \"to be safe\".** Every `?` means one more `if` each time you use that fact.",
       "walk": "interface Book {\n  title: string;\n  subtitle?: string;\n}\nfunction show(book: Book): void {\n  console.log(book.title);\n  if (book.subtitle !== undefined) {\n    console.log(\"  or:\", book.subtitle);\n  }\n}\nshow({ title: \"Robots\" });\nshow({ title: \"Moss\", subtitle: \"Small and green\" });",
       "short": "`name?: type` means it may be missing. Check it's not `undefined` before you use it.",
       "trace": [
@@ -1143,13 +1147,14 @@
        "optional",
        "undefined",
        "might be missing",
-       "possibly undefined"
+       "possibly undefined",
+       "why use a question mark"
       ]
      },
      {
       "kind": "learn",
       "title": "Finding one thing in a list",
-      "text": "`find` walks along a list and asks a question about each thing. It gives you the first one that gets a \"yes\".\n\nIf none of them does, it gives you `undefined`. TypeScript knows that can happen, so you have to check before you use what you found.",
+      "text": "Which contact is called Mira? Which robot has the number 7? With a loop, that takes a box for the answer, a `for` and an `if`. `find` does it in one line.\n\nIt walks along a list and asks a question about each thing. It gives you the first one that gets a \"yes\", and then it stops looking.\n\nIf none of them does, it gives you `undefined`. TypeScript knows that can happen, so you have to check before you use what you found.\n\n**Use it** when you want one thing from a list of objects.\n\n**Use something else** if you want all the matches: that's `filter`. And for \"is this word in my list?\", `includes` is enough.",
       "walk": "interface Part {\n  name: string;\n  price: number;\n}\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12 },\n  { name: \"motor\", price: 30 },\n];\nconst found = shelf.find(p => p.name === \"motor\");\nif (found !== undefined) {\n  console.log(\"It costs\", found.price);\n}\nconst other = shelf.find(p => p.name === \"banana\");\nconsole.log(other);",
       "short": "`list.find(x => question)` gives the first match, or `undefined`.",
       "trace": [
@@ -1292,7 +1297,7 @@
      {
       "kind": "learn",
       "title": "Hands off the insides",
-      "text": "A washing machine has buttons on the front. You use the buttons, and you don't reach in and pull on the motor.\n\nIn a class, `private` locks away the things that only the class's own code may change. Everybody else has to use the methods, which are the buttons. That way nobody can set a power of 5000 by accident.",
+      "text": "In a long program, a motor suddenly has a power of 5000. Which line did that? If every line may change it, you have to check them all.\n\nA washing machine has buttons on the front. You use the buttons, and you don't reach in and pull on the motor. In a class, `private` works the same way. It locks away the things that only the class's own code may change. Everybody else has to use the methods, which are the buttons. Now only a few lines can change the power, and those lines can check it first.\n\n**Use it for** anything with a rule: a battery that can't go below 0, or money that can't be spent twice.\n\n**You don't need it** for a fact that anybody may change to anything, like a robot's nickname.",
       "walk": "class Motor {\n  private power: number = 0;\n  set(value: number): void {\n    this.power = Math.min(100, value);\n  }\n  read(): number {\n    return this.power;\n  }\n}\nconst m = new Motor();\nm.set(250);\nconsole.log(m.read());",
       "short": "`private` means only code inside the class can use it. Others go through the methods.",
       "trace": [
@@ -1486,7 +1491,7 @@
      {
       "kind": "learn",
       "title": "Finding one thing in a list",
-      "text": "`find` walks along a list and asks a question about each thing. It gives you the first one that gets a \"yes\".\n\nIf none of them does, it gives you `undefined`. TypeScript knows that can happen, so you have to check before you use what you found.",
+      "text": "A customer asks for a motor. The shop has to look along the shelf, see if there is one, and only then talk about the price.\n\n`find` walks along a list and asks a question about each thing. It gives you the first one that gets a \"yes\".\n\nIf none of them does, it gives you `undefined`. Customers ask for things you don't have all the time, so that will happen. TypeScript knows it too, and makes you check before you use what you found.\n\n**Use it** when you want one thing. If you wanted everything under 20 coins, you'd use `filter`.",
       "walk": "interface Part {\n  name: string;\n  price: number;\n}\nconst shelf: Part[] = [\n  { name: \"wheel\", price: 12 },\n  { name: \"motor\", price: 30 },\n];\nconst found = shelf.find(p => p.name === \"motor\");\nif (found !== undefined) {\n  console.log(\"It costs\", found.price);\n}\nconst other = shelf.find(p => p.name === \"banana\");\nconsole.log(other);",
       "short": "`list.find(x => question)` gives the first match, or `undefined`.",
       "trace": [

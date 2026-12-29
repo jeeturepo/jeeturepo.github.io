@@ -20,8 +20,11 @@ const me = () => db.people.find(p => p.id === db.now);
 const prog = id => ((me().langs ??= {})[id] ??= {done: {}, known: {}, code: {}, files: [], last: null});
 
 /* ---------- text ---------- */
-const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-const prose = s => (s || '').split(/\n\s*\n/).map(b => {
+const inline = s => esc(s).replace(/`([^`]+)`/g, (_, c) => `<code>${c.replace(/\*/g, '&#42;')}</code>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+// A block of ```Without ... ```With ... ``` shows two pieces of code, each under its name
+const compare = (b, pack) => `<div class="versus">${b.split(/^```/m).slice(1, -1).map(x => { const at = x.indexOf('\n'); return `<figure><figcaption>${esc(x.slice(0, at))}</figcaption>${codeBlock(x.slice(at + 1).trimEnd(), pack)}</figure>`; }).join('')}</div>`;
+const prose = (s, pack) => (s || '').split(/\n\s*\n/).map(b => {
+  if (b.startsWith('```')) return compare(b, pack);
   const ls = b.split('\n');
   if (ls.every(l => /^- /.test(l))) return `<ul>${ls.map(l => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
   return `<p>${ls.map(inline).join(ls.every(l => /^`.*`$/.test(l)) ? '<br>' : ' ')}</p>`;
@@ -223,24 +226,50 @@ function people(first) {
 }
 
 /* ---------- one idea: words, a program to step through, and what to remember ---------- */
-function idea(host, pack, x, onend) {
+// bar: where the buttons go, so that a long lesson doesn't push them out of sight. Without it they're under the code
+function idea(host, pack, x, onend, bar) {
   const rows = x.trace || []; let at = 0;
-  host.innerHTML = `<h2>${esc(x.title)}</h2>${prose(x.text)}${x.walk ? `<div class="walk"><div class="codeside">${codeBlock(x.walk, pack)}<div class="row"><button class="big ghost" id="prev">Back</button><button class="big" id="next">Next line</button><span class="count"></span></div></div><div class="boxes" aria-live="polite"></div></div>` : ''}
+  host.innerHTML = `<h2>${esc(x.title)}</h2>${prose(x.text, pack)}${x.walk ? `<h3>Watch one run</h3><div class="walk"><div class="codeside">${codeBlock(x.walk, pack)}<div class="row steps"><button class="big ghost" id="prev">Back</button><button class="big" id="next">Next line</button><span class="count"></span></div></div><div class="boxes" aria-live="polite"></div></div>` : ''}
     ${x.short ? `<div class="short"><b>In short</b>${prose(x.short)}</div>` : ''}`;
+  const prev = $('#prev', host), more = $('#next', host), count = $('.count', host), walk = $('.walk', host);
+  const page = host.closest('.lesson'), near = () => !bar || walk.getBoundingClientRect().top < bar.getBoundingClientRect().top - 100;
+  const recap = $('.short', host), unread = () => bar && recap && recap.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 1;
+  let ended = false;
+  const label = () => { // the reasons come first: Start waits until the program is in sight, and the lesson ends when "In short" has been in sight
+    if (!host.isConnected) return;
+    if (at && at >= rows.length) {
+      if (!ended && !unread()) { ended = true; onend?.(); }
+      more.textContent = ended ? 'Next line' : 'Read on'; more.disabled = ended; return;
+    }
+    more.disabled = false; more.textContent = at ? 'Next line' : near() ? 'Start' : 'Read on';
+  };
+  if (bar && walk) { bar.prepend($('.steps', host)); page.addEventListener('scroll', label); new ResizeObserver(label).observe(page); }
   const step = () => {
     const row = rows[at - 1], lines = host.querySelectorAll('.walk .code div'), printed = rows.slice(0, at).map(r => r[2]).join('');
     lines.forEach((l, i) => l.classList.toggle('now', !!row && i + 1 === row[0]));
     if (row) { const l = lines[row[0] - 1], p = $('.walk .code', host); if (p.scrollHeight > p.clientHeight) p.scrollTop = l.offsetTop - p.clientHeight / 2; }
-    if (at) $('.walk', host).scrollIntoView({block: 'nearest'});
     const inside = r => r?.[1].find(b => b[0] === 'in')?.[1], place = inside(row);
     const old = Object.fromEntries(rows.slice(0, Math.max(0, at - 1)).findLast(r => inside(r) === place)?.[1] || []);
     $('.boxes', host).innerHTML = `<p class="say">${row ? inline(row[3] || (row[2] ? 'It prints.' : 'This line runs.')) : 'Press <b>Start</b>, then watch what each line does.'}</p>
       ${place ? `<p class="place">${place.startsWith('class ') ? `Reading the ${esc(place)}` : `Inside ${esc(place)}()`}</p>` : ''}<div class="vars">${(row?.[1] || []).filter(b => b[0] !== 'in').map(([k, v]) => `<div class="${old[k] !== v ? 'fresh' : ''}${k === 'gives back' ? ' ret' : ''}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
       ${rows.some(r => r[2]) ? `<div class="printed"><b>Printed so far</b><pre>${esc(printed)}</pre></div>` : ''}`;
-    $('#prev', host).disabled = !at; $('#next', host).disabled = at >= rows.length; $('#next', host).textContent = at ? 'Next line' : 'Start'; $('.count', host).textContent = at ? `${at} of ${rows.length}` : '';
-    if (at >= rows.length) onend?.();
+    prev.disabled = !at; if (bar && !at && document.activeElement === prev) more.focus({preventScroll: true});
+    prev.style.visibility = bar && !at ? 'hidden' : ''; /* keeps its place, so that no other button slides under a finger */ count.textContent = at ? `${at} of ${rows.length}` : '';
+    if (at) walk.scrollIntoView({block: at === 1 && bar && walk.getBoundingClientRect().bottom > bar.getBoundingClientRect().top ? 'start' : 'nearest'});
+    if (at && bar) { // on a small screen: what this line printed or changed must be in sight too
+      const y = e => e.getBoundingClientRect(), up = y($('.walk .now', host)).top - y(page).top - 8;
+      if (up < 0) page.scrollTop += up;
+      const low = Math.max(0, ...[...host.querySelectorAll('.fresh'), row[2] && $('.printed', host)].filter(Boolean).map(e => y(e).bottom)), over = low - y(bar).top + 8;
+      if (over > 0) page.scrollTop += Math.max(0, Math.min(over, Math.min(y($('.walk .now', host)).top, y($('.say', host)).top) - y(page).top - 8));
+    }
+    label();
   };
-  if (x.walk) { $('#next', host).onclick = () => { at++; step(); }; $('#prev', host).onclick = () => { at--; step(); }; step(); }
+  if (x.walk) { more.onclick = () => {
+    if (at && at >= rows.length) return recap.scrollIntoView({block: 'end'});
+    if (at || near()) { at++; return step(); }
+    const top = page.getBoundingClientRect().top, far = walk.getBoundingClientRect().top - top - 12;
+    page.scrollBy({top: Math.min(far, page.clientHeight * .8), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  }; prev.onclick = () => { at--; step(); }; step(); }
   if (!x.walk) onend?.();
 }
 
@@ -461,10 +490,11 @@ function lesson(pack, areas, t, f) {
       ${rail(p, t, base, f)}</header>
     <div class="lesson learn"><p class="tag">${BOOK} Lesson</p><div class="body"></div></div>
     <footer class="after-lesson"><button class="big" id="on"></button><span></span>${askBtn('quiet push')}</footer></div>`;
-  const on = $('#on'), done = () => { on.textContent = !next ? 'All topics' : typeof next === 'number' ? 'Now try it' : 'Next lesson'; on.classList.remove('ghost'); $('.after-lesson span').textContent = next ? title : ''; };
+  const on = $('#on'), done = () => { on.textContent = !next ? 'All topics' : typeof next === 'number' ? 'Now try it' : 'Next lesson'; on.classList.remove('ghost'); $('.after-lesson>span').textContent = next ? title : ''; };
   on.textContent = 'Skip this lesson'; on.classList.add('ghost');
-  on.onclick = () => { p.done[lessonId(t, f)] = 1; save(); go(next ? base + next : `#/${pack.id}`); };
-  idea($('.lesson .body'), pack, x, done);
+  const born = performance.now(); // a double tap on "Next lesson" must not skip the lesson that has just opened
+  on.onclick = () => { if (performance.now() - born < 700) return; p.done[lessonId(t, f)] = 1; save(); go(next ? base + next : `#/${pack.id}`); };
+  idea($('.lesson .body'), pack, x, done, $('.after-lesson'));
   document.body.className = 'fixed'; fit();
   $('.bar [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});
 }

@@ -68,7 +68,7 @@
      {
       "kind": "learn",
       "title": "Showing things",
-      "text": "`console.log()` is JavaScript's `print()`. Put what you want to show in the round brackets.\n\nText needs quotes. Numbers don't. If you give it two things with a comma between, it puts a space between them.\n\nEvery instruction ends with a semicolon `;`. A line that starts with `//` is a note for people, and JavaScript skips it.",
+      "text": "A running program works in silence. Its numbers and choices are inside, where you can't see them.\n\n`console.log()` shows them to you. It's JavaScript's `print()`. Put what you want to show in the round brackets. Text needs quotes. Numbers don't. If you give it two things with a comma between, it puts a space between them.\n\nEvery instruction ends with a semicolon `;`. A line that starts with `//` is a note for people, and JavaScript skips it.\n\n**Use it for:**\n\n- showing an answer, a score or a message\n- finding a mistake: print a number in the middle of the program and see if it's what you expected",
       "walk": "// Get the robot ready\nconsole.log(\"Hello!\");\nconsole.log(2 + 3);\nconsole.log(\"Wheels:\", 4);",
       "short": "`console.log(\"text\")` shows something. Text needs quotes. Lines end with `;` and notes start with `//`.",
       "trace": [
@@ -134,7 +134,7 @@
       "kind": "code",
       "title": "Fix the swap",
       "id": "vars-3",
-      "text": "A box holds one value at a time. When you put a new value in, the old one is gone. If you still need it, copy it into another box first: `const spare = left;`\n\nThis should swap the two motor speeds, but both end up the same. Fix it.",
+      "text": "A box holds one value at a time. When you put a new value in, the old one is gone. If you still need it, copy it into another box first: `const spare = left;`\n\nPrograms swap things all the time: two players change places, or a list gets sorted. This should swap the two motor speeds, but both end up the same. Fix it.",
       "code": "let left = 30;\nlet right = 70;\n\nleft = right;\nright = left;\n\nconsole.log(left, right);\n",
       "check": "const r = withValues({left: \"30\", right: \"70\"}), v = peek(r);\nneed(v(\"left\") === 70 && v(\"right\") === 30, `I started with left 30 and right 70, and wanted them swapped. After your program they were ${v(\"left\")} and ${v(\"right\")}.`);\nconst w = peek(withValues({left: \"1\", right: \"2\"}));\nneed(w(\"left\") === 2 && w(\"right\") === 1, \"It works for 30 and 70, but not for other numbers. Swap the variables without typing the numbers again.\");",
       "solution": "let left = 30;\nlet right = 70;\n\nconst spare = left;\nleft = right;\nright = spare;\n\nconsole.log(left, right);",
@@ -182,7 +182,7 @@
      {
       "kind": "learn",
       "title": "Boxes with names",
-      "text": "A variable is a box with a name on it. The first time, you say which kind of box you want.\n\n`let` makes a box whose value can change. `const` makes a box that is locked, so its value stays the same.\n\nAfter that you use only the name. Writing `let` again would mean making a second box with the same name, and that's an error.",
+      "text": "Say your robot's speed is 50, and you wrote 50 in ten places. To go faster, you have to find and change all ten. Miss one, and the robot does something odd.\n\nA variable fixes that. It's a box with a name on it. You put the value in once and use the name everywhere else.\n\n- `let` makes a box whose value can change, like a score or a battery level\n- `const` makes a box that is locked, like a robot's name. If you try to change it by accident, JavaScript stops and shows you the line\n\nSay `let` or `const` only the first time. After that, use only the name. Writing `let` again would make a second box with the same name, and that's an error.\n\n**You don't need one** for something you use once and that's already clear, like the text in `console.log(\"Ready\")`.",
       "walk": "const name = \"Bolt\";\nlet speed = 50;\nspeed = 80;\nspeed = speed + 5;\nconsole.log(name, speed);",
       "short": "Use `const` if it never changes and `let` if it does. Say `let` or `const` only once for each name.",
       "trace": [
@@ -303,7 +303,7 @@
       "kind": "code",
       "title": "Tidy decimals",
       "id": "text-3",
-      "text": "Sensors give messy numbers. `value.toFixed(1)` rounds to one digit after the dot and gives text. If `value` is 3.14159, you get 3.1.\n\nA gap can hold more than a name. JavaScript works out whatever is in it, so this is fine: `${value.toFixed(1)}`.\n\nMake it print `Distance: 23.46 cm`, with two digits.",
+      "text": "Sensors give messy numbers, and nobody wants to read `23.45678 cm` on a screen. `value.toFixed(1)` rounds to one digit after the dot and gives text. If `value` is 3.14159, you get 3.1.\n\nA gap can hold more than a name. JavaScript works out whatever is in it, so this is fine: `${value.toFixed(1)}`.\n\nMake it print `Distance: 23.46 cm`, with two digits.",
       "code": "const reading = 23.456789;\nconsole.log(`Distance: ${reading} cm`);\n",
       "check": "need(same(lines, [\"Distance: 23.46 cm\"]), `I want: Distance: 23.46 cm. You printed: ${out.trim()}`);\nneed(same(withValues({reading: \"7.891\"}).lines, [\"Distance: 7.89 cm\"]), \"Leave the reading as it is and tidy it when you print, so that it works for any reading.\");",
       "solution": "const reading = 23.456789;\nconsole.log(`Distance: ${reading.toFixed(2)} cm`);",
@@ -349,8 +349,8 @@
      {
       "kind": "learn",
       "title": "Filling in the gaps",
-      "text": "Think of a birthday card with a gap: \"Happy birthday, ____!\" A **template** is text with gaps that JavaScript fills in.\n\nWrite it between backticks, not quotes. Each gap is a dollar sign and curly braces with a name inside, like `${name}`. It does the same job as Python's f-string.",
-      "walk": "const name = \"Zip\";\nconst wheels = 2;\nconst line = `${name} has ${wheels} wheels`;\nconsole.log(line);\nconsole.log(name.length);\nconsole.log(name.toUpperCase());",
+      "text": "You want to show `Zip has 2 wheels`, but the name and the number are in variables. You can glue the pieces together with `+`, but then you have to remember every quote and every space.\n\nA **template** is easier. Think of a birthday card with a gap: \"Happy birthday, ____!\" You write the whole sentence, and JavaScript fills in the gaps.\n\nWrite it between backticks, not quotes. Each gap is a dollar sign and curly braces with a name inside, like `${name}`. It does the same job as Python's f-string.\n\n**Use it for:** score lines in a game, messages with someone's name, or a number with its unit, like `20 cm`.\n\n**You don't need it** when there are no gaps. Plain quotes are fine then.",
+      "walk": "const name = \"Zip\";\nconst wheels = 2;\nconst glued = name + \" has \" + wheels + \" wheels\";\nconst line = `${name} has ${wheels} wheels`;\nconsole.log(glued);\nconsole.log(line);\nconsole.log(name.length);\nconsole.log(name.toUpperCase());",
       "short": "Use backticks and `${ }` to drop values into text.",
       "trace": [
        [
@@ -391,12 +391,12 @@
           "2"
          ],
          [
-          "line",
+          "glued",
           "\"Zip has 2 wheels\""
          ]
         ],
         "",
-        "Each gap is filled with what's in that box."
+        "The hard way. Look at all the quotes, and the spaces inside them. JavaScript turns the 2 into text by itself."
        ],
        [
         4,
@@ -410,12 +410,16 @@
           "2"
          ],
          [
+          "glued",
+          "\"Zip has 2 wheels\""
+         ],
+         [
           "line",
           "\"Zip has 2 wheels\""
          ]
         ],
-        "Zip has 2 wheels\n",
-        ""
+        "",
+        "The easy way. Each gap is filled with what's in that box."
        ],
        [
         5,
@@ -429,12 +433,16 @@
           "2"
          ],
          [
+          "glued",
+          "\"Zip has 2 wheels\""
+         ],
+         [
           "line",
           "\"Zip has 2 wheels\""
          ]
         ],
-        "3\n",
-        "length counts the letters. It has no brackets after it."
+        "Zip has 2 wheels\n",
+        ""
        ],
        [
         6,
@@ -446,6 +454,56 @@
          [
           "wheels",
           "2"
+         ],
+         [
+          "glued",
+          "\"Zip has 2 wheels\""
+         ],
+         [
+          "line",
+          "\"Zip has 2 wheels\""
+         ]
+        ],
+        "Zip has 2 wheels\n",
+        "The same text, and much easier to read in the code."
+       ],
+       [
+        7,
+        [
+         [
+          "name",
+          "\"Zip\""
+         ],
+         [
+          "wheels",
+          "2"
+         ],
+         [
+          "glued",
+          "\"Zip has 2 wheels\""
+         ],
+         [
+          "line",
+          "\"Zip has 2 wheels\""
+         ]
+        ],
+        "3\n",
+        "length counts the letters. It has no brackets after it."
+       ],
+       [
+        8,
+        [
+         [
+          "name",
+          "\"Zip\""
+         ],
+         [
+          "wheels",
+          "2"
+         ],
+         [
+          "glued",
+          "\"Zip has 2 wheels\""
          ],
          [
           "line",
@@ -513,7 +571,7 @@
       "kind": "code",
       "title": "Final challenge: seconds to minutes",
       "id": "numbers-4",
-      "text": "A robot ran for 500 seconds. Print it as `8 min 20 sec`. It has to work if someone changes `total` too.",
+      "text": "Nobody says \"I'll be back in 500 seconds\". Video players and stopwatches turn seconds into minutes for you, and now you will too. A robot ran for 500 seconds. Print it as `8 min 20 sec`. It has to work if someone changes `total` too.",
       "code": "const total = 500;\n",
       "check": "const r = withValues({total: \"500\"});\nneed(last(r) === \"8 min 20 sec\", `For 500 I want 8 min 20 sec. You printed: ${last(r) || \"nothing\"}`);\nconst w = withValues({total: \"170\"});\nneed(last(w) === \"2 min 50 sec\", `It works for 500, but when I changed total to 170 I got ${last(w)}. I want 2 min 50 sec.`);",
       "solution": "const total = 500;\nconst minutes = Math.floor(total / 60);\nconst seconds = total % 60;\nconsole.log(`${minutes} min ${seconds} sec`);",
@@ -549,7 +607,7 @@
      {
       "kind": "learn",
       "title": "Dividing and what's left over",
-      "text": "Imagine sharing 7 bolts between 2 robots. Each robot gets 3, and 1 bolt is left over.\n\n`7 / 2` gives 3.5, the exact answer. `Math.floor()` cuts off the part after the dot, so you get the 3. The `%` sign gives what's left over, so you get the 1.",
+      "text": "Some things can't be cut up. If you share 7 bolts between 2 robots, nobody wants half a bolt. Each robot gets 3, and 1 is left over.\n\n`7 / 2` gives 3.5, the exact answer. `Math.floor()` cuts off the part after the dot, so you get the 3. The `%` sign gives what's left over, so you get the 1.\n\n**Use `Math.floor` for** how many whole times something fits: full boxes, full minutes.\n\n**Use `%` for** what's left over. That's handy for more than sharing:\n\n- a number is even if nothing is left over when you divide it by 2\n- in a game with 2 players, `round % 2` goes 1, 0, 1, 0, so it tells you whose turn it is\n\n**You don't need them** when a part of one makes sense, like half a pizza or 3.5 metres.",
       "walk": "const bolts = 7;\nconst robots = 2;\nconst exact = bolts / robots;\nconst each = Math.floor(exact);\nconst over = bolts % robots;\nconsole.log(each, \"each,\", over, \"left over\");",
       "short": "`Math.floor(a / b)` is how many whole times it fits. `a % b` is what's left over.",
       "trace": [
@@ -692,7 +750,7 @@
      {
       "kind": "learn",
       "title": "Text that looks like a number",
-      "text": "`\"5\"` and `5` look alike, but the first one is text. With text, `+` means \"stick together\". With numbers, it means \"add\".\n\n`Number()` turns text into a real number.",
+      "text": "A player has 5 points, typed on the keyboard. You add 1 and the screen says 51. This catches nearly everybody, because `\"5\"` and `5` look alike.\n\nThe first one is text. With text, `+` means \"stick together\". With numbers, it means \"add\". `Number()` turns text into a real number.\n\n**Use it for** anything you want to do maths with that was typed by a person or read from a file. It arrives as text.\n\n**Leave it as text** if you'll never do maths with it. A phone number is a good example: as a number, it would lose a 0 at the front.",
       "walk": "const typed = \"5\";\nconst wrong = typed + 1;\nconst right = Number(typed) + 1;\nconst less = typed - 1;\nconsole.log(wrong, right, less);",
       "short": "If adding gives you something like 51 instead of 6, one of them is text. Use `Number()`.",
       "trace": [
@@ -793,7 +851,8 @@
        "why does it join and not add",
        "what is NaN",
        "why does it say NaN",
-       "convert string to number"
+       "convert string to number",
+       "why does 5 + 1 give 51"
       ]
      }
     ]
@@ -827,7 +886,7 @@
       "kind": "code",
       "title": "Final challenge: trip planner",
       "id": "input-3",
-      "text": "Ask for a distance in cm, then a speed in cm per second, in that order. Print how long the trip takes, with one digit after the dot.\n\nTime is distance divided by speed. `.toFixed(1)` from Text gives one digit after the dot.\n\nFor 100 and 20 the last line should be `5.0 seconds`.",
+      "text": "A map app tells you how long a trip will take. Now you'll write that part. Ask for a distance in cm, then a speed in cm per second, in that order. Print how long the trip takes, with one digit after the dot.\n\nTime is distance divided by speed. `.toFixed(1)` from Text gives one digit after the dot.\n\nFor 100 and 20 the last line should be `5.0 seconds`.",
       "code": "const distance = prompt(\"Distance in cm: \");\n",
       "check": "for (const [d, s, want] of [[\"100\", \"20\", \"5.0 seconds\"], [\"45\", \"10\", \"4.5 seconds\"], [\"10\", \"3\", \"3.3 seconds\"]]) {\n  const got = last(run(d, s));\n  need((got.match(/\\d+\\.\\d+/g) || []).includes(want.split(\" \")[0]), `For ${d} and ${s} I want ${want}. I got: ${got}`);\n}",
       "solution": "const distance = Number(prompt(\"Distance in cm: \"));\nconst speed = Number(prompt(\"Speed in cm per second: \"));\nconsole.log(`${(distance / speed).toFixed(1)} seconds`);",
@@ -864,7 +923,7 @@
      {
       "kind": "learn",
       "title": "Asking a question",
-      "text": "`prompt()` shows a question and waits. What the person types comes back, and you put it in a box.\n\nIt always comes back as **text**, even if they type a number. Use `Number()` before you do maths.\n\nIn the program below, `typed` already holds an answer, as if someone had just typed 20.",
+      "text": "Without questions, a program does the same thing every time. To greet another person, you'd have to change the code. If the program can ask, it works for everybody.\n\n`prompt()` shows a question and waits. What the person types comes back, and you put it in a box. It always comes back as **text**, even if they type a number. Use `Number()` before you do maths.\n\n**Use it for** a player's name, a quiz answer, or how big to draw something.\n\n**You don't need it** for things that are always the same. And while you're testing, it's quicker to write the answer in the code than to type it every time.\n\nIn the program below, `typed` already holds an answer, as if someone had just typed 20.",
       "walk": "const typed = \"20\";\nconst speed = Number(typed);\nconst double = speed * 2;\nconsole.log(`Twice that is ${double}`);",
       "short": "`const n = Number(prompt(\"How many? \"));` asks for a number.",
       "trace": [
@@ -996,7 +1055,7 @@
       "kind": "code",
       "title": "Final challenge: light sensor",
       "id": "if-5",
-      "text": "Ask for a light reading from 0 to 100. Print:\n\n- `dark` if it's under 30\n- `normal` from 30 to 70\n- `bright` above 70\n- `broken sensor` if it's below 0 or above 100\n\n`<=` means \"this or less\", and `>=` means \"this or more\".",
+      "text": "A phone uses a light sensor to make its screen brighter in the sun. Sensors also break, and a good program notices. Ask for a light reading from 0 to 100. Print:\n\n- `dark` if it's under 30\n- `normal` from 30 to 70\n- `bright` above 70\n- `broken sensor` if it's below 0 or above 100\n\n`<=` means \"this or less\", and `>=` means \"this or more\".",
       "code": "const light = Number(prompt(\"Light reading: \"));\n",
       "check": "for (const [v, want] of [[\"10\", \"dark\"], [\"30\", \"normal\"], [\"50\", \"normal\"], [\"70\", \"normal\"], [\"71\", \"bright\"], [\"100\", \"bright\"], [\"-5\", \"broken sensor\"], [\"120\", \"broken sensor\"], [\"0\", \"dark\"]]) {\n  const got = last(run(v));\n  need(got.toLowerCase().includes(want), `For ${v} I want ${want}. I got: ${got}`);\n}",
       "solution": "const light = Number(prompt(\"Light reading: \"));\nif (light < 0 || light > 100) {\n  console.log(\"broken sensor\");\n} else if (light < 30) {\n  console.log(\"dark\");\n} else if (light <= 70) {\n  console.log(\"normal\");\n} else {\n  console.log(\"bright\");\n}",
@@ -1034,7 +1093,7 @@
      {
       "kind": "learn",
       "title": "Choosing a way",
-      "text": "Think of a fork in the road. The question in the round brackets is either `true` or `false`. If it's true, the lines in the curly braces `{ }` run. If not, they're skipped.\n\n`else if` asks another question, but only when the ones before were false. `else` catches everything that's left.\n\n`if (distance < 10) {` has no `;`, and neither does a closing `}` here. The lines inside still end with one.",
+      "text": "So far, every line runs every time. A robot like that drives on, even with a wall in front of it. With `if`, a program can look at what's going on and choose what to do.\n\nThink of a fork in the road. The question in the round brackets is either `true` or `false`. If it's true, the lines in the curly braces `{ }` run. If not, they're skipped.\n\n`else if` asks another question, but only when the ones before were false. `else` catches everything that's left.\n\n`if (distance < 10) {` has no `;`, and neither does a closing `}` here. The lines inside still end with one.\n\n**Use it for** stopping when something is close, checking a quiz answer, or seeing if a player has won.",
       "walk": "const distance = 20;\nif (distance < 10) {\n  console.log(\"Stop\");\n} else if (distance < 30) {\n  console.log(\"Slow down\");\n} else {\n  console.log(\"Full speed\");\n}\nconsole.log(\"Checked\");",
       "short": "`if (question) { }` runs the lines in the braces only when the answer is true. At most one branch runs.",
       "trace": [
@@ -1095,7 +1154,7 @@
      {
       "kind": "learn",
       "title": "Are they the same?",
-      "text": "One `=` puts a value in a box. To ask \"are these the same?\", use three: `===`. For \"not the same\", use `!==`.\n\nThree equals also check the kind of thing. The number 5 and the text `\"5\"` are not the same.\n\nThere's an older sign, `==`. It turns text into a number before it compares, and that can hide mistakes. So always use three.",
+      "text": "A quiz asks if your answer is the right one. A lock asks if the code is the right one. Programs ask \"are these the same?\" all the time.\n\nOne `=` puts a value in a box, so it can't be used for asking. For that, use three: `===`. For \"not the same\", use `!==`.\n\nThree equals also check the kind of thing. The number 5 and the text `\"5\"` are not the same.\n\nThere's an older sign, `==`. It turns text into a number before it compares, and that can hide mistakes. So always use three.\n\n**You don't need it** for a box that already holds `true` or `false`. If `ready` is true, `if (ready)` is enough.",
       "walk": "const typed = \"8\";\nconsole.log(typed === 8);\nconsole.log(typed == 8);\nconsole.log(typed !== 8);",
       "short": "`===` same, `!==` not the same. Don't use `==`.",
       "trace": [
@@ -1155,7 +1214,7 @@
      {
       "kind": "learn",
       "title": "And, or, not",
-      "text": "You can join questions. `&&` means **and**: both must be true. `||` means **or**: one is enough. `!` flips true and false.",
+      "text": "One question is often not enough. For a roller coaster you have to be tall enough **and** have a ticket. You could put one `if` inside another, but then you may have to write the same `else` twice.\n\nInstead, join the questions. `&&` means **and**: both must be true. `||` means **or**: one is enough. `!` flips true and false.\n\n**Use `&&`** when every rule counts. **Use `||`** when there are several reasons for the same thing, like stopping because the battery is empty or somebody pressed the button.\n\n**Don't join too many.** If you can't read the line out loud any more, put a part in a box with a name first.",
       "walk": "const age = 11;\nconst raining = false;\nconst swim = age > 7 && raining;\nconst play = age > 7 || raining;\nconsole.log(swim, play, !raining);",
       "short": "`&&` and, `||` or, `!` not.",
       "trace": [
@@ -1306,7 +1365,7 @@
       "kind": "code",
       "title": "Build up a line",
       "id": "for-4",
-      "text": "`console.log()` always starts a new line. To make one long line, start with empty text and add to it in the loop.\n\nPrint a staircase with 5 rows: `#`, then `##`, up to `#####`.",
+      "text": "`console.log()` always starts a new line. To make one long line, start with empty text and add to it in the loop. That's how a program draws a bar on a chart, or shows five hearts for five lives.\n\nPrint a staircase with 5 rows: `#`, then `##`, up to `#####`.",
       "code": "let row = \"\";\nfor (let i = 0; i < 3; i++) {\n  row += \"#\";\n}\nconsole.log(row);\n",
       "check": "need(same(lines, [\"#\", \"##\", \"###\", \"####\", \"#####\"]), \"I want 5 rows, going from # to #####.\");\nneed(loops(), \"Use a loop.\");",
       "solution": "let row = \"\";\nfor (let i = 0; i < 5; i++) {\n  row += \"#\";\n  console.log(row);\n}",
@@ -1330,7 +1389,7 @@
       "kind": "code",
       "title": "Final challenge: FizzBuzz",
       "id": "for-6",
-      "text": "A famous one. Go through the numbers 1 to 20 and print one line for each:\n\n- `Fizz` if it divides by 3\n- `Buzz` if it divides by 5\n- `FizzBuzz` if it divides by both\n- otherwise the number",
+      "text": "A famous one, sometimes used to test people who apply for a job as a programmer. The hard part is having several rules at once, and real programs are full of that. Go through the numbers 1 to 20 and print one line for each:\n\n- `Fizz` if it divides by 3\n- `Buzz` if it divides by 5\n- `FizzBuzz` if it divides by both\n- otherwise the number",
       "code": "for (let n = 1; n <= 20; n++) {\n  console.log(n);\n}\n",
       "check": "need(lines.length === 20, `I want 20 lines. You printed ${lines.length}.`);\nfor (let n = 1; n <= 20; n++) {\n  const want = n % 15 === 0 ? \"FizzBuzz\" : n % 3 === 0 ? \"Fizz\" : n % 5 === 0 ? \"Buzz\" : String(n);\n  need(lines[n - 1] === want, `For ${n} I want ${want}, but you printed ${lines[n - 1]}.`);\n}",
       "solution": "for (let n = 1; n <= 20; n++) {\n  if (n % 3 === 0 && n % 5 === 0) {\n    console.log(\"FizzBuzz\");\n  } else if (n % 3 === 0) {\n    console.log(\"Fizz\");\n  } else if (n % 5 === 0) {\n    console.log(\"Buzz\");\n  } else {\n    console.log(n);\n  }\n}",
@@ -1368,7 +1427,7 @@
      {
       "kind": "learn",
       "title": "Round and round",
-      "text": "A `for` loop runs the same lines many times. It has three parts, with semicolons between:\n\n- `let i = 1` is where to start\n- `i <= 3` is the question asked before each round. If it's true, go round again\n- `i++` adds 1 at the end of each round\n\nIt's like climbing stairs: start on step 1, keep going while you're not past step 3, go up one each time.",
+      "text": "To print the same party invitation 100 times, you could copy one line 100 times. Then you spot a mistake in it, and you have to fix it 100 times. A loop lets you write the line once and run it as often as you like.\n\nA `for` loop has three parts, with semicolons between:\n\n- `let i = 1` is where to start\n- `i <= 3` is the question asked before each round. If it's true, go round again\n- `i++` adds 1 at the end of each round\n\nIt's like climbing stairs: start on step 1, keep going while you're not past step 3, go up one each time.\n\n**Use it when** you know how many rounds you need: the 4 sides of a square, or a countdown from 10.\n\n**You don't need it** for something you do once or twice.",
       "walk": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  total = total + i;\n}\nconsole.log(total);",
       "short": "`for (let i = 0; i < 5; i++) { }` runs 5 times, with i being 0, 1, 2, 3, 4.",
       "trace": [
@@ -1506,13 +1565,14 @@
        "count down",
        "what does i++ do",
        "print something 5 times",
-       "add up numbers"
+       "add up numbers",
+       "why not just copy the line"
       ]
      },
      {
       "kind": "learn",
       "title": "A question inside a loop",
-      "text": "You can put an `if` inside a loop. Then the question is asked again in every round.\n\n`%` gives what's left over. If nothing is left over, the number divides exactly. `4 % 2` is 0, so 4 divides by 2. `3 % 2` is 1, so 3 doesn't.",
+      "text": "A loop does the same thing in every round. Often you want something special in only some of them, like a light that blinks on every third beat.\n\nYou can put an `if` inside a loop. Then the question is asked again in every round.\n\nTo pick every second or every third one, use `%`, which gives what's left over. If nothing is left over, the number divides exactly. `4 % 2` is 0, so 4 divides by 2. `3 % 2` is 1, so 3 doesn't.\n\n**Use it for** stripes in a pattern, a bonus on every tenth level, or counting only the scores above 50.\n\n**You don't need it** if the loop can skip the others by itself. `i += 10` goes straight to every tenth number.",
       "walk": "for (let n = 1; n <= 4; n++) {\n  if (n % 2 === 0) {\n    console.log(n, \"is even\");\n  }\n}\nconsole.log(\"Done\");",
       "short": "`n % 3 === 0` asks \"does n divide by 3?\"",
       "trace": [
@@ -1703,7 +1763,7 @@
      {
       "kind": "learn",
       "title": "Keep going while it's true",
-      "text": "Use `while` when you don't know how many rounds you'll need. It asks a question before every round. While the answer is true, it goes round again.\n\nSomething inside the loop has to change the answer one day. If nothing does, the loop never ends, and you have to press Stop.",
+      "text": "How many steps is it to the wall? How many guesses will a player need? You can't know before you start, so a `for` loop that counts to a number doesn't fit.\n\nA `while` loop doesn't need a number. It asks a question before every round, and while the answer is true, it goes round again.\n\nSomething inside the loop has to change the answer one day. If nothing does, the loop never ends, and you have to press Stop.\n\n**Use it for** playing until all lives are gone, or driving until something is in the way.\n\n**Use `for` instead** when you know the number of rounds. It does the counting for you, so it's harder to get stuck in it.",
       "walk": "let battery = 50;\nwhile (battery > 0) {\n  battery = battery - 20;\n  console.log(battery);\n}\nconsole.log(\"Empty\");",
       "short": "`while (question) { }` repeats while the answer is true. Make sure something inside changes the answer.",
       "trace": [
@@ -1852,7 +1912,7 @@
      {
       "kind": "learn",
       "title": "Jumping out with break",
-      "text": "Sometimes you only know in the middle of a round that it's time to stop.\n\n`while (true)` goes round for ever, because `true` never changes. `break` is the way out: the loop ends at once, and the program carries on after it.",
+      "text": "Sometimes you only know in the middle of a round that it's time to stop. Say you ask for a command, and the answer is \"stop\". You can't check it before you've asked.\n\n`while (true)` goes round for ever, because `true` never changes. `break` is the way out: the loop ends at once, and the program carries on after it.\n\n**Use it for** a menu that comes back until somebody picks \"quit\", or a search that can stop when it has found what it wants.\n\n**You don't need it** if you can ask the question at the start of the round. Then put it in the `while` brackets, where everybody can see when the loop ends.",
       "walk": "const words = [\"go\", \"left\", \"stop\"];\nlet place = 0;\nwhile (true) {\n  const word = words[place];\n  if (word === \"stop\") {\n    break;\n  }\n  console.log(\"Doing\", word);\n  place++;\n}\nconsole.log(\"Finished\");",
       "short": "`while (true) { }` repeats for ever, and `break;` jumps out of it.",
       "trace": [
@@ -2225,7 +2285,7 @@
       "kind": "code",
       "title": "Leave early",
       "id": "funcs-5",
-      "text": "`return` also ends the function at once, so the lines after it don't run. That lets you deal with a special case first, with an `if`.\n\n`mood(10)` leaves at line 3. `mood(50)` skips the `if` and gets to the last line. Add another `if`, so that a battery above 90 gives `\"wide awake\"`.",
+      "text": "`return` also ends the function at once, so the lines after it don't run. That lets you deal with a special case first, with an `if`, and then forget about it. Without it, the main job ends up inside an `else`, and long functions get harder to read.\n\n`mood(10)` leaves at line 3. `mood(50)` skips the `if` and gets to the last line. Add another `if`, so that a battery above 90 gives `\"wide awake\"`.",
       "code": "function mood(battery) {\n  if (battery < 20) {\n    return \"sleepy\";\n  }\n  return \"fine\";\n}\n\nconsole.log(mood(10), mood(50), mood(95));\n",
       "check": "const f = fn(\"mood\");\nfor (const [b, want] of [[10, \"sleepy\"], [50, \"fine\"], [90, \"fine\"], [95, \"wide awake\"]]) need(call(f, b) === want, `mood(${b}) should be ${want}, not ${show(call(f, b))}.`);",
       "solution": "function mood(battery) {\n  if (battery < 20) {\n    return \"sleepy\";\n  }\n  if (battery > 90) {\n    return \"wide awake\";\n  }\n  return \"fine\";\n}\n\nconsole.log(mood(10), mood(50), mood(95));",
@@ -2237,7 +2297,7 @@
       "kind": "code",
       "title": "Final challenge: clamp",
       "id": "funcs-6",
-      "text": "Motors take a power from -100 to 100. Write `clamp(power)` that returns the power, but pulls anything outside back to the nearest limit.\n\nSo `clamp(250)` is 100, `clamp(-130)` is -100 and `clamp(40)` is 40.",
+      "text": "Motors take a power from -100 to 100, and too much can break a real one. Games use the same idea to keep a player on the screen. Write `clamp(power)` that returns the power, but pulls anything outside back to the nearest limit.\n\nSo `clamp(250)` is 100, `clamp(-130)` is -100 and `clamp(40)` is 40.",
       "code": "function clamp(power) {\n  return power;\n}\n\nconsole.log(clamp(250));\n",
       "check": "const f = fn(\"clamp\");\nneed(call(f, 40) !== undefined, \"clamp(40) gives nothing back. Make sure it always gets to a return.\");\nfor (const [p, want] of [[250, 100], [-130, -100], [40, 40], [0, 0], [100, 100], [-100, -100]]) need(call(f, p) === want, `clamp(${p}) should be ${want}, not ${show(call(f, p))}.`);",
       "solution": "function clamp(power) {\n  if (power > 100) {\n    return 100;\n  }\n  if (power < -100) {\n    return -100;\n  }\n  return power;\n}\n\nconsole.log(clamp(250));",
@@ -2275,7 +2335,7 @@
      {
       "kind": "learn",
       "title": "Teach it a new word",
-      "text": "A function is a recipe with a name. Writing the recipe doesn't cook anything. It runs only when you **call** it, with its name and brackets.\n\nWhat you put in the brackets goes into boxes that belong to the function. When the function ends, those boxes are gone.\n\n`return` hands an answer back to the line that called it.",
+      "text": "Working out a price takes a few steps: parts times price, then the discount, then the delivery. Your shop does that in five places. A variable can't help, because it holds one answer, not the steps. So when the steps change, you have to change them five times.\n\nA function holds the steps. It's a recipe with a name: you write it once and use it anywhere. Writing the recipe doesn't cook anything. It runs only when you **call** it, with its name and brackets.\n\nWhat you put in the brackets goes into boxes that belong to the function. When the function ends, those boxes are gone. `return` hands an answer back to the line that called it.\n\n**Use it for** steps you need in more than one place, and for cutting a long program into parts with clear names.\n\n**You don't need it** for one short line that you use once.",
       "walk": "function cost(parts, price) {\n  const answer = parts * price;\n  return answer;\n}\nconst bill = cost(3, 4);\nconsole.log(bill);",
       "short": "Define it with `function name(inputs) { }`, call it with `name(values)`, and use `return` to give an answer back.",
       "trace": [
@@ -2371,7 +2431,7 @@
      {
       "kind": "learn",
       "title": "The arrow way",
-      "text": "Small functions can be written on one line. `n => n * 2` means \"take n, give back n times 2\". The arrow points from what goes in to what comes out.\n\nYou don't write `return`, and you don't put `{ }` round the answer. Then you call it in the same way as any other function.",
+      "text": "Some jobs are tiny, like doubling a number. In `function double(n) { return n * 2; }`, most of what you write is wrapping. The arrow way keeps only the part that matters.\n\n`n => n * 2` means \"take n, give back n times 2\". The arrow points from what goes in to what comes out. You don't write `return`, and you don't put `{ }` round the answer. Then you call it in the same way as any other function.\n\n**Use it for** a small job that you hand to something else. Soon you'll say \"do this to every item in the list\" and \"do this in two seconds\", and the \"this\" will be an arrow function.\n\n**Use a normal function** when the job takes several steps and you call it from several places.",
       "walk": "const double = n => n * 2;\nconst add = (a, b) => a + b;\nconst x = double(4);\nconst y = add(x, 1);\nconsole.log(x, y);",
       "short": "`const name = input => answer;` is a short function. It gives back what's after the arrow.",
       "trace": [
@@ -2438,7 +2498,7 @@
      {
       "kind": "learn",
       "title": "Boxes inside braces",
-      "text": "A box you make with `let` or `const` inside `{ }` lives only there. If there's a box with the same name outside, they're two different boxes. Changing one doesn't touch the other.",
+      "text": "Imagine two people write functions for the same game, and both use a box called `total`. If that were one shared box, each function would spoil the other's sum. You'd have to check the whole program before you could pick a name.\n\nSo JavaScript keeps them apart. A box you make with `let` or `const` inside `{ }` lives only there. If there's a box with the same name outside, they're two different boxes. Changing one doesn't touch the other.\n\n**Make the box inside** when only those lines need it. That's most of the time.\n\n**Make it outside** when the lines after the braces need it too, like a total that you add to in a loop and print at the end. If the braces belong to a function, hand the answer back with `return` instead.",
       "walk": "let team = \"red\";\nfunction paint() {\n  let team = \"blue\";\n  console.log(\"Inside:\", team);\n}\npaint();\nconsole.log(\"Outside:\", team);",
       "short": "`let` inside `{ }` makes a separate box, even if the name is already used outside.",
       "trace": [
@@ -2547,7 +2607,7 @@
       "kind": "code",
       "title": "The last one",
       "id": "arrays-3",
-      "text": "Print the last reading. It has to work for a list of any length, so don't count by hand.\n\nJavaScript doesn't do `readings[-1]`. Use the length: with 4 things, the last place is 3, because the count starts at 0.",
+      "text": "The newest reading is at the end of the list, so that's the one a robot wants most often. Print the last reading. It has to work for a list of any length, so don't count by hand.\n\nJavaScript doesn't do `readings[-1]`. Use the length: with 4 things, the last place is 3, because the count starts at 0.",
       "code": "const readings = [12, 40, 33, 8];\nconsole.log(readings[-1]);\n",
       "check": "const r = withValues({readings: \"[12, 40, 33, 8]\"});\nneed(same(numbers(last(r)), [8]), `I want just the 8. You printed: ${last(r) || \"nothing\"}`);\nconst w = withValues({readings: \"[12, 40, 33, 8, 5]\"});\nneed(same(numbers(last(w)), [5]), \"I made the list longer, ending in 5, and your program didn't print 5.\");",
       "solution": "const readings = [12, 40, 33, 8];\nconsole.log(readings[readings.length - 1]);",
@@ -2560,7 +2620,7 @@
       "kind": "code",
       "title": "Final challenge: average",
       "id": "arrays-4",
-      "text": "Write `average(numbers)` that returns the average of a list. To get the average, add all the numbers up and divide by how many there are. For an empty list, return 0.",
+      "text": "One sensor reading can be a bit wrong. The average of several is steadier, so real robots use it a lot. Write `average(numbers)` that returns the average of a list. To get the average, add all the numbers up and divide by how many there are. For an empty list, return 0.",
       "code": "function average(numbers) {\n  let total = 0;\n  return total;\n}\n\nconsole.log(average([10, 20, 60]));\n",
       "check": "const f = fn(\"average\");\nneed(call(f, [10, 20, 60]) === 30, `average([10, 20, 60]) should be 30, not ${show(call(f, [10, 20, 60]))}.`);\nneed(call(f, [1, 2]) === 1.5, \"average([1, 2]) should be 1.5.\");\nneed(call(f, []) === 0, `average([]) should be 0, not ${show(call(f, []))}.`);",
       "solution": "function average(numbers) {\n  if (numbers.length === 0) {\n    return 0;\n  }\n  let total = 0;\n  for (const n of numbers) {\n    total += n;\n  }\n  return total / numbers.length;\n}\n\nconsole.log(average([10, 20, 60]));",
@@ -2596,7 +2656,7 @@
      {
       "kind": "learn",
       "title": "Many things in one box",
-      "text": "An **array** is JavaScript's name for a list: one box with many places inside. The places are numbered, and the count starts at **0**. So the first thing is number 0.\n\n`push` puts something on the end. `length` says how many there are. The last thing is always at `length - 1`. If you ask for a place that isn't there, you don't get an error. You get `undefined`, which means \"nothing here\".\n\n`const` means the name always stays with this same list. You can still change what's inside it.",
+      "text": "A sensor takes 100 readings. With one variable for each, you'd need `reading1`, `reading2`, all the way to `reading100`. And no loop could go through them for you.\n\nAn **array** is JavaScript's name for a list: one box with many places inside. The places are numbered from **0**, so the first thing is number 0.\n\n`push` puts something on the end. `length` says how many there are, so the last thing is at `length - 1`. If you ask for a place that isn't there, you get `undefined`, which means \"nothing here\".\n\n`const` keeps the name on this same list. You can still change what's inside it.\n\n**Use it for** many things of the same kind: scores, songs, the steps of a route.\n\n**It's not a good fit** for different facts about one thing, like a robot's name and its weight. That's a job for Objects, coming up soon.",
       "walk": "const bag = [\"bolt\", \"gear\"];\nbag.push(\"wire\");\nconst first = bag[0];\nconst last = bag[bag.length - 1];\nconsole.log(first, last, bag.length);",
       "short": "`list[0]` is the first, `list.push(x)` adds one, and `list.length` counts them.",
       "trace": [
@@ -2686,13 +2746,14 @@
        "last item",
        "how many things",
        "push",
-       "remove from a list"
+       "remove from a list",
+       "why does counting start at 0"
       ]
      },
      {
       "kind": "learn",
       "title": "One at a time",
-      "text": "`for (const x of list)` takes the things out of a list one by one. Each round, the next thing goes into the box `x`. When there's nothing left, the loop ends.\n\nYou don't need to count places.",
+      "text": "You often want to do the same with everything in a list: add up all the prices, or say hello to every player. You could count the places with `i`, but it's easy to count one too many and get `undefined`.\n\n`for (const x of list)` does the counting for you. It takes the things out one by one. Each round, the next thing goes into the box `x`. When there's nothing left, the loop ends.\n\n**Use it** whenever you want to visit everything in a list.\n\n**Count with `i` instead** when you need the number of the place as well, like \"1. Mira\" and \"2. Sam\".",
       "walk": "const prices = [5, 2, 8];\nlet total = 0;\nfor (const price of prices) {\n  total += price;\n}\nconsole.log(total);",
       "short": "`for (const x of list) { }` runs once for each thing in the list.",
       "trace": [
@@ -2920,7 +2981,7 @@
       "kind": "code",
       "title": "Final challenge: clean the data",
       "id": "arrows-4",
-      "text": "Write `clean(readings)` that takes messy sensor readings and returns a new list:\n\n- drop anything below 0\n- change cm to mm (times 10)\n- smallest first\n\nSo `clean([30, -1, 4])` gives `[40, 300]`. You can do it in three steps, or join them: `list.filter(...).map(...)`.",
+      "text": "Real data is almost never tidy, so cleaning it is often the first job. Write `clean(readings)` that takes messy sensor readings and returns a new list:\n\n- drop anything below 0\n- change cm to mm (times 10)\n- smallest first\n\nSo `clean([30, -1, 4])` gives `[40, 300]`. You can do it in three steps, or join them: `list.filter(...).map(...)`.",
       "code": "function clean(readings) {\n  return readings;\n}\n\nconsole.log(clean([30, -1, 4]));\n",
       "check": "const f = fn(\"clean\");\nfor (const [a, want] of [[[30, -1, 4], [40, 300]], [[9, 100, 0, 10], [0, 90, 100, 1000]], [[-5], []]]) need(same(call(f, a), want), `clean(${show(a)}) should give ${show(want)}. I got ${show(call(f, a))}.`);",
       "solution": "function clean(readings) {\n  return readings\n    .filter(r => r >= 0)\n    .map(r => r * 10)\n    .sort((a, b) => a - b);\n}\n\nconsole.log(clean([30, -1, 4]));",
@@ -2956,15 +3017,15 @@
      {
       "kind": "learn",
       "title": "One line for a whole list",
-      "text": "Imagine a conveyor belt with a small machine beside it.\n\nWith `map`, the machine changes every item as it goes past. With `filter`, it asks a question about every item, and only those that get a \"yes\" stay on the belt.\n\nYou tell the machine what to do with a small function, like `n => n * 10`. That means \"take n, give back n times 10\". The old list doesn't change. You get a new one.",
-      "walk": "const nums = [4, 1, 7];\nconst big = nums.filter(n => n > 3);\nconst tens = big.map(n => n * 10);\nconsole.log(nums);\nconsole.log(tens);",
+      "text": "You have a list of prices and want only the high ones. With a loop, that takes an empty list, a `for`, an `if` and a `push`. Programs need this so often that JavaScript has a short way.\n\nImagine a conveyor belt with a small machine beside it. With `filter`, the machine asks a question about every item, and only those that get a \"yes\" stay on the belt. With `map`, it changes every item as it goes past.\n\nYou tell the machine what to do with a small function, like `n => n * 10`. The old list doesn't change. You get a new one.\n\n**Use `filter` for** the songs you like, or readings that make sense. **Use `map` for** prices in another currency, or all names in capitals.\n\n**Use a loop instead** when you don't need a new list, for example if you only want to print each item.",
+      "walk": "const prices = [4, 1, 7];\nconst high = [];\nfor (const p of prices) {\n  if (p > 3) {\n    high.push(p);\n  }\n}\nconst same = prices.filter(p => p > 3);\nconst cents = same.map(p => p * 100);\nconsole.log(high);\nconsole.log(same);\nconsole.log(cents);",
       "short": "`filter` keeps some, `map` changes all. Both give you a new list.",
       "trace": [
        [
         1,
         [
          [
-          "nums",
+          "prices",
           "[4, 1, 7]"
          ]
         ],
@@ -2975,72 +3036,293 @@
         2,
         [
          [
-          "nums",
+          "prices",
           "[4, 1, 7]"
          ],
          [
-          "big",
-          "[4, 7]"
+          "high",
+          "[]"
          ]
         ],
         "",
-        "Is 4 more than 3? Keep it. 1? No. 7? Keep it."
+        "The long way starts with an empty list."
        ],
        [
         3,
         [
          [
-          "nums",
+          "prices",
           "[4, 1, 7]"
          ],
          [
-          "big",
-          "[4, 7]"
+          "high",
+          "[]"
          ],
          [
-          "tens",
-          "[40, 70]"
+          "p",
+          "4"
          ]
         ],
         "",
-        "Every item is changed: 4 becomes 40, and 7 becomes 70."
+        "Now a loop."
        ],
        [
         4,
         [
          [
-          "nums",
+          "prices",
           "[4, 1, 7]"
          ],
          [
-          "big",
-          "[4, 7]"
+          "high",
+          "[]"
          ],
          [
-          "tens",
-          "[40, 70]"
+          "p",
+          "4"
          ]
         ],
-        "[4, 1, 7]\n",
-        "The first list is still the same."
+        "",
+        "And a question. 4 is more than 3."
        ],
        [
         5,
         [
          [
-          "nums",
+          "prices",
           "[4, 1, 7]"
          ],
          [
-          "big",
+          "high",
+          "[4]"
+         ],
+         [
+          "p",
+          "4"
+         ]
+        ],
+        "",
+        "And a push."
+       ],
+       [
+        3,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4]"
+         ],
+         [
+          "p",
+          "1"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4]"
+         ],
+         [
+          "p",
+          "1"
+         ]
+        ],
+        "",
+        "1 isn't more than 3."
+       ],
+       [
+        3,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4]"
+         ],
+         [
+          "p",
+          "7"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        4,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4]"
+         ],
+         [
+          "p",
+          "7"
+         ]
+        ],
+        "",
+        "7 is."
+       ],
+       [
+        5,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
           "[4, 7]"
          ],
          [
-          "tens",
-          "[40, 70]"
+          "p",
+          "7"
          ]
         ],
-        "[40, 70]\n",
+        "",
+        "And a push."
+       ],
+       [
+        3,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4, 7]"
+         ]
+        ],
+        "",
+        ""
+       ],
+       [
+        8,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4, 7]"
+         ],
+         [
+          "same",
+          "[4, 7]"
+         ]
+        ],
+        "",
+        "The short way does all of that in one line. 4? Keep it. 1? No. 7? Keep it."
+       ],
+       [
+        9,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4, 7]"
+         ],
+         [
+          "same",
+          "[4, 7]"
+         ],
+         [
+          "cents",
+          "[400, 700]"
+         ]
+        ],
+        "",
+        "Every item is changed: 4 becomes 400, and 7 becomes 700."
+       ],
+       [
+        10,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4, 7]"
+         ],
+         [
+          "same",
+          "[4, 7]"
+         ],
+         [
+          "cents",
+          "[400, 700]"
+         ]
+        ],
+        "[4, 7]\n",
+        "This took lines 2 to 7."
+       ],
+       [
+        11,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4, 7]"
+         ],
+         [
+          "same",
+          "[4, 7]"
+         ],
+         [
+          "cents",
+          "[400, 700]"
+         ]
+        ],
+        "[4, 7]\n",
+        "And this took only line 8."
+       ],
+       [
+        12,
+        [
+         [
+          "prices",
+          "[4, 1, 7]"
+         ],
+         [
+          "high",
+          "[4, 7]"
+         ],
+         [
+          "same",
+          "[4, 7]"
+         ],
+         [
+          "cents",
+          "[400, 700]"
+         ]
+        ],
+        "[400, 700]\n",
         ""
        ]
       ],
@@ -3054,7 +3336,7 @@
      {
       "kind": "learn",
       "title": "Putting numbers in order",
-      "text": "`sort()` puts a list in order, but it compares everything as text. So 10 comes before 9, because \"1\" comes before \"9\".\n\nFor numbers, give it a small function: `(a, b) => a - b`. `sort` hands it two numbers at a time. If the answer is below 0, `a` goes first. If it's above 0, `b` goes first.",
+      "text": "A high score table, a shop with the cheapest things first, a class list from A to Z: people find things faster when they're in order.\n\n`sort()` does that, but it compares everything as text. So 10 comes before 9, because \"1\" comes before \"9\". That works for names, if they all start with a capital letter. It's wrong for numbers.\n\nFor numbers, give it a small function that compares two of them: `(a, b) => a - b`. If the answer is below 0, `a` goes first. For a high score table, turn it round: `(a, b) => b - a` puts the biggest first.\n\n**Watch out:** `sort` changes the list itself. It doesn't make a new one, like `map` does.\n\n**You don't need it** to find only the biggest or the smallest. One loop through the list can do that.",
       "walk": "const nums = [10, 9, 1];\nnums.sort();\nconsole.log(nums);\nnums.sort((a, b) => a - b);\nconsole.log(nums);",
       "short": "For numbers, write `list.sort((a, b) => a - b)`. That's smallest first.",
       "trace": [
@@ -3165,14 +3447,14 @@
       "kind": "code",
       "title": "Is it there yet?",
       "id": "objects-4",
-      "text": "Asking for a name that isn't there gives `undefined`, so you can test for it. This adds one part to the stock. If the part is new, it starts at 1. If not, it goes up by 1.\n\nRun it. Then change `part` to `\"bolt\"` and run it again. Which branch runs now?",
+      "text": "When you count things, the first one is special: there's no number yet to add 1 to. Asking for a name that isn't there gives `undefined`, so you can test for it. This adds one part to the stock. If the part is new, it starts at 1. If not, it goes up by 1.\n\nRun it. Then change `part` to `\"bolt\"` and run it again. Which branch runs now?",
       "code": "const stock = { bolt: 2 };\nconst part = \"gear\";\n\nif (stock[part] === undefined) {\n  stock[part] = 1;\n} else {\n  stock[part]++;\n}\n\nconsole.log(stock);\n"
      },
      {
       "kind": "code",
       "title": "Final challenge: count the parts",
       "id": "objects-5",
-      "text": "Write `count(parts)` that returns an object saying how many there are of each.\n\nSo `count([\"bolt\", \"gear\", \"bolt\"])` gives `{bolt: 2, gear: 1}`. `{}` is an object with nothing in it yet.",
+      "text": "How many of each part are in the box? Which word is used most in a book? Which song is played most? They're all the same program. Write `count(parts)` that returns an object saying how many there are of each.\n\nSo `count([\"bolt\", \"gear\", \"bolt\"])` gives `{bolt: 2, gear: 1}`. `{}` is an object with nothing in it yet.",
       "code": "function count(parts) {\n  const totals = {};\n  return totals;\n}\n\nconsole.log(count([\"bolt\", \"gear\", \"bolt\"]));\n",
       "check": "const f = fn(\"count\");\nfor (const [a, want] of [[[\"bolt\", \"gear\", \"bolt\"], {bolt: 2, gear: 1}], [[\"a\", \"a\", \"a\"], {a: 3}], [[], {}]]) need(same(call(f, a), want), `count(${show(a)}) should give ${show(want)}. I got ${show(call(f, a))}.`);",
       "solution": "function count(parts) {\n  const totals = {};\n  for (const part of parts) {\n    if (totals[part] === undefined) {\n      totals[part] = 1;\n    } else {\n      totals[part]++;\n    }\n  }\n  return totals;\n}\n\nconsole.log(count([\"bolt\", \"gear\", \"bolt\"]));",
@@ -3209,7 +3491,7 @@
      {
       "kind": "learn",
       "title": "One thing, many facts",
-      "text": "An **object** keeps all the facts about one thing together, like the card you'd get with a toy robot. Each fact has a name and a value.\n\nUse a dot to read a fact or to change it. If you ask for a fact that isn't there, you get `undefined`, which means \"nothing here\".\n\n`const` means the name always stays with this same object. You can still change what's inside it.",
+      "text": "A game has two robots. With `name1`, `battery1`, `name2` and `battery2`, it's easy to mix them up, and every new robot needs a whole new set of names.\n\nAn **object** keeps all the facts about one thing together, like the card you'd get with a toy robot. Each fact has a name and a value. Now one box holds the whole robot, and you can give that box to a function.\n\nUse a dot to read a fact or to change it. If you ask for a fact that isn't there, you get `undefined`, which means \"nothing here\".\n\n**Use it for** a player with a name, a score and lives, or a message with who sent it and when.\n\n**Use a list instead** for many things of the same kind, like ten scores.",
       "walk": "const bot = { name: \"Bolt\", battery: 80 };\nbot.battery = 60;\nbot.owner = \"Mira\";\nconsole.log(bot.name, bot.battery);\nconsole.log(bot.colour);",
       "short": "`{ name: value }` makes an object. `thing.name` reads or changes one fact.",
       "trace": [
@@ -3283,7 +3565,7 @@
      {
       "kind": "learn",
       "title": "Dot or square brackets?",
-      "text": "With a dot, you write the name of the fact yourself: `speeds.left`.\n\nSometimes the name is in a variable. Then use square brackets: `speeds[motor]`. JavaScript looks in the box called motor first, and then uses the name it finds there.\n\nYou can store a value that way too: `speeds[motor] = 0`. If the name isn't there yet, it gets added.",
+      "text": "A customer types the name of a part, and your program has to find its price. You can't write `prices.laser`, because when you write the code, you don't know what they'll type.\n\nWith a dot, you write the name of the fact yourself. When the name is in a variable, use square brackets: `prices[wanted]`. JavaScript looks in the box called wanted first, and then uses the name it finds there.\n\nYou can store a value that way too: `prices[wanted] = 5`. If the name isn't there yet, it gets added.\n\n**Use brackets for** looking up something a person typed, or for counting, when each thing you count becomes a name.\n\n**Use the dot** when you already know the name. It's shorter and easier to read.",
       "walk": "const prices = { wheel: 12, laser: 99 };\nconst wanted = \"laser\";\nconsole.log(prices.wheel);\nconsole.log(prices[wanted]);\nfor (const part of Object.keys(prices)) {\n  console.log(part);\n}",
       "short": "Use `thing.name` when you know the name, and `thing[box]` when the name is in a variable.",
       "trace": [
@@ -3444,7 +3726,7 @@
      {
       "kind": "learn",
       "title": "A list of objects",
-      "text": "Put several objects in a list and you have a stack of cards, one for each robot. Take the cards one at a time, and use the dot to read a fact from the one you're holding.",
+      "text": "You could keep names in one list and wheels in another. But if you take one name out, or sort one list, the two don't match any more, and Bolt has Zip's wheels.\n\nPut several objects in one list instead, and you have a stack of cards, one for each robot. Everything about a robot stays on its card. Take the cards one at a time, and use the dot to read a fact from the one you're holding.\n\n**You see it everywhere:** the songs in a playlist, the people in your contacts, the messages in a chat.\n\n**You don't need it** when there's only one fact for each thing. Then a plain list is enough.",
       "walk": "const bots = [\n  { name: \"Bolt\", wheels: 4 },\n  { name: \"Zip\", wheels: 2 },\n];\nconst twos = [];\nfor (const bot of bots) {\n  if (bot.wheels === 2) {\n    twos.push(bot.name);\n  }\n}\nconsole.log(twos);",
       "short": "`for (const bot of bots)` takes one object at a time. Then `bot.name` reads its name.",
       "trace": [
@@ -3671,7 +3953,7 @@
      {
       "kind": "learn",
       "title": "Giving the robot orders",
-      "text": "`robot` is an object that can do jobs. A dot and a name pick the job, and the brackets make it happen.\n\n`robot.forward(3)` drives 3 squares. `robot.left()` and `robot.right()` turn on the spot, without moving. Left and right are from the **robot's** side, so imagine you're sitting in it.",
+      "text": "To drive forward, a real robot has to run both motors at the same speed for just the right time. You don't want to think about that at every step. So somebody packed it into simple orders, and you only say where to go.\n\n`robot` is an object that can do jobs. A dot and a name pick the job, and the brackets make it happen. `robot.forward(3)` drives 3 squares. `robot.left()` and `robot.right()` turn on the spot, without moving. Left and right are from the **robot's** side, so imagine you're sitting in it.\n\n**Use fixed orders** when you know the way and it never changes, like a robot arm that puts the same part in the same place all day.\n\n**They're not enough** when something may be in the way. Then the robot has to look first. That's the next topic, Sensors.",
       "walk": "robot.forward(2);\nrobot.right();\nrobot.forward(1);\nconsole.log(\"Parked\");",
       "short": "`robot.forward(n)` moves. `robot.left()` and `robot.right()` only turn.",
       "trace": [
@@ -3732,7 +4014,7 @@
       "kind": "code",
       "title": "Follow the colours",
       "id": "sensors-2",
-      "text": "`robot.colour()` tells you the colour of the floor: `\"red\"`, `\"blue\"`, `\"green\"` or `\"none\"`.\n\n**Red** means turn right and **blue** means turn left. Drive until you reach **green**.",
+      "text": "`robot.colour()` tells you the colour of the floor: `\"red\"`, `\"blue\"`, `\"green\"` or `\"none\"`.\n\nRobots in a warehouse can find their way like this, by marks on the floor. **Red** means turn right and **blue** means turn left. Drive until you reach **green**.",
       "world": "########\n#>...r##\n#####.##\n##b..r##\n##.#####\n##b...g#\n########",
       "code": "while (robot.colour() !== \"green\") {\n  robot.forward(1);\n}\n",
       "check": "need(world.colour === \"green\", \"The robot hasn't reached the green square.\");\nconst w = runWorld(\"######\\n#>.r##\\n###.##\\n###bg#\\n######\");\nneed(!w.error && w.world.colour === \"green\", \"It works here, but not on another coloured track.\");",
@@ -3766,7 +4048,7 @@
      {
       "kind": "learn",
       "title": "Look, then move",
-      "text": "A robot can't see the map, but it can measure. `robot.distance()` gives back the number of free squares ahead.\n\nIt measures only at that moment. After the robot moves, you have to ask again. That's why the question goes inside the loop's brackets: a `while` loop asks it again before each round.",
+      "text": "A robot with fixed orders works in one room. Move a chair, and it drives into it. A robot that looks first can use the same program in any room. That's how robot vacuum cleaners manage in homes they've never seen.\n\nYour robot can't see the map, but it can measure. `robot.distance()` gives back the number of free squares ahead.\n\nIt measures only at that moment. After the robot moves, you have to ask again. That's why the question goes inside the loop's brackets: a `while` loop asks it again before each round.\n\n**You don't need it** when the way is always the same. Then counted steps are simpler.",
       "walk": "let free = robot.distance();\nrobot.forward(5);\nfree = robot.distance();\nwhile (robot.distance() > 2) {\n  robot.forward(1);\n}\nconsole.log(\"Close enough\", free);",
       "short": "`robot.distance()` is right only at that moment. In a `while` question, it's asked again before each round.",
       "trace": [
@@ -3891,7 +4173,7 @@
       "kind": "code",
       "title": "A new turtle",
       "id": "turtle-1",
-      "text": "`new Turtle()` makes a turtle that carries a pen. In JavaScript, names with two words use a capital in the middle, like `penSize`.\n\nRun it. Then make a triangle. The turn is always 360 divided by the number of sides.",
+      "text": "`new Turtle()` makes a turtle that carries a pen. In JavaScript, names with two words use a capital in the middle, like `penSize`.\n\nRun it. Then make a triangle. For a shape with equal sides, the turn is 360 divided by the number of sides.",
       "code": "const t = new Turtle();\nt.penSize(4);\nt.color(\"blue\");\n\nfor (let side = 0; side < 4; side++) {\n  t.forward(100);\n  t.right(90);\n}\n"
      },
      {
@@ -3929,9 +4211,9 @@
      {
       "kind": "learn",
       "title": "A pen that walks",
-      "text": "`new Turtle()` makes a turtle with a pen. Where it walks, it draws. Put it in a box with a short name, like `t`, and use that name to give orders.\n\nTo get back to the start of any shape, the turtle has to turn all the way round once. That's 360 degrees. So each corner is 360 divided by the number of sides.",
+      "text": "To draw a hexagon the usual way, you have to work out where every corner is on the paper. That's hard. With a turtle you only say \"walk\" and \"turn\", as if you were walking along the line yourself.\n\n`new Turtle()` makes a turtle with a pen. Where it walks, it draws. Put it in a box with a short name, like `t`, and use that name to give orders.\n\nWhen the turtle walks round a triangle, a square or a hexagon, it turns all the way round once. That's 360 degrees. So if all the sides and corners are the same, each corner is 360 divided by the number of sides.\n\nA star is different. With 5 points, the turtle goes round **twice**, so each corner is 720 divided by 5. That's 144.\n\n**Use it for** shapes and patterns that repeat, like stars, snowflakes and spirals. It also lets you **see** what a loop does: one wrong number, and the picture looks wrong.\n\n**It's not good for** pictures where nothing repeats, like a face.",
       "walk": "const t = new Turtle();\nconst sides = 3;\nconst corner = 360 / sides;\nfor (let i = 0; i < sides; i++) {\n  t.forward(100);\n  t.right(corner);\n}\nconsole.log(\"Turned\", corner * sides);",
-      "short": "For a shape with n sides, turn `360 / n` at every corner.",
+      "short": "For a shape with n equal sides, turn `360 / n` at every corner. A star needs a bigger turn.",
       "trace": [
        [
         1,
@@ -4231,7 +4513,8 @@
        "draw a picture",
        "pen colour",
        "angle",
-       "draw a circle"
+       "draw a circle",
+       "why is a full turn 360"
       ]
      }
     ]
@@ -4322,7 +4605,7 @@
      {
       "kind": "learn",
       "title": "Set an alarm and carry on",
-      "text": "When you bake a pizza, you don't stand and stare at the oven. You set an alarm and do something else. When it rings, you take the pizza out.\n\n`setTimeout` is that alarm. You give it a job to do, and how long to wait, in thousandths of a second. So 1000 is one second. The program doesn't stop there. It goes straight on to the next line.\n\nThe job is written `() => { }`. That's a function with no inputs, and its lines go in the braces.",
+      "text": "When you bake a pizza, you don't stand and stare at the oven. You set an alarm and do something else. A program that just stood and waited would be stuck: in a game, nothing would move and no button would work.\n\n`setTimeout` is that alarm. You give it a job to do, and how long to wait, in thousandths of a second. So 1000 is one second. The program doesn't stop there. It goes straight on to the next line.\n\nThe job is written `() => { }`. That's a function with no inputs, and its lines go in the braces.\n\n**Use it for** something that happens once, later: a message that disappears after 3 seconds, or an enemy that comes back after 5.\n\n**You don't need it** when one thing just comes after another. Lines already run in order.",
       "walk": "console.log(\"Oven on\");\nsetTimeout(() => {\n  console.log(\"Pizza ready\");\n}, 1000);\nconsole.log(\"Laying the table\");",
       "short": "`setTimeout(job, 1000)` does the job in one second. The lines after it don't wait.",
       "trace": [
@@ -4368,7 +4651,7 @@
      {
       "kind": "learn",
       "title": "An alarm that keeps ringing",
-      "text": "`setInterval` is an alarm that rings again and again. It gives you back a number for that alarm. Keep it in a box, because `clearInterval` needs it to switch the alarm off.\n\nThe job here is `() => { }`, a function with no inputs. It has braces because the job has more than one line.",
+      "text": "A clock on the screen has to change every second. You can't set a new alarm by hand for every second of the day.\n\n`setInterval` is an alarm that rings again and again. It gives you back a number for that alarm. Keep it in a box, because `clearInterval` needs it to switch the alarm off.\n\nThe job here is `() => { }`, a function with no inputs. It has braces because the job has more than one line.\n\n**Use it for** a countdown, moving things in a game many times a second, or checking a sensor every minute.\n\n**Use `setTimeout` instead** if it should happen only once. And always plan how it stops, or it goes on for ever.",
       "walk": "let left = 2;\nconst timer = setInterval(() => {\n  console.log(left);\n  left--;\n  if (left === 0) {\n    clearInterval(timer);\n  }\n}, 1000);\nconsole.log(\"Started\");",
       "short": "`const timer = setInterval(job, 1000)` repeats a job every second. `clearInterval(timer)` stops it.",
       "trace": [
@@ -4568,7 +4851,7 @@
       "kind": "code",
       "title": "Read the message",
       "id": "errors-1",
-      "text": "When JavaScript can't go on, it stops and shows a message with the line number. Two you'll see often:\n\n- `Can't find variable: x` means there's no box called x. Check the spelling. Some computers say `x is not defined` instead\n- `x.y is not a function` means x can't do a job called y. Text can do `toUpperCase()`, but a number can't\n\nThis program has three mistakes. Run it, read the message, fix that line, and run it again.\n\nWhen it's right, it prints the robot's name and then `50`.",
+      "text": "An error message isn't telling you off. It tells you where to look, so you don't have to search the whole program. When JavaScript can't go on, it stops and shows a message with the line number. Two you'll see often:\n\n- `Can't find variable: x` means there's no box called x. Check the spelling. Some computers say `x is not defined` instead\n- `x.y is not a function` means x can't do a job called y. Text can do `toUpperCase()`, but a number can't\n\nThis program has three mistakes. Run it, read the message, fix that line, and run it again.\n\nWhen it's right, it prints the robot's name and then `50`.",
       "code": "const name = \"Bolt\";\nlet battery = 50;\n\nconsole.log(nmae);\nname = \"Zip\";\nconsole.log(battery.toUppercase());\n",
       "check": "need(lines.length === 2, \"I want two lines: the name, then the battery.\");\nneed(lines[0] === \"Zip\" || lines[0] === \"Bolt\", `The first line should be the name. I got ${lines[0]}.`);\nneed(lines[1] === \"50\", `The second line should be 50. I got ${lines[1]}.`);",
       "solution": "let name = \"Bolt\";\nlet battery = 50;\n\nconsole.log(name);\nname = \"Zip\";\nconsole.log(battery);",
@@ -4581,7 +4864,7 @@
       "kind": "predict",
       "title": "The quiet kind",
       "id": "errors-2",
-      "text": "Some mistakes give no error. A name that isn't in an object gives `undefined`, and `undefined` is never less than or more than a number. `undefined < 20` is false, and `undefined > 20` is false too.\n\nRead every letter.",
+      "text": "Some mistakes give no error, and those are the hardest to find: everything seems fine, and the robot just does the wrong thing. A name that isn't in an object gives `undefined`, and `undefined` is never less than or more than a number. `undefined < 20` is false, and `undefined > 20` is false too.\n\nRead every letter.",
       "code": "const bot = { battery: 80 };\nif (bot.batery < 20) {\n  console.log(\"charge\");\n} else {\n  console.log(\"fine\");\n}\n",
       "options": [
        "charge",
@@ -4603,7 +4886,7 @@
       "kind": "code",
       "title": "Final challenge: safe divide",
       "id": "errors-4",
-      "text": "Write `share(total, robots)` that returns how much each robot gets. If `robots` is 0, throw an error with the message `No robots`.\n\nThen call `share(10, 0)` inside a `try`, and print the message in the `catch`. The step before has the pattern: `throw` goes in the function, and `try` goes around the call.",
+      "text": "In JavaScript, `10 / 0` gives no error. It gives `Infinity`, and the program carries on with a number that makes no sense. You'll stop that. Write `share(total, robots)` that returns how much each robot gets. If `robots` is 0, throw an error with the message `No robots`.\n\nThen call `share(10, 0)` inside a `try`, and print the message in the `catch`. The step before has the pattern: `throw` goes in the function, and `try` goes around the call.",
       "code": "function share(total, robots) {\n  return total / robots;\n}\n\nconsole.log(share(10, 0));\n",
       "check": "const f = fn(\"share\");\nneed(call(f, 10, 4) === 2.5, \"share(10, 4) should return 2.5.\");\nneed(call(() => { try { f(10, 0); } catch (e) { return e.message; } return null; }) === \"No robots\", \"share(10, 0) should throw an error that says No robots.\");\nneed(has(\"TryStatement\"), \"Call share(10, 0) inside a try, with a catch after it.\");\nneed(lines.some(l => l.includes(\"No robots\")), \"In the catch, print e.message.\");",
       "solution": "function share(total, robots) {\n  if (robots === 0) {\n    throw new Error(\"No robots\");\n  }\n  return total / robots;\n}\n\ntry {\n  console.log(share(10, 0));\n} catch (e) {\n  console.log(e.message);\n}",
@@ -4624,7 +4907,7 @@
      {
       "kind": "learn",
       "title": "A safety net",
-      "text": "When JavaScript can't go on, it **throws** an error, like a juggler dropping a ball. Usually the program stops there.\n\nWith `try` and `catch` you hold out a net. If anything in the `try` part throws, JavaScript jumps straight to the `catch` part, and the program carries on after it. The error lands in the box in the brackets, and `e.message` says what went wrong.",
+      "text": "A weather app asks for today's weather, but the Wi-Fi is off. That's not a mistake in the code. The app should say \"No internet\" and carry on.\n\nWhen JavaScript can't go on, it **throws** an error, like a juggler dropping a ball. `try` and `catch` hold out a net. If anything in the `try` part throws, JavaScript jumps straight to the `catch` part, and the program carries on after it. The error lands in the box in the brackets, and `e.message` says what went wrong.\n\nYou can throw one yourself, too. A clear error is better than a wrong answer that nobody notices.\n\n**Use it for** things you can't control, like the internet or a file that may be missing.\n\n**Use an `if` instead** to check what people type. `Number(\"abc\")` throws nothing. It quietly gives `NaN`, so there's nothing to catch. Ask `if (Number.isNaN(n))` to find out.\n\n**Don't use it** to hide your own mistakes. If a name is misspelled, you want to see the line.",
       "walk": "const fuel = 150;\ntry {\n  if (fuel > 100) {\n    throw new Error(\"Too much\");\n  }\n  console.log(\"Filled up\");\n} catch (e) {\n  console.log(\"Problem:\", e.message);\n}\nconsole.log(\"Still running\");",
       "short": "Put risky lines in `try { }` and say what to do about trouble in `catch (e) { }`.",
       "trace": [
@@ -4738,7 +5021,7 @@
       "kind": "code",
       "title": "Final challenge: a motor class",
       "id": "classes-3",
-      "text": "Write a class `Motor` that works like a real one:\n\n- `new Motor(\"left\")` starts with `power` 0\n- `set(power)` changes the power, kept between -100 and 100\n- `stop()` sets it to 0\n- `status()` **returns** text like `left: 40`",
+      "text": "A robot has a left motor, a right motor and maybe an arm. With a class, you write the rules once and all of them follow them. Write a class `Motor` that works like a real one:\n\n- `new Motor(\"left\")` starts with `power` 0\n- `set(power)` changes the power, kept between -100 and 100\n- `stop()` sets it to 0\n- `status()` **returns** text like `left: 40`",
       "code": "class Motor {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nconst m = new Motor(\"left\");\nconsole.log(m);\n",
       "check": "const m = call(fn(\"Motor\"), \"left\");\nneed(m.power === 0, \"A new motor should have power 0. Set this.power = 0; in the constructor.\");\ncall(method(m, \"set\"), 40);\nconst s = call(method(m, \"status\"));\nneed(s !== undefined, \"status() gives nothing back. Use return, not console.log.\");\nneed(s === \"left: 40\", `status() should return left: 40. I got ${show(s)}.`);\nconst arm = call(fn(\"Motor\"), \"arm\");\nneed(call(method(arm, \"status\")) === \"arm: 0\", `For a new motor called arm, status() should return arm: 0. I got ${show(call(method(arm, \"status\")))}.`);\ncall(method(m, \"set\"), 500); need(m.power === 100, \"set(500) should give power 100.\");\ncall(method(m, \"set\"), -500); need(m.power === -100, \"set(-500) should give power -100.\");\ncall(method(m, \"stop\")); need(m.power === 0, \"stop() should set power to 0.\");",
       "solution": "class Motor {\n  constructor(name) {\n    this.name = name;\n    this.power = 0;\n  }\n\n  set(power) {\n    this.power = Math.max(-100, Math.min(100, power));\n  }\n\n  stop() {\n    this.power = 0;\n  }\n\n  status() {\n    return `${this.name}: ${this.power}`;\n  }\n}\n\nconst m = new Motor(\"left\");\nm.set(40);\nconsole.log(m.status());",
@@ -4758,7 +5041,7 @@
      {
       "kind": "learn",
       "title": "A plan for making things",
-      "text": "A **class** is like the plan for a robot. The plan isn't a robot, but you can build as many robots from it as you like. The word `new` builds one.\n\n`constructor` runs once, while the robot is being built. `this` means \"the robot I'm working on now\". So `this.battery` is that robot's own battery, not anybody else's.",
+      "text": "A game has 20 robots. Each one has a battery, and each one can drive. You could write 20 objects by hand, but if you forget the battery in one of them, that robot breaks the game.\n\nA **class** is like the plan for a robot. You can build as many robots from it as you like, and every one has all its parts. The word `new` builds one.\n\n`constructor` runs once, while the robot is being built. `this` means \"the robot I'm working on now\". So `this.battery` is that robot's own battery, not anybody else's.\n\n**Use it for** many things of the same kind that each remember something **and** can do something, like the enemies in a game.\n\n**You don't need it** for one thing, or for things that only hold facts. A plain object is simpler.",
       "walk": "class Robot {\n  constructor(name) {\n    this.name = name;\n    this.battery = 100;\n  }\n  drive() {\n    this.battery = this.battery - 10;\n  }\n}\nconst ash = new Robot(\"Ash\");\nconst bit = new Robot(\"Bit\");\nash.drive();\nconsole.log(ash.battery, bit.battery);",
       "short": "`class` is the plan and `new` builds one. Inside, `this.name` means \"my own name\".",
       "trace": [
@@ -5016,7 +5299,7 @@
      {
       "kind": "learn",
       "title": "Picking a secret number",
-      "text": "`Math.random()` gives a decimal from 0 up to, but not including, 1. That's not much use for a guessing game, so we stretch it.\n\nTimes 100 makes it 0 to 99 and a bit. `Math.floor` cuts off the bit. Plus 1 makes it 1 to 100.\n\nIn the program below, `r` is one number that `Math.random()` could have given.",
+      "text": "If the secret number were always 43, you'd play this game once. Computers do exactly what they're told, so they need a special order to pick something you can't know before.\n\n`Math.random()` gives a decimal from 0 up to, but not including, 1. That's not much use for a guessing game, so we stretch it. Times 100 makes it 0 to 99 and a bit. `Math.floor` cuts off the bit. Plus 1 makes it 1 to 100.\n\n**Use it for** dice, shuffling cards, or an enemy that doesn't always do the same.\n\n**Don't use it for** passwords and secret codes. An expert can work out what comes next. There are safer ways for that.\n\nIn the program below, `r` is one number that `Math.random()` could have given.",
       "walk": "const r = 0.425;\nconst big = r * 100;\nconst whole = Math.floor(big);\nconst secret = whole + 1;\nconst guess = 50;\nif (guess > secret) {\n  console.log(\"Too high\");\n}",
       "short": "`Math.floor(Math.random() * 100) + 1` picks a whole number from 1 to 100.",
       "trace": [
@@ -5192,7 +5475,7 @@
       "kind": "code",
       "title": "Piece 1: one command",
       "id": "language-1",
-      "text": "You're going to invent a tiny language to drive the robot. `\"F3\"` means forward 3, `\"L\"` means left and `\"R\"` means right.\n\nWrite `run(command)` that does one of those. For text, `command[0]` is the first letter, and `command.slice(1)` is everything after it.",
+      "text": "Real machines have tiny languages too: a 3D printer reads lines like `G1 X10`, which means \"move to 10\". You're going to invent one to drive the robot. `\"F3\"` means forward 3, `\"L\"` means left and `\"R\"` means right.\n\nWrite `run(command)` that does one of those. For text, `command[0]` is the first letter, and `command.slice(1)` is everything after it.",
       "world": "#######\n#>....#\n#####.#\n#####G#\n#######",
       "code": "function run(command) {\n  const letter = command[0];\n  const amount = Number(command.slice(1));\n  if (letter === \"F\") {\n    robot.forward(1);\n  }\n}\n\nrun(\"F4\");\nrun(\"R\");\nrun(\"F2\");\n",
       "check": "need(world.atGoal, \"Not at the flag yet.\");\nconst w = runWorld(\"#####\\n#G..#\\n###.#\\n#>..#\\n#####\", 'run(\"F2\"); run(\"L\"); run(\"F2\"); run(\"L\"); run(\"F2\");');\nneed(!w.error && w.world.atGoal, \"It works here, but F2 L F2 L F2 went wrong in another room.\");",
@@ -5242,7 +5525,7 @@
      {
       "kind": "learn",
       "title": "Taking text apart",
-      "text": "Text is like a row of letters with numbered places, and the count starts at 0. So `command[0]` is the first letter. `command.slice(1)` is everything from place 1 to the end.\n\n`split(\" \")` cuts a long text at every space and gives you a list of the parts. That's how a computer starts to read a program.",
+      "text": "Someone types `F3 L`. For you, that's two orders. For the computer it's one piece of text, and it can't follow it until it's been cut into parts. JavaScript has to do the same with every program you write.\n\nText is like a row of letters with numbered places, and the count starts at 0. So `command[0]` is the first letter. `command.slice(1)` is everything from place 1 to the end. `split(\" \")` cuts a long text at every space and gives you a list of the parts.\n\n**Use it for** the words in a search box, or a line from a file, like `Mira 12 Pune`.\n\n**You don't need it** if you can ask for each thing in its own question. Then nothing has to be cut.",
       "walk": "const program = \"F3 L\";\nconst parts = program.split(\" \");\nconst command = parts[0];\nconst letter = command[0];\nconst amount = Number(command.slice(1));\nconsole.log(letter, amount);",
       "short": "`text[0]` is the first letter, `text.slice(1)` is the rest, and `text.split(\" \")` makes a list of words.",
       "trace": [

@@ -12,6 +12,8 @@ self.kit_need = () => postMessage({t: 'need'});
 // that is stuck in WebAssembly, unless it keeps calling back into JavaScript, as this does.
 // Python looks at slot 0 every so often. Answering 2 raises KeyboardInterrupt.
 // A list that grows for ever is stopped too: an iPad closes a page that takes too much memory.
+let why = 'time';
+self.kit_why = () => why;
 let due = Infinity, hard = Infinity, looks = 0, heap = () => 0, base = 0;
 self.kit_limit = s => { base = heap(); due = s ? performance.now() + s * 1000 : Infinity; hard = s ? performance.now() + 180000 : Infinity; };
 self.kit_pause = s => { due += s * 1000; }; // time asleep doesn't count
@@ -20,6 +22,7 @@ const clock = {
     if (++looks & 15) return 0;
     const now = performance.now();
     if (now < due && now < hard && heap() - base < 300e6) return 0;
+    why = now < due && now < hard ? 'memory' : 'time';
     base = heap();
     due = hard = now + 250; // ask again soon, in case the program swallows it
     return 2;
@@ -27,17 +30,20 @@ const clock = {
   set 0(v) {},
 };
 let run, py;
+// torch.py is the kit's small PyTorch, which is built on numpy.
 // numpy is only started for a program that uses it. It takes a moment and some memory.
-const wantsNumpy = /^[ \t]*(import|from)\b.*\b(numpy|digits)\b/m;
+const wantsNumpy = /^[ \t]*(import|from)\b.*\b(numpy|digits|torch)\b/m;
 let numpyReady = false;
 async function numpy() {
   if (numpyReady) return;
   await py.loadPackage('numpy', {messageCallback() {}, errorCallback() {}});
   if (!py.loadedPackages.numpy) return; // the import then explains it
   py.runPython('kit_numpy()');
-  const file = await fetch('digits.bin');
-  if (!file.ok) return; // try again at the next run
-  py.FS.writeFile('/digits.bin', new Uint8Array(await file.arrayBuffer()));
+  for (const [name, to] of [['digits.bin', '/digits.bin'], ['torch.py', '/kit/torch.py']]) {
+    const file = await fetch(name);
+    if (!file.ok) return; // try again at the next run
+    py.FS.writeFile(to, new Uint8Array(await file.arrayBuffer()));
+  }
   numpyReady = true;
 }
 const ready = (async () => {

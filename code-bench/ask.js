@@ -169,13 +169,14 @@ const NOTES = [
 ];
 
 const same = q => q.toLowerCase().replace(/[’‘']/g, '').replace(/\s+/g, ' ').replace(/[?!. ]+$/, '').trim();
+const ASIDE = /^```[^]*?^```$|^\*\*(?:When you.d use it|When not to bother|Watch out|Use it for|You don.t need it):?.*$/gm; // examples of use: they name many things that the lesson isn't about
 class Helper {
   // areas: a language's lessons. extra: {errors: [[pattern, topic id, idea title, help]], try: [question]} from ask.txt
   constructor(areas, extra) {
     this.extra = extra || {errors: [], try: []};
     this.ideas = areas.flatMap(a => a.topics.flatMap(t => (t.learn || []).map((x, n) => {
       const at = new Map(), add = (text, w) => { for (const k of tokens(text)) if ((at.get(k) || 0) < w) at.set(k, w); };
-      add(x.walk || '', .3); add(x.text, .45); add(x.short || '', .6); add(t.blurb, .5); add(t.glyph, .7); add(t.title, n ? .7 : .9); add(x.title, 1); for (const q of x.ask || []) add(q, .85);
+      add(x.walk || '', .3); add(x.text.replace(ASIDE, ''), .45); for (const s of x.text.match(ASIDE) || []) add(s, .25); add(x.short || '', .6); add(t.blurb, .5); add(t.glyph, .7); add(t.title, n ? .7 : .9); add(x.title, 1); for (const q of x.ask || []) add(q, .85);
       return {topic: t, n, idea: x, at, said: new Set([...(x.ask || []), x.title, ...(n ? [] : [t.title])].map(same)), asks: [...(x.ask || []), x.title, ...(n ? [] : [t.title])].map(core)}; // the topic's own name means its first idea
     })));
     const N = this.ideas.length; this.df = new Map();
