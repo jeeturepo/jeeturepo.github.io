@@ -315,12 +315,19 @@ function move() {
   start();
 }
 
+let relist = null; // set while the Playground is on screen: shows its list of programs again
 /* ---------- one idea: words, a program to step through, and what to remember ---------- */
 // bar: where the buttons go, so that a long lesson doesn't push them out of sight. Without it they're under the code
 function idea(host, pack, x, onend, bar) {
   const rows = x.trace || []; let at = 0;
   host.innerHTML = `<h2>${esc(x.title)}</h2>${prose(x.text, pack)}${x.walk ? `<h3>Watch one run</h3><div class="walk"><div class="codeside">${codeBlock(x.walk, pack)}<div class="row steps"><button class="big ghost" id="prev">Back</button><button class="big" id="next">Next line</button><span class="count"></span></div></div><div class="boxes" aria-live="polite"></div></div>` : ''}
-    ${x.short ? `<div class="short"><b>In short</b>${prose(x.short)}</div>` : ''}`;
+    ${x.short ? `<div class="short"><b>In short</b>${prose(x.short)}</div>` : ''}
+    ${x.deeper ? `<details class="deeper"><summary><span><small>Go deeper, if you like</small>${esc(x.deeper.title)}</span></summary><div>${prose(x.deeper.text, pack)}<h3>Play with it</h3>${codeBlock(x.deeper.code.trimEnd(), pack)}<div class="row"><button class="big ghost" id="keep">Put it in my Playground</button><span role="status"></span></div></div></details>` : ''}`;
+  if (x.deeper) $('#keep', host).onclick = e => { // it only adds a program, so nobody is pulled out of a lesson or an exercise
+    const p = prog(pack.id), name = x.deeper.title.slice(0, 40); let f = p.files.find(f => f.name === name && f.code === x.deeper.code);
+    if (!f) p.files.unshift(f = {id: Date.now().toString(36), name, code: x.deeper.code}); if (!relist) p.file = f.id; save(); relist?.(); // with the Playground open behind, the program on screen stays the current one
+    e.target.setAttribute('aria-disabled', 'true'); $('.deeper [role=status]', host).textContent = relist ? "It's in your list of programs now." : "It's in your Playground now. Run it there, then change things.";
+  };
   const prev = $('#prev', host), more = $('#next', host), count = $('.count', host), walk = $('.walk', host);
   const page = host.closest('.lesson'), near = () => !bar || walk.getBoundingClientRect().top < bar.getBoundingClientRect().top - 100;
   const recap = $('.short', host), unread = () => bar && recap && recap.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 1;
@@ -367,7 +374,7 @@ function idea(host, pack, x, onend, bar) {
 const helpers = {}, helperOf = (pack, areas) => helpers[pack.id] ??= new Helper(areas, window.ASKS?.[pack.id]);
 const askBtn = cls => `<button class="${cls}" data-ask>Ask a question</button>`;
 // at: {topic, n} opens an idea. {q} opens with a question already asked. Nothing opens an empty question.
-function learn(pack, areas, {topic, n = 0, q = ''} = {}) {
+function learn(pack, areas, {topic, n = 0, q = ''} = {}) { let deep = false;
   document.querySelector('dialog.learn')?.remove();
   const d = document.createElement('dialog'), back = document.activeElement; d.className = 'learn';
   const topics = topicsOf(areas).filter(t => t.learn), helper = helperOf(pack, areas), [, , inside, piece] = location.hash.split('/'), working = inside && inside !== 'quick'; // working: a lesson, an exercise or a program is open behind this
@@ -375,7 +382,8 @@ function learn(pack, areas, {topic, n = 0, q = ''} = {}) {
   let timer, asked = !!q, all = false;
   const wire = () => {
     d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close());
-    d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { topic = b.dataset.t; n = +b.dataset.i; drawIdea(); });
+    d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { topic = b.dataset.t; n = +b.dataset.i; deep = 'deep' in b.dataset; drawIdea(); deep = false; });
+    if ($('#send', d)) $('#send', d).onclick = drawSend;
     d.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { $('#find', d).value = q = b.dataset.q; $('#find', d).dispatchEvent(new Event('input')); asked = true; answer(); });
   };
   const every = () => `<h2 class="sub">Every idea in ${esc(pack.name)}</h2>${topics.map(t => `<h3>${esc(t.title)}</h3><div class="ideas">${t.learn.map((x, i) => `<button class="quiet" data-t="${t.id}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div>`).join('')}`;
@@ -394,11 +402,13 @@ function learn(pack, areas, {topic, n = 0, q = ''} = {}) {
       const err = r.kind === 'error', code = x?.walk?.trimEnd().split('\n') || [], cut = code.length > 8 ? 6 : code.length; status = err ? b.help : `Found: ${x.title}`;
       box.innerHTML = `${err ? `<div class="bad said"><b>${r.unknown ? "I don't know this message." : 'What this message means'}</b><p>${b.line ? `<b>Look at line ${b.line}.</b> ` : ''}${inline(b.help)}</p></div>` : ''}
         ${x ? `<article class="answer"><p class="from">${err ? 'This lesson can help:' : 'From the lesson on'} <b>${esc(b.topic.title)}</b></p><h2 tabindex="-1">${esc(x.title)}</h2>${prose(x.short || x.text.split(/\n\s*\n/)[0])}
-        ${cut ? codeBlock(code.slice(0, cut).join('\n'), pack) : ''}${cut < code.length ? `<p class="from">The first ${cut} of ${code.length} lines</p>` : ''}<div class="row"><button class="big" data-t="${b.topic.id}" data-i="${b.n}">${x.walk ? 'See it step by step' : 'Read the lesson'}</button>${working ? '' : `<button class="big ghost" data-go="#/${pack.id}/${b.topic.id}/L${b.n + 1}">Go to ${esc(b.topic.title)}</button>`}</div></article>` : ''}${pills('Not what you meant? Try one of these')}`;
+        ${cut ? codeBlock(code.slice(0, cut).join('\n'), pack) : ''}${cut < code.length ? `<p class="from">The first ${cut} of ${code.length} lines</p>` : ''}<div class="row"><button class="big" data-t="${b.topic.id}" data-i="${b.n}">${x.walk ? 'See it step by step' : 'Read the lesson'}</button>${working ? '' : `<button class="big ghost" data-go="#/${pack.id}/${b.topic.id}/L${b.n + 1}">Go to ${esc(b.topic.title)}</button>`}${x.deeper ? `<button class="big ghost" data-t="${b.topic.id}" data-i="${b.n}" data-deep>Go deeper: ${esc(x.deeper.title)}</button>` : ''}</div></article>` : ''}${pills('Not what you meant? Try one of these')}`;
     } else {
       const maybe = r.kind === 'maybe', vague = r.kind === 'vague'; status = maybe ? "I'm not sure what you mean" : vague ? 'Tell me a bit more' : "I can't find that";
       box.innerHTML = (vague ? none('Tell me a bit more.', 'What is it about?') : maybe ? none("I'm not sure what you mean.", 'Is it one of these? If not, ask it another way.') : none(`I can't find that in the ${name} lessons.`, (helper.extra.none ? esc(helper.extra.none) + ' ' : '') + 'I only know what the lessons teach. Try one or two main words, like ' + inline(helper.hints()) + '.')) + (r.worry ? '<p class="none">If something is worrying you, or someone is hurting you, please tell a grown-up you trust.</p>' : '') + (r.more.length ? `<div class="ideas">${r.more.map(pill).join('')}</div>` : examples) + list();
     }
+    if (asked && q.trim() && ['answer', 'error', 'maybe', 'none'].includes(r.kind) && !helper.private(q, r))
+      box.insertAdjacentHTML('beforeend', '<div class="further"><p><b>Want to know more?</b> Ask an AI, with your grown-up beside you.</p><button class="quiet" id="send">Ask an AI</button></div>');
     $('[role=status]', d).textContent = asked ? status : '';
     if ($('#every', d)) $('#every', d).onclick = () => { all = true; answer(); $('.sub:last-of-type', box)?.scrollIntoView(); };
     wire(); if (!all) $('.body', d).scrollTop = 0;
@@ -414,16 +424,42 @@ function learn(pack, areas, {topic, n = 0, q = ''} = {}) {
     $('form', d).onsubmit = e => { e.preventDefault(); send(); };
     answer(); wire();
   };
+  const backToAsk = () => { asked = true; drawAsk(); ($('.found h2[tabindex]', d) || $('[data-x]', d)).focus({preventScroll: true}); };
+  // The question goes to an AI only by the learner's own copy and paste. Nothing is sent from here.
+  const drawSend = () => {
+    clearTimeout(timer); const p = prog(pack.id), b = helper.ask(q).best, home = topics.find(t => t.id === inside);
+    let on = b?.idea ? {topic: b.topic, idea: b.idea} : null, step = null, code = '';
+    if (home && piece) {
+      const L = /^L/.test(piece), before = home.flow.slice(0, home.flow.findIndex(f => String(f) === piece) + 1).filter(f => typeof f === 'string');
+      if (before.length) on = {topic: home, idea: home.learn[before.at(-1).slice(1) - 1]};
+      if (!L) { step = home.steps[piece - 1]; code = step && p.code[step.id] || ''; }
+    } else if (inside === 'play') code = (p.files.find(f => f.id === p.file) || p.files[0])?.code || '';
+    code = code.trim(); if (code.length > 6000) code = code.slice(0, 6000) + '\n(The rest of the code is left out.)';
+    d.innerHTML = `<header><h1 tabindex="-1">Ask an AI</h1><button class="quiet" id="all">Back to my question</button><button class="quiet" data-x>${shut}</button></header>
+      <div class="body send"><ol><li>Get your grown-up. You'll use their AI, on their account, with them beside you.</li><li>Read the whole message. Is there a name, your school or anything private in it? Tap <b>Back to my question</b> and change it${code ? ', or leave your code out' : ''}.</li><li>Tap <b>Copy the message</b>. Open your grown-up's AI, then paste.</li></ol>
+      ${code ? '<label class="tick"><input type="checkbox" id="mine"> Add my code to the message</label>' : ''}
+      <h2 class="sub" id="what">This is what the AI will get</h2><pre class="message" tabindex="0" aria-labelledby="what"></pre>
+      <p>An AI can be wrong and still sound sure. Run its code to check, and ask your grown-up if the explanation seems odd. Code Bench sends nothing itself.</p></div>
+      <footer class="sendbar"><button class="big" id="copy">Copy the message</button><span id="told" role="status">${navigator.onLine ? '' : "You're offline. You can copy it now, and paste it when you're online."}</span></footer>`;
+    const pre = $('.message', d), told = $('#told', d), show = () => { const mine = $('#mine', d)?.checked ? code : ''; pre.innerHTML = Tutor.message({language: pack.name, question: q.trim(), on, step, code: mine && '\0'}).split('\0').map(esc).join(`<span class="mono">${esc(mine)}</span>`); };
+    show(); if ($('#mine', d)) $('#mine', d).onchange = () => { show(); told.textContent = ''; };
+    $('#copy', d).onclick = async () => {
+      try { await navigator.clipboard.writeText(pre.textContent); told.textContent = `Copied. Now paste it into the AI${navigator.onLine ? '' : " when you're online"}.`; }
+      catch { const s = getSelection(), r = document.createRange(); r.selectNodeContents(pre); s.removeAllRanges(); s.addRange(r); pre.scrollIntoView({block: 'nearest'}); told.textContent = "It couldn't copy by itself. The message is selected: tap it, then choose Copy."; }
+    };
+    $('#all', d).onclick = backToAsk; wire(); $('.body', d).scrollTop = 0; $('h1', d).focus({preventScroll: true});
+  };
   const drawIdea = () => {
     clearTimeout(timer); const t = topics.find(x => x.id === topic), x = t.learn[n];
     d.innerHTML = `<header><h1>${esc(t.title)}</h1><button class="quiet" id="all">${q.trim() ? 'Back to my question' : 'Ask a question'}</button><button class="quiet" data-x>${shut}</button></header>
       ${t.learn.length > 1 ? `<nav aria-label="Ideas">${t.learn.map((y, i) => `<button data-i="${i}" ${i === n ? 'aria-current="true"' : ''}>${esc(y.title)}</button>`).join('')}</nav>` : ''}
       <div class="body"></div>`;
     idea($('.body', d), pack, x);
+    const more = deep && $('.deeper', d); if (more) { more.open = true; requestAnimationFrame(() => more.scrollIntoView({block: 'start'})); }
     if (n + 1 < t.learn.length) $('.body', d).insertAdjacentHTML('beforeend', `<button class="big ghost" id="more">Next idea: ${esc(t.learn[n + 1].title)}</button>`);
     if ($('#more', d)) $('#more', d).onclick = () => { n++; drawIdea(); };
     d.querySelectorAll('nav [data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; drawIdea(); });
-    $('#all', d).onclick = () => { asked = true; drawAsk(); ($('.found h2[tabindex]', d) || $('[data-x]', d)).focus({preventScroll: true}); }; wire(); $('.body', d).scrollTop = 0;
+    $('#all', d).onclick = backToAsk; wire(); $('.body', d).scrollTop = 0;
   };
   d.addEventListener('close', () => { clearTimeout(timer); d.remove(); if (back?.isConnected) back.focus({preventScroll: true}); });
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
@@ -678,12 +714,16 @@ function playground(pack) {
     leave.forEach(x => x()); leave = []; p.file = f.id; save();
     app.innerHTML = `<div class="work"><header class="bar"><button class="back" data-go="#/${pack.id}">Topics</button><b>Playground</b>${askBtn('back push')}</header><div class="panes"><aside class="read files"><h1>My programs</h1>
       <div class="new">${Object.keys(kinds).map(k => `<button class="quiet" data-new="${esc(k)}">New: ${esc(k)}</button>`).join('')}</div>
-      <ul>${p.files.map(x => `<li><button data-f="${x.id}" ${x === f ? 'aria-current="true"' : ''}>${esc(x.name)}</button></li>`).join('')}</ul></aside>
+      <ul></ul></aside>
       <section class="do"><div class="scroll">${gone ? `<div class="undo"><span>Deleted ${esc(gone[0].name)}.</span><button class="quiet" id="undo">Undo</button></div>` : ''}<div class="row filebar"><input id="fname" value="${esc(f.name)}" maxlength="40" aria-label="Program name"><button class="quiet" id="share">Share</button><button class="quiet" id="del">Delete</button></div><div class="edbox"></div><div class="benchbox"></div></div></section></div></div>`;
     const ed = makeEditor($('.edbox'), pack, f.code, v => { f.code = v; save(); });
     ed.onrun = bench(pack, $('.benchbox'), {getCode: ed.get, onresult() {}, ed}).run;
     $('#fname').oninput = e => { f.name = e.target.value || 'Untitled'; $(`[data-f="${f.id}"]`).textContent = f.name; save(); };
-    app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { f = p.files.find(x => x.id === b.dataset.f); draw(); });
+    relist = () => {
+      $('.files ul').innerHTML = p.files.map(x => `<li><button data-f="${x.id}" ${x === f ? 'aria-current="true"' : ''}>${esc(x.name)}</button></li>`).join('');
+      app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { f = p.files.find(x => x.id === b.dataset.f); draw(); });
+    };
+    relist(); leave.push(() => { relist = null; });
     app.querySelectorAll('[data-new]').forEach(b => b.onclick = () => { f = add(`${b.dataset.new} ${p.files.length + 1}`, kinds[b.dataset.new]); draw(); });
     $('#del').onclick = e => sure(e.target, 'Delete this program', () => { const was = [f, p.files.indexOf(f)]; p.files = p.files.filter(x => x !== f); f = p.files[0] || add('My program', Object.values(kinds)[0]); draw(was); });
     if (gone) { $('#undo').onclick = () => { p.files.splice(gone[1], 0, gone[0]); f = gone[0]; draw(); }; const t = setTimeout(() => $('.undo')?.remove(), 12000); leave.push(() => clearTimeout(t)); }

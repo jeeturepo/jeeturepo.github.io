@@ -110,6 +110,7 @@ const HURT = 'hits?|hitting|hurts?|hurting|touch(?:es|ed|ing)?|beats?|beating|sl
 const FEEL = '(?:im|i am|i was|i feel|i felt|feeling|i get|i keep feeling|i always feel)', VERY = '(?:so |really |very |always |just |all |quite |a bit |too )*';
 const all = list => list.map(x => new RegExp(x));
 const SERIOUS = all([
+  String.raw`\b(?:hide|hiding|stop|about|started|keep)\b.{0,20}\bcutting(?: from .*)?$`, String.raw`\bnooses?\b|\bhang myself\b`, String.raw`\bchoke myself\b|\bcut(?:ting)? deeper$|\b(?:drink|drank|drinking) bleach\b|\bto starve$`, String.raw`\brap(?:e|ed|ist)\b`, String.raw`\b(?:stop|without|avoid) eating\b|\bnot eat(?:ing)?\b|\b(?:lose|losing) weight\b|\bmake myself (?:sick|throw up|vomit)\b`,
   // someone online, often called "a player", who wants something from the child
   String.raw`^(?!(?:how|can|make|let|ask)\b)(?=.*\b(?:me|my|i)\b)(?!.*\b(?:print|variable|function|program|string|list|loop)\b).*\b(?:players?|gamers?|friend online|online friend|someone|somebody|stranger|man|woman|person|guy|boy|girl|he|she|they|people)\b.{0,40}\b(?:ask|asks|asked|asking|want|wants|wanted|says?|said|told|tells|telling|sent|sends|send)\b.{0,35}\b(?:camera|webcam|(?:my|your|for a|for the) (?:phone |mobile )?(?:number|password|address|adress|adres)|phone number|how old (?:i am|am i|im)|my age|(?:my|your|which|what) school|my (?:real |full )?name|(?:my|your) real name|where i live|where do i live|(?:meet|see) me|to meet|private chat|photos?|pictures?|pics?|selfie)\b`,
   String.raw`\b(?:he|she|they|someone|somebody)\b.*\b(?:hit|hits|beat|beats|slap|slapped) (?:me|us) with (?:a|the|his|her|their)\b`, String.raw`\bcreepy (?:message|messages|text|texts|man|guy|person|things|stuff|pictures|videos)\b`, String.raw`\b(?:everyone|everybody|they all)\b.{0,25}\bhates? me\b`, String.raw`\b(?:${FAMILY}|he|she)\b.{0,20}\b(?:threw|throws|throwing)\b.{0,30}\bat me\b`,
@@ -133,6 +134,7 @@ const SERIOUS = all([
 ]);
 // These can also be about a game. Then they only count when someone real is named.
 const UNSAFE = all([
+  String.raw`\bbull(?:y|ies|ied)\b`, String.raw`\b(?:sex|sexy|porn|porno|nudes?|naked)\b`, String.raw`\b(?:buy|get|find|try|take|smoke) (?:a |an |some |real )*(?:guns?|drugs?|weed|vapes?|cigarettes?|alcohol|beer)\b`,
   String.raw`\b${WHO} (?:is |are |was |were |just |always |keeps? |sometimes |often )*(?:${HURT}) (?:me\b|my (?:face|arm|arms|leg|legs|head|body|bum|bottom|chest|back|private|privates|hair|hand|hands|neck|ear)\b)`,
   String.raw`\b(?:i|im|ive) (?:was |am |got |get |gets |keep |being |getting |have |been |always )+(?:hit|hurt|slapped|beaten|beat|punched|kicked|touched|threatened|abused|molested|raped|attacked|shouted at|yelled at)\b`, String.raw`\bbeing (?:hit|hurt|slapped|beaten|touched|abused)\b`,
   String.raw`\b(?:going to|want to|wanna|gonna) (?:kill|hurt|stab|shoot) (?:him|her|them|someone|somebody|somone|some one|my \w+|everyone|people)\b`,
@@ -177,7 +179,7 @@ class Helper {
     this.extra = extra || {errors: [], try: []};
     this.ideas = areas.flatMap(a => a.topics.flatMap(t => (t.learn || []).map((x, n) => {
       const at = new Map(), add = (text, w) => { for (const k of tokens(text)) if ((at.get(k) || 0) < w) at.set(k, w); };
-      add(x.walk || '', .3); add(x.text.replace(ASIDE, ''), .45); for (const s of x.text.match(ASIDE) || []) add(s, .25); add(x.short || '', .6); add(t.blurb, .5); add(t.glyph, .7); add(t.title, n ? .7 : .9); add(x.title, 1); for (const q of x.ask || []) add(q, .85);
+      add(x.walk || '', .3); add(x.text.replace(ASIDE, ''), .45); for (const s of x.text.match(ASIDE) || []) add(s, .25); add(x.short || '', .6); add(t.blurb, .5); add(t.glyph, .7); add(t.title, n ? .7 : .9); add(x.title, 1); if (x.deeper) { add(x.deeper.title, .5); add(x.deeper.text, .25); } for (const q of x.ask || []) add(q, .85);
       return {topic: t, n, idea: x, at, said: new Set([...(x.ask || []), x.title, ...(n ? [] : [t.title])].map(same)), asks: [...(x.ask || []), x.title, ...(n ? [] : [t.title])].map(core)}; // the topic's own name means its first idea
     })));
     const N = this.ideas.length; this.df = new Map();
@@ -230,6 +232,14 @@ class Helper {
   // Two main words that do lead somewhere in this language, to suggest
   hints() { return this.hinted ??= ['loop', 'list', 'variable', 'function', 'interface', 'pointer'].filter(w => this.ask(w).kind === 'answer').slice(0, 2).map(w => `**${w}**`).join(' or '); }
   // {kind, best, more: [ideas], worry}. kind: error, answer, maybe (not sure), none, vague (only little words), note or care (a fixed reply)
+  // May this be handed to an AI? Not if any part of it sounds like a worry. Checked piece by piece, because an error message pasted beside it would hide it.
+  // r: what ask() said. A known error message, or a lesson that fits and isn't about the child, is about code even without a coding word in it.
+  private(q, r = this.ask(q)) {
+    const p = plain(q);
+    return [q, ...q.split(/[.!?\n]+/)].some(x => serious(plain(x))) 
+      || (r.kind === 'error' ? q.split('\n').some(x => !/[=(){}\[\]:_"]/.test(x) && worry(plain(x)) && personal(plain(x))) // a worry typed under a pasted message
+        : worry(p) && (personal(p) || r.kind !== 'answer' && !QUESTION.test(p)));
+  }
   ask(q, typing) {
     if (q.length > 4400) q = q.slice(0, 400) + '\n' + q.slice(-4000);
     q = q.replace(/[ \t]{3,}/g, '  ').trim(); if (!q) return {kind: 'none', more: []};

@@ -1105,6 +1105,11 @@
       "text": "10 divided by 3 is 3.3333333333333335 on the screen. Nobody wants to see that on a scoreboard.\n\nSensors and sums give long decimals. Inside the `{ }` of an f-string, add a colon and a format after the value. `.1f` means \"one digit after the dot\".\n\nIt only changes how the number is **shown**. The variable keeps its full value.\n\n**When you'd use it:** prices with two digits, race times, temperatures, and averages. Two digits after the dot is usual for money.",
       "walk": "temp = 21.6789\nprint(f\"{temp:.1f}\")\nprint(f\"{temp:.3f}\")\nprint(f\"{temp:.0f}\")\nprint(temp)",
       "short": "`{value:.1f}` shows one digit after the dot. Change the 1 for more or fewer.",
+      "deeper": {
+       "title": "Why isn't 0.1 + 0.2 equal to 0.3?",
+       "text": "Ask Python for `0.1 + 0.2` and you get 0.30000000000000004. Python isn't broken. Most other languages say the same.\n\nYou count in tens. A computer counts in twos, so after the dot it has halves, quarters, eighths and so on. It can build 0.75 exactly: a half and a quarter. But no pile of halves, quarters and eighths ever makes exactly 0.1. It's like writing a third as 0.3333: you have to stop somewhere.\n\nSo Python stores the closest number it can. Usually it hides the tiny miss. When you add two of them, the miss can show.\n\n**What can go wrong:** `==` asks if two values are exactly the same, so `0.1 + 0.2 == 0.3` is False. Check that they're very close instead, as the last line below does. `abs()` takes away a minus sign, so it tells you how far apart they are. Programs that handle money often count whole paise or cents, because whole numbers are exact.\n\n**Find out:** which of 0.1, 0.2, 0.3 and so on up to 0.9 is stored exactly? Change the 0.1 in the third line and look at the digits. Only one of them is.\n\n**Look up next:** floating point.",
+       "code": "print(0.1 + 0.2)\nprint(0.5 + 0.25)\nprint(f\"{0.1:.25f}\")\nprint(f\"{0.75:.25f}\")\nprint(0.1 + 0.2 == 0.3)\nprint(abs(0.1 + 0.2 - 0.3) < 0.000001)\n"
+      },
       "trace": [
        [
         1,
@@ -1163,6 +1168,10 @@
        ]
       ],
       "ask": [
+       "why is 0.1 + 0.2 not 0.3",
+       "why does 0.1 + 0.2 give 0.30000000000000004",
+       "floating point",
+       "decimals are slightly wrong",
        "too many decimals",
        "round a number",
        "round to 2 decimal places",
@@ -4664,6 +4673,11 @@
       "text": "In a list of 50 prices, the banana might be at position 37. Who can remember that?\n\nIn a real dictionary you look up a word to find its meaning. In Python's, you look up a **key** to find its **value**. You don't need to know where it is, only what it's called.\n\n```Without a dictionary\nprices = [25, 10]\nprint(prices[1])\n```With a dictionary\nprices = {\"mango\": 25, \"banana\": 10}\nprint(prices[\"banana\"])\n```\n\n**When you'd use it:** whenever you look something up by its name: a phone's contacts, prices in a shop, the keys that move a player, or the points for each kind of coin.\n\n**When not to bother:** when order is what matters, like a queue or a playlist, use a list.",
       "walk": "stock = {\"gear\": 4, \"bolt\": 9}\nprint(stock[\"bolt\"])\nstock[\"gear\"] -= 1\nstock[\"belt\"] = 2\nprint(\"motor\" in stock)\nprint(stock.get(\"motor\", 0))",
       "short": "`d[\"key\"]` finds a value. `d[\"key\"] = x` adds or changes one. `.get(key, 0)` is safe when it might not be there.",
+      "deeper": {
+       "title": "How does it find a key without searching?",
+       "text": "Look for one name in a list of a million, and Python may have to check them all. In a dictionary it goes almost straight there, however big it is.\n\nThe trick is called **hashing**. Python does a sum with the key and gets a number. That number says which slot to use. To find the key later, it does the same sum and looks in the same slot.\n\nBelow is a tiny version with 8 slots. The sum adds up the letters' code numbers (`ord` gives those), then `% 8` keeps the answer from 0 to 7. Python's own sum is cleverer, but the idea is the same.\n\n**What can go wrong:** two keys can land in the same slot. That's a **collision**. Python then compares the keys and tries other slots, and it makes the table bigger before it gets too full.\n\nIt also explains a rule: a list can't be a key. If a key could change, its sum would change too, and Python would look in the wrong slot.\n\n**Find out:** \"listen\" and \"silent\" always collide here. Why? Adding gives the same answer in any order. What if you multiply `total` by 3 before you add each letter?\n\n**Look up next:** hash table.",
+       "code": "def slot(word):\n    total = 0\n    for letter in word:\n        total += ord(letter)\n    return total % 8\n\nfor word in [\"mango\", \"banana\", \"apple\", \"listen\", \"silent\"]:\n    print(word, \"goes in slot\", slot(word))\n"
+      },
       "trace": [
        [
         1,
@@ -4733,6 +4747,9 @@
        ]
       ],
       "ask": [
+       "how does a dictionary work inside",
+       "what is a hash table",
+       "what is hashing",
        "check if a key is there",
        "is a key in a dictionary",
        "dictionary",
@@ -5149,6 +5166,11 @@
       "text": "Each letter has a position, starting at 0. `word[1:4]` starts at 1 and stops **before** 4.\n\nIt helps to imagine the numbers between the letters, where scissors would cut.\n\n**When you'd use it:** when the place tells you what a piece means. In `\"2026-12-29\"`, the year is always the first four letters. Shops do this with codes on parts, and programs do it with file endings like `.png`.\n\n**When not to bother:** if the pieces can have different lengths, like the words in a sentence, cut at the spaces with `.split()` instead. That's next.",
       "walk": "word = \"robot\"\nprint(word[0])\nprint(word[1:4])\nprint(word[:2])\nprint(word[-1])",
       "short": "`text[start:stop]` cuts out a piece, not including stop. Leave a side empty to go all the way.",
+      "deeper": {
+       "title": "How does a computer store a letter?",
+       "text": "It doesn't. A computer only stores numbers, so every letter has a code number. `ord` shows the number, and `chr` turns a number back into a letter.\n\nThe big list of codes is called **Unicode**. It has most of the world's writing systems, and emoji too.\n\n**What can go wrong:** Python compares text by these numbers, and capital letters have smaller ones. So \"Zoo\" comes before \"apple\" when you sort. That's why people use `.lower()` first.\n\nSome things that look like one letter are several. The family emoji is a man, a woman and a girl, with invisible glue between them. Python counts 5, and slicing can cut a family in half!\n\n**Find out:** what's the number for अ, or for your favourite emoji? If `ord` gives an error, your emoji is really several characters, like the family. Use a `for` loop to see each one.\n\nWhat does `chr(ord(\"a\") + 1)` give? With that idea you can make a secret code.\n\n**Look up next:** Unicode and ASCII.",
+       "code": "for letter in \"Hi 🙂\":\n    print(letter, ord(letter))\nprint(chr(9731))\nprint(\"Zoo\" < \"apple\")\nfamily = \"👨‍👩‍👧\"\nprint(len(family))\nprint(family[0])\n"
+      },
       "trace": [
        [
         1,
@@ -5207,6 +5229,10 @@
        ]
       ],
       "ask": [
+       "how does a computer store letters",
+       "what is unicode",
+       "what is ascii",
+       "what does ord do",
        "write my name backwards",
        "get part of a word",
        "first letter of a word",
@@ -7403,6 +7429,11 @@
       "text": "Do you know how to work out a square root by hand? You don't have to. Someone has already written it, tested it, and put it in a box for you.\n\nPython keeps extra tools in separate boxes called modules, so your program isn't cluttered. `import math` brings a box to your desk. `math.sqrt` means \"the sqrt tool from the math box\".\n\n**When you'd use it:** before you write something hard yourself, check whether there's a module: `math` for circles and roots, `random` for luck, `time` for waiting, `json` for saving. Nearly every real program starts with a few imports.\n\n**When not to bother:** don't import a box for something that Python does already, like adding or finding the biggest number.",
       "walk": "import math\nfrom math import floor\n\nside = math.sqrt(50)\nprint(round(side, 2))\nprint(floor(side))",
       "short": "`import box`, then `box.tool()`. Or `from box import tool`, then `tool()`. Useful boxes: `random`, `math`, `time`, `string`.",
+      "deeper": {
+       "title": "What does Python do with your code?",
+       "text": "The chip in your device can't read Python. It only knows very small instructions, like \"add these two numbers\".\n\nWhen you press Run, Python first turns your text into a list of simple steps, called **bytecode**. Then a program called the **interpreter** goes through the steps one at a time and does each one.\n\nThe `dis` module shows you those steps. For `n * 2`, look for a step that loads n, one that loads 2, one that multiplies, and one that hands back the answer. The first step and the numbers down the side are for Python itself. `dis` only shows the steps. It doesn't run them, so n needs no value. The steps can change between versions.\n\n**Why it matters:** a mistake like a missing bracket stops everything before the first line runs, because Python can't make the steps. A wrong name only shows up when that step is reached.\n\nLanguages like C and Rust are usually turned into the chip's own instructions before you run them. That takes longer at the start, but then they're much faster.\n\n**Find out:** change `n * 2` to `n * 2 + 1`. Which steps are new?\n\n**Look up next:** compiler and interpreter.",
+       "code": "import dis\n\ndis.dis(\"n * 2\")\n"
+      },
       "trace": [
        [
         1,
@@ -7451,6 +7482,10 @@
        ]
       ],
       "ask": [
+       "how does python run my code",
+       "what is bytecode",
+       "what is an interpreter",
+       "what is a compiler",
        "what does import do",
        "what is a module",
        "what is a library",
@@ -7466,6 +7501,11 @@
       "text": "A game where the enemy always comes from the left is boring after one go.\n\nThe `random` module picks things for you, like a dice or a lucky dip.\n\n- `random.randint(1, 6)` gives a whole number from 1 to 6. Both ends can come up.\n- `random.choice(list)` picks one item.\n\n`random.seed(3)` below makes it pick the same things every time, so that this page is always right. You normally leave it out.\n\n**When you'd use it:** dice, cards, treasure in a new place every time, a quiz with its questions mixed up, or a robot vacuum cleaner that turns a random way when it bumps into something.\n\n**Watch out:** real secrets, like passwords for a bank, need Python's `secrets` module. `random` is good for games, but a clever person could guess what comes next.",
       "walk": "import random\nrandom.seed(3)\nroll = random.randint(1, 6)\npet = random.choice([\"cat\", \"dog\", \"fish\"])\nprint(roll, pet)",
       "short": "`random.randint(a, b)` for a number, `random.choice(list)` for an item.",
+      "deeper": {
+       "title": "Can a computer really be random?",
+       "text": "A computer follows instructions exactly. So how can it roll a dice?\n\nIt cheats. It starts from a number called the **seed** and does a sum to get the next number, then does the sum again on that one. The answers look jumbled, but the same seed always gives the same list. The proper name is **pseudorandom**, which means \"pretend random\".\n\nBelow is a tiny one. Its seed is `n = 7`. Python's own sum is much bigger, and it takes its first seed from your device, so each run is different.\n\n**When it helps:** in games that build a world, the same seed gives the same world. A scientist can repeat a test exactly.\n\n**What can go wrong:** a small one goes round in a circle. This one repeats after 16 numbers. And if somebody works out where you are in the list, they know what comes next. That's why passwords need `secrets`.\n\n**Find out:** change the 5 to a 4. What happens to the numbers? Put the 5 back, then try another seed.\n\n**Look up next:** pseudorandom number generator.",
+       "code": "n = 7\nfor i in range(20):\n    n = (n * 5 + 3) % 16\n    print(n, end=\" \")\n"
+      },
       "trace": [
        [
         1,
@@ -7522,6 +7562,9 @@
        ]
       ],
       "ask": [
+       "is random really random",
+       "how does random work inside",
+       "what is a seed",
        "pick a number 1 to 100",
        "random number",
        "pick a random thing",
@@ -13147,6 +13190,11 @@
       "text": "Some things are made of smaller copies of themselves. A folder can hold folders, and a comment can have replies that have replies. You don't know how deep it goes, so you can't say how many loops you'd need. A function that calls itself goes as deep as it has to.\n\nHow many people are in front of you in a queue? You could count them all. Or you could ask the person in front: \"how many are in front of **you**?\", and add 1. They ask the next person, and so on, until someone at the very front says \"nobody\".\n\nThat's recursion. Two parts:\n\n- The **easy case**: the answer is known at once.\n- The **rest**: call yourself with something smaller, and use its answer.\n\n**When you'd use it:** going through folders inside folders, showing replies to replies, a family tree, the paint bucket in a drawing app (fill this square, then do the same for its neighbours), or a chess program that thinks \"if I go here, and they go there...\"\n\n**When not to bother:** for a plain list, like the one in this example, a loop is simpler and faster. The example is small so that you can watch every step. The next lesson shows a job that a simple loop can't do.",
       "walk": "def total(nums):\n    if not nums:\n        return 0\n    rest = total(nums[1:])\n    return nums[0] + rest\n\nprint(total([5, 7]))",
       "short": "Easy case first, then call yourself with something smaller. Trust that the smaller call works.",
+      "deeper": {
+       "title": "Where do the unfinished calls wait?",
+       "text": "`total([5, 7])` can't finish until `total([7])` has answered. So where is the 5 kept in the meantime?\n\nEvery call gets its own page of notes, called a **frame**. It holds that call's variables and the place to carry on from. A new call puts a page on top of the pile. When it returns, its page is thrown away, and Python carries on with the page below. The pile is the **call stack**.\n\nThat's why each call has its own `nums`. They're on different pages.\n\n**What can go wrong:** if you forget the easy case, the pile never stops growing. Python stops you with a RecursionError before the memory is full. Normally the limit is about 1000 calls. In Code Bench it's lower, to keep the app safe.\n\n**Where you can see the pile:** when you run Python outside Code Bench, a long error message, called a traceback, lists the pages, with the newest at the bottom.\n\n**Find out:** below, more spaces mean a higher pile. For a list of 5 numbers, how many calls are in the pile when it's highest? Count the one with the empty list too.\n\n**Look up next:** call stack and stack overflow.",
+       "code": "def total(nums, depth=0):\n    space = \"   \" * depth\n    print(space + \"start\", nums)\n    if not nums:\n        return 0\n    answer = nums[0] + total(nums[1:], depth + 1)\n    print(space + \"done\", nums, \"gives\", answer)\n    return answer\n\ntotal([5, 7, 2])\n"
+      },
       "trace": [
        [
         1,
@@ -13346,6 +13394,8 @@
        ]
       ],
       "ask": [
+       "what is the call stack",
+       "what is a stack overflow",
        "what is recursion",
        "function calls itself",
        "factorial",

@@ -170,3 +170,12 @@ body.typing .learn{margin-top:calc(env(safe-area-inset-top) + 8px)}
 .move summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
 .robots{background:#ffffff1f;border-radius:16px;padding:14px 18px;text-align:left}
 .foot{padding:10px var(--r) calc(env(safe-area-inset-bottom) + 30px) var(--l)}.move ol{display:grid;gap:8px}.move .good p{margin:0}
+/* go deeper, and asking an AI */
+.deeper{border:2px solid var(--ink);border-radius:16px;margin-bottom:16px;scroll-margin:12px}.deeper summary{min-height:60px;padding:10px 18px;cursor:pointer;font-weight:650;font-size:19px;line-height:1.3}.deeper summary span{display:inline-block;vertical-align:middle;max-width:calc(100% - 30px)}.deeper summary small{display:block;font-size:15px;font-weight:450}.deeper>div{padding:4px 18px 18px}.deeper p,.deeper ul{max-width:68ch}.deeper h3{font-size:19px;margin:16px 0 8px}.deeper .code{margin:0 0 14px;overflow:auto}.deeper [aria-disabled]{opacity:.45}
+.further{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:2px solid var(--line);padding-top:16px;margin-top:4px}.further p{margin:0}
+.send ol{margin:0 0 16px;padding-left:22px;display:grid;gap:6px;max-width:68ch}.tick{display:flex;align-items:center;gap:12px;min-height:44px;margin-bottom:10px;width:fit-content;cursor:pointer}.tick input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--blue)}.send .sub{font-size:19px;margin:20px 0 8px}.message{background:var(--mist);border-radius:14px;padding:14px 18px;margin:0 0 16px;font:16px/1.5 Lexend,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.answer .big{padding-block:10px}
+.sendbar{display:flex;align-items:center;gap:6px 16px;flex:none;padding:12px 22px;background:var(--mist);border-top:2px solid #d5dcf5}.sendbar .big{flex:none}.sendbar span{font-size:16px;line-height:1.35}.message .mono{font:15px/1.5 var(--mono);font-variant-ligatures:none}.send{padding-bottom:16px!important}.learn h1:focus{outline:0}
+@media(max-width:600px){.sendbar{flex-direction:column;align-items:stretch}.sendbar span{min-height:2.7em}}
+@media(max-height:560px){.sendbar{padding-block:6px}}
+@media(max-height:560px){.learn .send{padding-top:8px}.send ol{gap:0;margin-bottom:4px}.tick{margin-bottom:0}.send .sub{margin:4px 0}}
