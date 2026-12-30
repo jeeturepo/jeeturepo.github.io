@@ -140,7 +140,7 @@ if ('serviceWorker' in navigator) {
     const look = () => { if (Date.now() - looked > 60e3 && navigator.onLine) { looked = Date.now(); reg.update().catch(() => {}); } };
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { away = Date.now(); return; }
-      if (reg.waiting && reg.active && Date.now() - away > 60e3 && !document.querySelector('.stop:not([hidden]),.ask:not([hidden])')) reg.waiting.postMessage('update'); else look();
+      if (reg.waiting && reg.active && Date.now() - away > 60e3 && !document.querySelector('.stop:not([hidden]),.ask:not([hidden]),.move')) reg.waiting.postMessage('update'); else look();
     });
     addEventListener('online', look); setInterval(look, 30 * 60e3);
     reg.addEventListener('updatefound', () => { const w = reg.installing; if (reg.active) showOff({s: 'new'}); w.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); if (w.state === 'redundant' && off.s !== 'update') { showOff({s: reg.active ? 'none' : 'failed'}); reg.active?.postMessage('check'); } }); });
@@ -174,8 +174,9 @@ async function route() {
   leave.forEach(f => f()); leave = [];
   document.body.className = ''; fit();
   if (!db.open) return gate();
-  if (!me()) return people(true);
   const [, a, b, c] = location.hash.split('/');
+  if (a === 'move') return move();
+  if (!me()) return people(true);
   if (a === 'people') return people();
   const pack = packOf(a) || packOf(me().lang) || packs[0];
   let areas;
@@ -212,18 +213,106 @@ function gate() {
 }
 function people(first) {
   document.body.className = 'blue';
-  const pieces = p => Object.values(p.langs || {}).reduce((n, l) => n + Object.keys(l.done).filter(k => !/-L\d+$/.test(k)).length, 0);
+  const pieces = p => Move.size(p).pieces;
   const robots = `<p class="robots"><b>You'll meet a robot in many of the lessons.</b> It does exactly what your code tells it, so it's easy to picture what each line does. You don't need a real one, or to know anything about robots: in the Robot lab, you drive one on the screen. The same ideas build games, apps and websites.</p>`;
   app.innerHTML = `<section class="door wide">${ROBOT}<h1>Who's coding?</h1>${db.people.length ? '' : robots}
     <div class="who">${db.people.map(p => `<div><button class="big" data-p="${p.id}">${esc(p.name)}<small>${many(pieces(p), 'piece')} done</small></button><button class="quiet" data-x="${p.id}">Remove</button></div>`).join('')}</div>
-    <form><label for="nm">${db.people.length ? 'Add someone' : 'Your first name or a nickname'}</label><div class="row"><input id="nm" maxlength="20" autocomplete="off" autocorrect="off"><button class="big">${db.people.length ? 'Add' : 'Start'}</button></div></form>${db.people.length ? robots : ''}
-    <p class="fine">Names and progress stay on this device.</p><p class="fine">Version: ${new Date(BUILD.at).toLocaleString([], {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'})}</p>${first ? '' : '<button class="quiet" data-go="#/">Back</button>'}</section>`;
+    <form><label for="nm">${db.people.length ? 'Add someone' : 'Your first name or a nickname'}</label><div class="row"><input id="nm" maxlength="20" autocomplete="off" autocorrect="off"><button class="big">${db.people.length ? 'Add' : 'Start'}</button></div></form>
+    <button class="quiet" data-go="#/move">${db.people.length ? 'Move to another device' : 'Started on another device? Bring your progress'}</button>${db.people.length ? robots : ''}
+    <p class="fine">Names and progress stay on this device, unless you move them.</p><p class="fine">Version: ${new Date(BUILD.at).toLocaleString([], {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'})}</p>${first ? '' : '<button class="quiet" data-go="#/">Back</button>'}</section>`;
   const pick = id => { db.now = id; write(); go('#/'); };
   $('form').onsubmit = e => { e.preventDefault(); const name = $('#nm').value.trim(); if (!name) return $('#nm').focus(); const id = Date.now().toString(36); db.people.push({id, name, langs: {}}); pick(id); };
   app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => pick(b.dataset.p));
   app.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { const x = db.people.find(p => p.id === b.dataset.x); sure(b, `Delete ${x.name} and ${many(pieces(x), 'piece')}`, () => {
     db.people = db.people.filter(p => p.id !== b.dataset.x); if (db.now === b.dataset.x) db.now = null; write(); route();
   }); });
+}
+
+/* ---------- moving to another device: save a file here, open it there ---------- */
+const holds = p => { const n = Move.size(p); return `${many(n.pieces, 'piece')} done${n.programs ? `, ${many(n.programs, 'program')}` : ''}`; };
+// Another window may have saved since this one last looked. Take that in before saving, or it would be lost
+const reread = () => { if (saveTimer) return; try { const now = localStorage.getItem(KEY); if (now && now !== stored) { db = JSON.parse(now); stored = now; } } catch {} };
+function move() {
+  flushSave(); // nothing of its own left to save, so reread() can trust what's stored
+  document.body.className = '';
+  const site = location.host + location.pathname.replace(/index\.html$/, ''), shares = ipad || /Android/.test(navigator.userAgent), byId = id => db.people.find(p => p.id === id);
+  const show = html => { app.innerHTML = `<section class="card move">${html}</section>`; scrollTo(0, 0); const h = $('h1'); h.tabIndex = -1; h.focus({preventScroll: true}); };
+  const find = name => `Tap <b>Open a file</b> and pick ${name ? `<b>${esc(name)}</b>` : 'the file'}. It's often in Downloads. If it came by email, download it from the email first.`;
+  const from = '<b>Move to another device</b>', apart = ipad && !standalone ? `<p><b>On this ${/iPhone/.test(navigator.userAgent) ? 'iPhone' : 'iPad'}:</b> if you use the Code Bench icon on your Home Screen, open that first. The icon and Safari keep separate progress.</p>` : '';
+  const NOT = 'That isn\'t a Code Bench file. Look for one with a name like "Ada-code-bench.json".';
+  const oops = text => { const o = $('.oops'); o.textContent = text; o.scrollIntoView({block: 'nearest'}); };
+  let sending = false;
+  const start = note => {
+    const all = db.people, one = me() || (all.length === 1 && all[0]), order = one ? [one, ...all.filter(p => p !== one)] : all;
+    const open = `<input type="file" id="pick" hidden><div class="row"><button class="big${all.length ? ' ghost' : ''}" id="open">Open a file</button></div><p class="oops" role="alert"></p>`;
+    show(`<div class="cardtop"><button class="quiet" data-go="#/people">Back</button></div><h1>${all.length ? 'Move to another device' : 'Bring your progress here'}</h1>${note ? `<div class="good" role="status"><b>${note}</b></div>` : ''}
+      <p>You save a file on one device and open it on the other. Your finished pieces, your code and your Playground programs all go with you.</p>${apart}
+      ${all.length ? `<div class="box"><h2>On the device that has your progress</h2><p>${shares ? 'Tap the button, then choose how to send the file. <b>AirDrop</b> works for a Mac or iPad nearby. <b>Mail</b> works for any computer: send it to yourself.' : 'Save your file, then get it to the other device. You could email it to yourself, or use a USB stick or a shared folder.'}</p>
+        <div class="row">${order.map((p, i) => `<button class="big${i ? ' ghost' : ''}" data-save="${p.id}">Save ${esc(p.name)}'s file</button>`).join('')}</div><div class="saved" role="status"></div></div>
+      <div class="box"><h2>On the device you're moving to</h2><ol><li>Open <b>${esc(site)}</b> there, with the same password.</li><li>Tap <b>Started on another device?</b> If someone already uses Code Bench there, tap the name at the top, then ${from}.</li><li id="which">${find()}</li></ol>${open}</div>`
+      : `<div class="box"><h2>1. On your other device</h2><p>Open Code Bench, tap your name at the top, then ${from}. Save your file and send it here.</p></div><div class="box"><h2>2. On this device</h2><p>${find()}</p>${open}</div>`}`);
+    app.querySelectorAll('[data-save]').forEach(b => b.onclick = () => give(b.dataset.save));
+    $('#open').onclick = () => $('#pick').click();
+    $('#pick').onchange = async e => {
+      const f = e.target.files[0], box = e.target; if (!f) return;
+      let got = {bad: 'other'}; try { if (f.size < 2e7) got = Move.read(await f.text()); } catch { got = {bad: 'lost'}; }
+      if (!box.isConnected) return; // left this screen meanwhile
+      box.value = '';
+      if (got.bad) oops(got.bad === 'newer' ? 'That file is from a newer Code Bench. Connect this device to the internet, open Code Bench again to update it, then try once more.'
+        : got.bad === 'lost' ? "That file couldn't be opened. Try once more, or save a new one on the other device." : NOT);
+      else { reread(); choose(got); }
+    };
+  };
+  async function give(id) {
+    if (sending) return; // the share sheet is still open
+    reread(); const p = byId(id); if (!p) return start();
+    const text = Move.save(p); write();
+    const name = `${p.name.replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '') || 'my'}-code-bench.json`, file = new File([text], name, {type: 'application/json'});
+    const told = html => { const s = $('.saved'); if (!s) return; $('#which').innerHTML = find(name); s.innerHTML = `<div class="good">${html}<p>It's a copy. ${esc(p.name)}'s progress stays here too, and from now on the two devices don't update each other. To move newer work later, save a new file.</p></div>`; s.scrollIntoView({block: 'nearest'}); };
+    // Phones and tablets have a share sheet. On a computer, a file in Downloads is easier to find
+    if (shares && navigator.canShare?.({files: [file]})) {
+      sending = true;
+      try { await navigator.share({files: [file]}); return told('<b>Your file is ready.</b><p>If you sent it, go to your other device and do what it says below. If you saved it to Files, send it from there.</p>'); }
+      catch (e) { if (e.name === 'AbortError' || e.name === 'InvalidStateError') return; }
+      finally { sending = false; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60e3);
+    told(`<b>Saved. Look in your Downloads for ${esc(name)}.</b><p>Send it to your other device, then do what it says below there.</p>`);
+  }
+  const choose = ({person: x, at}) => {
+    const all = db.people, same = all.find(p => x.id && p.id === x.id) || all.find(p => p.name.trim().toLowerCase() === x.name.toLowerCase()), n = esc(x.name);
+    show(`<h1>${n}'s file</h1><p><b>${holds(x)}.</b>${at ? ` Saved ${new Date(at).toLocaleString([], {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}.` : ''}</p>
+      ${same ? `<p>${esc(same.name)} is already on this device, with ${holds(same)}. The file is added to that. Nothing here is deleted.</p>` : ''}
+      <div class="row"><button class="big" data-to="${same ? same.id : ''}">${same ? `Add it to ${esc(same.name)}` : `Add ${n} to this device`}</button><button class="quiet" id="no">Cancel</button></div>
+      ${all.length ? `<details><summary>${same ? `Is this a different ${n}?` : `Is ${n} here under another name?`}</summary><div class="row">${same ? '<button class="quiet" data-to="">Add as a new person</button>' : all.map(p => `<button class="quiet" data-to="${p.id}">Add it to ${esc(p.name)}</button>`).join('')}</div></details>` : ''}`);
+    $('#no').onclick = () => start();
+    app.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { try { bring(x, b.dataset.to); } catch { start(); oops(NOT); } });
+  };
+  const bring = (x, id) => {
+    reread(); const to = byId(id); if (id && !to) return start(); // removed in another window
+    const was = [db.people, db.now]; let mine = to;
+    if (!mine) {
+      let id = x.id, name = x.name, i = 2; if (!id || byId(id)) id = Date.now().toString(36);
+      while (db.people.some(p => p.name.toLowerCase() === name.toLowerCase())) name = `${x.name.slice(0, 17)} ${i++}`;
+      mine = {id, name, langs: {}, seen: {build: BUILD.id, topics: {}, fresh: {}, note: null}}; // everything is new to this device, so there's no news to tell
+    }
+    const {person, now, changed} = Move.merge(mine, x);
+    const put = (people, who) => { db.people = people; db.now = who; write(); return stored === JSON.stringify(db); };
+    if (!put(to ? was[0].map(p => p === to ? person : p) : [...was[0], person], person.id)) {
+      put(...was); show(`<h1>There's no room on this device</h1><p>Nothing was changed. Free some space, then try again.</p><div class="row"><button class="big" id="again">Back</button></div>`); $('#again').onclick = () => start(); return;
+    }
+    const n = esc(person.name), wrote = stored, names = list => list.map(t => `<b>${esc(t)}</b>`).join(', ');
+    show(`<h1>${to && !changed && !now.kept ? `${n} already had all of this` : `${n}'s progress is here`}</h1>
+      ${!to || !changed ? `<p>${holds(person)}.</p>` : `<ul>${[now.pieces && `${many(now.pieces, 'more piece')} done`, now.reads && `${many(now.reads, 'more lesson')} read`, now.known && `${many(now.known, 'more topic')} marked as known`, now.programs && many(now.programs, 'new program'), now.newer && `Newer code for ${many(now.newer, 'piece')}`, now.renewed.length && `Newer version of ${names(now.renewed)}`].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>`}
+      ${now.twice.map(([a, b]) => `<p>You changed <b>${esc(a)}</b> on both devices, so you have both now. The one from the file is called <b>${esc(b)}</b>.</p>`).join('')}
+      ${now.kept ? `<p>You wrote different code for ${many(now.kept, 'piece')} on each device. This device kept the code that was already here. The other code is still on your other device.</p>` : ''}
+      <div class="row"><button class="big" data-go="#/">Carry on</button>${!to || changed ? '<button class="quiet" id="undo">Undo</button>' : ''}</div>`);
+    if ($('#undo')) $('#undo').onclick = () => {
+      reread(); if (stored !== wrote) return start("Too late to undo: Code Bench was used in another window since then.");
+      put(...was); start('Undone. This device is back to how it was.');
+    };
+  };
+  start();
 }
 
 /* ---------- one idea: words, a program to step through, and what to remember ---------- */
@@ -384,7 +473,7 @@ function home(pack, areas) {
     ${areas.map((a, n) => `<section class="area c${n % 6}" id="area-${a.id}"><div class="areahead"><h2>${esc(a.title)}</h2><b>${sums[n].text}</b></div><p>${esc(a.blurb)}</p><div class="tiles">${a.topics.map(t => {
       const k = count(p, t), n = t.steps.length, st = status(p, t);
       return `<button class="tile ${st}" data-go="#/${pack.id}/${t.id}"><code>${esc(t.glyph)}</code><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span>
-        <em>${isNew(t) ? '<mark>New</mark> ' : ''}${{done: '✓ Done', final: `✓ Final challenge passed. ${many(n - k, 'piece')} left to try`, known: 'Known already', part: `${k} of ${n} done`, new: many(n, 'piece')}[st]}</em></button>`; }).join('')}</div></section>`).join('')}`;
+        <em>${isNew(t) ? '<mark>New</mark> ' : ''}${{done: '✓ Done', final: `✓ Final challenge passed. ${many(n - k, 'piece')} left to try`, known: 'Known already', part: `${k} of ${n} done`, new: many(n, 'piece')}[st]}</em></button>`; }).join('')}</div></section>`).join('')}<footer class="foot"><button class="quiet" data-go="#/move">Move to another device</button></footer>`;
   app.querySelectorAll('[data-area]').forEach(b => b.onclick = () => $(`#area-${b.dataset.area}`).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
   if ($('.news')) $('.news').onclick = e => { if (e.target.closest('button')) { seen.note = null; save(); $('.news').remove(); } };
   $('.langs [aria-pressed=true]')?.scrollIntoView({block: 'nearest', inline: 'center'});
