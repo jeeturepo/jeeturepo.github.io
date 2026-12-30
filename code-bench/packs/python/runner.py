@@ -1377,7 +1377,7 @@ def kit_run(job_json):
     gc.collect()  # Python's memory never shrinks here, so use what the last program left
     job = json.loads(job_json)
     src, world = job["code"], job.get("world")
-    r = execute(src, Run(job.get("inputs", []), world, live=True, seed=job.get("seed")))
+    r = execute(src, Run(job.get("inputs", []), world, live=not job.get("quiet"), seed=job.get("seed")))
     res = dict(waiting=r.waiting, error=r.error, events=r.events, world=bool(r.world or world), out=r.out)
     if not r.waiting and not r.error and job.get("check"):
         res["checked"] = True

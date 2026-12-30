@@ -347,9 +347,9 @@ function* execute(src, r, tail = '') {
   return r;
 }
 function now(src, r, tail) { const g = execute(src, r, tail); let s; do s = g.next(); while (!s.done); return s.value; }
-async function live(src, r) {
+async function live(src, r, quiet) {
   const g = execute(src, r); let s;
-  while (!(s = g.next()).done) { r.push(); await new Promise(f => realTimeout(f, s.value)); }
+  while (!(s = g.next()).done) { r.push(); await new Promise(f => realTimeout(f, quiet ? 0 : s.value)); }
   return s.value;
 }
 
@@ -543,7 +543,7 @@ function result(job, r) {
 
 root.kit = {
   run: job => result(job, now(job.code, makeRun(job))),                    // no waiting, for tests
-  runLive: async job => result(job, await live(job.code, makeRun(job))),   // really waits for timers
+  runLive: async job => result(job, await live(job.code, makeRun(job), job.quiet)),   // really waits for timers, unless quiet
   rejected(e) { if (NOW && !NOW.error && !(e instanceof NeedInput)) NOW.error = explain(e, '', NOW); },
   syntaxHelp, show, walk, parse, sofar: () => NOW ? NOW.out : '',   // the last three are for trace.mjs
   useLoader(f) { load = f; }, hideWorkerNames,

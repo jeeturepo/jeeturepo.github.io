@@ -546,7 +546,8 @@ function quick(pack, areas) {
 }
 
 /* ---------- running code: shared by lessons and the playground ---------- */
-function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
+const shown = res => (res.out || '').split('\n').map(l => l.trimEnd()).join('\n').trimEnd() + JSON.stringify(res.events || []), NOTHING = shown({});
+function bench(pack, host, {world, check, solution, getCode, onresult, ed, stageAt}) {
   let eng = missing(pack) ? null : engine(pack.id);
   host.innerHTML = `<div class="getbox" data-id="${pack.id}"${eng ? ' hidden' : ''}>${needsOf(pack).length ? getBox(pack) : ''}</div><div class="runbar"${eng ? '' : ' hidden'}><button class="run big">Run</button><button class="stop big" hidden>Stop</button><span class="state" role="status"></span></div>
     <div class="stage"${world ? '' : ' hidden'}><canvas role="img" aria-label="Drawing area"></canvas><button class="quiet skip" hidden>Skip to end</button></div>
@@ -566,9 +567,16 @@ function bench(pack, host, {world, check, getCode, onresult, ed, stageAt}) {
     if (world) stage.map(world); else q('.stage').hidden = true;
     document.activeElement?.blur?.(); q('.runbar').scrollIntoView({block: 'nearest'});
     for (;;) {
-      busy(true); let first = true;
+      busy(true); let first = true; const t0 = performance.now();
       const res = await eng.run({code, inputs, seed, world, check}, t => { if (my !== token) return; if (first) { pre.textContent = ''; first = false; } pre.textContent += t; pre.scrollTop = 1e9; });
       if (my !== token) return;
+      // Not passed, but did what's on the screen come out right? Then say so, or the message seems to contradict the output. The
+      // solution runs unseen, with the same typing and luck. Skipped after a slow run, so that nobody waits twice.
+      if (res.checked && res.fail && !res.error && solution && shown(res) !== NOTHING && performance.now() - t0 < 3000) {
+        const model = await eng.run({code: solution, inputs, seed, world, quiet: true}, () => {});
+        if (my !== token) return;
+        res.looksRight = !model.waiting && !model.error && !model.stopped && !model.broken && shown(model) === shown(res);
+      }
       busy(false);
       if (res.broken) { q('.verdict').innerHTML = `<div class="bad"><b>${esc(pack.name)} could not start on this device.</b><p>Connect to the internet and open the app again, so it can fetch anything that's missing. If it keeps happening, update iPadOS.</p><p class="raw">${esc(eng.why || '')}</p></div>`; return; }
       if (res.stopped) { q('.verdict').innerHTML = '<div class="note"><b>Stopped.</b></div>'; return; }
@@ -672,7 +680,7 @@ function work(pack, areas, t, n) {
   drawHelp();
   const onresult = (res, v) => {
     if (res.error) { fails++; drawHelp(); return; }
-    if (res.checked && res.fail) { fails++; v.innerHTML = `<div class="note"><b>Not yet</b><p>${esc(res.fail)}</p></div>`; drawHelp(); return; }
+    if (res.checked && res.fail) { fails++; v.innerHTML = `<div class="note">${res.looksRight ? `<b>${res.events?.length ? 'What it did here' : 'What it printed'} is right, but it's not finished yet</b><p>I test the code too. I found this:</p>` : '<b>Not yet</b>'}<p>${esc(res.fail)}</p></div>`; drawHelp(); return; }
     pass(v, s.check || s.kind === 'arrange' ? ['That works.', 'Nice, all checks passed.', 'Correct.'][n % 3] : 'It runs. Change something and run it again, or move on.');
   };
 
@@ -686,7 +694,7 @@ function work(pack, areas, t, n) {
       onresult(res, v); const says = $('.bad p', v); // these lines can't be edited, so don't tell anyone to press Tab
       if (res.error && says) says.textContent = says.textContent.replace('needs to be pushed in with Tab.', 'should be one that is pushed in.').replace('This line has extra spaces at the start. Take them away.', "This line is pushed in, but the line before it doesn't end with a colon.");
       if (res.error) $('.bad p', v)?.insertAdjacentHTML('beforebegin', '<p>Try a different line there.</p>');
-    }, check: s.check});
+    }, check: s.check, solution: s.solution});
     const draw = () => {
       const line = x => `<button data-id="${x.id}"><pre class="code still">${paint(x.l, pack)}</pre></button>`;
       $('.build').innerHTML = mine.map(line).join('') || '<p>Your program goes here</p>'; $('.pool').innerHTML = pool.filter(x => !mine.includes(x)).map(line).join('');
@@ -699,7 +707,7 @@ function work(pack, areas, t, n) {
   const before = s.carry && p.code[t.steps[n - 1].id], start = before || s.code;
   box.innerHTML = '<div class="scroll"><div class="edbox"></div><div class="benchbox"></div><button class="quiet" id="reset">Start this piece again</button></div>';
   const ed = makeEditor($('.edbox'), pack, p.code[s.id] ?? start, v => { p.code[s.id] = v; save(); });
-  const b = bench(pack, $('.benchbox'), {world: s.world, stageAt: s.world && $('.map'), check: s.check, getCode: ed.get, onresult: (res, v) => { onresult(res, v); if (res.checked && !res.fail) p.code[s.id] = ed.get(); }, ed});
+  const b = bench(pack, $('.benchbox'), {world: s.world, stageAt: s.world && $('.map'), check: s.check, solution: s.solution, getCode: ed.get, onresult: (res, v) => { onresult(res, v); if (res.checked && !res.fail) p.code[s.id] = ed.get(); }, ed});
   ed.onrun = b.run;
   const rs = $('#reset'); let armed;
   rs.onclick = () => { if (!armed) { armed = setTimeout(() => { armed = 0; rs.textContent = 'Start this piece again'; }, 3000); rs.textContent = 'Tap again to lose your changes'; return; } clearTimeout(armed); armed = 0; rs.textContent = 'Start this piece again'; ed.set(start); b.clear(); };

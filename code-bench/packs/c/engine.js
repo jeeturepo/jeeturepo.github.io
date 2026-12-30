@@ -446,7 +446,7 @@ function check(src, r, test, world) {
     if (!p.module) {
       const m = p.error.raw, n = (m.match(/(?:undeclared (?:library )?(?:function|identifier)|unknown type name|undefined symbol:) '?([\w:]+)/) || [])[1];
       if (n) throw new CheckFail(`I can't find ${n}. Check the name is exactly right.`);
-      const f = (m.match(/no member named '([^']+)' in '([^']+)'/)); if (f) throw new CheckFail(`I looked for ${f[1]} in ${f[2]} and it isn't there.`);
+      const f = (m.match(/no member named '([^']+)' in '([^']+)'/)); if (f) throw new CheckFail(`I looked for something called ${f[1]} in ${f[2]}, and it isn't there yet.`);
       throw new CheckFail(`Your program runs, but I couldn't use it the way the task says. Check the names, the types and the order of the values. (${m.replace(/^error: /, '')})`);
     }
     const x = execute(p.module, {inputs: inputs.map(String), world: w});
