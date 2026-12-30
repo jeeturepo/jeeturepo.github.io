@@ -791,6 +791,11 @@
       "text": "A game gives 10 points for each of 3 coins, and takes 5 off for a crash. Is `10 * 3 - 5` the same as `10 * (3 - 5)`? One gives 25 and the other gives -20. You need to know what Python does first.\n\n`+` and `-` look the way you know. Times is `*` and divide is `/`. Two stars, `**`, mean \"to the power of\", so `5 ** 2` is 5 times 5.\n\nPython does `*` and `/` **before** `+` and `-`, just like in maths class. Brackets go first of all.\n\n**When you'd use it:** in every score, price and distance that a program works out. When you aren't sure of the order, add brackets. They cost nothing, and they help the next reader.",
       "walk": "print(10 - 2 * 3)\nprint((10 - 2) * 3)\nprint(5 ** 2)\nprint(8 / 2)",
       "short": "`*` and `/` go before `+` and `-`. Use brackets to choose the order yourself.",
+      "deeper": {
+       "title": "How big can a number get?",
+       "text": "As big as your device has room for. Try `2 ** 1000` in Python, and you get every digit, exactly.\n\nThat's unusual. A chip has fixed places for numbers. A common size is 64 bits, which is like a counter with 64 little switches. When all of them are on, there's nowhere left to go. Many languages stop there, and adding 1 at the limit can give an error, go back to 0, or jump to a huge minus number.\n\nPython gets round it. When a number is too big for one place, it cuts it into pieces and works on them one after another, like you do with long sums on paper. That's slower, but there's no fixed limit. (It won't **print** more than 4300 digits unless you change a setting, because turning a number into text is slow work.)\n\n**What can go wrong:** this is only for **whole** numbers. Decimals have a fixed size, so they lose the last digits. The last line below should show two different numbers. It shows `1e+20` twice, which is short for a 1 with 20 zeros.\n\n**Find out:** how many digits does `2 ** 1000` have? `len(str(2 ** 1000))` counts them for you.\n\n**Look up next:** integer overflow.",
+       "code": "print(2 ** 64)\nprint(2 ** 1000)\nbig = 10 ** 20\nprint(big, big + 1)\nprint(float(big), float(big) + 1)\n"
+      },
       "trace": [
        [
         1,
@@ -818,6 +823,9 @@
        ]
       ],
       "ask": [
+       "how big can a number get",
+       "what is the biggest number",
+       "integer overflow",
        "what is 5 times 7",
        "times",
        "double star",
@@ -1832,6 +1840,11 @@
       "text": "A ride at the fair says: you must be 10 or older **and** taller than 140 cm. That's two questions for one decision.\n\nSometimes one question isn't enough.\n\n- `and` is strict: **both** must be true.\n- `or` is easy-going: **one** is enough.\n- `not` flips the answer.\n\n```Without and\nif age >= 10:\n    if height > 140:\n        print(\"Come in\")\n```With and\nif age >= 10 and height > 140:\n    print(\"Come in\")\n```\n\n**When you'd use it:** logging in needs the right name **and** the right password. A robot stops for a wall **or** a low battery. A game carries on while it's **not** over.",
       "walk": "charged = True\nblocked = True\ngo = charged and not blocked\nwarn = blocked or not charged\nprint(go, warn)",
       "short": "`and` needs both. `or` needs one. `not` swaps True and False.",
+      "deeper": {
+       "title": "How does a chip decide anything?",
+       "text": "A chip is made of billions of tiny switches, called **transistors**. Each one is only on or off. On is True, or 1. Off is False, or 0.\n\nPut a few switches together and you get a **gate**: two values go in and one comes out. An `and` gate says True when both are True. A **nand** gate is \"not and\", so it says the opposite.\n\nHere's the surprise: with nothing but nand gates, you can build all the others. And from those you can build something that adds, then a whole computer.\n\nThe program below adds two switches, using only nand. Computers count in twos, so 1 + 1 is written `10`: a one in the next place, and a zero here. `carry` is that next place, and `here` is this one.\n\n**Find out:** try all four pairs for `a` and `b`. Is the answer always right? Then make an `or` from nand gates. You need three.\n\n**Look up next:** logic gates and half adder.",
+       "code": "a = True\nb = True\n\nnand = not (a and b)\nleft = not (a and nand)\nright = not (b and nand)\nhere = not (left and right)\ncarry = not (nand and nand)\n\nprint(\"next place:\", carry)\nprint(\"this place:\", here)\n"
+      },
       "trace": [
        [
         1,
@@ -1926,6 +1939,10 @@
        ]
       ],
       "ask": [
+       "what is a logic gate",
+       "how does a chip work",
+       "how does a computer add",
+       "how do transistors work",
        "if this or that",
        "is a number between 1 and 10",
        "check two things in one if",
@@ -3051,6 +3068,11 @@
       "text": "How many times should a robot step before it reaches the wall? You don't know. It depends on the room. So you can't use a number, you need \"until\".\n\nA `for` loop knows how many times. A `while` loop doesn't. It asks a question before each round and keeps going as long as the answer is yes, like stirring paint until it's mixed.\n\nSomething inside the loop has to change, or the answer never becomes no.\n\n**When you'd use it:** a game that runs until you have no lives, a robot that drives until something is in the way, or a download that goes on until it's finished.\n\n**When not to bother:** if you know the number of times, use `for`. It counts for you, and it can't run for ever by mistake.",
       "walk": "battery = 50\nlaps = 0\nwhile battery > 15:\n    battery -= 20\n    laps += 1\nprint(laps, \"laps\")",
       "short": "`while question:` repeats as long as the answer is yes. Make sure something in the loop changes.",
+      "deeper": {
+       "title": "Can a program tell if another one will stop?",
+       "text": "Pick a number. If it's even, halve it. If it's odd, times it by 3 and add 1. Do that again and again until you reach 1.\n\nDoes it always get to 1? Every number that anyone has tried does, and computers have tried more than a billion billion. But nobody has been able to **prove** it for all numbers. It's called the **3n + 1 problem**, and it's still open.\n\nSo even for a loop this short, nobody can promise that it always ends.\n\nHere's a different question: could you write a clever checker that reads **any** program and says if it will stop? In 1936 Alan Turing proved that you can't. No checker can be right about every program. That's the **halting problem**.\n\nThat's why this app doesn't try to guess. If your program runs for too long, it's simply stopped.\n\n**Find out:** start with 27. How many steps does it take, and how high does it go? Can you find a number under 100 that takes even longer?\n\n**Look up next:** Collatz conjecture and halting problem.",
+       "code": "n = 7\nsteps = 0\nhighest = n\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = n * 3 + 1\n    steps += 1\n    if n > highest:\n        highest = n\nprint(steps, \"steps, up to\", highest)\n"
+      },
       "trace": [
        [
         1,
@@ -3200,6 +3222,9 @@
        ]
       ],
       "ask": [
+       "halting problem",
+       "what is the collatz conjecture",
+       "can a program check if another program stops",
        "why does my loop not work",
        "while",
        "loop until",
@@ -4077,6 +4102,11 @@
       "text": "You're keeping the scores of 30 players. `score1`, `score2`, `score3`... Would you really make 30 variables? And how would you add them all up?\n\nA list is a row of numbered boxes with one name. The numbers start at 0. So the first item is `[0]`, the second is `[1]`, and `[-1]` is a quick way to reach the last.\n\n```Without a list\nbot1 = \"Ash\"\nbot2 = \"Bit\"\nbot3 = \"Cog\"\n```With a list\nbots = [\"Ash\", \"Bit\", \"Cog\"]\n```\n\n**When you'd use it:** for many things of the same kind, in order: a playlist, a shopping list, high scores, messages in a chat, or the last ten readings of a sensor.\n\n**When not to bother:** for different facts about **one** thing, like a name, an age and a team, a dictionary is clearer.",
       "walk": "bots = [\"Ash\", \"Bit\"]\nprint(bots[0])\nbots.append(\"Cog\")\nbots[1] = \"Bee\"\nprint(bots[-1], len(bots))",
       "short": "`[0]` is the first item, `[-1]` the last. `.append(x)` adds one. `len()` counts them.",
+      "deeper": {
+       "title": "How can a list grow?",
+       "text": "Memory is like a long street of numbered houses. A list needs its houses in one row, so that `bots[500]` can be found with one sum: start, plus 500.\n\nBut what if you `append` and the next house belongs to somebody else? Then the whole list may have to move to a longer empty row, and everything has to be carried over.\n\nMoving for every single item would be very slow. So Python asks for more room than it needs. The next few items go straight in, and it only moves when the spare room is used up. The longer the list, the more spare room it takes.\n\nThe program below shows it. `import sys` borrows a box of extra tools, and its `getsizeof` tells how many bytes a list uses. (A byte is a small piece of memory.) It doesn't change with every item. It jumps.\n\n**What can go wrong:** `insert(0, x)` puts something at the front, so every other item has to move along one place. In a long list, that's slow. At the end, it's quick.\n\n**Find out:** change 40 to 200. Do the jumps get bigger?\n\n**Look up next:** dynamic array.",
+       "code": "import sys\n\nitems = []\nbefore = 0\nfor i in range(40):\n    size = sys.getsizeof(items)\n    if size != before:\n        print(\"with\", len(items), \"items it uses\", size, \"bytes\")\n        before = size\n    items.append(i)\n"
+      },
       "trace": [
        [
         1,
@@ -4135,6 +4165,9 @@
        ]
       ],
       "ask": [
+       "how do lists grow",
+       "how is a list stored in memory",
+       "why is insert slow",
        "how long is my list",
        "length of a list",
        "can a list have words and numbers",
@@ -6213,6 +6246,11 @@
       "text": "`sorted()` takes a list and gives you a **new** list in order, smallest first. Words go in ABC order. The old list stays as it was.\n\nIt's like tidying a copy of your bookshelf: the real shelf hasn't changed.\n\n**When you'd use it:** high scores, names in ABC order, the cheapest three things in a shop, or the newest messages first.\n\n**When not to bother:** if you only want the smallest or the biggest, `min()` and `max()` say it better.",
       "walk": "nums = [5, 2, 9]\nprint(sorted(nums))\nprint(sorted(nums, reverse=True))\nprint(sorted(nums)[:2])\nprint(nums)",
       "short": "`sorted(list)` gives a new list in order. Add `reverse=True` for biggest first.",
+      "deeper": {
+       "title": "How does Python sort so fast?",
+       "text": "Say you have two piles of cards, and each is already in order. Making one pile is easy: look at the two top cards, take the smaller one, and repeat. You never have to look deeper. That's called **merging**.\n\nNow start with a messy pile. Cut it in half, and in half again, until every pile has one card. One card is always in order! Then merge them back, two at a time.\n\nFor 1000 cards, that takes about 10,000 looks. Comparing every card with every other one takes about 500,000.\n\nPython's own way is called **Timsort**, after Tim Peters, who wrote it in 2002. It's a clever kind of merging: it first looks for parts that are in order already, because real lists often have some.\n\nThe program below merges two piles and counts its looks. An empty list counts as False, so `while a and b` stops when one pile is empty.\n\n**Find out:** make two longer piles of your own. Can you find two piles of 4 that need only 4 looks?\n\n**Look up next:** merge sort and Timsort.",
+       "code": "a = [2, 5, 8, 9]\nb = [1, 3, 6, 7]\ndone = []\nlooks = 0\nwhile a and b:\n    looks += 1\n    if a[0] <= b[0]:\n        done.append(a.pop(0))\n    else:\n        done.append(b.pop(0))\ndone += a + b\nprint(done)\nprint(looks, \"looks\")\n"
+      },
       "trace": [
        [
         1,
@@ -6271,6 +6309,9 @@
        ]
       ],
       "ask": [
+       "how does sorting work inside",
+       "what is merge sort",
+       "what is timsort",
        "sort names",
        "sort words",
        "abc order",
@@ -10398,6 +10439,11 @@
       "text": "One robot has a name and a battery. For ten robots you'd need twenty variables. A **class** keeps them together. The class is the blueprint, and each robot you build from it is an **object**.\n\n`__init__` runs when you build one, and sets it up. `self` means \"this robot, the one we're building\".\n\n```Without a class\nname1 = \"Ash\"\nbattery1 = 100\nname2 = \"Bit\"\nbattery2 = 100\n```With a class\n# the class is written once, see below\nash = Robot(\"Ash\")\nbit = Robot(\"Bit\")\n```\n\n**When you'd use it:** when you have many things of the same kind, and each has its own facts: enemies in a game, players, bank accounts, or songs in a music app.\n\n**When not to bother:** if your things only **hold** facts, a dictionary for each one is enough. A class pays off when they also have to **do** things, like drive or charge. That's the next lesson.",
       "walk": "class Robot:\n    def __init__(self, name):\n        self.name = name\n        self.battery = 100\n\nash = Robot(\"Ash\")\nbit = Robot(\"Bit\")\nash.battery = 70\nprint(ash.name, ash.battery)\nprint(bit.name, bit.battery)",
       "short": "`class` is the blueprint, `Robot(\"Ash\")` builds one, and `ash.battery` belongs to that one.",
+      "deeper": {
+       "title": "What does ash.battery really look up?",
+       "text": "You write `ash.battery`, and Python goes looking. First it looks in ash itself. An object keeps its own things in a dictionary! You can see it: it's called `__dict__`.\n\nIf the name isn't there, Python looks in the class. So something that's the same for every robot can live in the class, once, and all robots share it.\n\nThat's also how methods work. Those are functions inside a class, and they're in the next lesson. There's only one of each, in the class, and every robot finds it there.\n\nSetting is different from looking. `bit.wheels = 6` puts the value in bit's **own** dictionary. From then on, bit's own one is found first. The class doesn't change.\n\n**What can go wrong:** if you put a **list** in the class, all the robots share that one list. If one robot appends to it, they all see it. That's why lists are made in `__init__`, with `self.`\n\n**Find out:** add `Robot.wheels = 8` before the last line. Whose wheels change, and why?\n\n**Look up next:** class attribute and instance attribute.",
+       "code": "class Robot:\n    wheels = 4\n    def __init__(self, name):\n        self.name = name\n\nash = Robot(\"Ash\")\nbit = Robot(\"Bit\")\nbit.wheels = 6\nprint(ash.__dict__)\nprint(bit.__dict__)\nprint(ash.wheels, bit.wheels, Robot.wheels)\n"
+      },
       "trace": [
        [
         1,
@@ -10586,6 +10632,9 @@
        ]
       ],
       "ask": [
+       "where does an object keep its values",
+       "what is __dict__",
+       "class attribute",
        "what is a class",
        "what is an object",
        "make an object",
@@ -12419,6 +12468,11 @@
       "text": "Someone gets a new high score. They close the game, and the next day it's gone.\n\nVariables vanish when a program ends. A file stays. (In this app, files last only until you press Stop, change language or close it. On a computer, they're still there the next day.) You open it, write or read, and close it, like a notebook.\n\n`with open(...) as f:` closes it for you when the pushed-in part ends, even if something goes wrong. The letter says what you want: `\"w\"` to write a new one, `\"a\"` to add to the end, `\"r\"` to read.\n\n**When you'd use it:** saved games, high scores, settings, a diary, or a robot's log that you read after the run.\n\n**When not to bother:** if you only need something while the program runs, a variable is faster and simpler.",
       "walk": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"start\\n\")\n    f.write(\"stop\\n\")\nwith open(\"log.txt\") as f:\n    text = f.read()\nprint(text)",
       "short": "`\"w\"` starts a new file and wipes the old one. `\"a\"` adds. No letter means read. End each line with `\\n`.",
+      "deeper": {
+       "title": "What is really inside a file?",
+       "text": "Numbers. Every file is a row of numbers from 0 to 255, called **bytes**. A song, a picture, a game and your `log.txt` are all made of the same stuff.\n\nSo how does a device know what they mean? It doesn't, until something tells it. The ending of the name, like `.png`, is a hint. Many files also start with a few special bytes. Every PNG picture starts with 137, 80, 78, 71, and the last three are the codes for P, N and G.\n\nFor text, a rule turns letters into bytes. The usual one is **UTF-8**. Plain English letters take one byte, é takes two, and most emoji take four.\n\nThe program below writes text, then opens the file again with `\"rb\"`, \"read bytes\", to see what's really there. The last line reads them with an older rule, `latin-1`, on purpose.\n\n**What can go wrong:** if you read a file with the wrong rule, é turns into Ã©. You may have seen that on a web page.\n\n**Find out:** what byte is a new line, `\\n`? How many bytes does अ take?\n\n**Look up next:** UTF-8 and file signature.",
+       "code": "with open(\"note.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Hi é 🙂\")\n\nwith open(\"note.txt\", \"rb\") as f:\n    data = f.read()\nprint(list(data))\nprint(len(\"Hi é 🙂\"), \"characters,\", len(data), \"bytes\")\nprint(data.decode(\"latin-1\")[:5])\n"
+      },
       "trace": [
        [
         1,
@@ -12522,6 +12576,9 @@
        ]
       ],
       "ask": [
+       "what is a byte",
+       "what is inside a file",
+       "what is utf-8",
        "save my game",
        "save something for later",
        "save the high score",
@@ -17424,6 +17481,11 @@
       "text": "You need a function that doubles, one that triples, and one that multiplies by ten. They're the same, except for one number.\n\nA function can build another function inside itself and hand it back. The new function remembers the values from when it was made.\n\nIt's like a stamp shop: you say which word you want, and get a stamp that prints that word every time.\n\n```Without a function maker\ndef double(n):\n    return n * 2\ndef triple(n):\n    return n * 3\n```With a function maker\ndef make_times(k):\n    def times(n):\n        return n * k\n    return times\ndouble = make_times(2)\ntriple = make_times(3)\n```\n\n**When you'd use it:** ten buttons that do nearly the same thing, each with its own number. It's also what you need for the next lesson: a decorator is a function that makes a function.\n\n**When not to bother:** if you can simply give the number as an extra input, like `times(n, 3)`, do that. It's easier to read.",
       "walk": "def make_stamp(word):\n    def stamp(times):\n        return word * times\n    return stamp\n\nhey = make_stamp(\"hey \")\nprint(hey(2))\nprint(hey(3))",
       "short": "A function can return a function. It remembers the values it was made with.",
+      "deeper": {
+       "title": "Why do three functions made in a loop all say 2?",
+       "text": "Run the program below. You'd expect 0, 1, 2. You get 2, 2, 2, and it catches people who have coded for years.\n\nA function doesn't keep a copy of the **value** of `k`. It keeps the way to the **box** called `k`, and looks inside when it's called. All three functions look in the same box. By the time you call them, the loop is over, and the box says 2.\n\nSo why does `make_times(3)` work in the lesson? Each call of `make_times` makes a **new** box called `k`. Every function gets a box of its own. A function that keeps boxes like that is called a **closure**.\n\n**Where it matters:** a game makes ten buttons in a loop, and every button does the job of the last one.\n\n**Find out:** change `def show():` to `def show(k=k):`. That puts the value of `k` into an input with a usual value, right when the function is made. What does it print now? Then fix it in the other way, with a function that makes functions.\n\n**Look up next:** closure and late binding.",
+       "code": "shows = []\nfor k in range(3):\n    def show():\n        return k\n    shows.append(show)\n\nfor f in shows:\n    print(f())\n"
+      },
       "trace": [
        [
         1,
@@ -17574,6 +17636,8 @@
        ]
       ],
       "ask": [
+       "what is a closure",
+       "why do my functions in a loop all do the same",
        "function inside a function",
        "closure",
        "return a function"
@@ -27317,6 +27381,11 @@
       "text": "In Route finding, every step cost the same. Real roads don't work like that: a long way round on a motorway can beat a short way through mud.\n\nThe trick, found by Edsger Dijkstra in 1956, is to always go on from the place that is **cheapest to reach so far**. When a place comes out of the queue for the first time, you've found the cheapest way to it, because everything still waiting costs at least as much.\n\n**When you'd use it:** when steps cost different amounts: time on roads, battery on sand and on stone, or the price of trains. Maps on a phone use cleverer versions of this.\n\n**When not to bother:** if every step costs the same, use the simpler Route finding.",
       "walk": "from heapq import heappush, heappop\nroads = {\"A\": {\"B\": 9, \"C\": 2}, \"C\": {\"B\": 3}, \"B\": {}}\nqueue, cost = [(0, \"A\")], {}\nwhile queue:\n    c, place = heappop(queue)\n    if place in cost:\n        continue\n    cost[place] = c\n    for to, extra in roads[place].items():\n        heappush(queue, (c + extra, to))\nprint(cost)",
       "short": "Pop the cheapest. Seen it already? Skip it. If not, its price is final, and you push its neighbours.",
+      "deeper": {
+       "title": "How does a map app skip the wrong direction?",
+       "text": "You want to go east. The water in this lesson runs in every direction, so it also looks at everything in the west. On a real map, that's a lot of wasted work.\n\nThe fix is one small sum. When you put a place in the queue, don't use only what it cost to get there. Add a **guess of what's left**, such as the distance in a straight line. Now places in the right direction come out first. This is called **A star**, and written `A*`.\n\nThe program below looks for the way across a field with a wall, first with no guess, then with one. Both find the same cost, but look how many squares each one needs. Here you can only step across or up and down, so the guess counts those steps.\n\n**What can go wrong:** the guess must never be **too big**. If it is, the best way can look bad and get skipped. Straight-line distance is safe, because no road is shorter than that.\n\nReal map apps go further, and work out parts of the answer long before you ask.\n\n**Find out:** change `[0, 1]` to `[0, 1, 3]`, so the last guess is three times too big. Is it faster? Is the way still the cheapest?\n\n**Look up next:** A star search.",
+       "code": "from heapq import heappush, heappop\n\nwall = {(14, y) for y in range(3, 15)} | {(x, 14) for x in range(9, 14)}\n\ndef search(size, start, goal, use_guess):\n    queue, cost = [(0, 0, start)], {}\n    while queue:\n        _, c, (x, y) = heappop(queue)\n        if (x, y) in cost:\n            continue\n        cost[(x, y)] = c\n        if (x, y) == goal:\n            return c, len(cost)\n        for nx, ny in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]:\n            if 0 <= nx < size and 0 <= ny < size and (nx, ny) not in wall:\n                guess = abs(goal[0] - nx) + abs(goal[1] - ny)\n                heappush(queue, (c + 1 + use_guess * guess, c + 1, (nx, ny)))\n\nfor use_guess in [0, 1]:\n    c, looked = search(21, (10, 10), (20, 10), use_guess)\n    print(\"cost\", c, \"after looking at\", looked, \"squares\")\n"
+      },
       "trace": [
        [
         1,
@@ -28259,6 +28328,11 @@
         "{'A': 0, 'C': 2, 'B': 5}\n",
         "B costs 5, not 9."
        ]
+      ],
+      "ask": [
+       "what is a star search",
+       "how do map apps work",
+       "how does google maps find the way"
       ]
      },
      {
@@ -35870,7 +35944,15 @@
       "title": "What it doesn't know",
       "text": "Your network has seen the numbers 0 to 9, written by 13 people, and nothing else in the world. Show it a drawing of a cat, and it will still say a number. It may even be 99% sure! It has no way to say \"that's not a number\".\n\nIt also learned **how** those people write. If nobody in the examples puts a line through their 7, it may get yours wrong. That's not your mistake. It's a hole in the examples.\n\nThe same goes for big AI systems. If they learned mostly from one kind of people, they work worse for everyone else. So always ask: **who is in the examples, and who is missing?**",
       "short": "A model only knows its examples. It always answers, even when it has no idea.",
+      "deeper": {
+       "title": "How does a chatbot choose its words?",
+       "text": "It guesses the next word. Then it adds that word and guesses again, over and over.\n\nThe program below does it in the simplest way. It reads some sentences and notes which word came after which. Then it starts with the first word and keeps picking a word that has followed the last one. Sometimes it repeats a piece of the text. Sometimes it makes a sentence that nobody wrote!\n\nA real chatbot does the same job with a neural network that is far, far bigger. It learned from a huge amount of text, and it looks back at thousands of words, not one. People then trained it more, to give useful answers.\n\n**What can go wrong:** it picks what **sounds** likely. Likely isn't the same as true. That's why a chatbot can tell you something wrong in a very sure voice, just like your network with the cat. So check what matters.\n\n**Find out:** run it a few times. Then put in sentences of your own, with a space before each full stop. What changes if you add many more?\n\n**Look up next:** language model and Markov chain.",
+       "code": "import random\n\ntext = \"\"\"the robot sees the wall . the robot turns left .\nthe cat sees the robot . the cat runs to the door .\nthe door opens and the robot stops .\"\"\"\n\nafter = {}\nwords = text.split()\nfor one, two in zip(words, words[1:]):\n    after.setdefault(one, []).append(two)\n\nword = words[0]\nline = [word]\nwhile word != \".\" and word in after and len(line) < 15:\n    word = random.choice(after[word])\n    line.append(word)\nprint(\" \".join(line))\n"
+      },
       "ask": [
+       "how does a chatbot work",
+       "how does chatgpt work",
+       "how does AI write text",
        "why does AI get things wrong",
        "can AI make mistakes"
       ]
@@ -41619,6 +41701,11 @@
       "text": "To open a bike lock with 25 numbers, you could simply try them all. For a person that's boring. For a computer it takes no time. This is called **brute force**.\n\nTo undo a code that moved letters forward by n, move them back: use `-n`.\n\n**When you'd use it:** when there aren't many choices: the 25 keys of this code, a lock with 3 digits, or every pair of shirts and trousers.\n\n**When not to bother:** it stops working when there are too many choices. That's why a long password is safer: a computer would need years to try them all.",
       "walk": "locked = 17\nfor key in range(1, 4):\n    print(key, locked - key)\nprint(5 + -2)",
       "short": "Loop over every key, print each result, and look for the one that makes sense.",
+      "deeper": {
+       "title": "Are real secret codes made like this?",
+       "text": "Yes and no. Real ones also mix a message with a key. But this code has 25 keys. A real one has so many that trying them all is hopeless.\n\nA key is often 128 bits long: 128 switches, each on or off. Every extra switch **doubles** the number of keys. The program below works out how long it would take to try them all with a billion billion tries every second. The universe is about 14 billion years old.\n\nIt also shows a favourite way to mix, called **XOR**, written `^`. It compares the switches inside two numbers. Where they're different, the answer is on. Where they're the same, it's off. The nice part: do it twice with the same key, and the message comes back.\n\n**What can go wrong:** this little one is a toy. If you use the same key for two messages, somebody can compare them and work things out. That's why people don't invent their own codes for real secrets. They use ones that experts have attacked for years.\n\n**Find out:** put `key[0] = 5` just above the line that starts with `opened`. How much of the message is spoiled?\n\n**Look up next:** AES encryption and one-time pad.",
+       "code": "import random\n\nyears = 2 ** 128 / 10 ** 18 / (60 * 60 * 24 * 365)\nprint(f\"{years:,.0f} years\")\n\nmessage = \"meet at 5\"\nkey = [random.randint(0, 255) for letter in message]\nlocked = [ord(letter) ^ k for letter, k in zip(message, key)]\nprint(locked)\nopened = [chr(n ^ k) for n, k in zip(locked, key)]\nprint(\"\".join(opened))\n"
+      },
       "trace": [
        [
         1,
@@ -41753,6 +41840,10 @@
        ]
       ],
       "ask": [
+       "how does real encryption work",
+       "what is xor",
+       "what is aes",
+       "is my password safe",
        "crack a code",
        "break a cipher",
        "decode a message"
@@ -47474,6 +47565,11 @@
       "text": "How good is a board for the player whose turn it is? Give it a number: **1** if they can win, **0** if it will be a draw, **-1** if they'll lose.\n\nTry each move. After it, it's the **other** player's turn, so ask the same question for them. What's good for them is bad for you, so put a **minus** in front. Then take the best of all your moves. This is called minimax, and early chess computers used it.\n\nYou'll need to know who the other player is. An `if` in one line does it: `other = \"O\" if me == \"X\" else \"X\"`.\n\n**When you'd use it:** for games where two players take turns and both see everything, like chess or draughts. For those the game is too long to look at right to the end, so programs stop after some moves and guess how good the board is.\n\n**When not to bother:** if there's luck or a hidden hand of cards, this doesn't work as it is. And a player who can never be beaten isn't much fun, so games often make mistakes on purpose.\n\nTo see it work, here's a tiny game. There are some stones. You take 1 or 2. Whoever takes the last one wins.",
       "walk": "def score(stones):\n    if stones == 0:\n        return -1\n    results = []\n    for take in [1, 2]:\n        if take <= stones:\n            results.append(-score(stones - take))\n    return max(results)\n\nprint(score(2))",
       "short": "`score = the biggest of -score(board after my move)`. Game over is the easy case.",
+      "deeper": {
+       "title": "Could it play chess like this?",
+       "text": "Your program looks at every game to the end. For noughts and crosses that's fine: there are fewer than 362,880 different games.\n\nIn chess you can often choose from about 35 moves. Then the other player has about 35, and so on. Each move ahead makes it 35 times more work. The program below shows how fast that gets out of hand.\n\nSo a chess program looks some moves ahead, stops, and gives the board a **score**. The simplest score counts the pieces: a pawn is 1, a knight (`n`) or a bishop 3, a rook 5, the queen 9. Mine minus yours.\n\nIt also saves work. If a move already turned out bad, there's no need to find out **how** bad. Skipping the rest is called **alpha-beta pruning**.\n\nIn 1997, a computer called Deep Blue beat the world champion, Garry Kasparov. It could look at about 200 million boards a second.\n\n**What can go wrong:** just after the last move it looks at, your queen may be taken. The program can't see that.\n\n**Find out:** at 200 million boards a second, how long would 8 moves ahead take? And 10? Divide the boards by 200,000,000 to get seconds.\n\n**Look up next:** alpha-beta pruning.",
+       "code": "boards = 1\nfor ahead in range(1, 11):\n    boards *= 35\n    print(ahead, \"moves ahead:\", f\"{boards:,}\")\n\nworth = {\"p\": 1, \"n\": 3, \"b\": 3, \"r\": 5, \"q\": 9}\nmine = \"pppppprrbq\"\nyours = \"ppppprrnnq\"\nscore = sum(worth[x] for x in mine) - sum(worth[x] for x in yours)\nprint(\"score:\", score)\n"
+      },
       "trace": [
        [
         1,
@@ -48053,6 +48149,9 @@
        ]
       ],
       "ask": [
+       "how do chess computers work",
+       "how does a computer play chess",
+       "what is alpha beta pruning",
        "tic tac toe",
        "noughts and crosses",
        "a computer player that never loses",

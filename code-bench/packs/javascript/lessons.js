@@ -610,6 +610,11 @@
       "text": "Some things can't be cut up. If you share 7 bolts between 2 robots, nobody wants half a bolt. Each robot gets 3, and 1 is left over.\n\n`7 / 2` gives 3.5, the exact answer. `Math.floor()` cuts off the part after the dot, so you get the 3. The `%` sign gives what's left over, so you get the 1.\n\n**Use `Math.floor` for** how many whole times something fits: full boxes, full minutes.\n\n**Use `%` for** what's left over. That's handy for more than sharing:\n\n- a number is even if nothing is left over when you divide it by 2\n- in a game with 2 players, `round % 2` goes 1, 0, 1, 0, so it tells you whose turn it is\n\n**You don't need them** when a part of one makes sense, like half a pizza or 3.5 metres.",
       "walk": "const bolts = 7;\nconst robots = 2;\nconst exact = bolts / robots;\nconst each = Math.floor(exact);\nconst over = bolts % robots;\nconsole.log(each, \"each,\", over, \"left over\");",
       "short": "`Math.floor(a / b)` is how many whole times it fits. `a % b` is what's left over.",
+      "deeper": {
+       "title": "How big can a number get here?",
+       "text": "Very big, but above a certain size JavaScript can't count one by one any more.\n\nEvery normal number here gets the same amount of room: 64 tiny switches, called **bits**. 53 of them hold the digits and whether it's plus or minus. The other 11 say how far to move the dot, so the same room can hold 0.5 and also a number with 300 digits.\n\nUp to `2 ** 53`, every whole number fits exactly. That's 9 with 15 more digits behind it. After that there are gaps: some whole numbers simply don't exist, and you get the nearest one that does.\n\nThe program below shows it. Two different sums give the same answer, and `===` says they're equal.\n\n**Where it matters:** some websites gave every message a very long number. In JavaScript, two messages could end up with the same one! So long numbers like that are kept as text.\n\nIf you need every digit, put an `n` after a whole number. That makes a **BigInt**. It has no gaps, but it's slower, and you can't mix it with normal numbers.\n\n**Find out:** what's the smallest whole number you can add to `2 ** 53` that changes it? Let a loop look for it: `let add = 1; while (big + add === big) add++;` and then print `add`. Now do it for `2 ** 60`, where the gap is 256. Why is a bit more than half of that enough?\n\n**Look up next:** BigInt.",
+       "code": "const big = 2 ** 53;\nconsole.log(big);\nconsole.log(big + 1);\nconsole.log(big + 1 === big);\nconsole.log(2n ** 53n + 1n);\nconsole.log(2n ** 200n);\n"
+      },
       "trace": [
        [
         1,
@@ -735,6 +740,9 @@
        ]
       ],
       "ask": [
+       "how big can a number get",
+       "what is the biggest number",
+       "what is a bigint",
        "how do I divide",
        "what does % do",
        "remainder",
@@ -4608,6 +4616,11 @@
       "text": "When you bake a pizza, you don't stand and stare at the oven. You set an alarm and do something else. A program that just stood and waited would be stuck: in a game, nothing would move and no button would work.\n\n`setTimeout` is that alarm. You give it a job to do, and how long to wait, in thousandths of a second. So 1000 is one second. The program doesn't stop there. It goes straight on to the next line.\n\nThe job is written `() => { }`. That's a function with no inputs, and its lines go in the braces.\n\n**Use it for** something that happens once, later: a message that disappears after 3 seconds, or an enemy that comes back after 5.\n\n**You don't need it** when one thing just comes after another. Lines already run in order.",
       "walk": "console.log(\"Oven on\");\nsetTimeout(() => {\n  console.log(\"Pizza ready\");\n}, 1000);\nconsole.log(\"Laying the table\");",
       "short": "`setTimeout(job, 1000)` does the job in one second. The lines after it don't wait.",
+      "deeper": {
+       "title": "Why did my alarm ring late?",
+       "text": "JavaScript does **one thing at a time**. It has a list of jobs that are waiting, called a **queue**. It takes the first one, finishes it, and then takes the next.\n\nAn alarm doesn't break in. When its time is up, its job is put in the queue. If the program is busy just then, the job has to wait. So `setTimeout(job, 100)` really means \"not before 100 thousandths of a second\".\n\nThe program below sets an alarm for 100, then keeps itself busy for 500. `Date.now()` is a clock that counts in thousandths of a second. Guess when the alarm rings, then run it.\n\n**What can go wrong:** on a web page, tapping a button also puts a job in the queue. So one long loop makes the whole page freeze: buttons do nothing, and nothing moves. When a page hangs, this is often why. The fix is to cut the long job into small ones, so that others get a turn.\n\n**Find out:** change 100 to 0. Which line is printed first now? Then put the 100 back, and add a second alarm, set for 50, below the first. Which one rings first?\n\n**Look up next:** event loop.",
+       "code": "const start = Date.now();\nsetTimeout(() => {\n  console.log(\"Alarm after\", Date.now() - start);\n}, 100);\n\nwhile (Date.now() - start < 500) {\n  // busy\n}\nconsole.log(\"Finished after\", Date.now() - start);\n"
+      },
       "trace": [
        [
         1,
@@ -4640,6 +4653,9 @@
        ]
       ],
       "ask": [
+       "why is my timer late",
+       "why does the page freeze",
+       "what is the event loop",
        "wait a second",
        "delay",
        "pause",

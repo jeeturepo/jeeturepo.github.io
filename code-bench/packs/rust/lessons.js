@@ -6490,6 +6490,11 @@
       "text": "You're reading a list aloud while someone else crosses things out. Which item comes next? Programs have the same trouble, and those bugs are hard to find, because they only show up now and then.\n\nSo Rust has one big rule: you can have **many readers or one writer**, never both at once.\n\n`let first = &list[0];` is a reader: it looks at one item inside the list. As long as you still need `first`, nobody may change the list. After you've used it for the last time, changing is fine again.\n\n**Where it helps most:** big programs do several things at the same time, like a game that draws and moves together. This rule stops the parts from spoiling each other's data. In small programs you'll mostly notice it as an error, and the fix is usually to finish reading first.",
       "walk": "fn main() {\n    let mut list = vec![5, 6];\n    let last = &list[1];\n    println!(\"Last: {last}\");\n    list.push(7);\n    println!(\"{:?}\", list);\n}",
       "short": "Many readers or one writer, never both. Finish reading first, then change.",
+      "deeper": {
+       "title": "What could go wrong if I only add something?",
+       "text": "You only `push` one number at the end. The item you were reading is still there. So why does Rust say no?\n\nBecause the list may **move**. All its items sit next to each other in memory. If there's no room left behind the last one, the list needs a longer place. It gets one somewhere else, copies everything over, and gives the old place back.\n\nA reader like `&list[0]` is really an address. After the move, it would still lead to the old place, where something else may be by now. In C and C++, that mistake is allowed, and it has caused many crashes and security holes. Rust finds it before the program runs.\n\nThe program below prints how many items there's room for, and the address of the first one. Addresses are written with letters as well as digits. Just watch whether it changes when the room runs out.\n\n**Find out:** change `Vec::new()` to `Vec::with_capacity(20)`, so there's room for 20 from the start. Does it still move? Then put these lines after the loop: `let first = &list[0];`, `list.push(99);` and `println!(\"{first}\");`. There's room, so nothing would move. Rust still says no, because it checks the rule, not how much room there happens to be.\n\n**Look up next:** dangling pointer.",
+       "code": "fn main() {\n    let mut list: Vec<i32> = Vec::new();\n    for i in 0..10 {\n        list.push(i);\n        println!(\"{} items, room for {}, first one at {:?}\", list.len(), list.capacity(), list.as_ptr());\n    }\n}\n"
+      },
       "trace": [
        [
         2,
@@ -6556,6 +6561,9 @@
        ]
       ],
       "ask": [
+       "can a list move in memory",
+       "dangling pointer",
+       "why cant i push while reading",
        "cannot borrow twice",
        "two borrows"
       ]

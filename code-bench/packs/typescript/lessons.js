@@ -59,6 +59,11 @@
       "text": "In JavaScript, `\"40\" + 5` is `\"405\"`, and nobody warns you. You find out when the robot shoots across the room. In a long program, it can take hours to find the line where the text got in.\n\nTypeScript finds it before the robot moves. You put a label on the box: `let power: number`. The label comes after a colon, and it says what kind of thing belongs inside.\n\nBefore the program starts, TypeScript reads all of it and checks the labels. If something doesn't fit, it tells you the line, and nothing runs. If it all fits, the program runs just like JavaScript.\n\n**Use it for** long programs, programs you write with other people, and anything where a mistake costs something.\n\n**You don't need it** to try out an idea in ten lines. JavaScript is quicker for that.",
       "walk": "let power: number = 40;\npower = power + 5;\nconst name: string = \"Bolt\";\nconsole.log(name, power);",
       "short": "`let name: type = value;` The type says what may go in the box, and it's checked before the program runs.",
+      "deeper": {
+       "title": "Where do the types go when it runs?",
+       "text": "They're gone! No browser and no iPad runs TypeScript as it is. First every label is rubbed out, and what's left is JavaScript.\n\nYou can see it. `String(add)` gives you the text of a function while the program is running. In the program below, you wrote `a: number`. Look for it in what gets printed.\n\nSo the types work like a careful friend who reads your program **before** it starts. Once it runs, the friend has gone home. Checking costs no time while the program runs, and that's the idea.\n\n**What can go wrong:** some things only arrive while the program runs, like a file, or an answer from the internet. No label can check those. The type `unknown` says exactly that: nobody knows yet. If you then say `as number`, TypeScript believes you, even when it isn't true. The last lines show that. (`JSON.parse` turns text from a file into a value. Here it gives the text \"40\", as if it came from a file.)\n\nThat's why careful programs check such things themselves, with `typeof`. That one is still there when it runs.\n\n**Find out:** take away `as number`. What does TypeScript say now? Then put it back, and write `if (typeof power === \"number\")` in front of `console.log` in the last line. What gets printed?\n\n**Look up next:** type erasure.",
+       "code": "function add(a: number, b: number): number {\n  return a + b;\n}\nconsole.log(String(add));\n\nconst fromFile: unknown = JSON.parse('\"40\"');\nconst power = fromFile as number;\nconsole.log(add(power, 5));\n"
+      },
       "trace": [
        [
         1,
@@ -114,6 +119,9 @@
        ]
       ],
       "ask": [
+       "where do the types go",
+       "are types there when it runs",
+       "type erasure",
        "what does : mean",
        "what does : string mean",
        "what does : number mean",

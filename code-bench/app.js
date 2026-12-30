@@ -379,21 +379,22 @@ function learn(pack, areas, {topic, n = 0, q = ''} = {}) { let deep = false;
   const d = document.createElement('dialog'), back = document.activeElement; d.className = 'learn';
   const topics = topicsOf(areas).filter(t => t.learn), helper = helperOf(pack, areas), [, , inside, piece] = location.hash.split('/'), working = inside && inside !== 'quick'; // working: a lesson, an exercise or a program is open behind this
   const shut = !working ? 'Close' : inside === 'play' ? 'Back to my program' : /^L/.test(piece) ? 'Back to the lesson' : 'Back to the exercise', pill = x => `<button class="quiet" data-t="${x.topic.id}" data-i="${x.n}">${esc(x.idea.title)}<small>${esc(x.topic.title)}</small></button>`;
-  let timer, asked = !!q, all = false;
+  let timer, asked = !!q, all = false, spot = null; // spot: where the list was when a lesson was opened from it
   const wire = () => {
     d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close());
-    d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { topic = b.dataset.t; n = +b.dataset.i; deep = 'deep' in b.dataset; drawIdea(); deep = false; });
+    d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { spot = {top: $('.body', d).scrollTop, open: $('.bigger', d)?.open}; topic = b.dataset.t; n = +b.dataset.i; deep = 'deep' in b.dataset; drawIdea(); deep = false; });
     if ($('#send', d)) $('#send', d).onclick = drawSend;
     d.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { $('#find', d).value = q = b.dataset.q; $('#find', d).dispatchEvent(new Event('input')); asked = true; answer(); });
   };
-  const every = () => `<h2 class="sub">Every idea in ${esc(pack.name)}</h2>${topics.map(t => `<h3>${esc(t.title)}</h3><div class="ideas">${t.learn.map((x, i) => `<button class="quiet" data-t="${t.id}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div>`).join('')}`;
+  const deeps = topics.flatMap(t => t.learn.map((x, i) => [t, x, i])).filter(([, x]) => x.deeper);
+  const every = () => `<h2 class="sub">Every idea in ${esc(pack.name)}</h2>${deeps.length ? `<details class="bigger"><summary><span><small>Go deeper, if you like</small>${deeps.length === 1 ? 'One bigger question' : deeps.length + ' bigger questions'}</span></summary><div class="ideas">${deeps.map(([t, x, i]) => `<button class="quiet" data-t="${t.id}" data-i="${i}" data-deep>${esc(x.deeper.title)}<small>${esc(t.title)}</small></button>`).join('')}</div></details>` : ''}${topics.map(t => `<h3>${esc(t.title)}</h3><div class="ideas">${t.learn.map((x, i) => `<button class="quiet" data-t="${t.id}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div>`).join('')}`;
   const answer = () => {
     clearTimeout(timer); const box = $('.found', d), r = helper.ask(q, !asked), b = r.best, x = b?.idea, name = esc(pack.name);
     const sub = t => `<h2 class="sub">${t}</h2>`, pills = title => r.more.length ? `${sub(title)}<div class="ideas">${r.more.map(pill).join('')}</div>` : '';
     const examples = helper.extra.try.length ? `${sub('You could ask')}<div class="ideas">${helper.extra.try.map(t => `<button class="quiet" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '';
     const list = () => all ? every() : '<button class="quiet" id="every">See every idea</button>', none = (big, small) => `<p class="none"><b>${big}</b> ${small}</p>`;
     let status = '';
-    if (!q.trim()) box.innerHTML = `<p class="none">I'm a word search, not a person. I look for your words in the ${name} lessons.</p>${examples}${every()}`;
+    if (!q.trim()) box.innerHTML = `<p class="none">I'm a word search, not a person. I look for your words, or an error message, in the ${name} lessons.</p>${examples}${every()}`;
     else if (r.kind === 'care' || r.kind === 'note' && asked) { status = r.title; box.innerHTML = `<div class="note reply"><h2 tabindex="-1">${esc(r.title)}</h2>${prose(r.text)}</div>${pills('Check the basics')}`; }
     else if (!asked && r.kind !== 'error') { // still typing: only lesson names, so that nothing big jumps about
       const some = r.kind === 'none' || r.kind === 'vague' || r.kind === 'note' ? [] : [b, ...r.more].filter(Boolean).slice(0, 4);
@@ -415,7 +416,7 @@ function learn(pack, areas, {topic, n = 0, q = ''} = {}) { let deep = false;
   };
   const drawAsk = () => {
     d.innerHTML = `<header><h1>Ask a question</h1><button class="quiet" data-x>${shut}</button></header>
-      <form class="asking"><textarea id="find" rows="1" placeholder="Type a question, or paste an error message" aria-label="Your question" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search"></textarea><button class="big">Ask</button></form><p class="unseen" role="status"></p><div class="body"><div class="found"></div></div>`;
+      <form class="asking"><textarea id="find" rows="1" placeholder="${matchMedia('(max-width: 600px)').matches ? 'Type a question' : 'Type a question, or paste an error message'}" aria-label="Your question" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search"></textarea><button class="big">Ask</button></form><p class="unseen" role="status"></p><div class="body"><div class="found"></div></div>`;
     const i = $('#find', d); i.value = q; requestAnimationFrame(() => q && grow());
     const grow = () => { i.style.height = '52px'; i.style.height = Math.min(102, i.scrollHeight + 4) + 'px'; }; // a pasted error has several lines
     const send = () => { q = i.value; asked = true; all = false; i.blur(); answer(); };
@@ -424,10 +425,10 @@ function learn(pack, areas, {topic, n = 0, q = ''} = {}) { let deep = false;
     $('form', d).onsubmit = e => { e.preventDefault(); send(); };
     answer(); wire();
   };
-  const backToAsk = () => { asked = true; drawAsk(); ($('.found h2[tabindex]', d) || $('[data-x]', d)).focus({preventScroll: true}); };
+  const backToAsk = () => { asked = true; drawAsk(); ($('.found h2[tabindex]', d) || $('[data-x]', d)).focus({preventScroll: true}); if (spot) { const more = $('.bigger', d); if (more) more.open = spot.open; $('.body', d).scrollTop = spot.top; } };
   // The question goes to an AI only by the learner's own copy and paste. Nothing is sent from here.
   const drawSend = () => {
-    clearTimeout(timer); const p = prog(pack.id), b = helper.ask(q).best, home = topics.find(t => t.id === inside);
+    spot = null; clearTimeout(timer); const p = prog(pack.id), b = helper.ask(q).best, home = topics.find(t => t.id === inside);
     let on = b?.idea ? {topic: b.topic, idea: b.idea} : null, step = null, code = '';
     if (home && piece) {
       const L = /^L/.test(piece), before = home.flow.slice(0, home.flow.findIndex(f => String(f) === piece) + 1).filter(f => typeof f === 'string');

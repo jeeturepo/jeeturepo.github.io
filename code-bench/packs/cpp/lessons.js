@@ -3456,6 +3456,11 @@
       "text": "You have diggers, drones and cleaners, and all of them should start work. You could ask each one what it is: `if` it's a digger, dig, `else if` it's a drone, fly. For every new robot, you'd have to find all those `if`s and add one more. It's better to say \"work!\" and let each robot do it **its own way**.\n\nPut `virtual` in front of the method in Robot, and `override` after it in Digger.\n\nNow a function that takes `Robot &r` works with every kind of robot, even kinds you haven't invented yet. When it calls `r.work()`, the real object decides what to do.\n\nIf you leave out `virtual`, `r.work()` always runs Robot's version, even when the real object is a Digger.\n\nTwo rules go with this. A class with virtual methods needs `virtual ~Robot() = default;`. And always pass it as a reference or pointer, because a plain copy would cut off the special parts.\n\n**When you'd use it:** Use it when many kinds of things get the **same order** and each one does it differently: the monsters in a game move, the shapes on a screen draw themselves.\n\n**When not to bother:** If all kinds do the same thing, leave `virtual` out. If there are only two cases and there will never be more, a simple `if` is fine.",
       "walk": "#include <iostream>\nusing namespace std;\n\nclass Robot {\npublic:\n    virtual void work() { cout << \"rolling\" << endl; }\n    virtual ~Robot() = default;\n};\n\nclass Digger : public Robot {\npublic:\n    void work() override { cout << \"digging\" << endl; }\n};\n\nvoid start(Robot &r) {\n    r.work();\n}\n\nint main() {\n    Robot a;\n    Digger b;\n    start(a);\n    start(b);\n    return 0;\n}",
       "short": "`class Digger : public Robot`. Use `virtual` in the parent and `override` in the child. Then a `Robot &` does the right thing for every kind.",
+      "deeper": {
+       "title": "How does it know which one to run?",
+       "text": "Some objects carry a secret note.\n\nWhen a class has a `virtual` method, C++ makes a small table for that class: \"for work, run this function\". There's one table for Robot and another for Digger. Every object gets a hidden extra part, which says where the table of its **real** class is.\n\nSo `r.work()` does three small things: look in the object, go to its table, run the function it finds there. The function `start` never needs to know what `r` is.\n\nYou can see the hidden part. The program below asks for the size of two classes, in bytes. (A byte is a small piece of memory.) They hold the same `int`, but one of them has a virtual method.\n\n**What can go wrong:** not much, but it isn't free. The object gets bigger, and the extra looking takes a tiny bit of time. That's why C++ only does it when you write `virtual`. In Python and Java, methods work like this by themselves.\n\n**Find out:** add another virtual method to Digger. Does it get even bigger? Why not? (On most computers you'd see 16 for Digger, because addresses are bigger there.)\n\n**Look up next:** vtable.",
+       "code": "#include <iostream>\nusing namespace std;\n\nclass Box {\npublic:\n    int power = 5;\n    void work() { cout << \"box\" << endl; }\n};\n\nclass Digger {\npublic:\n    int power = 5;\n    virtual void work() { cout << \"digging\" << endl; }\n    virtual ~Digger() = default;\n};\n\nint main() {\n    cout << \"Box: \" << sizeof(Box) << \" bytes\" << endl;\n    cout << \"Digger: \" << sizeof(Digger) << \" bytes\" << endl;\n    return 0;\n}\n"
+      },
       "trace": [
        [
         20,
@@ -3576,6 +3581,8 @@
        ]
       ],
       "ask": [
+       "what is a vtable",
+       "how does virtual work inside",
        "what does virtual do",
        "override",
        "polymorphism"

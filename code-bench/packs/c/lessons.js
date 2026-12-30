@@ -210,6 +210,11 @@
       "text": "A program has to remember things: a speed, a battery level, a gear. Python makes boxes that can hold anything, and that takes a lot of memory. A classic Arduino Uno has room for only about 2,000 letters in total. So in C you choose the kind of box first, just big enough, and it never changes.\n\n- `int` holds a whole number, like `5`\n- `double` holds a decimal number, like `2.5`\n- `char` holds one character, like `'A'`\n\nYou write the type once, when you make the variable. After that you just use the name.\n\nIt also catches mistakes. If you put text into a speed by accident, C tells you before the robot moves.\n\n**When you'd use it:** Pick `int` for things you **count**, like laps or bolts. Pick `double` for things you **measure**, like volts or centimetres. Pick `char` for one letter, like a gear or a key somebody pressed.\n\n**When not to bother:** Don't use `double` for counting \"to be safe\". Sums with decimals like 0.1 can be off by a tiny bit, and there's no such thing as 2.5 laps.",
       "walk": "#include <stdio.h>\n\nint main(void) {\n    int speed = 50;\n    double volts = 7.4;\n    char gear = 'B';\n    speed = speed + 10;\n    printf(\"%d\\n\", speed);\n    return 0;\n}",
       "short": "Say the type once, when you make the variable: `int` for whole numbers, `double` for decimals, `char` for one character.",
+      "deeper": {
+       "title": "What happens when a number is too big for its box?",
+       "text": "It goes round, like the counter in an old car that jumps from 99999 to 00000.\n\nThe smallest box in C is a `char`. It has 8 tiny switches, called **bits**, and each is on or off. That gives 256 different patterns. An `unsigned char` uses them for 0 to 255. (**Unsigned** means \"no minus numbers\".) Add 1 to 255 and all the switches go back to off. That's 0.\n\nIt happened in the game Pac-Man. The level was kept in a box like this, and nobody expected people to get that far. At level 256, half the screen turns into a mess.\n\n**What can go wrong:** while the program runs, C doesn't tell you. (If you write a number that's too big straight into the box, like `level = 260`, it can warn you before the start.) And with a normal `int`, which has room for about 2 billion here but only 32,767 on an Arduino Uno, going over the top isn't allowed at all: C makes no promise about what happens then. So think first about how big a number may get.\n\n**Find out:** start `level` at 250 and change `+ 1` to `+ 10`. What comes after 250? Work it out first. Then start at 0 and take 1 away each time. (The `for` line repeats the part in braces 6 times.)\n\n**Look up next:** integer overflow.",
+       "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned char level = 253;\n    for (int i = 0; i < 6; i++) {\n        printf(\"%d\\n\", level);\n        level = level + 1;\n    }\n    return 0;\n}\n"
+      },
       "trace": [
        [
         4,
@@ -296,6 +301,9 @@
        ]
       ],
       "ask": [
+       "what happens when a number is too big",
+       "integer overflow",
+       "biggest number",
        "variable",
        "what is a variable",
        "make a variable",
@@ -2064,6 +2072,7 @@
        ]
       ],
       "ask": [
+       "what is stack overflow",
        "make a function",
        "what is a function",
        "what does void mean",
@@ -5286,6 +5295,11 @@
       "text": "You want a function that **makes** something, like a new list, and gives it to main. But normal variables are gone when their function ends. If you handed back the address of one, it would lead to an empty house.\n\nA borrowed block isn't gone. It stays until someone frees it, so a function can make something and hand back its address.\n\nThe type `int *` in front of the function says that it gives back an address: `int *make(int value)`. Whoever gets the address now has the job of freeing the block.\n\nWhat if the block gets too small? `a = realloc(a, 20 * sizeof(int));` gives you a bigger one. It copies the old values over and frees the old block for you. The address may change, so always store the answer.\n\n**When you'd use it:** Use it when a function builds something that others will use, and use `realloc` for a list that keeps growing, like the messages in a chat.\n\n**When not to bother:** If the answer is one number, just `return` the number. Then there's nothing to free.",
       "walk": "#include <stdio.h>\n#include <stdlib.h>\n\nint *make(int value) {\n    int *p = malloc(sizeof(int));\n    *p = value;\n    return p;\n}\n\nint main(void) {\n    int *a = make(7);\n    *a = *a + 1;\n    printf(\"%d\\n\", *a);\n    free(a);\n    return 0;\n}",
       "short": "A borrowed block stays after the function ends. `return` its address, and free it when you're done. `a = realloc(a, size);` makes it bigger.",
+      "deeper": {
+       "title": "Why does a variable vanish when its function ends?",
+       "text": "Because its room is needed again.\n\nNormal variables live in a part of memory called the **stack**. Think of a pile of trays. When you call a function, a tray with its variables is put on top. If that function calls another one, a tray goes on top of that. When a function ends, its tray is taken away, and the next call gets the same place.\n\nThat's very quick. Nobody has to look for free room, and nobody has to tidy up. `malloc` takes its blocks from another part, called the **heap**. Things there stay until you free them.\n\nThe program below shows it. `down` calls itself, and every call has its own `box` at another address. Then `down` is called again from the start, and gets the very same addresses. (`(unsigned long)&box` turns the address into a plain number, and `%lu` prints it.)\n\n**What can go wrong:** if you give back the address of a normal variable, it leads to a tray that's gone. The next function writes its own things there.\n\nAnd the pile has a limit. A function that calls itself forever fills it up. That's a **stack overflow**.\n\n**Find out:** do the addresses go up or down? How far apart are they? It's more than one `int` needs, because a tray holds other things too.\n\n**Look up next:** stack and heap.",
+       "code": "#include <stdio.h>\n\nvoid down(int left) {\n    int box = left;\n    printf(\"box %d is at %lu\\n\", box, (unsigned long)&box);\n    if (left > 1) down(left - 1);\n}\n\nint main(void) {\n    down(3);\n    printf(\"again\\n\");\n    down(3);\n    return 0;\n}\n"
+      },
       "trace": [
        [
         10,
@@ -5452,6 +5466,9 @@
        ]
       ],
       "ask": [
+       "what is the stack",
+       "what is the heap",
+       "why does a variable disappear when a function ends",
        "realloc",
        "return an array",
        "make an array bigger"
