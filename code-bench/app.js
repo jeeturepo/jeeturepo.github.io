@@ -203,7 +203,7 @@ const ROBOT = `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 22V8" 
 async function hash(s) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join(''); }
 function gate() {
   document.body.className = 'blue';
-  app.innerHTML = `<form class="door">${ROBOT}<h1>Code Bench</h1><label for="pw">Password</label><input id="pw" type="password" autocapitalize="off" autocorrect="off" autocomplete="current-password" autofocus><p class="oops" role="alert"></p><button class="big">Open</button></form>`;
+  app.innerHTML = `<form class="door">${ROBOT}<h1>Code Bench</h1><p>Learn to code by writing real programs, one small piece at a time.</p><label for="pw">Password</label><input id="pw" type="password" autocapitalize="off" autocorrect="off" autocomplete="current-password" autofocus><p class="oops" role="alert"></p><button class="big">Open</button><p class="fine">No password? Ask the person who shared this with you.</p></form>`;
   $('form').onsubmit = async e => {
     e.preventDefault();
     if (await hash('bench:' + $('#pw').value.trim().toLowerCase()) === window.PASSWORD_HASH) { db.open = true; write(); route(); }
@@ -213,9 +213,10 @@ function gate() {
 function people(first) {
   document.body.className = 'blue';
   const pieces = p => Object.values(p.langs || {}).reduce((n, l) => n + Object.keys(l.done).filter(k => !/-L\d+$/.test(k)).length, 0);
-  app.innerHTML = `<section class="door wide">${ROBOT}<h1>Who's coding?</h1>
+  const robots = `<p class="robots"><b>You'll meet a robot in many of the lessons.</b> It does exactly what your code tells it, so it's easy to picture what each line does. You don't need a real one, or to know anything about robots: in the Robot lab, you drive one on the screen. The same ideas build games, apps and websites.</p>`;
+  app.innerHTML = `<section class="door wide">${ROBOT}<h1>Who's coding?</h1>${db.people.length ? '' : robots}
     <div class="who">${db.people.map(p => `<div><button class="big" data-p="${p.id}">${esc(p.name)}<small>${many(pieces(p), 'piece')} done</small></button><button class="quiet" data-x="${p.id}">Remove</button></div>`).join('')}</div>
-    <form><label for="nm">${db.people.length ? 'Add someone' : 'Your name'}</label><div class="row"><input id="nm" maxlength="20" autocomplete="off" autocorrect="off"><button class="big">Add</button></div></form>
+    <form><label for="nm">${db.people.length ? 'Add someone' : 'Your first name or a nickname'}</label><div class="row"><input id="nm" maxlength="20" autocomplete="off" autocorrect="off"><button class="big">${db.people.length ? 'Add' : 'Start'}</button></div></form>${db.people.length ? robots : ''}
     <p class="fine">Names and progress stay on this device.</p><p class="fine">Version: ${new Date(BUILD.at).toLocaleString([], {day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'})}</p>${first ? '' : '<button class="quiet" data-go="#/">Back</button>'}</section>`;
   const pick = id => { db.now = id; write(); go('#/'); };
   $('form').onsubmit = e => { e.preventDefault(); const name = $('#nm').value.trim(); if (!name) return $('#nm').focus(); const id = Date.now().toString(36); db.people.push({id, name, langs: {}}); pick(id); };
@@ -351,6 +352,7 @@ function home(pack, areas) {
   const p = prog(pack.id), all = topicsOf(areas), left = all.filter(t => !finished(p, t));
   const last = all.find(t => t.id === p.last), next = last && !finished(p, last) ? last : left.find(t => !last || all.indexOf(t) > all.indexOf(last)) || left[0];
   const fresh = !Object.keys(p.done).length && !Object.keys(p.known).length;
+  const py = packs[0], known = me().langs?.[py.id], newbie = fresh && pack !== py && !Object.keys({...known?.done, ...known?.known}).length; // the other languages build on the first one
   const tested = all.some(t => t.quick), sums = areas.map(a => tally(p, a)), areaOf = t => areas.find(a => a.id === t.area);
   const seen = whatsNew(pack, all), fresh1 = seen.fresh[pack.id] || [], note = seen.note, isNew = t => fresh1.includes(t.id) && status(p, t) === 'new';
   const again = all.find(t => status(p, t) !== 'done'), other = packs.find(l => l !== pack && !Object.keys(me().langs?.[l.id]?.done || {}).length);
@@ -366,11 +368,11 @@ function home(pack, areas) {
       ${packs.length > 1 ? `<div class="langs" role="group" aria-label="Language">${packs.map(l => `<button data-go="#/${l.id}" aria-pressed="${l === pack}">${esc(l.name)}</button>`).join('')}</div>` : ''}
       <button class="off" data-s="${off.s}">${offText()}</button></nav>
     <div class="top"><div><h1>${fresh ? `Pick a piece of ${esc(pack.name)}` : next ? `Next up: ${esc(next.title)}` : `You've ${sums.every(x => x.done === x.all) ? 'finished' : 'cleared'} every ${esc(pack.name)} topic`}</h1>
-      <p>${fresh ? 'Each idea is shown first, then you try it. Every topic is open, so start where you like.' : next ? `<b>${esc(areaOf(next).title)}:</b> ${esc(next.blurb)}` : `Now build something of your own. One idea: ${idea1}.`}</p>
+      <p>${newbie ? `<b>New to coding? Start with ${esc(py.name)}.</b> The ${esc(pack.name)} lessons are for people who know some already.` : fresh ? 'Each idea is shown first, then you try it. Every topic is open, so start where you like.' : next ? `<b>${esc(areaOf(next).title)}:</b> ${esc(next.blurb)}` : `Now build something of your own. One idea: ${idea1}.`}</p>
       <div class="row">${(() => {
         const btn = (words, to, main) => `<button class="big${main ? '' : ' ghost'}" data-go="#/${to}">${words}</button>`, look = all.some(t => t.learn) ? askBtn('big ghost') : '';
         if (!next) return btn('Build it in the Playground', pack.id + '/play', 1) + (again ? btn(`Try what you skipped: ${esc(again.title)}`, `${pack.id}/${again.id}`) : '') + (other ? btn(`Start ${esc(other.name)}`, other.id) : '') + look;
-        if (fresh && tested) return btn('Start at the beginning', `${pack.id}/${next.id}`, 1) + btn('I know some already', pack.id + '/quick') + btn('Playground', pack.id + '/play') + look;
+        if (fresh && tested) return (newbie ? btn(`Go to ${esc(py.name)}`, py.id, 1) : '') + btn(newbie ? `Start ${esc(pack.name)}` : 'Start at the beginning', `${pack.id}/${next.id}`, !newbie) + btn('I know some already', pack.id + '/quick') + btn('Playground', pack.id + '/play') + look;
         return btn(count(p, next) ? 'Carry on' : 'Start', `${pack.id}/${next.id}`, 1) + btn('Playground', pack.id + '/play') + look + (tested && all.some(t => t.quick && !finished(p, t)) ? btn('Quick check', pack.id + '/quick') : '');
       })()}</div></div>
       <canvas id="demo" aria-hidden="true"></canvas></div>

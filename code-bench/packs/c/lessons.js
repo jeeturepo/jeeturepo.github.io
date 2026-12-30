@@ -2825,13 +2825,13 @@
       "kind": "code",
       "title": "The right password",
       "id": "text-3",
-      "text": "This door should open for `gearbox`, but it won't compile. `==` can't compare text in C. Use `strcmp`.",
-      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[20];\n    printf(\"Password? \");\n    scanf(\"%19s\", word);\n    if (word == \"gearbox\") {\n        printf(\"Open\\n\");\n    } else {\n        printf(\"Locked\\n\");\n    }\n    return 0;\n}\n",
-      "check": "need(run(\"gearbox\").lines.at(-1).endsWith(\"Open\"), \"When I typed gearbox, I wanted Open.\");\nneed(run(\"gear\").lines.at(-1).endsWith(\"Locked\"), \"When I typed gear, I wanted Locked.\");\nneed(run(\"zebra\").lines.at(-1).endsWith(\"Locked\"), \"When I typed zebra, I wanted Locked.\");",
-      "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[20];\n    printf(\"Password? \");\n    scanf(\"%19s\", word);\n    if (strcmp(word, \"gearbox\") == 0) {\n        printf(\"Open\\n\");\n    } else {\n        printf(\"Locked\\n\");\n    }\n    return 0;\n}",
+      "text": "This door should open for `toolbox`, but it won't compile. `==` can't compare text in C. Use `strcmp`.",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[20];\n    printf(\"Password? \");\n    scanf(\"%19s\", word);\n    if (word == \"toolbox\") {\n        printf(\"Open\\n\");\n    } else {\n        printf(\"Locked\\n\");\n    }\n    return 0;\n}\n",
+      "check": "need(run(\"toolbox\").lines.at(-1).endsWith(\"Open\"), \"When I typed toolbox, I wanted Open.\");\nneed(run(\"tool\").lines.at(-1).endsWith(\"Locked\"), \"When I typed tool, I wanted Locked.\");\nneed(run(\"zebra\").lines.at(-1).endsWith(\"Locked\"), \"When I typed zebra, I wanted Locked.\");",
+      "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[20];\n    printf(\"Password? \");\n    scanf(\"%19s\", word);\n    if (strcmp(word, \"toolbox\") == 0) {\n        printf(\"Open\\n\");\n    } else {\n        printf(\"Locked\\n\");\n    }\n    return 0;\n}",
       "hints": [
        "`strcmp(a, b)` gives 0 when the two are the same.",
-       "`if (strcmp(word, \"gearbox\") == 0) {`"
+       "`if (strcmp(word, \"toolbox\") == 0) {`"
       ]
      },
      {

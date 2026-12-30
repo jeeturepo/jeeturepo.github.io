@@ -3,7 +3,7 @@
  {
   "id": "basics",
   "title": "The basics",
-  "blurb": "You probably know a lot of this already. Dip in anywhere, or take the quick check to clear it in a few minutes.",
+  "blurb": "New to coding? Start here, from the left. Know some already? Dip in anywhere, or take the quick check to skip what you know.",
   "topics": [
    {
     "id": "print",
@@ -225,7 +225,7 @@
       "kind": "code",
       "title": "Give it a name",
       "id": "vars-1",
-      "text": "A variable is a box with a name. Use the name and Python looks in the box.\n\nRun it, then change `speed` to 80. Notice that you only have to change it in one place.",
+      "text": "A variable is a box with a name. Use the name and Python looks in the box.\n\nMany small robots have two motors, one for the wheel on each side. When both turn at the same speed, the robot goes straight.\n\nRun it, then change `speed` to 80. Notice that you only have to change it in one place.",
       "code": "speed = 50\nprint(\"Left motor:\", speed)\nprint(\"Right motor:\", speed)\n"
      },
      {
@@ -282,7 +282,7 @@
      {
       "kind": "learn",
       "title": "A name for a value",
-      "text": "Your robot's speed is written in 12 places in the program. Now you want it faster. Do you want to change 12 numbers, and hope you didn't miss one? Give the speed a name, and there's only one place to change.\n\nThink of a variable as a labelled box. `speed = 5` makes a box called speed and puts 5 in it. Later, when you write `speed`, Python looks in the box.\n\nThe `=` doesn't mean \"equal\" like in maths. It means **put this value in this box**.\n\n**When you'd use it:** for anything that you use more than once, or that changes while the program runs: a score, the player's name, lives left, the speed of a motor.\n\n**When not to bother:** a value that you use once and that's clear by itself, like `print(\"Hello\")`, doesn't need a name.",
+      "text": "A robot's speed is written in 12 places in its program. Now you want it faster. Do you want to change 12 numbers, and hope you didn't miss one? Give the speed a name, and there's only one place to change.\n\nThink of a variable as a labelled box. `speed = 5` makes a box called speed and puts 5 in it. Later, when you write `speed`, Python looks in the box.\n\nThe `=` doesn't mean \"equal\" like in maths. It means **put this value in this box**.\n\n**When you'd use it:** for anything that you use more than once, or that changes while the program runs: a score, the player's name, lives left, the speed of a motor.\n\n**When not to bother:** a value that you use once and that's clear by itself, like `print(\"Hello\")`, doesn't need a name.",
       "walk": "speed = 5\ntime = 3\ndistance = speed * time\nspeed = 10\nprint(distance)",
       "short": "`name = value` stores a value. The right side is worked out first. Changing one box later doesn't change the others.",
       "trace": [
@@ -610,7 +610,7 @@
     "id": "numbers",
     "title": "Numbers",
     "glyph": "17 // 5",
-    "blurb": "Maths that robots need",
+    "blurb": "Sums, sharing out, and what's left over",
     "steps": [
      {
       "kind": "code",
@@ -7787,7 +7787,7 @@
  {
   "id": "robots",
   "title": "Robot lab",
-  "blurb": "Drive a robot on screen with real Python. The same ideas work on your real ones. Do Functions, Lists and Dictionaries in the toolbox first.",
+  "blurb": "Drive a robot on screen with real Python. The same ideas work on real robots. Do the basics first, then Functions, Lists and Dictionaries in the toolbox.",
   "topics": [
    {
     "id": "drive",
@@ -7799,7 +7799,7 @@
       "kind": "code",
       "title": "First drive",
       "id": "drive-1",
-      "text": "This robot lives on a grid and listens to your code. `robot.forward(3)` moves 3 squares.\n\nRun it. Then get it to the flag.",
+      "text": "This robot lives on a grid and listens to your code. `robot.forward(3)` moves 3 squares. `import robot` at the top brings the robot into your program. Leave that line where it is.\n\nRun it. Then get it to the flag.",
       "world": "#########\n#>.....G#\n#########",
       "code": "import robot\n\nrobot.forward(3)\n",
       "check": "need(world.at_goal, \"Not at the flag yet. Count the squares.\")",
@@ -8312,7 +8312,7 @@
       "kind": "code",
       "title": "Stop at any wall",
       "id": "sensors-2",
-      "text": "You could count squares, but real robots don't know the map. Use a `while` loop that drives until the wall is right in front.\n\nI'll test it on other corridors too.",
+      "text": "You could count squares, but real robots often don't know the map. Use a `while` loop that drives until the wall is right in front.\n\nI'll test it on other corridors too.",
       "world": "#########\n#>.....G#\n#########",
       "code": "import robot\n\nrobot.forward(1)\n",
       "check": "need(world.at_goal, \"It should drive all the way to the wall.\")\nw = run_world(\"####\\n#>G#\\n####\")\nneed(w.error is None and w.world.at_goal, \"It works here, but crashed or stopped early in a short corridor.\")\nw = run_world(\"############\\n#>........G#\\n############\")\nneed(w.world.at_goal, \"It works here, but didn't get to the end of a longer corridor.\")",
@@ -8576,7 +8576,7 @@
      {
       "kind": "learn",
       "title": "Follow the signs",
-      "text": "You want your robot to take a new way tomorrow, without changing the program. So put the instructions on the floor!\n\nYou drive by looking at signs. A robot can too: it reads the floor under it and has a rule for each colour. After each step, look, decide, and go on.\n\nHere the list stands for the colours the robot finds.\n\n**When you'd use it:** robots in big warehouses often read marks on the floor to find their way. A line-following robot at school does the same with black tape.",
+      "text": "You want your robot to take a new way tomorrow, without changing the program. So put the instructions on the floor!\n\nDrivers look at signs to find their way. A robot can too: it reads the floor under it and has a rule for each colour. After each step, look, decide, and go on.\n\nHere the list stands for the colours the robot finds.\n\n**When you'd use it:** robots in big warehouses often read marks on the floor to find their way. Small robots that follow a line of black tape work the same way.",
       "walk": "floor = [\"none\", \"yellow\", \"none\", \"white\"]\nat = 0\nwhile floor[at] != \"white\":\n    if floor[at] == \"yellow\":\n        print(\"turn\")\n    at += 1\nprint(\"stop at\", at)",
       "short": "In the loop: check the colour, do what it says, move on.",
       "trace": [
@@ -9234,7 +9234,7 @@
       "kind": "code",
       "title": "Draw a shape",
       "id": "turtle-1",
-      "text": "The turtle carries a pen. Move it and it draws.\n\nRun it. Then make a triangle with 3 sides. The turn is always 360 divided by the number of sides.",
+      "text": "The turtle carries a pen. Move it and it draws. `t = turtle.Turtle()` makes a turtle and calls it `t`.\n\nRun it. Then make a triangle with 3 sides. The turn is always 360 divided by the number of sides.",
       "code": "import turtle\n\nt = turtle.Turtle()\nt.pensize(4)\nt.color(\"blue\")\n\nfor side in range(4):\n    t.forward(100)\n    t.right(90)\n"
      },
      {
@@ -9289,7 +9289,7 @@
      {
       "kind": "learn",
       "title": "Angles",
-      "text": "The turtle turns in degrees. A full turn is 360. If it walks round any closed shape and ends up facing the way it started, it has turned 360 in total. So each corner of a shape with equal sides is 360 divided by the number of sides.\n\n**When you'd use it:** games turn ships and cars with angles. Drawing programs, robots that turn on the spot, and robot arms all use them too.",
+      "text": "The turtle is a small drawing robot on the screen. It carries a pen, and it leaves a line wherever it walks. It turns in degrees. A full turn is 360. If it walks round any closed shape and ends up facing the way it started, it has turned 360 in total. So each corner of a shape with equal sides is 360 divided by the number of sides.\n\n**When you'd use it:** games turn ships and cars with angles. Drawing programs, robots that turn on the spot, and robot arms all use them too.",
       "walk": "sides = 6\nturn = 360 / sides\ntotal = 0\nfor i in range(sides):\n    total += turn\nprint(turn, total)",
       "short": "Turn by `360 / sides` at each corner.",
       "trace": [
